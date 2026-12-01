@@ -28,7 +28,6 @@ class EnhanceSessionState:
         self.before_image = None
         self.uploaded_files = []
         self.output_dir = "enhance"
-        self.auto_mode = False
         self.auto_analysis = None
         self.export_format = "png"
         self.apply_filters_to_filename = True

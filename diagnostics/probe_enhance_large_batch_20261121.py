@@ -102,8 +102,8 @@ def main():
                 exposure=1.0, shadow=1.0, highlight=1.0, temperature=50,
                 grain_strength=0, grain_size=10, deband=0, vibrance=100,
                 face_model="GFPGAN", export_format="png",
-                apply_filters_to_filename=False, auto_mode=False,
-                select_all=True, output_path=str(out_dir),
+                apply_filters_to_filename=False, autopilot_enabled=False,
+                output_path=str(out_dir),
                 api_name="/do_batch",
             )
             assert f"{COUNT}/{COUNT}" in batch_status, f"lote incompleto: {batch_status}"

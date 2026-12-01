@@ -674,6 +674,56 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     }
 
 
+def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Recomienda la receta del catálogo más cercana a las necesidades medidas."""
+    analysis = autopilot_propose(image)
+    config = load_enhance_config()
+    recommendation_config = config.get("preset_recommendation", {})
+    weights = recommendation_config.get("weights", {})
+    limits = config.get("control_limits", {})
+
+    from .presets import load_presets
+
+    candidates = []
+    catalog = preset_catalog if preset_catalog is not None else load_presets()
+    for name, preset in catalog.items():
+        sliders = preset["sliders"]
+        weighted_error = 0.0
+        total_weight = 0.0
+        for key, raw_weight in weights.items():
+            weight = float(raw_weight)
+            if weight <= 0 or key not in analysis or key not in sliders:
+                continue
+            rule = limits.get(key, {})
+            if "choices" in rule:
+                values = [float(value) for value in rule["choices"]]
+                low, high = min(values), max(values)
+            else:
+                low, high = float(rule["minimum"]), float(rule["maximum"])
+                if key == "recover_faces_strength":
+                    low /= 100.0
+                    high /= 100.0
+            span = max(high - low, 1e-12)
+            difference = (float(analysis[key]) - float(sliders[key])) / span
+            weighted_error += weight * difference * difference
+            total_weight += weight
+        if total_weight:
+            candidates.append((weighted_error / total_weight, name, preset))
+
+    if not candidates:
+        raise ValueError("No hay presets válidos para recomendar.")
+
+    score, name, preset = min(candidates, key=lambda item: item[0])
+    return {
+        "preset": name,
+        "description": preset.get("description", ""),
+        "settings": dict(preset["sliders"]),
+        "score": score,
+        "metrics": analysis["metrics"],
+        "reasons": list(analysis["reasons"]),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Pipeline por imagen
 # ---------------------------------------------------------------------------
@@ -827,12 +877,17 @@ def process_batch(
 ) -> List[Dict[str, Any]]:
     """Procesa una lista de archivos de forma secuencial (VRAM segura).
 
-    Si autopilot=True, cada imagen se mide individualmente y la pila propuesta
-    sustituye a «settings» (como el modo automático de IA local).
+    Si autopilot=True, cada imagen se mide individualmente y se procesa con
+    el preset recomendado para ella, no con los ajustes manuales del lote.
     """
     results: List[Dict[str, Any]] = []
     total = len(file_paths)
     output_dir.mkdir(parents=True, exist_ok=True)
+    preset_catalog = None
+    if autopilot:
+        from .presets import load_presets
+
+        preset_catalog = load_presets()
 
     def process_one(idx: int, path: Path):
         if cancel_check and cancel_check():
@@ -843,15 +898,21 @@ def process_batch(
                              "detail": f"{path.name} ({idx + 1}/{total})"})
 
             img_settings = (settings_by_path or {}).get(str(path), settings)
+            if img_settings is None:
+                img_settings = settings
+            preset_name = None
             if autopilot:
-                try:
-                    with Image.open(path) as _img:
-                        probe_img = ImageOps.exif_transpose(_img).convert("RGB")
-                    img_settings = autopilot_propose(probe_img)
-                except Exception as exc:
-                    if progress_cb:
-                        progress_cb({"phase": "autopilot", "progress": idx / total,
-                                     "detail": f"autopilot fallback ({exc})"})
+                with Image.open(path) as _img:
+                    probe_img = ImageOps.exif_transpose(_img).convert("RGB")
+                recommendation = recommend_preset(probe_img, preset_catalog)
+                img_settings = recommendation["settings"]
+                preset_name = recommendation["preset"]
+                if progress_cb:
+                    progress_cb({
+                        "phase": "autopilot",
+                        "progress": idx / total,
+                        "detail": f"{path.name}: preset «{preset_name}»",
+                    })
 
             def _cb(payload):
                 if not progress_cb:
@@ -908,6 +969,7 @@ def process_batch(
                 "output": str(out_path),
                 "notes": notes,
                 "metrics": metrics,
+                "preset": preset_name,
                 "success": True,
             }
         except Exception as e:

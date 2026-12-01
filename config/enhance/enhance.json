@@ -60,5 +60,21 @@
     "sharpness_threshold": 0.1,
     "face_confidence": 0.7,
     "min_image_size": 640
+  },
+  "preset_recommendation": {
+    "weights": {
+      "denoise_strength": 1.0,
+      "sharpen_strength": 1.0,
+      "recover_faces_strength": 1.0,
+      "upscale_factor": 0.8,
+      "exposure": 4.8,
+      "shadow": 3.2,
+      "highlight": 3.2,
+      "temperature": 0.2,
+      "grain_strength": 0.2,
+      "grain_size": 0.1,
+      "deband_strength": 0.8,
+      "vibrance": 0.4
+    }
   }
 }

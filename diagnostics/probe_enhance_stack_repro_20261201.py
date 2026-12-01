@@ -70,7 +70,6 @@ def main():
             vals.append(v)
         return vals
 
-    base_inputs = [comps["input_files"], comps["input_folder"], comps["preview_photo"], comps["select_all"]]
     # Carga la foto de ejemplo en la cola.
     E._LAST_QUEUE_PATHS.clear()
     E._LAST_QUEUE_PATHS.append(str(SAMPLE))
@@ -79,7 +78,7 @@ def main():
     def click(name):
         f = handlers[name]
         current = slider_values()
-        args = [None, None, str(SAMPLE), False] + current + [face_model.value]
+        args = [None, None, str(SAMPLE)] + current + [face_model.value]
         outs = f(*args)
         # Aplica los updates a los sliders (feedback del navegador).
         for k, upd in zip(slider_keys, outs[: len(slider_keys)]):

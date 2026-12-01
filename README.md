@@ -1,43 +1,150 @@
+<div align="center">
+
 # AutoAuto
 
-Aplicación local para generar, editar, animar y mejorar imágenes, además de sustituir caras en fotos y vídeos. La interfaz de escritorio reúne los flujos en una sola ventana y usa la GPU del PC.
+### Tu espacio local para crear, editar, animar y mejorar imágenes.
 
-**Estado:** v5.1397 (18 de noviembre de 2026), en desarrollo. Las funciones están disponibles, pero varias categorías de calidad visual siguen en validación. Consulta los [pendientes actuales](docs/PENDIENTES_2026-11-13.md) antes de interpretar un probe técnico como resultado visual aprobado.
+**Una interfaz · varios flujos creativos · tus modelos y tus archivos en tu PC**
 
-## Características
+<br>
 
-| Área | Qué permite hacer |
+![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1479-2563eb?style=for-the-badge)
+![Procesamiento](https://img.shields.io/badge/procesamiento-local-16a34a?style=for-the-badge)
+![Plataforma](https://img.shields.io/badge/plataforma-Windows-64748b?style=for-the-badge)
+
+</div>
+
+<br>
+
+> **AutoAuto** reúne herramientas de generación, edición con IA, Face Swap,
+> animación y mejora fotográfica. La interfaz se ejecuta en el PC; Android
+> puede conectarse a ese servidor por la red local.
+
+## ✨ Un vistazo
+
+| 🚀 Generate | 🎨 Image Editor | 🔁 Face Swap |
+|:---:|:---:|:---:|
+| Crea imágenes desde texto o una referencia. | Cambia una imagen con instrucciones en lenguaje natural. | Sustituye caras en fotos y vídeos. |
+| Estilos, encuadre, iluminación y motores instalados. | Selección visual de regiones y edición focal. | Selección de origen/destino, seguimiento y máscaras. |
+
+| 🎞️ Animate Image | 🪄 Mejorar fotos | 📱 Android |
+|:---:|:---:|:---:|
+| Convierte una imagen en vídeo con los motores disponibles. | Compara antes/después, aplica presets y procesa lotes. | Usa Editar y Generate desde el teléfono, procesando en el PC. |
+| LTX-2, FramePack y Wan, según configuración y recursos. | Presets por imagen o Autopilot individual para cada foto. | Cliente Kotlin conectado a la API local. |
+
+## 🧭 Cómo encaja todo
+
+```mermaid
+flowchart TB
+    U["Tú"] --> UI["AutoAuto · interfaz de escritorio"]
+    AND["App Android"] -->|"Red local · API HTTP"| UI
+    UI --> GEN["Generate"]
+    UI --> EDIT["Image Editor"]
+    UI --> FS["Face Swap"]
+    UI --> AN["Animate Image"]
+    UI --> EN["Mejorar fotos"]
+    GEN --> COMFY["ComfyUI local · puerto 8188"]
+    EDIT --> COMFY
+    AN --> COMFY
+    FS --> MODELS["Modelos locales · GPU/CPU"]
+    EN --> MODELS
+    COMFY --> MODELS
+    MODELS --> OUT["Resultados en tu equipo"]
+    FS --> OUT
+    EN --> OUT
+```
+
+Generate, Image Editor y Animate comparten ComfyUI; Face Swap y Mejorar fotos
+usan sus propios pipelines locales. Los modelos y motores disponibles dependen
+de lo instalado y de la configuración de cada equipo.
+
+## 🪄 Mejorar fotos: manual o Autopilot
+
+Elige fotos y recorre la cola con el comparador **ANTES / DESPUÉS**. Puedes
+combinar presets, afinar los controles manuales y exportar el lote.
+
+| Modo | Qué hace |
 | --- | --- |
-| **Generate** | Crear imágenes desde texto con los motores instalados, estilos, iluminación, encuadre, LoRAs compatibles y hasta cuatro resultados por solicitud. |
-| **Image Editor** | Editar una foto con instrucciones en lenguaje natural: apariencia, objetos, personas, entorno y cámara. Incluye selección visual de regiones y comprobaciones para limitar cambios fuera de la zona solicitada. |
-| **Face Swap** | Sustituir caras en fotos o vídeos usando fotos de origen, selección de caras, seguimiento, máscaras faciales y mejora de detalle. |
-| **Animate Image** | Crear vídeo a partir de una imagen. Integra LTX-2 con audio nativo, además de rutas FramePack y Wan según el motor y los recursos disponibles. |
-| **Mejorar fotos** | Comparar antes/después, recorrer las fotos importadas, aplicar 15 presets de fábrica o guardar presets propios, ajustar controles por foto y exportar un lote. |
-| **Android** | App nativa para **Editar** y **Generate** conectada al servidor del PC por la red local. El procesamiento sigue ocurriendo en el PC. |
+| **Autopilot desactivado** | Mantiene los ajustes y presets que elijas para cada foto. La vista previa recomienda un preset para la imagen seleccionada; la sugerencia no se aplica hasta que tú eliges el preset. |
+| **Autopilot activado** | Analiza cada imagen por separado y aplica a esa foto el preset del catálogo que mejor encaja con sus mediciones. El resumen del lote indica el preset aplicado a cada archivo. |
 
-## Funcionamiento
+Las recetas están en `config/enhance/presets/`; los pesos que usa la recomendación
+están en `config/enhance/enhance.json`. La salida se puede configurar para PNG o
+JPG. La validación técnica no sustituye la revisión visual de tus propias fotos.
 
-- **Procesamiento local:** la UI usa Gradio y pywebview; Generate, Image Editor y Animate comparten una instancia local de ComfyUI. El enlace público de Gradio está desactivado por defecto, aunque la configuración actual acepta conexiones desde la red local.
-- **Entorno probado:** Windows, Python 3.10, NVIDIA RTX 3060 Ti de 8 GB y CUDA 12.4. Algunos motores requieren más memoria o descargan trabajo a la CPU.
-- **Modelos y entorno virtual:** `models/`, `venv/` y la instalación de ComfyUI no forman parte del repositorio. Clonar el código por sí solo no prepara los modelos ni las dependencias.
+## 🖥️ Arranque
 
-### Arranque con el entorno ya preparado
+Este repositorio es el código de la aplicación, no un paquete autónomo de
+modelos. Para iniciar AutoAuto necesitas el entorno virtual del proyecto, sus
+dependencias, los modelos que quieras usar y, para los flujos que lo requieren,
+ComfyUI instalado y configurado.
 
-Desde la raíz del proyecto en PowerShell:
+Con el entorno ya preparado, abre PowerShell en la raíz:
 
 ```powershell
 & .\venv\Scripts\python.exe run.py
 ```
 
-El lanzador `AutoAuto.exe`, cuando está disponible, ejecuta ese mismo `run.py` mediante `venv\Scripts\python.exe`; necesita el entorno y los modelos junto al proyecto. La UI se abre localmente en `http://127.0.0.1:7861`; con `server_name: 0.0.0.0` también acepta conexiones de la red local. ComfyUI usa el puerto `8188`.
+La interfaz suele abrirse en `http://127.0.0.1:7861`; ComfyUI usa el puerto
+`8188`. La dirección y el acceso desde otros dispositivos dependen de
+`config.yaml`. Para conectar Android, inicia AutoAuto en el PC y configura en la
+app la URL del servidor accesible desde el teléfono.
 
-## Documentación del proyecto
+> **Importante:** clonar el repositorio no descarga pesos de modelos ni instala
+> ComfyUI. Algunos motores necesitan bastante VRAM y otros pueden apoyarse en
+> CPU. Revisa las instrucciones específicas de instalación antes de preparar
+> un equipo nuevo.
 
-- [Principios y criterios de validación](spec/00-PRINCIPIOS.md)
-- [Arquitectura y módulos](spec/01-ARQUITECTURA.md)
-- [Requisitos y trabajo pendiente](spec/02-REQUISITOS.md)
-- [Deudas y límites conocidos](spec/03-PENDIENTES.md)
-- [App Android](android_app/README_APK.md)
-- [Bitácora de cambios y pruebas](MEMORY.md)
+## 🗂️ Mapa del repositorio
 
-El proyecto conserva resultados y pruebas diagnósticas en `diagnostics/`. Una prueba de API o de píxeles no sustituye la revisión visual de una foto o un vídeo real.
+```text
+ui/                  Interfaz Gradio y eventos de cada pestaña
+roop/                Pipelines, clientes de modelos e integración de medios
+config/              Ajustes, límites, prompts y recetas de presets
+assets/              Iconos y recursos gráficos locales
+models/              Modelos locales (no incluidos en Git)
+android_app/         Aplicación Android y cliente del servidor
+diagnostics/         Probes, reproducciones y herramientas de validación
+spec/                Arquitectura, principios, requisitos y pendientes
+docs/                Guías e historial del proyecto
+```
+
+## 🧩 Componentes principales
+
+- **Generate:** genera desde texto o imagen de referencia; admite motores
+  instalados, estilos, LoRAs compatibles y varias muestras.
+- **Image Editor:** edita con instrucciones en lenguaje natural. Puede medir y
+  seleccionar regiones para enfocar los cambios, y ofrece motores y rutas de
+  edición según la configuración.
+- **Face Swap:** trabaja con fotos o vídeos, referencias elegidas por el
+  usuario, seguimiento de caras y controles de máscara y acabado.
+- **Animate Image:** crea vídeo a partir de una imagen con los motores
+  disponibles en la instalación.
+- **Mejorar fotos:** ofrece catálogo de presets, controles manuales, sugerencia
+  por imagen y Autopilot por foto.
+- **Android:** ofrece Editar y Generate conectándose al PC; no es una copia
+  completa de la interfaz de escritorio.
+
+## 📚 Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [Principios y definición de listo](spec/00-PRINCIPIOS.md) | Criterios de calidad, validación y cierre. |
+| [Arquitectura](spec/01-ARQUITECTURA.md) | Procesos, módulos y contratos entre componentes. |
+| [Requisitos](spec/02-REQUISITOS.md) | Comportamientos acordados y criterios de aceptación. |
+| [Pendientes del proyecto](spec/03-PENDIENTES.md) | Deudas, límites y verificaciones abiertas. |
+| [Pendientes visuales](docs/PENDIENTES_2026-11-13.md) | Categorías que aún requieren evaluación visual. |
+| [App Android](android_app/README_APK.md) | Conexión, contratos y compilación local del APK. |
+| [Bitácora](MEMORY.md) | Decisiones, cambios y resultados de pruebas. |
+
+## ✅ Calidad y estado
+
+**Versión actual: v5.1479.** AutoAuto está en desarrollo activo. Los probes
+técnicos comprueban contratos, ejecución y regresiones; no prueban por sí solos
+que una edición o mejora sea visualmente correcta. Las funciones de imagen se
+consideran validadas visualmente solo después de revisar resultados reales y
+registrar la evidencia correspondiente.
+
+El flujo es local-first: no hace falta enviar fotos a un servicio remoto para
+usar los pipelines instalados. Si expones el servidor a tu red, limita el acceso
+a dispositivos de confianza y configura la red de acuerdo con tu entorno.

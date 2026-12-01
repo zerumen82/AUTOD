@@ -1,12 +1,11 @@
-"""Probe v5.1404 — «Seleccionar todas», presets, carpeta, destino y sRGB/254 PPP.
+"""Probe de modos, presets, carpeta, destino y sRGB/254 PPP.
 
 Verifica con ejecución real (servidor aislado, sin tocar la UI activa):
-1. El tab construye y el contrato incluye la casilla `select_all`.
+1. El tab construye con un único control `autopilot`; no existe `select_all`.
 2. Los 15 presets de fábrica cargan con su receta e icono.
 3. El modo carpeta (payload de lista de archivos) deduplica y descarta no-imágenes.
 4. El lote exporta PNG y JPG con perfil ICC sRGB y 254 PPP configurados.
-5. Con «Seleccionar todas» ON las dos fotos reciben la MISMA receta (salidas
-   idénticas); con OFF conservan la receta por foto (salidas distintas).
+5. Con Autopilot apagado, cada foto conserva su preset manual.
 6. El destino elegido se crea y se usa; una ruta inválida cae a enhance/ con aviso.
 """
 
@@ -32,7 +31,7 @@ from ui.tabs.enhance.ui import build_enhance_ui  # noqa: E402
 PORT = 7863
 SAMPLE = ROOT / "diagnostics" / "out" / "office" / "window.png"
 EXPECTED_KEYS = [
-    "session_state", "input_files", "input_folder", "select_all",
+    "session_state", "input_files", "input_folder", "autopilot",
     "btn_load_sample", "queue_summary", "preview_before", "preview_after",
     "preview_photo", "btn_prev_photo", "btn_next_photo", "preview_counter",
     "btn_preview", "preview_status", "denoise_slider", "sharpen_slider",
@@ -41,7 +40,7 @@ EXPECTED_KEYS = [
     "grain_size_slider", "deband_slider", "vibrance_slider", "face_model",
     "btn_reset_sliders", "preset_dropdown", "preset_apply_btn",
     "preset_save_name", "preset_save_btn", "preset_status", "preset_buttons",
-    "auto_mode", "output_path", "btn_browse_folder", "btn_open_folder", "folder_status",
+    "output_path", "btn_browse_folder", "btn_open_folder", "folder_status",
     "format_dropdown", "apply_filters_to_filename", "batch_btn", "cancel_btn",
     "status_msg", "result_summary",
 ]
@@ -53,11 +52,12 @@ def check_build():
         E.wire_events(comps)
     missing = [k for k in EXPECTED_KEYS if k not in comps]
     assert not missing, f"faltan claves del contrato: {missing}"
-    assert comps["select_all"].value is False, "la casilla debe nacer desactivada"
+    assert comps["autopilot"].value is False, "Autopilot debe nacer desactivado"
+    assert "select_all" not in comps and "auto_mode" not in comps
     assert len(demo.fns) > 20, f"pocos eventos cableados: {len(demo.fns)}"
     factory = {name for name, data in load_presets().items() if data["_factory"]}
     assert set(comps["preset_buttons"]) == factory, "los botones de preset no coinciden"
-    print(f"[BUILD] Contrato {len(comps)}/{len(EXPECTED_KEYS)} · eventos {len(demo.fns)} · select_all OK")
+    print(f"[BUILD] Contrato {len(comps)}/{len(EXPECTED_KEYS)} · eventos {len(demo.fns)} · Autopilot OK")
 
 
 def check_presets():
@@ -122,7 +122,7 @@ def check_export_metadata():
             print(f"[EXPORT] {fmt}: {dpi} PPP + perfil {desc.strip()!r}")
 
 
-def check_batch_select_all():
+def check_batch_modes():
     with gr.Blocks() as demo:
         comps = build_enhance_ui()
         E.wire_events(comps)
@@ -145,7 +145,7 @@ def check_batch_select_all():
         from gradio_client import Client, handle_file
 
         client = Client(f"http://127.0.0.1:{PORT}", verbose=False)
-        with tempfile.TemporaryDirectory(prefix="autoauto_selectall_probe_") as td:
+        with tempfile.TemporaryDirectory(prefix="autoauto_modes_probe_") as td:
             root = Path(td)
             files = []
             for name in ("copy_a.png", "copy_b.png"):
@@ -166,18 +166,15 @@ def check_batch_select_all():
 
             def set_per_photo(photo, denoise):
                 client.predict(
-                    files_val=files, folder_val=None, selected=photo,
-                    param_3=denoise, param_4=0, param_5=0, param_6=1,
-                    param_7=1.0, param_8=1.0, param_9=1.0, param_10=50,
-                    param_11=0, param_12=10, param_13=0, param_14=100,
-                    param_15="GFPGAN", api_name="/make_after",
+                    files, None, photo, denoise, 0, 0, 1, 1.0, 1.0, 1.0,
+                    50, 0, 10, 0, 100, "GFPGAN", api_name="/make_after",
                 )
 
             # Dos fotos idénticas con recetas distintas: A sin denoise, B con 80.
             set_per_photo(selected[0], 0)
             set_per_photo(selected[1], 80)
 
-            def run_batch(select_all, out_name, dest=None):
+            def run_batch(out_name, dest=None):
                 default_dir = root / out_name
                 E.get_enhance_output_dir = lambda: str(default_dir)
                 status, summary = client.predict(
@@ -186,8 +183,8 @@ def check_batch_select_all():
                     exposure=1.0, shadow=1.0, highlight=1.0, temperature=50,
                     grain_strength=0, grain_size=10, deband=0, vibrance=100,
                     face_model="GFPGAN", export_format="png",
-                    apply_filters_to_filename=False, auto_mode=False,
-                    select_all=select_all, output_path=dest,
+                    apply_filters_to_filename=False, autopilot_enabled=False,
+                    output_path=dest,
                     api_name="/do_batch",
                 )
                 assert "2/2" in status, f"lote incompleto: {status}"
@@ -196,26 +193,20 @@ def check_batch_select_all():
                 assert len(outputs) == 2, f"salidas inesperadas en {expected}: {outputs}"
                 return [hashlib.sha256(p.read_bytes()).hexdigest() for p in outputs], summary
 
-            hashes_off, _ = run_batch(False, "off")
-            hashes_on, summary_on = run_batch(True, "on")
-            assert hashes_off[0] != hashes_off[1], (
-                "OFF debe conservar la receta por foto (salidas distintas)"
+            hashes_manual, _ = run_batch("manual")
+            assert hashes_manual[0] != hashes_manual[1], (
+                "Autopilot apagado debe conservar la receta por foto"
             )
-            assert hashes_on[0] == hashes_on[1], (
-                "ON debe aplicar UNA MISMA receta a todas (salidas idénticas)"
-            )
-            assert "mismo ajuste para todas" in summary_on
-            print("[LOTE] OFF → 2 recetas distintas · ON → 2 salidas idénticas · resumen marcado")
+            print("[LOTE] Autopilot apagado → se conservan las recetas manuales por foto")
 
             # Destino elegido: carpeta nueva (se crea) y ruta inválida (fallback).
             custom_dir = root / "destino_elegido"
-            hashes_custom, summary_custom = run_batch(True, "custom_default", str(custom_dir))
+            hashes_custom, summary_custom = run_batch("custom_default", str(custom_dir))
             assert custom_dir.is_dir(), "la carpeta elegida no se creó"
-            assert hashes_custom[0] == hashes_custom[1], "en el destino elegido no se aplicó una sola receta"
             assert str(custom_dir) in summary_custom, "el resumen no muestra el destino elegido"
 
             invalid_dest = root / "copy_a.png"  # archivo existente, no carpeta
-            _, summary_fallback = run_batch(False, "fallback", str(invalid_dest))
+            _, summary_fallback = run_batch("fallback", str(invalid_dest))
             assert "Se mantiene" in summary_fallback, "destino inválido sin aviso de fallback"
             print("[DESTINO] carpeta elegida creada y usada · ruta inválida → fallback a enhance/ con aviso")
     finally:
@@ -227,8 +218,8 @@ def main():
     check_presets()
     check_folder_mode()
     check_export_metadata()
-    check_batch_select_all()
-    print("PASS — probe select-all/destino/sRGB v5.1404")
+    check_batch_modes()
+    print("PASS — probe de modos/destino/sRGB")
     return 0
 
 

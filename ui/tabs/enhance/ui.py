@@ -374,10 +374,10 @@ def build_enhance_ui():
             input_files = gr.Files(file_count="multiple", file_types=["image"], visible=False)
             btn_browse_pc = gr.Button("Buscar fotos en el PC (recomendado para lotes grandes)", variant="secondary", visible=False)
             input_folder = gr.File(visible=False)
-            select_all = gr.Checkbox(
-                label="Seleccionar todas (mismo preset/ajustes para todas las fotos)",
+            autopilot = gr.Checkbox(
+                label="Autopilot (analiza y mejora cada foto con su preset)",
                 value=False,
-                info="Si está activo, el preset o ajuste actual se aplica igual a todas las fotos del lote.",
+                info="Analiza cada foto por separado y aplica el preset que mejor encaje.",
             )
             with gr.Row():
                 with gr.Column(scale=4, min_width=200):
@@ -443,7 +443,6 @@ def build_enhance_ui():
         # ---------- Exportación ----------
         gr.Markdown("Exportación", elem_classes=["enhance-section"])
         with gr.Row():
-            auto_mode = gr.Checkbox(label="Modo automático (medido por foto)", value=False)
             apply_filters_to_filename = gr.Checkbox(label="Filtros en el nombre del archivo", value=bool(config.get("export", {}).get("add_applied_filters_to_filename", True)))
         result_summary = gr.Markdown("", elem_classes=["enhance-summary"])
         status_msg = gr.HTML("<div class='enhance-status'>Listo para importar y ajustar.</div>")
@@ -456,7 +455,7 @@ def build_enhance_ui():
         "input_files": input_files,
         "btn_browse_pc": btn_browse_pc,
         "input_folder": input_folder,
-        "select_all": select_all,
+        "autopilot": autopilot,
         "btn_load_sample": btn_load_sample,
         "queue_summary": queue_summary,
         "preview_before": preview_before,
@@ -489,7 +488,6 @@ def build_enhance_ui():
         "preset_stack": preset_stack,
         "btn_clear_stack": btn_clear_stack,
         "preset_buttons": preset_buttons,
-        "auto_mode": auto_mode,
         "output_path": output_path,
         "btn_browse_folder": btn_browse_folder,
         "btn_open_folder": btn_open_folder,

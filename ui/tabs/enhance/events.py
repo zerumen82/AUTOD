@@ -40,6 +40,8 @@ _PREVIEW_BEFORE_MAX = 1024
 _PREVIEW_AFTER_MAX = 2048
 _BEFORE_CACHE: "OrderedDict[str, dict]" = OrderedDict()
 _BEFORE_CACHE_MAX = 12
+_RECOMMENDATION_CACHE: "OrderedDict[tuple, dict]" = OrderedDict()
+_RECOMMENDATION_CACHE_MAX = 256
 
 # Fotografías de ejemplo locales (sin contenido sensible).
 _SAMPLE_CANDIDATES = (
@@ -310,7 +312,7 @@ def wire_events(ui_components):
     input_files = ui_components["input_files"]
     btn_browse_pc = ui_components.get("btn_browse_pc")
     input_folder = ui_components["input_folder"]
-    select_all = ui_components["select_all"]
+    autopilot = ui_components["autopilot"]
     btn_load_sample = ui_components["btn_load_sample"]
     queue_summary = ui_components["queue_summary"]
     preview_before = ui_components["preview_before"]
@@ -342,7 +344,6 @@ def wire_events(ui_components):
     preset_stack = ui_components.get("preset_stack")
     btn_clear_stack = ui_components.get("btn_clear_stack")
     preset_buttons = ui_components["preset_buttons"]
-    auto_mode = ui_components["auto_mode"]
     output_path = ui_components["output_path"]
     btn_browse_folder = ui_components.get("btn_browse_folder")
     btn_open_folder = ui_components["btn_open_folder"]
@@ -360,11 +361,6 @@ def wire_events(ui_components):
         temperature_slider, grain_strength_slider, grain_size_slider,
         deband_slider, vibrance_slider,
     ]
-
-    def _apply_settings_to_all(paths, settings):
-        """«Seleccionar todas»: la misma receta para cada foto de la cola."""
-        for p in paths:
-            _PER_IMAGE_SETTINGS[str(p)] = dict(settings)
 
     def _resolve_output_dir(raw):
         """Carpeta de destino elegida; se crea si falta y usa enhance/ si falla."""
@@ -401,6 +397,31 @@ def wire_events(ui_components):
             gr.update(interactive=bool(paths) and index > 0),
             gr.update(interactive=bool(paths) and index < len(paths) - 1),
         )
+
+    def _recommendation_line(path):
+        try:
+            stat = path.stat()
+            key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+            recommendation = _RECOMMENDATION_CACHE.get(key)
+            if recommendation is None:
+                with Image.open(path) as opened:
+                    image = ImageOps.exif_transpose(opened).convert("RGB")
+                recommendation = enh_logic.recommend_preset(image)
+                _RECOMMENDATION_CACHE[key] = recommendation
+                _RECOMMENDATION_CACHE.move_to_end(key)
+                while len(_RECOMMENDATION_CACHE) > _RECOMMENDATION_CACHE_MAX:
+                    _RECOMMENDATION_CACHE.popitem(last=False)
+            reasons = "; ".join(recommendation["reasons"])
+            description = recommendation["description"]
+            detail = f" — {description}" if description else ""
+            rationale = f" Medición: {reasons}." if reasons else ""
+            return (
+                f"**Preset sugerido para esta foto:** «{recommendation['preset']}»"
+                f"{detail}.{rationale} Puedes elegirlo entre los presets."
+            )
+        except Exception as exc:
+            print(f"[Enhance] No se pudo recomendar preset para {path}: {exc}")
+            return f"**No se pudo sugerir un preset para esta foto:** {exc}"
 
     def refresh_queue(files_val=None, folder_val=None):
         global _LAST_QUEUE_PATHS
@@ -486,6 +507,9 @@ def wire_events(ui_components):
             status = _status_line(path.name, settings)
             if notes:
                 status = f"{status}\n\n{notes}"
+            recommendation = _recommendation_line(path)
+            if recommendation:
+                status = f"{status}\n\n{recommendation}"
             return (before, after, status, _photo_position(paths, path), *_nav_updates(paths, path)) + updates
         except Exception as e:
             return (None, None, f"Vista previa falló: {e}", _photo_position(paths, path), *_nav_updates(paths, path)) + tuple(gr.update() for _ in range(_N_SLIDERS))
@@ -517,6 +541,9 @@ def wire_events(ui_components):
                     )
                     if notes:
                         message = f"{message}\n\n{notes}"
+                    recommendation = _recommendation_line(Path(first))
+                    if recommendation:
+                        message = f"{message}\n\n{recommendation}"
                     return (
                         before, after, message,
                         _photo_position(paths, first),
@@ -566,6 +593,9 @@ def wire_events(ui_components):
             status = _status_line(path.name, settings)
             if notes:
                 status = f"{status}\n\n{notes}"
+            recommendation = _recommendation_line(path)
+            if recommendation:
+                status = f"{status}\n\n{recommendation}"
             return after, status
         except Exception as e:
             return None, f"Vista previa falló: {e}"
@@ -764,22 +794,14 @@ def wire_events(ui_components):
         show_progress="minimal",
     )
 
-    # «Seleccionar todas»: la receta actual pasa a ser la de todas las fotos.
-    def on_select_all_changed(enabled, files_val, folder_val, *slider_vals):
-        paths = _queue_paths(files_val, folder_val)
-        if not paths:
-            return gr.update()
-        settings = _settings(*slider_vals)
+    def on_autopilot_changed(enabled):
         if enabled:
-            _apply_settings_to_all(paths, settings)
-            return gr.update(
-                value=f"**Seleccionar todas** activo: el ajuste actual se aplicará a las {len(paths)} fotos."
-            )
-        return gr.update(value="**Seleccionar todas** desactivado: cada foto conserva su ajuste.")
+            return gr.update(value="**Autopilot activo:** se analizará cada foto y se aplicará su preset recomendado al procesar el lote.")
+        return gr.update(value="**Autopilot desactivado:** elige presets por foto; la vista previa sugerirá uno para la foto seleccionada.")
 
-    select_all.change(
-        fn=on_select_all_changed,
-        inputs=[select_all, input_files, input_folder] + slider_inputs + [face_model],
+    autopilot.change(
+        fn=on_autopilot_changed,
+        inputs=[autopilot],
         outputs=[preset_status],
         queue=False,
     )
@@ -804,7 +826,7 @@ def wire_events(ui_components):
     # ------------------------------------------------------------------
     # Aplicar preset de fábrica a los sliders
     # ------------------------------------------------------------------
-    def apply_preset(name: str, files_val, folder_val, selected, select_all=False, *current_vals):
+    def apply_preset(name: str, files_val, folder_val, selected, *current_vals):
         if not name:
             return tuple(gr.update() for _ in range(_N_SLIDERS)) + ("Selecciona uno de tus presets guardados.",)
         preset = load_presets().get(name)
@@ -824,6 +846,8 @@ def wire_events(ui_components):
         else:
             base_settings = _neutral_settings()
         paths = _queue_paths(files_val, folder_val)
+        if not paths:
+            paths = list(_LAST_QUEUE_PATHS)
         path = _pick_path(paths, selected) if paths else None
         if path is not None and str(path) in _PER_IMAGE_SETTINGS:
             base_settings["accumulated_presets"] = list(
@@ -834,14 +858,12 @@ def wire_events(ui_components):
         else:
             settings = _merge_settings(base_settings, preset_settings)
         paths = _queue_paths(files_val, folder_val)
+        if not paths:
+            paths = list(_LAST_QUEUE_PATHS)
         path = _pick_path(paths, selected) if paths else None
-        if paths:
-            if select_all:
-                _apply_settings_to_all(paths, settings)
-            elif path is not None:
-                _PER_IMAGE_SETTINGS[str(path)] = settings
+        if path is not None:
+            _PER_IMAGE_SETTINGS[str(path)] = settings
         updates = _slider_updates_from_settings(settings)
-        suffix = " · mismo ajuste para todas" if select_all else ""
         pila = settings.get("accumulated_presets") or []
         pila_txt = (" · pila: " + " + ".join(pila)) if pila else ""
         if settings.get("stack_capped"):
@@ -849,12 +871,12 @@ def wire_events(ui_components):
                 key.replace("_strength", "") for key in settings["stack_capped"]
             )
         if preset_stack is not None:
-            return updates + (f"Preset «{name}» acumulado{suffix}. {preset.get('description', '')}{pila_txt}", gr.update(value=_stack_html(pila)))
-        return updates + (f"Preset «{name}» acumulado{suffix}. {preset.get('description', '')}{pila_txt}",)
+            return updates + (f"Preset «{name}» acumulado. {preset.get('description', '')}{pila_txt}", gr.update(value=_stack_html(pila)))
+        return updates + (f"Preset «{name}» acumulado. {preset.get('description', '')}{pila_txt}",)
 
     preset_apply_btn.click(
         fn=apply_preset,
-        inputs=[preset_dropdown, input_files, input_folder, preview_photo, select_all] + slider_inputs + [face_model],
+        inputs=[preset_dropdown, input_files, input_folder, preview_photo] + slider_inputs + [face_model],
         outputs=(
             [denoise_slider, sharpen_slider, recover_slider, upscale_factor,
              exposure_slider, shadow_slider, highlight_slider, temperature_slider,
@@ -875,8 +897,8 @@ def wire_events(ui_components):
     )
 
     def _button_handler(name):
-        def select_and_apply(files_val, folder_val, selected, select_all_value, *slider_vals):
-            return apply_preset(name, files_val, folder_val, selected, select_all_value, *slider_vals)
+        def select_and_apply(files_val, folder_val, selected, *slider_vals):
+            return apply_preset(name, files_val, folder_val, selected, *slider_vals)
         return select_and_apply
 
     preset_outputs = [
@@ -891,7 +913,7 @@ def wire_events(ui_components):
     for name, button in preset_buttons.items():
         button.click(
             fn=_button_handler(name),
-            inputs=[input_files, input_folder, preview_photo, select_all] + slider_inputs + [face_model],
+            inputs=[input_files, input_folder, preview_photo] + slider_inputs + [face_model],
             outputs=preset_outputs,
             queue=False,
         ).then(
@@ -927,6 +949,8 @@ def wire_events(ui_components):
             str(d.get("face_model", "GFPGAN")),
         )
         paths = _queue_paths(files_val, folder_val)
+        if not paths:
+            paths = list(_LAST_QUEUE_PATHS)
         if paths:
             _PER_IMAGE_SETTINGS[str(_pick_path(paths, selected))] = _neutral_settings()
         if preset_stack is not None:
@@ -1138,8 +1162,8 @@ def wire_events(ui_components):
         files, folder, preset_name,
         denoise, sharpen, recover, upscale, exposure, shadow, highlight,
         temperature, grain_strength, grain_size, deband, vibrance, face_model,
-        export_format, apply_filters_to_filename, auto_mode,
-        select_all=False, output_path=None,
+        export_format, apply_filters_to_filename, autopilot_enabled,
+        output_path=None,
     ):
         paths = _queue_paths(files, folder) if (files or folder) else _LAST_QUEUE_PATHS
         if not paths:
@@ -1177,9 +1201,8 @@ def wire_events(ui_components):
                     allow_overwrite=True,
                     progress_cb=progress_cb,
                     cancel_check=enh_logic.is_cancel_requested,
-                    # «Seleccionar todas» gana: una sola receta para todo el lote.
-                    autopilot=bool(auto_mode) and not bool(select_all),
-                    settings_by_path=None if select_all else {
+                    autopilot=bool(autopilot_enabled),
+                    settings_by_path={
                         str(p): _PER_IMAGE_SETTINGS.get(str(p)) for p in paths
                     },
                 )
@@ -1257,10 +1280,18 @@ def wire_events(ui_components):
             f"**{ok_count}/{len(results)} fotos procesadas** en {elapsed:.1f} s"
             f" · salida: `{output_dir}`"
         )
+        if autopilot_enabled:
+            selected_presets = [
+                f"{Path(res['input']).name}: {res['preset']}"
+                for res in results if res.get("success") and res.get("preset")
+            ]
+            summary += " · Autopilot: " + (
+                "; ".join(selected_presets[:5]) if selected_presets else "sin preset aplicado"
+            )
+            if len(selected_presets) > 5:
+                summary += f" y {len(selected_presets) - 5} más"
         if "Se mantiene" in dest_msg:
             summary += f" · aviso: {dest_msg}"
-        if select_all:
-            summary += " · mismo ajuste para todas"
         if reverted:
             summary += f" · {reverted} foto(s) con pasos revertidos"
         if errors:
@@ -1275,7 +1306,7 @@ def wire_events(ui_components):
             exposure_slider, shadow_slider, highlight_slider, temperature_slider,
             grain_strength_slider, grain_size_slider,
             deband_slider, vibrance_slider, face_model,
-            format_dropdown, apply_filters_ck, auto_mode, select_all, output_path,
+            format_dropdown, apply_filters_ck, autopilot, output_path,
         ],
         outputs=[status_msg, result_summary],
         queue=True,

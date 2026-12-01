@@ -35,7 +35,7 @@ EXPECTED_KEYS = [
     "grain_strength_slider", "grain_size_slider", "deband_slider",
     "vibrance_slider", "face_model", "preset_dropdown",
     "preset_apply_btn", "preset_save_name", "preset_save_btn", "preset_status",
-    "auto_mode", "output_path", "btn_open_folder", "folder_status", "format_dropdown",
+    "autopilot", "output_path", "btn_open_folder", "folder_status", "format_dropdown",
     "apply_filters_to_filename", "batch_btn", "cancel_btn", "status_msg",
     "result_summary",
 ]
@@ -130,38 +130,58 @@ def check_api() -> None:
     assert E._path_index([r"C:\temp\.\foto.png", r"C:\temp\otra.png"], r"C:\temp\foto.png") == 0
     print("[API] Navegación anterior/siguiente y límites correctos; rutas equivalentes aceptadas")
 
-    base = dict(
-        files_val=[f], folder_val=[f], selected=None,
-        param_3=20, param_4=10, param_5=0, param_6=1, param_7=1.0,
-        param_8=1.0, param_9=1.0, param_10=50, param_11=0, param_12=10,
-        param_13=20, param_14=104, param_15="GFPGAN",
-    )
-    pair = client.predict(api_name="/make_pair", **base)
-    assert pair[0] and pair[1], "antes/después vacíos"
+    base = [
+        [f], None, None, 20, 10, 0, 1, 1.0, 1.0, 1.0,
+        50, 0, 10, 20, 104, "GFPGAN",
+    ]
+    pair = client.predict(*base, api_name="/make_pair")
+    assert pair[0] and pair[1], f"antes/después vacíos: {pair[2]}"
     assert "window.png" in pair[2], f"estado inesperado: {pair[2]}"
     print(f"[API] Antes/después generados con la primera foto: {pair[2]}")
 
-    tuned = dict(base)
-    tuned.update(param_3=80, param_4=70, param_7=1.4, param_8=1.3,
-                 param_9=0.7, param_10=65, param_11=20, param_12=5,
-                 param_13=60, param_14=120, param_15="CodeFormer")
-    changed = client.predict(api_name="/make_after", **tuned)
+    tuned = list(base)
+    tuned[3:16] = [80, 70, 0, 1, 1.4, 1.3, 0.7, 65, 20, 5, 60, 120, "CodeFormer"]
+    changed = client.predict(*tuned, api_name="/make_after")
     assert changed[0] and changed[0] != pair[1], "el panel Después no cambió"
     print(f"[API] Panel Después reactivo: {changed[1]}")
 
     with tempfile.TemporaryDirectory(prefix="autoauto_enhance_probe_") as tmp:
         E.get_enhance_output_dir = lambda: tmp
         batch = client.predict(
-            files=[f], folder=[f], preset_name="Retrato",
+            files=[f], folder=None, preset_name="Retrato",
             denoise=20, sharpen=10, recover=0, upscale=1, exposure=1.0,
             shadow=1.0, highlight=1.0, temperature=50, grain_strength=0, grain_size=10,
             deband=20, vibrance=104, face_model="GFPGAN",
-            export_format="png", apply_filters_to_filename=False, auto_mode=False,
+            export_format="png", apply_filters_to_filename=False, autopilot_enabled=False,
             api_name="/do_batch",
         )
     assert "1/1" in batch[0], f"el lote no deduplicó archivo/carpeta: {batch[0]}"
     assert batch[1], "resumen del lote vacío"
     print(f"[API] Lote: {batch[0]} · resumen: {batch[1]}")
+
+    from PIL import Image
+
+    with tempfile.TemporaryDirectory(prefix="autoauto_enhance_autopilot_ui_") as tmp:
+        root = Path(tmp)
+        small = root / "small.png"
+        with Image.open(SAMPLE) as opened:
+            preview = opened.convert("RGB")
+            preview.thumbnail((320, 320), Image.Resampling.LANCZOS)
+            preview.save(small)
+        E.get_enhance_output_dir = lambda: str(root / "output")
+        auto_result = client.predict(
+            files=[handle_file(str(small))], folder=None, preset_name=None,
+            denoise=0, sharpen=0, recover=0, upscale=1,
+            exposure=1.0, shadow=1.0, highlight=1.0, temperature=50,
+            grain_strength=0, grain_size=10, deband=0, vibrance=100,
+            face_model="GFPGAN", export_format="png",
+            apply_filters_to_filename=False, autopilot_enabled=True,
+            output_path=str(root / "output"), api_name="/do_batch",
+        )
+        assert "1/1" in auto_result[0], f"Autopilot no completó la foto: {auto_result[0]}"
+        assert "Autopilot:" in auto_result[1], f"no se informó el preset aplicado: {auto_result[1]}"
+        assert list((root / "output").glob("*.png")), "Autopilot no exportó la foto"
+        print(f"[API] Autopilot real: {auto_result[0]} · {auto_result[1]}")
 
 
 def check_realtime_preview() -> None:
