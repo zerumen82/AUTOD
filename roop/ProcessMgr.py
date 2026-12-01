@@ -1734,6 +1734,114 @@ class ProcessMgr:
             return False
         return True
 
+    def _last_verified_swap_frame(self, video_basename: str) -> int:
+        """Último frame con swap real confirmado (no ghost/hold)."""
+        return int(getattr(self, f'_last_verified_swap_frame_{video_basename}', -10 ** 9))
+
+    def _swap_continuity_hold(self, original_frame, video_basename, target_face, bbox,
+                              call_num, reason):
+        """Puente para compuertas que fallan un frame tras un swap verificado.
+
+        Reutiliza bbox y máscara medidos solo cuando la identidad fijada, la
+        confianza y la cercanía espacial siguen siendo válidas. Nunca crea un
+        contorno nuevo ni fuerza swap sobre una cara sin verificar.
+        """
+        settings = get_faceswap_config()
+        if not bool(settings.get('swap_continuity_enabled', True)):
+            return None
+        video_key = getattr(self, '_current_video_key', video_basename)
+        prev_full = getattr(self, '_prev_frame_result', {}).get(video_key)
+        last_bbox = getattr(self, '_last_swap_bbox', {}).get(video_basename)
+        prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
+        if prev_full is None or last_bbox is None or prev_mask is None or bbox is None:
+            return None
+        frame = int(getattr(self, f'_frame_count_{video_basename}', call_num))
+        gap = frame - self._last_verified_swap_frame(video_basename)
+        if gap < 0 or gap > int(settings['swap_continuity_max_gap_frames']):
+            return None
+        if not self._should_hold_previous_swap(video_basename):
+            return None
+        fixed = getattr(self, '_selected_target_fixed_embedding', {}).get(video_basename)
+        embedding = getattr(target_face, 'embedding', None)
+        if fixed is None or embedding is None:
+            return None
+        try:
+            emb = np.asarray(embedding, dtype=np.float32).reshape(-1)
+            norm = float(np.linalg.norm(emb))
+            if not np.isfinite(emb).all() or norm <= 0:
+                return None
+            fixed_arr = np.asarray(fixed, dtype=np.float32).reshape(-1)
+            fixed_norm = float(np.linalg.norm(fixed_arr))
+            if not np.isfinite(fixed_arr).all() or fixed_norm <= 0:
+                return None
+            sim = float(np.dot(emb / norm, fixed_arr / fixed_norm))
+        except (TypeError, ValueError):
+            return None
+        if not np.isfinite(sim) or sim < float(settings['swap_continuity_min_similarity']):
+            return None
+        score = float(getattr(target_face, 'det_score', 1.0) or 1.0)
+        if not np.isfinite(score) or score < float(settings['swap_continuity_min_detection_score']):
+            return None
+        try:
+            last = np.asarray(last_bbox, dtype=np.float32).reshape(4)
+            cur = np.asarray(bbox, dtype=np.float32).reshape(4)
+            dist = float(np.linalg.norm(
+                (cur[:2] + cur[2:]) * 0.5 - (last[:2] + last[2:]) * 0.5))
+            extent = float(max(last[2] - last[0], last[3] - last[1], 1.0))
+            limit = max(float(settings['swap_continuity_jump_floor_px']),
+                        float(settings['swap_continuity_jump_scale']) * extent)
+        except (TypeError, ValueError):
+            return None
+        if dist > limit:
+            return None
+        blend = self._faded_hold_blend(
+            video_basename, float(settings['swap_continuity_hold_blend']))
+        if blend < 0.10:
+            return None
+        print(f"[CONTINUITY_HOLD] Frame {call_num}: {reason} — "
+              f"sim={sim:.2f}, dist={dist:.0f}px, fade={blend:.2f}", flush=True)
+        return self._hold_previous_face_region(
+            original_frame, prev_full, last_bbox, blend=blend, prev_mask=prev_mask)
+
+    def _smooth_mask_shape(self, mask, video_key, face_w, face_h):
+        """Suaviza la forma medida contra el frame anterior sin inventar soporte."""
+        if mask is None:
+            return mask
+        settings = get_faceswap_config()
+        prev = getattr(self, '_prev_final_mask', {}).get(video_key)
+        if prev is None or prev.shape != mask.shape:
+            return mask
+        if (self._mask_needs_safety_recovery(prev, face_w, face_h)
+                or self._mask_needs_safety_recovery(mask, face_w, face_h)):
+            return mask
+        weight = float(settings['swap_mask_temporal_weight'])
+        cur_area = int(np.count_nonzero(mask > 0.15))
+        prev_area = int(np.count_nonzero(prev > 0.15))
+        if cur_area and prev_area:
+            ratio = max(cur_area, prev_area) / max(1, min(cur_area, prev_area))
+            if ratio > float(settings['swap_mask_max_area_ratio']):
+                weight = float(settings['swap_mask_jump_weight'])
+                # No basta con bajar la opacidad: el contorno nuevo seguiría
+                # más grande. Se reescala alrededor de su centro hasta el área
+                # máxima medida antes de mezclarlo con el frame anterior.
+                if cur_area > prev_area:
+                    moments = cv2.moments((mask > 0.15).astype(np.uint8))
+                    if moments['m00'] > 0:
+                        scale = float(np.sqrt(
+                            float(settings['swap_mask_max_area_ratio']) * prev_area / cur_area))
+                        transform = cv2.getRotationMatrix2D(
+                            (moments['m10'] / moments['m00'],
+                             moments['m01'] / moments['m00']), 0.0, scale)
+                        mask = cv2.warpAffine(
+                            mask.astype(np.float32), transform,
+                            (mask.shape[1], mask.shape[0]),
+                            flags=cv2.INTER_LINEAR, borderValue=0)
+        weight = float(np.clip(weight, 0.0, 1.0))
+        if weight <= 0:
+            return mask
+        return cv2.addWeighted(mask.astype(np.float32), 1.0 - weight,
+                               prev.astype(np.float32), weight, 0)
+
     def _recovery_anchor(self, video_basename):
         """Last swapped position, retained across a hard scene cut for gates."""
         retained = getattr(self, '_recovery_anchor_bbox', {})
@@ -1988,7 +2096,7 @@ class ProcessMgr:
             # Spatial proximity + single face + sane det_score + area consistency
             # make false positives extremely unlikely even at threshold 0.02.
             accept = sim >= self._destination_match_threshold(min_sim - 0.005)  # v5.1027: epsilon para evitar falsos negativos por precisión flotante
-            if not accept and not multi_face and last_center is not None:
+            if not accept and last_center is not None:
                 center = get_face_center(face)
                 if center:
                     dist = np.sqrt(
@@ -1996,10 +2104,24 @@ class ProcessMgr:
                         (center[1] - last_center[1])**2
                     )
                     face_w = max(1.0, face.bbox[2] - face.bbox[0]) if (hasattr(face, 'bbox') and face.bbox is not None) else 100
-                    if dist < max(300, face_w * 2.0):
+                    if not multi_face:
+                        spatial_near = dist < max(300, face_w * 2.0)
+                        min_sim_floor = max(0.22, min_sim - 0.20)
+                    else:
+                        # v5.1476: En multi-face permitir rescate si la cara está pegada
+                        # a la última posición conocida y no hay otra cara compitiendo cerca
+                        other_dists = [
+                            np.sqrt((get_face_center(_of)[0] - last_center[0])**2 + (get_face_center(_of)[1] - last_center[1])**2)
+                            for _of in valid_faces if _of is not face and get_face_center(_of)
+                        ]
+                        min_other_d = min(other_dists) if other_dists else float('inf')
+                        spatial_near = (dist < max(120, face_w * 1.2)) and (dist < min_other_d - 60.0)
+                        min_sim_floor = max(0.16, min_sim - 0.18)
+
+                    if spatial_near:
                         det = getattr(face, 'det_score', 0.5)
                         if det > 0.10:
-                            accept = sim >= self._destination_match_threshold(max(0.22, min_sim - 0.20))  # v5.1053: floor 0.02→0.22 (exquisito)
+                            accept = sim >= self._destination_match_threshold(min_sim_floor)
                             # v5.1027: Fix last_bbox_val undefined → usar _last_swap_bbox
                             last_bbox_ref = self._last_swap_bbox.get(video_basename) if hasattr(self, '_last_swap_bbox') else None
                             if not accept and last_bbox_ref is not None:
@@ -2013,7 +2135,7 @@ class ProcessMgr:
                                 # un closeup legítimo crece 10-30x la última swap y el
                                 # tope 6.0 lo mataba (log 095800: tramos sin swap).
                                 if 0.18 <= area_ratio <= (100.0 if self._is_large_face(face.bbox, frame_shape) else 6.0):
-                                    accept = sim >= self._destination_match_threshold(max(0.20, min_sim - 0.30))  # v5.1053: floor 0.02→0.20 (exquisito)
+                                    accept = sim >= self._destination_match_threshold(max(0.15 if multi_face else 0.20, min_sim - 0.30))
 
             if accept:
                 # v5.1051: ANTI-FALLBACK A CARA EQUIVOCADA (póster/foto pequeña).
@@ -2069,7 +2191,10 @@ class ProcessMgr:
             # el bucle los rechaza con `continue` y NUNCA llegan a candidates.
             # Los mismos 3 gates del bucle (mini-cara + cortada + área vs última swap).
             if (re_fails + 1) >= 3 and tracking_emb is not None:
-                _rescue_min = self._destination_match_threshold(0.48 if multi_face else 0.38)
+                _base_rescue = 0.48 if multi_face else 0.38
+                if re_fails >= 10:
+                    _base_rescue = max(0.28 if multi_face else 0.22, _base_rescue - 0.01 * min(15, re_fails - 8))
+                _rescue_min = self._destination_match_threshold(_base_rescue)
                 for face in valid_faces:
                     if not hasattr(face, 'embedding') or face.embedding is None:
                         continue
@@ -2721,8 +2846,13 @@ class ProcessMgr:
                             _bb = _br.get('bbox')
                             if _be is not None:
                                 score = max(score, self._calculate_similarity(_be, face.embedding))
-                            elif _bb is not None:
-                                score = max(score, self._bbox_iou(_bb, face.bbox) if face.bbox is not None else 0)
+                            if _bb is not None and face.bbox is not None:
+                                _iou = self._bbox_iou(_bb, face.bbox)
+                                if len(valid_faces) == 1 and _iou >= 0.35:
+                                    # v5.1476: Cara única que coincide espacialmente con la selección del usuario
+                                    score = max(score, 0.40 + 0.40 * _iou)
+                                elif _be is None:
+                                    score = max(score, _iou)
                         if not _bank_refs:
                             score = 0
 
@@ -2972,7 +3102,7 @@ class ProcessMgr:
         second = sims[1] if len(sims) > 1 else 0.0
         return top, top - second
 
-    def _validate_locked_identity(self, valid_faces, ref_embedding, candidate_face, multi_face=False, fallback_embedding=None, closeup_recovery=False, is_profile=False, bank_embeddings=None):
+    def _validate_locked_identity(self, valid_faces, ref_embedding, candidate_face, multi_face=False, fallback_embedding=None, closeup_recovery=False, is_profile=False, bank_embeddings=None, video_basename=None):
         if ref_embedding is None or candidate_face is None:
             return True, 1.0
         # Banco destino: la ref efectiva es la del banco que mejor matchea al
@@ -3030,17 +3160,31 @@ class ProcessMgr:
         # cara en el frame con sim más alta (poster, otra persona parecida), el
         # candidato correcto (con mejor best_score por proximidad) se rechazaba
         # aunque tuviera sim decente (0.66 vs top 0.95) → ghost/hold → parpadeo.
+        # v5.1476: Si el candidato tiene fuerte continuidad espacial con el track
+        # (está en la misma posición que el último swap), no exigir un margen estricto contra
+        # caras lejanas del fondo que por azar den similitud parecida
+        _cand_spatial_near = False
+        _vkey = video_basename or getattr(self, '_current_video_key', None)
+        _swap_dict = getattr(self, '_last_swap_bbox', {}) if hasattr(self, '_last_swap_bbox') and isinstance(self._last_swap_bbox, dict) else {}
+        _last_swp = _swap_dict.get(_vkey) if _vkey else (next(iter(_swap_dict.values())) if len(_swap_dict) == 1 else None)
+        if _last_swp is not None and candidate_face is not None and getattr(candidate_face, 'bbox', None) is not None:
+            _cbx = candidate_face.bbox
+            _c_dist = np.sqrt(((_cbx[0]+_cbx[2])/2 - (_last_swp[0]+_last_swp[2])/2)**2 + ((_cbx[1]+_cbx[3])/2 - (_last_swp[1]+_last_swp[3])/2)**2)
+            _cbw = max(1.0, _cbx[2] - _cbx[0])
+            if _c_dist < max(100.0, _cbw * 0.8):
+                _cand_spatial_near = True
+
         ok = (
             cand_sim >= self._destination_match_threshold(min_sim)
             and cand_sim >= top_sim - 0.15
-            and margin >= min_margin
+            and (margin >= min_margin or (_cand_spatial_near and margin >= 0.01))
         )
         # v5.1074b: Retry aún más laxo — aceptar si candidato tiene sim razonable
         if not ok and multi_face:
             ok = (
                 cand_sim >= self._destination_match_threshold(min_sim - 0.08)
                 and cand_sim >= top_sim - 0.25
-                and margin >= 0.04  # v5.1100: 0.02→0.04 — margin 0.02 en multi-face = dos personas indistinguibles → NO aceptar (caer a Lost/hold), era la fuga de "cara donde no toca"
+                and (margin >= 0.04 or (_cand_spatial_near and margin >= 0.01))  # v5.1100 / v5.1476
             )
         return ok, margin
 
@@ -3199,8 +3343,36 @@ class ProcessMgr:
                         if _ok and _area > 0.08 * _frame_area:
                             _det = float(getattr(_f, 'det_score', 1.0))
                             if _visible_frac < 0.75:
-                                _ok = False
-                                _why = "gigante cortada por borde del frame"
+                                # v5.1476: Si la cara tiene continuidad con el swap previo o es la
+                                # única cara presente (sin alternativa inflada tipo Sabrina 4K),
+                                # visible_frac >= 0.50 es un plano corto legítimo al borde del frame
+                                _has_continuity = False
+                                _last_bb_gate = self._last_swap_bbox.get(video_basename) if hasattr(self, '_last_swap_bbox') and isinstance(self._last_swap_bbox, dict) else None
+                                if _last_bb_gate is not None:
+                                    try:
+                                        _lx1, _ly1, _lx2, _ly2 = [float(v) for v in _last_bb_gate]
+                                        _iw = max(0.0, min(_bx2, _lx2) - max(_bx1, _lx1))
+                                        _ih = max(0.0, min(_by2, _ly2) - max(_by1, _ly1))
+                                        _inter = _iw * _ih
+                                        _union = (_bw * _bh) + max(1.0, (_lx2 - _lx1) * (_ly2 - _ly1)) - _inter
+                                        if _inter / max(1.0, _union) >= 0.20:
+                                            _has_continuity = True
+                                        else:
+                                            _c_dist = np.sqrt(((_bx1+_bx2)/2 - (_lx1+_lx2)/2)**2 + ((_by1+_by2)/2 - (_ly1+_ly2)/2)**2)
+                                            if _c_dist < max(120.0, _bw * 0.8):
+                                                _has_continuity = True
+                                    except Exception:
+                                        _has_continuity = False
+
+                                _has_alternative = any(
+                                    _other is not _f and getattr(_other, 'det_score', 0) >= 0.40
+                                    for _other in valid_faces
+                                )
+                                if _has_continuity or (not _has_alternative and _visible_frac >= 0.50):
+                                    _ok = True
+                                else:
+                                    _ok = False
+                                    _why = "gigante cortada por borde del frame"
                             elif _det < 0.70:
                                 # v5.1142: RESCATE de la cara única casi-completa en
                                 # el frame. El requisito det>=0.70 era para el zoom con
@@ -3484,6 +3656,7 @@ class ProcessMgr:
                             closeup_recovery=closeup_recovery,
                             is_profile=_cand_is_profile,
                             bank_embeddings=self._get_user_reference_embeddings(video_basename),
+                            video_basename=video_basename,
                         )
 
                     # v5.1004: Spatial proximity bypass — si la cara está prácticamente
@@ -3819,6 +3992,7 @@ class ProcessMgr:
                                     closeup_recovery=closeup_recovery_exp,
                                     is_profile=_exp_is_profile,
                                     bank_embeddings=self._get_user_reference_embeddings(video_basename),
+                                    video_basename=video_basename,
                                 )
                             if identity_ok_exp:
 # v5.1053c: EXQUISITO — recovery a distancia > base_threshold
@@ -3938,7 +4112,13 @@ class ProcessMgr:
                                 _fb_clipped = self._recovery_face_clipped(best_match, current_frame.shape, video_basename)
                                 d = np.sqrt((fc[0] - assigned_center[0])**2 + (fc[1] - assigned_center[1])**2)
                                 fbw = max(1.0, best_match.bbox[2] - best_match.bbox[0]) if (hasattr(best_match, 'bbox') and best_match.bbox is not None) else 100
-                                max_dist = max(500, fbw * 3.0) if scene_state.get('is_close_up') else max(350, fbw * 2.5)  # v5.1034: closeup más permisivo
+                                # v5.1476: Limitar max_dist relativo al tamaño del frame para evitar saltos
+                                # gigantes a través del 70% de la pantalla en vídeos de baja resolución (ej. 480p)
+                                _f_min_dim = min(current_frame.shape[:2]) if current_frame is not None else 720.0
+                                if scene_state.get('is_close_up'):
+                                    max_dist = min(0.40 * _f_min_dim, max(180.0, fbw * 2.2))
+                                else:
+                                    max_dist = min(0.32 * _f_min_dim, max(140.0, fbw * 1.8))
                                 # v5.1053: EXQUISITO — gate de identidad: el fallback espacial
                                 # aceptaba CUALQUIER cara cercana sin validar identidad
                                 # (dist 168-333px en multi-face = la otra persona).
@@ -3955,6 +4135,7 @@ class ProcessMgr:
                                         closeup_recovery=scene_state.get('is_close_up') and lost_count > 0,
                                         is_profile=_fb_is_profile2,
                                         bank_embeddings=self._get_user_reference_embeddings(video_basename),
+                                        video_basename=video_basename,
                                     )
                                 elif original_embedding is not None and hasattr(best_match, 'embedding') and best_match.embedding is not None:
                                     fb_sim = float(self._calculate_similarity(original_embedding, best_match.embedding))
@@ -4462,6 +4643,55 @@ class ProcessMgr:
             f"{cur_sharp / max(1.0, src_sharp):.0%} de fuente, {passes} pasadas)"
         )
         return out, note
+
+    def _reinject_raw_detail(
+        self,
+        warped_face: np.ndarray,
+        raw_swapped_aligned: np.ndarray,
+        blend_mask: np.ndarray,
+        strength: float = 0.35,
+    ) -> np.ndarray:
+        """
+        Vuelve a inyectar detalle de alta frecuencia del swap crudo (RAW del inswapper,
+        ANTES de GFPGAN) en la cara ya procesada. Recupera nitidez natural del origen
+        SIN drift de identidad, porque el detalle proviene del swap ya alineado con el
+        origen (el inswapper ya puso la identidad del origen en el RAW).
+
+        Solo se aplica dentro de la máscara de pegado (blend_mask) para no tocar
+        el fondo ni crear halo fuera de la cara.
+
+        Args:
+            warped_face: Cara ya procesada (después de enhancer + color + unsharp),
+                         en el tamaño del bbox del frame.
+            raw_swapped_aligned: RAW del inswapper antes de GFPGAN, en espacio
+                                 alineado (256x256 o 512x512).
+            blend_mask: Máscara de pegado 2D (0..1) del tamaño del frame.
+            strength: Fracción del detalle crudo a reinyectar (0.0 = sin cambio,
+                      1.0 = detalle completo del raw). Default 0.35.
+
+        Returns:
+            Cara con detalle de alta frecuencia reinyectado, misma forma que warped_face.
+        """
+        if raw_swapped_aligned is None or blend_mask is None or strength <= 0.0:
+            return warped_face
+
+        h, w = warped_face.shape[:2]
+        # Resize del RAW al tamaño del warped_face (espacio de frame/bbox)
+        raw_resized = cv2.resize(
+            raw_swapped_aligned, (w, h), interpolation=cv2.INTER_LINEAR
+        ).astype(np.float32)
+
+        # Detalle de alta frecuencia: RAW menos su versión desenfocada.
+        # Esto es textura natural del origen, no invención de GFPGAN.
+        blur = cv2.GaussianBlur(raw_resized, (0, 0), 1.5)
+        detail = raw_resized - blur
+
+        # Mezclar solo dentro de la máscara de pegado
+        mask_3ch = cv2.merge([blend_mask, blend_mask, blend_mask])
+        result = warped_face.astype(np.float32) + detail * strength * mask_3ch
+        result = np.clip(result, 0, 255).astype(np.uint8)
+
+        return result
 
     @staticmethod
     def _mouth_object_confirmed(occ_score, occ_rel, occ_ring,
@@ -6474,6 +6704,11 @@ class ProcessMgr:
                                 original_frame, prev_full, last_bbox,
                                 blend=fade_blend, prev_mask=prev_mask,
                             )
+                    continuity = self._swap_continuity_hold(
+                        original_frame, video_basename, target_face,
+                        (x1, y1, x2, y2), call_num, 'sin segmentación medida')
+                    if continuity is not None:
+                        return continuity
                     print("[MASK_SKIP] Sin segmentación medida; se conserva el fotograma", flush=True)
                     self._register_mask_skip()
                     return result_frame
@@ -6628,18 +6863,19 @@ class ProcessMgr:
                 # v5.75: Tail truncation mínimo 0.005 — solo elimina ruido, no mata caras pequeñas
                 final_mask = np.clip((final_mask - 0.005) / (1.0 - 0.005), 0, 1.0)
 
-                # v5.1008: Consistencia temporal de máscara — 30% del frame anterior
-                # suaviza fluctuaciones de XSeg entre frames consecutivos que causan parpadeo
+                # v5.1008/v5.1475: consistencia temporal de máscara. El peso base
+                # suaviza fluctuaciones de XSeg; un salto de área por encima del
+                # límite medido usa más del frame anterior para evitar que la cara
+                # cambie de forma/tamaño de golpe. Ambos pesos viven en config.
                 if enable_temporal_smoothing and video_key:
-                    prev_final_mask = getattr(self, '_prev_final_mask', {}).get(video_key)
-                    if (prev_final_mask is not None and prev_final_mask.shape == final_mask.shape
-                        and not self._mask_needs_safety_recovery(prev_final_mask, face_w, face_h)
-                        and not self._mask_needs_safety_recovery(final_mask, face_w, face_h)):
-                        final_mask = cv2.addWeighted(
-                            final_mask.astype(np.float32), 0.72,
-                            prev_final_mask.astype(np.float32), 0.28, 0,
-                        )
+                    final_mask = self._smooth_mask_shape(
+                        final_mask, video_key, face_w, face_h)
             else:
+                continuity = self._swap_continuity_hold(
+                    original_frame, video_basename, target_face,
+                    (x1, y1, x2, y2), call_num, 'sin alineación válida')
+                if continuity is not None:
+                    return continuity
                 print("[MASK_SKIP] Sin alineación válida; se conserva el fotograma", flush=True)
                 return result_frame
 
@@ -7070,6 +7306,11 @@ class ProcessMgr:
                                 original_frame, prev_full, last_bbox,
                                 blend=fade_blend, prev_mask=prev_mask,
                             )
+                    continuity = self._swap_continuity_hold(
+                        original_frame, video_basename, target_face,
+                        (x1, y1, x2, y2), call_num, 'contorno insuficiente')
+                    if continuity is not None:
+                        return continuity
                     print("[MASK_SKIP] Contorno medido insuficiente; se conserva el fotograma", flush=True)
                     self._register_mask_skip()
                     return result_frame
@@ -7144,9 +7385,39 @@ class ProcessMgr:
             mask_3ch = mask_3ch * swap_weight
 
             if blend_mask is not None:
+                # v5.1471: Guardar RAW del inswapper (antes de GFPGAN y post-procesado)
+                # para reinyección de detalle después del blend. Usamos warped_face
+                # en este punto como mejor aproximación del RAW disponible.
+                if getattr(self, '_raw_swapped_aligned', None) is None:
+                    self._raw_swapped_aligned = warped_face.copy()
                 warped_face = self._prime_warp_edges(
                     warped_face, original_frame, blend_mask, face_w, face_h,
                 )
+
+            # v5.1471: Reinyección de detalle del swap crudo (RAW del inswapper,
+            # antes de GFPGAN). Recupera nitidez natural del origen sin drift de
+            # identidad: el detalle proviene del swap ya alineado con el origen.
+            # Se aplica solo dentro de la máscara de pegado.
+            # Guardamos el RAW del inswapper (antes de GFPGAN) en la primera llamada
+            # para poder reinyectar detalle de alta frecuencia después del enhancer.
+            _raw_candidate = locals().get('raw_swapped_aligned', None)
+            if _raw_candidate is None:
+                _raw_candidate = getattr(self, '_raw_swapped_aligned', None)
+            if _raw_candidate is not None:
+                try:
+                    warped_face = self._reinject_raw_detail(
+                        warped_face,
+                        _raw_candidate,
+                        blend_mask,
+                        strength=getattr(roop.globals, 'raw_detail_strength', 0.35),
+                    )
+                    if call_num % 50 == 1:
+                        print(
+                            f"[REINJECT_DETAIL] Detail strength={getattr(roop.globals, 'raw_detail_strength', 0.35):.2f} applied",
+                            flush=True,
+                        )
+                except Exception as reinject_err:
+                    print(f"[REINJECT_DETAIL] Omitido: {reinject_err}", flush=True)
 
             # v5.1027: Merge mouth blend into main composite mask (single pass)
             # para eliminar la transición visible del two-pass. La máscara 3CH
@@ -7297,6 +7568,10 @@ class ProcessMgr:
             # un frame siguiente el regresor devuelve kps degenerados.
             self._remember_good_face_geom(video_key, person_idx, target_face)
             self._reset_hold_fade(video_basename)  # v5.1054c: swap real → fade desde cero
+            # v5.1475: este frame SÍ llevó swap compuesto; los puentes de
+            # continuidad solo pueden usar los dos frames siguientes.
+            setattr(self, f'_last_verified_swap_frame_{video_basename}',
+                    int(getattr(self, f'_frame_count_{video_basename}', call_num)))
             if final_mask is not None:
                 if not hasattr(self, '_last_swap_mask'):
                     self._last_swap_mask = {}

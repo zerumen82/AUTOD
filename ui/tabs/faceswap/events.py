@@ -250,41 +250,91 @@ _DEST_EMPTY_TEXT = (
 
 
 def _src_files_text():
-    """Listado de archivos de origen cargados y caras aportadas por cada uno."""
+    """Listado paginado de archivos de origen cargados y caras aportadas por cada uno."""
     try:
         counts = {}
         for face_set in roop.globals.INPUT_FACESETS:
             name = getattr(face_set, "name", None) or "origen"
             counts[name] = counts.get(name, 0) + 1
         if not counts:
+            state.current_src_files_page = 0
             return _SRC_EMPTY_TEXT
+        names = list(counts.items())
+        total = len(names)
+        page_size = getattr(state, "FILES_PER_PAGE_LIST", 15)
+        total_pages = max(1, (total + page_size - 1) // page_size)
+        page = max(0, min(total_pages - 1, getattr(state, "current_src_files_page", 0)))
+        state.current_src_files_page = page
+        start = page * page_size
+        end = min(start + page_size, total)
         items = []
-        for i, (name, n) in enumerate(counts.items()):
+        for idx in range(start, end):
+            name, n = names[idx]
             faces = "1 cara" if n == 1 else f"{n} caras"
-            items.append(f"{i + 1}. `{name}` — {faces}")
-        return f"📚 **Archivos de origen ({len(counts)}):**\n\n" + "\n".join(items)
+            items.append(f"{idx + 1}. `{name}` — {faces}")
+        footer = f"\n\n📄 Página {page + 1} de {total_pages} ({start + 1}-{end} de {total} archivos)"
+        return f"📚 **Archivos de origen ({total}):**\n\n" + "\n".join(items) + footer
     except Exception:
         return _SRC_EMPTY_TEXT
 
 
 def _dest_files_text():
-    """Listado de archivos de destino cargados: activo y caras elegidas por archivo."""
+    """Listado paginado de archivos de destino cargados: activo y caras elegidas por archivo."""
     try:
         entries = state.list_files_process
         if not entries:
+            state.current_dest_files_page = 0
             return _DEST_EMPTY_TEXT
+        total = len(entries)
+        page_size = getattr(state, "FILES_PER_PAGE_LIST", 15)
+        total_pages = max(1, (total + page_size - 1) // page_size)
+        page = max(0, min(total_pages - 1, getattr(state, "current_dest_files_page", 0)))
+        state.current_dest_files_page = page
+        start = page * page_size
+        end = min(start + page_size, total)
         active = state.selected_preview_index
         items = []
-        for i, entry in enumerate(entries):
+        for idx in range(start, end):
+            entry = entries[idx]
             name = os.path.basename(entry.filename)
             n = len(_get_file_bank(name, entry.filename))
-            marker = "▶ " if i == active else ""
+            marker = "▶ " if idx == active else ""
             faces = f" — 🎯 {n}/{_MAX_REFS_PER_FILE}" if n else ""
-            items.append(f"{i + 1}. {marker}`{name}`{faces}")
-        return f"📚 **Archivos de destino ({len(entries)}):**\n\n" + "\n".join(items)
+            items.append(f"{idx + 1}. {marker}`{name}`{faces}")
+        footer = f"\n\n📄 Página {page + 1} de {total_pages} ({start + 1}-{end} de {total} archivos)"
+        return f"📚 **Archivos de destino ({total}):**\n\n" + "\n".join(items) + footer
     except Exception:
         return _DEST_EMPTY_TEXT
 
+
+def on_src_files_page_change(delta):
+    try:
+        counts = {}
+        for face_set in roop.globals.INPUT_FACESETS:
+            name = getattr(face_set, "name", None) or "origen"
+            counts[name] = counts.get(name, 0) + 1
+        total = len(counts)
+        page_size = getattr(state, "FILES_PER_PAGE_LIST", 15)
+        total_pages = max(1, (total + page_size - 1) // page_size) if total else 1
+        page = getattr(state, "current_src_files_page", 0) + int(delta)
+        page = max(0, min(total_pages - 1, page))
+        state.current_src_files_page = page
+    except Exception:
+        pass
+    return _src_files_text()
+
+
+def on_dest_files_page_change(delta):
+    try:
+        total = len(state.list_files_process or [])
+        page_size = getattr(state, "FILES_PER_PAGE_LIST", 15)
+        total_pages = max(1, (total + page_size - 1) // page_size) if total else 1
+        page = getattr(state, "current_dest_files_page", 0) + int(delta)
+        page = max(0, min(total_pages - 1, page))
+        state.current_dest_files_page = page
+    except Exception:
+        pass
+    return _dest_files_text()
 
 def on_face_selection_click(evt: gr.SelectData, frame_num):
     """Maneja el clic en galería, sincroniza el slider, añade la cara y actualiza el feedback visual."""
@@ -318,13 +368,51 @@ def on_face_selection_click(evt: gr.SelectData, frame_num):
         from roop.capturer import get_video_frame, get_image_frame
         frame = get_video_frame(entry.filename, int(frame_num or 1)) if util.is_video(entry.filename) else get_image_frame(entry.filename)
         boxed_frame = logic.draw_face_boxes(frame, state.SELECTION_FACES_DATA, selected_idx=face_index)
-        boxed_frame_gradio = util.convert_to_gradio(boxed_frame)
+        # v5.1470: misma escala que el resto de la vista previa, para que el
+        # siguiente clic siga llegando en el mismo espacio de coordenadas.
+        boxed_frame_gradio = _preview_gradio_image(boxed_frame)
         
     except Exception as e:
         print(f"[FaceSelection] Error: {e}")
         boxed_frame_gradio = gr.update()
 
     return gr.update(maximum=max(2, total_faces), value=face_index + 1), boxed_frame_gradio
+
+
+# v5.1470: la vista previa se muestra con el lado largo a 1280 px (misma regla
+# que `detect_faces_in_frame`), pero los bbox viven en el frame original. El
+# clic de Gradio llega en píxeles de la imagen MOSTRADA, así que hay que
+# deshacer esa escala antes de compararlo con el bbox; si no, en fotos grandes
+# el clic nunca caía sobre la cara y no se añadía nada.
+_PREVIEW_MAX_SIDE = 1280
+
+
+def _preview_scale(frame):
+    """Escala a la que se pinta un frame en «Vista Previa» (1.0 = sin reducir)."""
+    if frame is None:
+        return 1.0
+    try:
+        longest = max(frame.shape[:2])
+    except (AttributeError, IndexError):
+        return 1.0
+    if longest <= _PREVIEW_MAX_SIDE:
+        return 1.0
+    return _PREVIEW_MAX_SIDE / float(longest)
+
+
+def _preview_gradio_image(frame):
+    """Frame para «Vista Previa», reducido igual que lo mostrado al hacer clic."""
+    if frame is None:
+        return None
+    scale = _preview_scale(frame)
+    if scale < 1.0:
+        h, w = frame.shape[:2]
+        frame = cv2.resize(
+            frame,
+            (max(1, int(w * scale)), max(1, int(h * scale))),
+            interpolation=cv2.INTER_AREA,
+        )
+    return util.convert_to_gradio(frame)
 
 
 def on_preview_click(evt: gr.SelectData, frame_num):
@@ -340,7 +428,7 @@ def on_preview_click(evt: gr.SelectData, frame_num):
     is_new_frame = getattr(state, 'CURRENT_DETECTED_KEY', None) != detection_key
     if not state.SELECTION_FACES_DATA or is_new_frame:
         print(f"[FaceSelection] Auto-detectando caras para frame {frame_idx} (Nuevo={is_new_frame})...")
-        detected_faces = logic.extract_face_images(entry.filename, (True, frame_idx), target_face_detection=True, ui_padding=0.5)
+        detected_faces = logic.extract_face_images(entry.filename, (util.is_video(entry.filename), frame_idx if util.is_video(entry.filename) else 0), target_face_detection=True, ui_padding=0.5)
         state.ALL_DETECTED_FACES_DATA = detected_faces
         state.SELECTION_FACES_DATA = detected_faces
         state.CURRENT_DETECTED_FRAME = frame_idx
@@ -361,7 +449,14 @@ def on_preview_click(evt: gr.SelectData, frame_num):
         return gr.update(), gr.update(), gr.update(), gr.update(), gr.update()
     
     h_orig, w_orig = frame_orig.shape[:2]
-    
+
+    # `evt.index` viene en píxeles de la imagen mostrada (lado largo ≤1280).
+    # Se pasa a coordenadas del frame original antes de medir distancias.
+    click_scale = _preview_scale(frame_orig)
+    if click_scale < 1.0:
+        click_x = click_x / click_scale
+        click_y = click_y / click_scale
+
     best_face_idx = -1
     min_dist_norm = float('inf')
 
@@ -418,7 +513,7 @@ def on_preview_click(evt: gr.SelectData, frame_num):
             logic.get_faces_for_page(ui.globals.ui_target_thumbs, "target"),
             logic.update_pagination_info(ui.globals.ui_target_thumbs, "target"),
             *logic.update_pagination_buttons(total_faces, "target"),
-            util.convert_to_gradio(boxed_frame)
+            _preview_gradio_image(boxed_frame)
         )
 
     return gr.update(), gr.update(), gr.update(), gr.update(), gr.update()
@@ -595,7 +690,7 @@ def wire_events(ui_comp):
         entry = state.list_files_process[state.selected_preview_index]
         frame_idx = max(1, int(frame_num or 1))
         
-        detected_faces = logic.extract_face_images(entry.filename, (True, frame_idx), target_face_detection=True, ui_padding=0.5)
+        detected_faces = logic.extract_face_images(entry.filename, (util.is_video(entry.filename), frame_idx if util.is_video(entry.filename) else 0), target_face_detection=True, ui_padding=0.5)
         state.ALL_DETECTED_FACES_DATA = detected_faces
         state.SELECTION_FACES_DATA = detected_faces
         state.CURRENT_DETECTED_FRAME = frame_idx
@@ -611,16 +706,13 @@ def wire_events(ui_comp):
         from roop.capturer import get_video_frame, get_image_frame
         frame = get_video_frame(entry.filename, frame_idx) if util.is_video(entry.filename) else get_image_frame(entry.filename)
         boxed_frame = logic.draw_face_boxes(frame, detected_faces)
-        if boxed_frame is not None and max(boxed_frame.shape[:2]) > 1280:
-            sc = 1280.0 / max(boxed_frame.shape[:2])
-            boxed_frame = cv2.resize(boxed_frame, (max(1, int(boxed_frame.shape[1] * sc)), max(1, int(boxed_frame.shape[0] * sc))), interpolation=cv2.INTER_AREA)
         
         detect_stamp = int(time.time() * 1000)
         return (
             gr.update(visible=True), 
             gr.Markdown(f"### ✅ {len(thumbs)} cara(s) detectada(s)"), 
             gr.Gallery(value=thumbs, columns=4, key=f"fs_{detect_stamp}"), 
-            util.convert_to_gradio(boxed_frame),
+            _preview_gradio_image(boxed_frame),
             gr.update(value=f"🔍 BUSCAR OTRA ({len(thumbs)})")
         )
 
@@ -674,6 +766,7 @@ def wire_events(ui_comp):
             roop.globals.INPUT_FACESETS, ui.globals.ui_input_thumbs = [], []
             _LOADED_SRC_PATHS.clear()
             state.current_input_page = 0
+            state.current_src_files_page = 0
             state.source_load_summary = ""
             selected_input_face_idx = None
             return [], "📄 Página 1 de 1 (0 caras)", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
@@ -944,6 +1037,7 @@ def wire_events(ui_comp):
             state.selected_preview_index = len(state.list_files_process) - len(loaded_entries)
         else:
             state.current_target_page = 0
+            state.current_dest_files_page = 0
             state.SELECTION_FACES_DATA = []
             state.ALL_DETECTED_FACES_DATA = []
             state.CURRENT_DETECTED_FRAME = -1
@@ -1084,6 +1178,9 @@ def wire_events(ui_comp):
         ui_comp["dynamic_face_selection"], ui_comp["face_selection"],
         ui_comp["target_faces"], ui_comp["target_page_info"],
         ui_comp["bt_target_prev"], ui_comp["bt_target_next"],
+        # v5.1469 anti-parpadeo: el indicador/listado/flag se actualizan SOLO
+        # cuando hay arrastre real, no cada segundo desde el timer.
+        ui_comp["file_indicator"], ui_comp["dest_file_list"], ui_comp["source_random"],
     ]
 
     def _take_native_drop(queue_name):
@@ -1100,9 +1197,22 @@ def wire_events(ui_comp):
     def poll_native_dest_drop():
         paths = _take_native_drop("faceswap_dest")
         if not paths:
+            # Sin arrastre: no-op total. Nada se re-renderiza cada segundo
+            # (antes se re-escribía file_indicator/dest_file_list/source_random
+            # cada tick vía `.then`, provocando titileo en FaceSwap).
             return tuple(gr.update() for _ in _dest_drop_outputs)
         _log(f"[DROP] {len(paths)} archivo(s) de destino recibidos por drop nativo")
-        return _safe_on_dest_changed(paths, append=True)
+        # Con arrastre real: salidas de destino + refresco de indicador/listado
+        # + recalcular source_random, todo en un único evento (sin `.then`).
+        base = list(_safe_on_dest_changed(paths, append=True))
+        base = (base + [gr.update()] * len(_dest_drop_outputs))[: len(_dest_drop_outputs)]
+        n_core = len(_dest_drop_outputs) - 3
+        return (
+            *base[:n_core],
+            _file_indicator_text(),
+            _dest_files_text(),
+            update_source_random_state(),
+        )
 
     drop_src_timer = gr.Timer(1.0)
     drop_src_timer.tick(
@@ -1119,8 +1229,6 @@ def wire_events(ui_comp):
         queue=True,
         concurrency_limit=1,
         concurrency_id="faceswap_target_load",
-    ).then(update_file_indicator, None, [ui_comp["file_indicator"], ui_comp["dest_file_list"]]).then(
-        update_source_random_state, None, ui_comp["source_random"]
     )
 
     def jump_frame(current_f, delta):
@@ -1129,8 +1237,9 @@ def wire_events(ui_comp):
         entry = state.list_files_process[state.selected_preview_index]
         new_f = max(1, min(entry.endframe, int(current_f or 1) + delta))
         from roop.capturer import get_video_frame
-        frame = get_video_frame(entry.filename, new_f)
-        return gr.update(value=new_f), util.convert_to_gradio(frame)
+        frame = get_video_frame(entry.filename, new_f) if util.is_video(entry.filename) else get_image_frame(entry.filename)
+        # v5.1470: misma escala que el resto de la vista previa.
+        return gr.update(value=new_f), _preview_gradio_image(frame)
 
     ui_comp["bt_prev_frame"].click(fn=lambda f: jump_frame(f, -1), inputs=[ui_comp["preview_frame_num"]], outputs=[ui_comp["preview_frame_num"], ui_comp["previewimage"]], queue=False)
     ui_comp["bt_next_frame"].click(fn=lambda f: jump_frame(f, 1), inputs=[ui_comp["preview_frame_num"]], outputs=[ui_comp["preview_frame_num"], ui_comp["previewimage"]], queue=False)
@@ -1144,8 +1253,9 @@ def wire_events(ui_comp):
             return None, gr.update()
         filename = state.list_files_process[state.selected_preview_index].filename
         from roop.capturer import get_video_frame
-        frame = get_video_frame(filename, int(frame_num or 1))
-        return util.convert_to_gradio(frame), gr.update(info=f"Frame {int(frame_num or 1)}")
+        frame = get_video_frame(filename, int(frame_num or 1)) if util.is_video(filename) else get_image_frame(filename)
+        # v5.1470: misma escala que el resto de la vista previa.
+        return _preview_gradio_image(frame), gr.update(info=f"Frame {int(frame_num or 1)}")
 
     ui_comp["preview_frame_num"].release(fn=on_frame_change, inputs=[ui_comp["preview_frame_num"]], outputs=[ui_comp["previewimage"], ui_comp["preview_frame_num"]])
 
@@ -1195,6 +1305,14 @@ def wire_events(ui_comp):
             concurrency_limit=1,
         ).then(update_file_indicator, None, [ui_comp["file_indicator"], ui_comp["dest_file_list"]])
 
+    # PAGINACIÓN ARCHIVOS
+    if "bt_src_files_prev" in ui_comp:
+        ui_comp["bt_src_files_prev"].click(fn=lambda: on_src_files_page_change(-1), outputs=[ui_comp["src_file_list"]], queue=False)
+        ui_comp["bt_src_files_next"].click(fn=lambda: on_src_files_page_change(1), outputs=[ui_comp["src_file_list"]], queue=False)
+    if "bt_dest_files_prev" in ui_comp:
+        ui_comp["bt_dest_files_prev"].click(fn=lambda: on_dest_files_page_change(-1), outputs=[ui_comp["dest_file_list"]], queue=False)
+        ui_comp["bt_dest_files_next"].click(fn=lambda: on_dest_files_page_change(1), outputs=[ui_comp["dest_file_list"]], queue=False)
+
     # PAGINACIÓN
     ui_comp["bt_input_prev"].click(fn=lambda: on_input_page_change(-1), outputs=[ui_comp["input_faces"], ui_comp["input_page_info"], ui_comp["bt_input_prev"], ui_comp["bt_input_next"]])
     ui_comp["bt_input_next"].click(fn=lambda: on_input_page_change(1), outputs=[ui_comp["input_faces"], ui_comp["input_page_info"], ui_comp["bt_input_prev"], ui_comp["bt_input_next"]])
@@ -1211,6 +1329,7 @@ def wire_events(ui_comp):
         state.source_filenames = []
         state.source_load_summary = ""
         state.current_input_page = 0
+        state.current_src_files_page = 0
         state.SELECTED_FACE_INDEX = 0
         selected_input_face_idx = None
         _src_last_key = None
@@ -1227,6 +1346,7 @@ def wire_events(ui_comp):
             state.list_files_process = []
             state.selected_preview_index = 0
             state.current_target_page = 0
+            state.current_dest_files_page = 0
             state.SELECTION_FACES_DATA = []
             state.ALL_DETECTED_FACES_DATA = []
             state.CURRENT_DETECTED_FACES = []

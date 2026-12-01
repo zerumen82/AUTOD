@@ -1,5 +1,26 @@
 # spec/03 — Pendientes y deudas declaradas
 
+## 2026-11-30 — v5.1476: corrección de estabilidad de tracking y re-enganche en vídeos
+
+- **Auditoría forense del lote 30/11 (PID 26068, 19:31–21:25)**:
+  - 3 vídeos con resultado satisfactorio: `cuckold_beta` (100% de frames, 0 pérdidas, score medio 0.96), `1789143862133` (92.3% en 5787 frames, primer plano de alta resolución con GFPGAN 512px upscale), `BlackedWorld69` (98.9% en 631 frames, solo 7 frames perdidos).
+  - 3 vídeos con resultado defectuoso:
+    1. `CirenV_2` (40.4% swap, 517 frames perdidos, hueco masivo de 310 frames / 10.3 s sin swap en f420–729 tras zoom suave y rotación en escena de 3–4 personas con 14 avisos de `SIN IDENTIDAD CONFIRMADA`).
+    2. `clubcornud` (52.1% swap, 791 frames perdidos, 44 caídas distintas con huecos de 242 frames / 10.1 s en f173–414, 149 frames en f1172–1322 y 107 frames en f994–1102 por descarte indebido de cara al 74% en el borde superior).
+    3. `cuckindo` (65.5% swap, 234 frames perdidos, arranque en blanco de 36 frames por umbral estricto en f0 y salto espacial errático de 306 px a otra región que provocó 118 frames perdidos en f432–549).
+- **Correcciones de procesamiento implementadas en `roop/ProcessMgr.py`**:
+  1. `_setup_selected_faces_frame_mode`: anclaje espacial inmediato de cara única si coincide con la selección del usuario (`IoU >= 0.35`), resolviendo el arranque en blanco de 36 frames.
+  2. `_reacquire_face_global`: rescate espacial en escenas multi-cara cuando el candidato está próximo a la última posición conocida (`dist < máx(120, face_w * 1.2)`) y separado de otras caras; relajación progresiva del umbral de rescate por `tracking_emb` tras fallos acumulados (`re_fails >= 10`), permitiendo seguir giros y perfiles sin abandonar el track.
+  3. `_find_target_face_for_selected_mode`: la regla anti-zoom («gigante cortada por borde») ya no descarta caras al 50–74% de visibilidad si tienen continuidad con el swap previo o si no existe una cara pequeña alternativa en el fotograma.
+  4. Fallback espacial: el salto máximo (`max_dist`) queda acotado por las dimensiones del fotograma (`min(0.32 * frame_min_dim, ...)`), bloqueando teletransportes a través de la pantalla.
+  5. `_validate_locked_identity`: el margen de identidad no se penaliza por caras lejanas del fondo cuando el candidato tiene continuidad espacial inmediata (`dist < 100 px`).
+- **Verificación**: `probe_faceswap_continuity_20261130.py` 8/8 PASS; `probe_faceswap_recent_reacquire_20261120.py` PASS; `dist/AutoAuto.exe` reconstruido con PyInstaller.
+- **Pendiente**: PASS visual real del lote por parte del usuario tras re-renderizar los clips afectados.
+
+## 2026-11-30 — v5.1475: deuda de verificación del parpadeo facial
+
+- `diagnostics/probe_faceswap_tracking_20261119.py` no puede completarse: intenta leer `logs/ui_start_20261118_235534.log`, borrado por la retención de 30 días aprobada en v5.1402. El fallo es de falta de evidencia histórica, no una regresión del cambio de continuidad; el probe `probe_faceswap_recent_reacquire_20261120.py` sí pasa. Para cerrar `H-FS-FLICKER-20261130` hace falta un render nuevo con el banco destino real y PASS visual del usuario, no solo probes.
+
 ## 2026-11-27 — v5.1463: el destino de FaceSwap vuelve a elegirse a mano
 
 - La prueba real de v5.1462 mostró que soltar un destino y pulsar su candidata respondía «Esa cara ya es destino», y que un lote de 10 destinos registraba una cara por archivo sin intervención. Procedía de v5.1460, que auto-registraba la única cara para no dejar la galería principal vacía. Ahora la carga solo muestra candidatas del archivo activo (también al añadir bloques, activando el primero nuevo) y el usuario elige con un clic; el origen sigue automático. `probe_faceswap_append_blocks_20261122` PASS con la nueva política y la comprobación aislada del probe de arrastre PASS (carga sin caras, clic 1/3, reenvío repinta). El probe CDP completo está adaptado pero no se ejecutó contra WebView2; H-FS-VISIBLE-SINGLE sigue abierto hasta el PASS visual del usuario.

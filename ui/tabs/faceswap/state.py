@@ -20,7 +20,10 @@ source_load_summary = ""
 is_video_processing = False
 is_image_processing = False
 
-# Variables para paginación
+# Variables para paginación de listados de archivos
+current_src_files_page = 0
+current_dest_files_page = 0
+FILES_PER_PAGE_LIST = 15
 current_input_page = 0
 current_target_page = 0
 FACES_PER_PAGE = 32

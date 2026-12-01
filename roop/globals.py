@@ -78,6 +78,11 @@ use_color_matching = True  # REACTIVADO para tono de piel del origen
 # Fracción conservada del swap: 0.70 = 70% identidad source + 30% GFPGAN.
 enhancer_blend_factor = 0.70
 
+# Reinyección de detalle del swap crudo (RAW del inswapper antes de GFPGAN).
+# Recupera nitidez natural del origen sin drift de identidad.
+# 0.0 = sin reinyección (comportamiento anterior), 0.35 = moderado, 1.0 = detalle completo.
+raw_detail_strength = 0.35
+
 # Ajuste de brillo (0-1)
 # 0.0 = sin sangrado de brillo del target
 brightness_strength = 0.0

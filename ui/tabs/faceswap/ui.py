@@ -165,6 +165,9 @@ def build_faceswap_ui():
                             "_Arrastra las fotos sobre la galería de la izquierda o sobre esta línea._",
                             elem_id="faceswap_src_file_list",
                         )
+                        with gr.Row():
+                            bt_src_files_prev = gr.Button("⬅ Archivos", size="sm")
+                            bt_src_files_next = gr.Button("Archivos ➡", size="sm")
                         source_path_input = gr.Textbox(visible=False, elem_id="source_path_input")
                         bt_add_source_paths = gr.Button(visible=False, elem_id="bt_add_source_paths")
                     with gr.Column():
@@ -173,6 +176,9 @@ def build_faceswap_ui():
                             "_Arrastra las fotos o el vídeo sobre la galería de la derecha o sobre esta línea._",
                             elem_id="faceswap_dest_file_list",
                         )
+                        with gr.Row():
+                            bt_dest_files_prev = gr.Button("⬅ Archivos", size="sm")
+                            bt_dest_files_next = gr.Button("Archivos ➡", size="sm")
                         bt_browse_path = gr.Button(visible=False, elem_id="bt_browse_path")
                         target_path_input = gr.Textbox(visible=False, elem_id="target_path_input")
                         bt_add_target_path = gr.Button(visible=False, elem_id="bt_add_target_path")
@@ -272,6 +278,8 @@ def build_faceswap_ui():
         "metrics_display": metrics_display, "input_page_info": input_page_info, "target_page_info": target_page_info,
         "bt_input_prev": bt_input_prev, "bt_input_next": bt_input_next, "bt_target_prev": bt_target_prev, "bt_target_next": bt_target_next,
         "bt_clear_source": bt_clear_source, "bt_clear_target": bt_clear_target,
+        "bt_src_files_prev": bt_src_files_prev, "bt_src_files_next": bt_src_files_next,
+        "bt_dest_files_prev": bt_dest_files_prev, "bt_dest_files_next": bt_dest_files_next,
         "file_indicator": file_indicator, "gender_filter": gender_filter, "size_filter": size_filter,
         "bt_enhancer_preview": bt_enhancer_preview, "preview_result": preview_result
     }
