@@ -52,6 +52,42 @@ def main():
     assert bands["deband_strength"] == 65
     assert events._merge_settings(bands, catalog["Realista"]["sliders"])["deband_strength"] == 60
 
+    normal = {
+        "denoise_strength": 15,
+        "sharpen_strength": 18,
+        "recover_faces_strength": 0.0,
+        "upscale_factor": 1,
+        "exposure": 1.0,
+        "shadow": 1.0,
+        "highlight": 1.0,
+        "temperature": 50,
+        "grain_strength": 6,
+        "grain_size": 2,
+        "deband_strength": 12,
+        "vibrance": 103,
+        "face_model": "GFPGAN",
+        "metrics": {"noise": 0.10, "sharpness": 25.0, "faces": 0, "face_ratio": 0.0,
+                    "brightness": 0.50, "size": [1600, 900]},
+        "reasons": [],
+    }
+    close_portrait = dict(normal)
+    close_portrait["recover_faces_strength"] = 0.55
+    close_portrait["metrics"] = dict(normal["metrics"], faces=1, face_ratio=0.12)
+    small_faces = dict(normal)
+    small_faces["recover_faces_strength"] = 0.25
+    small_faces["metrics"] = dict(normal["metrics"], faces=3, face_ratio=0.018)
+
+    recommendation_image = Image.new("RGB", (256, 256), (128, 128, 128))
+    with patch.object(logic, "autopilot_propose", return_value=normal):
+        no_face = logic.recommend_preset(recommendation_image, catalog)
+        assert no_face["preset"] not in {"Retrato", "Selfie", "Ultra realista", "Realista"}
+    with patch.object(logic, "autopilot_propose", return_value=close_portrait):
+        close = logic.recommend_preset(recommendation_image, catalog)
+        assert close["preset"] in {"Retrato", "Selfie", "Ultra realista"}
+    with patch.object(logic, "autopilot_propose", return_value=small_faces):
+        distant = logic.recommend_preset(recommendation_image, catalog)
+        assert distant["preset"] not in {"Retrato", "Selfie", "Ultra realista"}
+
     # High contrast edges are sharp, but must not be interpreted as image noise.
     clean = np.full((256, 256), 80, np.uint8)
     clean[:, 128:] = 180
@@ -120,7 +156,39 @@ def main():
         expected = events._cap_size(expected, events._PREVIEW_AFTER_MAX)
         assert np.array_equal(np.asarray(actual), np.asarray(expected))
 
-    print("PASS: 15 first recipes exact, cumulative stack, explicit GFPGAN, deband, noise/edges, wired Autopilot/full preview, real CPU preview/export pixels")
+    # Autopilot must open and decide every file independently.
+    with tempfile.TemporaryDirectory() as temp:
+        temp_dir = Path(temp)
+        photo_a = temp_dir / "a.png"
+        photo_b = temp_dir / "b.png"
+        Image.new("RGB", (256, 256), (40, 40, 40)).save(photo_a)
+        Image.new("RGB", (256, 256), (210, 210, 210)).save(photo_b)
+        recommendations = iter([
+            {"preset": "Retrato", "settings": dict(catalog["Retrato"]["sliders"]), "reasons": []},
+            {"preset": "Archivo", "settings": dict(catalog["Archivo"]["sliders"]), "reasons": []},
+        ])
+        seen_settings = []
+
+        def render(path, img_settings, *args, **kwargs):
+            seen_settings.append(dict(img_settings))
+            return Image.open(path).copy(), "probe", {}
+
+        results = []
+        with patch.object(logic, "recommend_preset", side_effect=lambda image, preset_catalog=None: next(recommendations)), patch.object(logic, "process_single_image", side_effect=render):
+            results = logic.process_batch(
+                [photo_a, photo_b],
+                dict(catalog["Realista"]["sliders"]),
+                temp_dir / "out",
+                "png",
+                True,
+                True,
+                autopilot=True,
+            )
+        assert [res["preset"] for res in results] == ["Retrato", "Archivo"]
+        assert seen_settings[0]["denoise_strength"] == catalog["Retrato"]["sliders"]["denoise_strength"]
+        assert seen_settings[1]["denoise_strength"] == catalog["Archivo"]["sliders"]["denoise_strength"]
+
+    print("PASS: 15 first recipes exact, cumulative stack, explicit GFPGAN, deband, noise/edges, per-image Autopilot, wired preview/full preview, real CPU preview/export pixels")
 
 
 if __name__ == "__main__":

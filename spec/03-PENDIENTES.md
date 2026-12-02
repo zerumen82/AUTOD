@@ -1187,7 +1187,7 @@ El estado de entonces es el de este resumen; los intentos anteriores quedan en e
 - Veredicto: segundo pase elimina mayoria de tiras; borde intacto; solucion practica probada.
 ## Auditoría 2026-12-02 — calidad conservando las pestañas funcionales
 
-Versión de continuación: **v5.1481 (2026-12-02)**. Los cambios técnicos
+Versión de continuación: **v5.1482 (2026-12-03)**. Los cambios técnicos
 PASAN sus probes locales, pero las categorías visuales permanecen abiertas.
 
 El usuario confirma buen funcionamiento general. Evidencia y límites en la entrada 2026-12-02 de MEMORY.md; revisión documental, sin cambios de procesamiento.
@@ -1196,4 +1196,5 @@ El usuario confirma buen funcionamiento general. Evidencia y límites en la entr
 - FaceSwap: reproducir boca cerrada con oclusión real y distinguir el veto por diferencia swap/original de falsos positivos por barba/cavidad; contrastar alineación, reinyección RAW y enfoque con fotos afectadas. Conteos de logs no son PASS/FAIL visual.
 - Animate: LTX-2 ignora bloques y produce 3,88 s con la UI actual; decidir duración objetivo antes de ampliar coste. Corregir incoherencia de texto entre cache hit/miss y registrar prompt efectivo para poder comparar cumplimiento. Validación con acción y duración reales, no solo existencia de MP4.
 - Mejorar fotos: decidir base del primer preset conservando acumulación solicitada; coherencia de preview con receta exportada/Autopilot; motor explícito GFPGAN; deband 60/65 según modo; distinguir ruido de textura antes de calibrar recomendaciones. Reviewer de auditoría solicita cambios; no se declara defecto visual universal de los 15 presets.
+- v5.1482: la recomendación ya mide cobertura aproximada de caras y excluye Retrato/Selfie/Ultra realista para caras pequeñas y paisajes para fotos sin cara. Falta revisar lotes reales para confirmar que deja de sugerir siempre Retrato; no equivale a PASS visual.
 - Cierre de correcciones futuras: alcance aprobado, cambios mínimos configurados, pruebas pertinentes, lint/build, reviewer independiente y evidencia visual real. Ninguna categoría se cierra con esta auditoría.

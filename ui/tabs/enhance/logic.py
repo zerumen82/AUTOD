@@ -157,15 +157,32 @@ def _get_face_analyser():
 
 def detect_faces_count(image: Image.Image) -> int:
     """Cuenta caras con InsightFace (CUDA si está disponible)."""
+    return detect_faces_metrics(image)["count"]
+
+
+def detect_faces_metrics(image: Image.Image) -> dict:
+    """Cuenta caras y mide la cobertura aproximada de la cara principal."""
     try:
         analyser = _get_face_analyser()
         if analyser is None:
-            return 0
+            return {"count": 0, "largest_ratio": 0.0}
         bgr = cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2BGR)
         faces = analyser.get(bgr) or []
-        return len(faces)
+        if not faces:
+            return {"count": 0, "largest_ratio": 0.0}
+        h, w = bgr.shape[:2]
+        largest_ratio = 0.0
+        for face in faces:
+            bbox = getattr(face, "bbox", None)
+            if bbox is None or len(bbox) < 4:
+                continue
+            x1, y1, x2, y2 = [float(value) for value in bbox[:4]]
+            fw = max(0.0, x2 - x1)
+            fh = max(0.0, y2 - y1)
+            largest_ratio = max(largest_ratio, (fw * fh) / max(1.0, float(w * h)))
+        return {"count": len(faces), "largest_ratio": largest_ratio}
     except Exception:
-        return 0
+        return {"count": 0, "largest_ratio": 0.0}
 
 
 # ---------------------------------------------------------------------------
@@ -620,7 +637,9 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     """Mide la foto y devuelve los ajustes propuestos + explicación."""
     noise = measure_noise_laplacian(image)
     sharp = measure_sharpness_laplacian(image)
-    faces = detect_faces_count(image)
+    face_metrics = detect_faces_metrics(image)
+    faces = int(face_metrics["count"])
+    face_ratio = float(face_metrics["largest_ratio"])
     w, h = image.size
     gray = _to_gray_u8(image)
     brightness = float(gray.mean() / 255.0)
@@ -634,7 +653,14 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     # receta anterior (65/55/80) era la que dejaba la piel de cera.
     denoise = 45 if noise > noise_th else 15
     sharpen = 35 if sharp < sharp_th * 100 else 18
-    recover = 55 if faces > 0 else 0
+    if faces <= 0:
+        recover = 0
+    elif face_ratio >= 0.08:
+        recover = 55
+    elif face_ratio >= 0.025:
+        recover = 40
+    else:
+        recover = 25
     upscale = 2 if max(w, h) < min_size * 2 else 1
     exposure = 1.3 if brightness < 0.35 else (0.9 if brightness > 0.75 else 1.0)
     shadow = 1.3 if brightness < 0.35 else 1.0
@@ -649,7 +675,10 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     if sharp < sharp_th * 100:
         reasons.append(f"nitidez={sharp:.1f} → sharpen {sharpen}")
     if faces > 0:
-        reasons.append(f"{faces} cara(s) → recover faces {recover}")
+        reasons.append(
+            f"{faces} cara(s), cobertura {face_ratio:.1%} "
+            f"→ recover faces {recover}"
+        )
     if upscale > 1:
         reasons.append(f"tamaño {w}×{h} → upscale {upscale}x")
     if brightness < 0.35:
@@ -677,6 +706,7 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
             "noise": noise,
             "sharpness": sharp,
             "faces": faces,
+            "face_ratio": face_ratio,
             "brightness": brightness,
             "size": [w, h],
         },
@@ -691,12 +721,32 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
     recommendation_config = config.get("preset_recommendation", {})
     weights = recommendation_config.get("weights", {})
     limits = config.get("control_limits", {})
+    portrait_presets = set(recommendation_config.get(
+        "portrait_presets",
+        ["Retrato", "Selfie", "Ultra realista", "Realista"],
+    ))
+    landscape_presets = set(recommendation_config.get(
+        "landscape_presets",
+        ["Paisaje", "HDR", "Producto"],
+    ))
+    faces = int(analysis["metrics"].get("faces", 0))
+    face_ratio = float(analysis["metrics"].get("face_ratio", 0.0))
 
     from .presets import load_presets
 
     candidates = []
     catalog = preset_catalog if preset_catalog is not None else load_presets()
     for name, preset in catalog.items():
+        if faces <= 0 and name in portrait_presets:
+            continue
+        if faces > 0 and name in landscape_presets:
+            continue
+        if faces <= 0 and name in ("Retrato", "Selfie") and face_ratio <= 0.0:
+            continue
+        if faces > 0 and face_ratio < 0.025 and name in ("Retrato", "Selfie", "Ultra realista"):
+            continue
+        if faces == 1 and face_ratio >= 0.08 and name == "Realista":
+            continue
         sliders = preset["sliders"]
         weighted_error = 0.0
         total_weight = 0.0
