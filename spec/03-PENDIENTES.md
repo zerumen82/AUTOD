@@ -1185,3 +1185,15 @@ El estado de entonces es el de este resumen; los intentos anteriores quedan en e
 - Tiempo: 111 s
 - Resultado: diagnostics/out/residual_second_pass_20261028/20261028_180929/
 - Veredicto: segundo pase elimina mayoria de tiras; borde intacto; solucion practica probada.
+## Auditoría 2026-12-02 — calidad conservando las pestañas funcionales
+
+Versión de continuación: **v5.1481 (2026-12-02)**. Los cambios técnicos
+PASAN sus probes locales, pero las categorías visuales permanecen abiertas.
+
+El usuario confirma buen funcionamiento general. Evidencia y límites en la entrada 2026-12-02 de MEMORY.md; revisión documental, sin cambios de procesamiento.
+
+- Editor: homogeneizar la medición de nitidez (gris/ROI frente a RGB/global en el bucle actual) y contrastar artefactos antes/después de ampliación, enfoque y pegado con las últimas fotos. No tocar el motor/rutas por hipótesis sin prueba.
+- FaceSwap: reproducir boca cerrada con oclusión real y distinguir el veto por diferencia swap/original de falsos positivos por barba/cavidad; contrastar alineación, reinyección RAW y enfoque con fotos afectadas. Conteos de logs no son PASS/FAIL visual.
+- Animate: LTX-2 ignora bloques y produce 3,88 s con la UI actual; decidir duración objetivo antes de ampliar coste. Corregir incoherencia de texto entre cache hit/miss y registrar prompt efectivo para poder comparar cumplimiento. Validación con acción y duración reales, no solo existencia de MP4.
+- Mejorar fotos: decidir base del primer preset conservando acumulación solicitada; coherencia de preview con receta exportada/Autopilot; motor explícito GFPGAN; deband 60/65 según modo; distinguir ruido de textura antes de calibrar recomendaciones. Reviewer de auditoría solicita cambios; no se declara defecto visual universal de los 15 presets.
+- Cierre de correcciones futuras: alcance aprobado, cambios mínimos configurados, pruebas pertinentes, lint/build, reviewer independiente y evidencia visual real. Ninguna categoría se cierra con esta auditoría.

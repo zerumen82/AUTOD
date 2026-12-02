@@ -4645,52 +4645,41 @@ class ProcessMgr:
         return out, note
 
     def _reinject_raw_detail(
-        self,
-        warped_face: np.ndarray,
-        raw_swapped_aligned: np.ndarray,
-        blend_mask: np.ndarray,
-        strength: float = 0.35,
-    ) -> np.ndarray:
+        self, warped_face, raw_swapped_aligned, blend_mask,
+        *, aligned_matrix, aligned_shape, strength=None,
+    ):
+        """Project RAW detail through the face alignment, never across the frame.
+
+        ``aligned_matrix`` maps frame pixels to the enhanced aligned crop.
+        Resize RAW to that crop before extracting/projecting its detail so
+        rotations, translations and enhancer scaling match the final face.
+        Missing geometry cannot safely supply detail and leaves pixels intact.
         """
-        Vuelve a inyectar detalle de alta frecuencia del swap crudo (RAW del inswapper,
-        ANTES de GFPGAN) en la cara ya procesada. Recupera nitidez natural del origen
-        SIN drift de identidad, porque el detalle proviene del swap ya alineado con el
-        origen (el inswapper ya puso la identidad del origen en el RAW).
-
-        Solo se aplica dentro de la máscara de pegado (blend_mask) para no tocar
-        el fondo ni crear halo fuera de la cara.
-
-        Args:
-            warped_face: Cara ya procesada (después de enhancer + color + unsharp),
-                         en el tamaño del bbox del frame.
-            raw_swapped_aligned: RAW del inswapper antes de GFPGAN, en espacio
-                                 alineado (256x256 o 512x512).
-            blend_mask: Máscara de pegado 2D (0..1) del tamaño del frame.
-            strength: Fracción del detalle crudo a reinyectar (0.0 = sin cambio,
-                      1.0 = detalle completo del raw). Default 0.35.
-
-        Returns:
-            Cara con detalle de alta frecuencia reinyectado, misma forma que warped_face.
-        """
-        if raw_swapped_aligned is None or blend_mask is None or strength <= 0.0:
+        settings = get_faceswap_config()
+        strength = float(settings["raw_detail_strength"] if strength is None else strength)
+        sigma = float(settings["raw_detail_sigma"])
+        if (raw_swapped_aligned is None or blend_mask is None
+                or aligned_matrix is None or strength <= 0.0):
             return warped_face
-
+        matrix = np.asarray(aligned_matrix, dtype=np.float64)
+        if (matrix.shape != (2, 3) or not np.isfinite(matrix).all()
+                or abs(np.linalg.det(matrix[:, :2])) < np.finfo(float).eps):
+            return warped_face
+        if not (np.isfinite(strength) and 0 <= strength <= 1 and np.isfinite(sigma) and sigma > 0):
+            raise ValueError("Invalid RAW detail strength/sigma")
+        ah, aw = aligned_shape[:2]
+        if ah < 1 or aw < 1 or blend_mask.shape != warped_face.shape[:2]:
+            return warped_face
+        raw = cv2.resize(raw_swapped_aligned, (aw, ah), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+        detail = raw - cv2.GaussianBlur(raw, (0, 0), sigma)
         h, w = warped_face.shape[:2]
-        # Resize del RAW al tamaño del warped_face (espacio de frame/bbox)
-        raw_resized = cv2.resize(
-            raw_swapped_aligned, (w, h), interpolation=cv2.INTER_LINEAR
-        ).astype(np.float32)
-
-        # Detalle de alta frecuencia: RAW menos su versión desenfocada.
-        # Esto es textura natural del origen, no invención de GFPGAN.
-        blur = cv2.GaussianBlur(raw_resized, (0, 0), 1.5)
-        detail = raw_resized - blur
-
-        # Mezclar solo dentro de la máscara de pegado
-        mask_3ch = cv2.merge([blend_mask, blend_mask, blend_mask])
-        result = warped_face.astype(np.float32) + detail * strength * mask_3ch
-        result = np.clip(result, 0, 255).astype(np.uint8)
-
+        projected = cv2.warpAffine(
+            detail, cv2.invertAffineTransform(matrix), (w, h),
+            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0,
+        )
+        mask = np.clip(blend_mask, 0, 1)[:, :, None]
+        result = np.clip(warped_face.astype(np.float32) + projected * strength * mask, 0, 255).astype(np.uint8)
+        result[blend_mask <= 0] = warped_face[blend_mask <= 0]
         return result
 
     @staticmethod
@@ -7385,37 +7374,22 @@ class ProcessMgr:
             mask_3ch = mask_3ch * swap_weight
 
             if blend_mask is not None:
-                # v5.1471: Guardar RAW del inswapper (antes de GFPGAN y post-procesado)
-                # para reinyección de detalle después del blend. Usamos warped_face
-                # en este punto como mejor aproximación del RAW disponible.
-                if getattr(self, '_raw_swapped_aligned', None) is None:
-                    self._raw_swapped_aligned = warped_face.copy()
                 warped_face = self._prime_warp_edges(
                     warped_face, original_frame, blend_mask, face_w, face_h,
                 )
 
-            # v5.1471: Reinyección de detalle del swap crudo (RAW del inswapper,
-            # antes de GFPGAN). Recupera nitidez natural del origen sin drift de
-            # identidad: el detalle proviene del swap ya alineado con el origen.
-            # Se aplica solo dentro de la máscara de pegado.
-            # Guardamos el RAW del inswapper (antes de GFPGAN) en la primera llamada
-            # para poder reinyectar detalle de alta frecuencia después del enhancer.
-            _raw_candidate = locals().get('raw_swapped_aligned', None)
-            if _raw_candidate is None:
-                _raw_candidate = getattr(self, '_raw_swapped_aligned', None)
-            if _raw_candidate is not None:
+            # RAW belongs to this face and this frame; project using its
+            # alignment rather than stretching an aligned crop across the image.
+            if raw_swapped_aligned is not None and M is not None:
                 try:
+                    detail_strength = float(get_faceswap_config()["raw_detail_strength"])
                     warped_face = self._reinject_raw_detail(
-                        warped_face,
-                        _raw_candidate,
-                        blend_mask,
-                        strength=getattr(roop.globals, 'raw_detail_strength', 0.35),
+                        warped_face, raw_swapped_aligned, blend_mask,
+                        aligned_matrix=M, aligned_shape=swapped_face_aligned.shape,
+                        strength=detail_strength,
                     )
                     if call_num % 50 == 1:
-                        print(
-                            f"[REINJECT_DETAIL] Detail strength={getattr(roop.globals, 'raw_detail_strength', 0.35):.2f} applied",
-                            flush=True,
-                        )
+                        print(f"[REINJECT_DETAIL] Detail strength={detail_strength:.2f} projected with alignment", flush=True)
                 except Exception as reinject_err:
                     print(f"[REINJECT_DETAIL] Omitido: {reinject_err}", flush=True)
 

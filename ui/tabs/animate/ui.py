@@ -63,7 +63,7 @@ def build_animate_ui():
                         autoregressive_chunks = gr.Slider(
                             label="Bloques Autoregresivos (Duración)",
                             minimum=1, maximum=5, step=1, value=2,
-                            info="1 bloque = ~4s, 2 bloques = ~8s (concatena manteniendo el último frame)."
+                            info="Con LTX-2 y 97 fotogramas: 1 bloque = 3,88 s; 2 = 7,72 s. Cada bloque genera movimiento nuevo desde el último fotograma y aumenta el tiempo de cálculo."
                         )
                         add_audio = gr.Checkbox(
                             label="🔊 Generar Audio (MMAudio + Voz Español)",
@@ -74,7 +74,7 @@ def build_animate_ui():
                         frames = gr.Slider(
                             label="Fotogramas por bloque",
                             minimum=25, maximum=97, step=4, value=97,
-                            info="**720p: 1280×704** (1280×704, 97 fotogramas, 25 fps). ltx2_audio usa 97 (múltiplo de 8 + 1) para 720p; FramePack 49 y wan_video 33. Más fotogramas = más movimiento y más tiempo.",
+                            info="LTX-2: 960×544 en 8 GB; 1280×704 con más VRAM, 25 fps y fotogramas ajustados a 8n+1. FramePack/Wan limitan los fotogramas según VRAM. Más fotogramas y bloques requieren más tiempo.",
                         )
                         steps = gr.Slider(
                             label="Pasos por bloque",

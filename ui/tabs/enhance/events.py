@@ -169,12 +169,16 @@ def _settings(denoise, sharpen, recover, upscale, exposure, shadow, highlight,
     }
 
 
-def _render_after(before: Image.Image, settings: dict, return_notes: bool = False):
+def _render_after(before: Image.Image, settings: dict, return_notes: bool = False, source_path=None):
     """Procesa la vista previa sobre el original ya escalado.
 
-    El upscale se omite en la vista previa: el panel se muestra reducido, no
-    aporta nada visual y es el paso más lento. Se aplica íntegro en el lote.
+    El render automático es rápido y omite caras/upscale. La comprobación
+    explícita usa el archivo original y exactamente la receta del lote.
     """
+    if source_path is not None:
+        after, notes, _metrics = process_single_image(Path(source_path), dict(settings))
+        after = _cap_size(after, _PREVIEW_AFTER_MAX)
+        return (after, notes) if return_notes else after
     preview_settings = dict(settings)
     preview_settings["upscale_factor"] = 1
     preview_settings["recover_faces_strength"] = 0
@@ -217,21 +221,18 @@ def _neutral_settings() -> dict:
     return s
 
 
-# v5.1437 — la pila no puede sumar hasta la piel de cera («muy muñeco»):
-# por encima de estos topes el poro se pierde igual, así que satura ahí. El
-# slider manual sigue llegando a 100 para quien lo quiera forzar.
-_STACK_CAPS = {
-    "denoise_strength": 60.0,
-    "sharpen_strength": 45.0,
-    "deband_strength": 60.0,
-    "grain_strength": 30.0,
-}
-
-
 def _merge_settings(base: dict, add: dict) -> dict:
+    # La primera receta sustituye los ajustes iniciales/manuales; solo se
+    # acumula cuando ya existe una pila explícita. Así coincide con Autopilot.
+    if not base.get("accumulated_presets"):
+        out = dict(add)
+        out["accumulated_presets"] = list(add.get("accumulated_presets", []))
+        return out
     out = dict(base)
-    out.setdefault("accumulated_presets", list(base.get("accumulated_presets", [])))
-    limits = enh_logic.load_enhance_config().get("control_limits", {})
+    out["accumulated_presets"] = list(base.get("accumulated_presets", []))
+    config = enh_logic.load_enhance_config()
+    limits = config.get("control_limits", {})
+    stack_caps = config.get("stack_caps", {})
 
     def _clamp(key, value):
         rule = limits.get(key, {})
@@ -244,7 +245,10 @@ def _merge_settings(base: dict, add: dict) -> dict:
     capped = []
     for key in ("denoise_strength", "sharpen_strength", "deband_strength", "grain_strength"):
         total = float(base.get(key, 0)) + float(add.get(key, 0))
-        limit = _STACK_CAPS[key]
+        limit = min(
+            float(stack_caps.get(key, limits.get(key, {}).get("maximum", 100))),
+            float(limits.get(key, {}).get("maximum", 100)),
+        )
         if total > limit:
             capped.append(key)
         out[key] = _clamp(key, min(total, limit))
@@ -252,9 +256,11 @@ def _merge_settings(base: dict, add: dict) -> dict:
         out["stack_capped"] = capped
     else:
         out.pop("stack_capped", None)
-    out["recover_faces_strength"] = min(
-        0.8, float(base.get("recover_faces_strength", 0)) + float(add.get("recover_faces_strength", 0))
-    )
+    recover_total = float(base.get("recover_faces_strength", 0)) + float(add.get("recover_faces_strength", 0))
+    recover_limit = float(stack_caps.get("recover_faces_strength", 1.0))
+    if recover_total > recover_limit:
+        capped.append("recover_faces_strength")
+    out["recover_faces_strength"] = min(recover_total, recover_limit)
     out["upscale_factor"] = max(int(base.get("upscale_factor", 1)), int(add.get("upscale_factor", 1)))
     for key in ("exposure", "shadow", "highlight"):
         out[key] = _clamp(key, float(base.get(key, 1.0)) * float(add.get(key, 1.0)))
@@ -265,8 +271,8 @@ def _merge_settings(base: dict, add: dict) -> dict:
         1.0 + (float(add.get("vibrance", 100)) - 100.0) / 100.0
     )
     out["vibrance"] = _clamp("vibrance", 100.0 + (new_factor - 1.0) * 100.0)
-    if str(add.get("face_model", "GFPGAN")) != "GFPGAN":
-        out["face_model"] = str(add.get("face_model", base.get("face_model", "GFPGAN")))
+    if "face_model" in add:
+        out["face_model"] = str(add["face_model"])
     ap_base = list(base.get("accumulated_presets", []))
     for n in add.get("accumulated_presets", []):
         if n not in ap_base:
@@ -297,12 +303,14 @@ def _stack_html(names):
     return "<div class='enhance-stack'>Pila: " + "".join(parts) + "</div>"
 
 
-def _status_line(name: str, s: dict) -> str:
+def _status_line(name: str, s: dict, full_preview=False) -> str:
     return (
-        f"Vista previa: **{name}** · denoise {float(s['denoise_strength']):g}"
+        f"{'Comprobación completa' if full_preview else 'Vista rápida'}: **{name}** · denoise {float(s['denoise_strength']):g}"
         f" · sharpen {float(s['sharpen_strength']):g}"
         f" · caras {s.get('face_model', 'GFPGAN')} {float(s['recover_faces_strength']) * 100:g}"
-        f" · upscale {s['upscale_factor']}x al exportar (preview 1x)"
+        f" · escala {s['upscale_factor']}x"
+        + (" · receta completa aplicada al original (vista reducida)." if full_preview else
+           " · caras y ampliación pendientes: pulsa Comprobar resultado final.")
     )
 
 
@@ -398,19 +406,29 @@ def wire_events(ui_components):
             gr.update(interactive=bool(paths) and index < len(paths) - 1),
         )
 
+    def _recommendation_for_path(path):
+        stat = path.stat()
+        key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+        recommendation = _RECOMMENDATION_CACHE.get(key)
+        if recommendation is None:
+            with Image.open(path) as opened:
+                image = ImageOps.exif_transpose(opened).convert("RGB")
+            recommendation = enh_logic.recommend_preset(image)
+            _RECOMMENDATION_CACHE[key] = recommendation
+            _RECOMMENDATION_CACHE.move_to_end(key)
+            while len(_RECOMMENDATION_CACHE) > _RECOMMENDATION_CACHE_MAX:
+                _RECOMMENDATION_CACHE.popitem(last=False)
+        return recommendation
+
+    def _effective_preview_settings(path, settings, automatic):
+        if not automatic:
+            return settings
+        recommendation = _recommendation_for_path(path)
+        return dict(recommendation["settings"])
+
     def _recommendation_line(path):
         try:
-            stat = path.stat()
-            key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
-            recommendation = _RECOMMENDATION_CACHE.get(key)
-            if recommendation is None:
-                with Image.open(path) as opened:
-                    image = ImageOps.exif_transpose(opened).convert("RGB")
-                recommendation = enh_logic.recommend_preset(image)
-                _RECOMMENDATION_CACHE[key] = recommendation
-                _RECOMMENDATION_CACHE.move_to_end(key)
-                while len(_RECOMMENDATION_CACHE) > _RECOMMENDATION_CACHE_MAX:
-                    _RECOMMENDATION_CACHE.popitem(last=False)
+            recommendation = _recommendation_for_path(path)
             reasons = "; ".join(recommendation["reasons"])
             description = recommendation["description"]
             detail = f" — {description}" if description else ""
@@ -475,6 +493,10 @@ def wire_events(ui_components):
         )
 
     def make_pair(*args, **kwargs):
+        automatic = bool(kwargs.get("automatic", False))
+        if args and isinstance(args[-1], bool):
+            automatic = args[-1]
+            args = args[:-1]
         files_val = kwargs.get("files_val")
         folder_val = kwargs.get("folder_val")
         selected = kwargs.get("selected")
@@ -503,8 +525,14 @@ def wire_events(ui_components):
             updates = tuple(gr.update() for _ in range(_N_SLIDERS))
         try:
             before = _load_before(path)
-            after, notes = _render_after(before, settings, return_notes=True)
-            status = _status_line(path.name, settings)
+            effective = _effective_preview_settings(path, settings, automatic)
+            full_preview = bool(kwargs.get("full_preview", False))
+            after, notes = _render_after(
+                before, effective, return_notes=True, source_path=path if full_preview else None,
+            )
+            status = _status_line(path.name, effective, full_preview)
+            if automatic:
+                status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
             if notes:
                 status = f"{status}\n\n{notes}"
             recommendation = _recommendation_line(path)
@@ -515,52 +543,21 @@ def wire_events(ui_components):
             return (None, None, f"Vista previa falló: {e}", _photo_position(paths, path), *_nav_updates(paths, path)) + tuple(gr.update() for _ in range(_N_SLIDERS))
 
     def make_pair_on_import(selected, *slider_vals):
-        """Tras importar, omite el render en lotes grandes (congela pywebview).
-
-        Las rutas ya las resolvió refresh_queue en el servidor: el navegador NO
-        reenvía los cientos de FileData del drag&drop a este segundo evento.
-        """
+        """Carga solo la foto seleccionada, sin reenviar los FileData del lote."""
         paths = _LAST_QUEUE_PATHS
-        limit = int(
-            enh_logic.load_enhance_config().get("large_batch", {}).get("auto_preview_max_files", 60)
-        )
+        result = make_pair(paths, None, selected, *slider_vals)
+        limit = int(enh_logic.load_enhance_config().get("large_batch", {}).get("auto_preview_max_files", 60))
         if len(paths) > limit:
-            first = paths[0] if paths else None
-            # En lotes grandes se renderiza SOLO la primera foto: el usuario
-            # ve el antes/después, pero no se procesan las 400 ni se repintan
-            # los 13 sliders (gr.skip).
-            if first:
-                try:
-                    before = _load_before(Path(first))
-                    after, notes = _render_after(
-                        before, _settings(*slider_vals), return_notes=True
-                    )
-                    message = (
-                        f"**{len(paths)} fotos en cola.** Vista previa de la primera: "
-                        f"`{Path(first).name}`. Elige un preset y pulsa PROCESAR LOTE."
-                    )
-                    if notes:
-                        message = f"{message}\n\n{notes}"
-                    recommendation = _recommendation_line(Path(first))
-                    if recommendation:
-                        message = f"{message}\n\n{recommendation}"
-                    return (
-                        before, after, message,
-                        _photo_position(paths, first),
-                        *_nav_updates(paths, first),
-                    ) + tuple(gr.skip() for _ in range(_N_SLIDERS))
-                except Exception as exc:
-                    message = f"Vista previa no disponible: {exc}"
-            else:
-                message = "No hay fotos en cola."
-            return (
-                gr.skip(), gr.skip(), message,
-                _photo_position(paths, first),
-                *_nav_updates(paths, first),
-            ) + tuple(gr.skip() for _ in range(_N_SLIDERS))
-        return make_pair([selected] if selected else paths, None, selected, *slider_vals)
+            # Un solo render y sin repintar sliders en lotes grandes.
+            result = (result[0], result[1], "Vista previa de la primera foto. " + result[2], *result[3:6])
+            return result + tuple(gr.skip() for _ in range(_N_SLIDERS))
+        return result
 
     def make_after(*args, **kwargs):
+        automatic = bool(kwargs.get("automatic", False))
+        if args and isinstance(args[-1], bool):
+            automatic = args[-1]
+            args = args[:-1]
         files_val = kwargs.get("files_val")
         folder_val = kwargs.get("folder_val")
         selected = kwargs.get("selected")
@@ -589,8 +586,14 @@ def wire_events(ui_components):
             _PER_IMAGE_SETTINGS[str(path)] = settings
         try:
             before = _load_before(path)
-            after, notes = _render_after(before, settings, return_notes=True)
-            status = _status_line(path.name, settings)
+            effective = _effective_preview_settings(path, settings, automatic)
+            full_preview = bool(kwargs.get("full_preview", False))
+            after, notes = _render_after(
+                before, effective, return_notes=True, source_path=path if full_preview else None,
+            )
+            status = _status_line(path.name, effective, full_preview)
+            if automatic:
+                status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
             if notes:
                 status = f"{status}\n\n{notes}"
             recommendation = _recommendation_line(path)
@@ -600,7 +603,7 @@ def wire_events(ui_components):
         except Exception as e:
             return None, f"Vista previa falló: {e}"
 
-    pair_inputs = [input_files, input_folder, preview_photo] + slider_inputs + [face_model]
+    pair_inputs = [input_files, input_folder, preview_photo] + slider_inputs + [face_model, autopilot]
 
     # Gradio 6.x soporta concurrency_limit y trigger_mode: se re-añaden para
     # evitar renders encolados al mover sliders (always_last = solo corre el último).
@@ -649,7 +652,7 @@ def wire_events(ui_components):
 
         btn_browse_pc.click(
             fn=_on_browse,
-            inputs=[preview_photo] + slider_inputs + [face_model],
+            inputs=[preview_photo] + slider_inputs + [face_model, autopilot],
             outputs=_refresh_outputs + _mp_outputs,
             queue=True,
             concurrency_limit=1,
@@ -699,7 +702,7 @@ def wire_events(ui_components):
 
     native_drop_timer.tick(
         fn=poll_native_drop,
-        inputs=[preview_photo] + slider_inputs + [face_model],
+        inputs=[preview_photo] + slider_inputs + [face_model, autopilot],
         outputs=_refresh_outputs + _mp_outputs,
         queue=True,
         concurrency_limit=1,
@@ -716,7 +719,7 @@ def wire_events(ui_components):
         # drag&drop: el navegador no vuelve a procesar los 400 archivos.
         event.then(
             fn=make_pair_on_import,
-            inputs=[preview_photo] + slider_inputs + [face_model],
+            inputs=[preview_photo] + slider_inputs + [face_model, autopilot],
             outputs=_mp_outputs,
             queue=True,
             concurrency_limit=1,
@@ -763,11 +766,15 @@ def wire_events(ui_components):
             show_progress="minimal",
         )
 
+    def make_full_pair(*args):
+        return make_pair(*args, full_preview=True)
+
     btn_preview.click(
-        fn=make_pair,
+        fn=make_full_pair,
         inputs=pair_inputs,
         outputs=_mp_outputs,
         queue=True,
+        concurrency_id="enhance_processing",
         concurrency_limit=1,
         show_progress="minimal",
     )
@@ -804,6 +811,13 @@ def wire_events(ui_components):
         inputs=[autopilot],
         outputs=[preset_status],
         queue=False,
+    ).then(
+        fn=make_after,
+        inputs=pair_inputs,
+        outputs=[preview_after, preview_status],
+        concurrency_limit=1,
+        trigger_mode="always_last",
+        show_progress="minimal",
     )
 
     # ------------------------------------------------------------------
@@ -871,8 +885,8 @@ def wire_events(ui_components):
                 key.replace("_strength", "") for key in settings["stack_capped"]
             )
         if preset_stack is not None:
-            return updates + (f"Preset «{name}» acumulado. {preset.get('description', '')}{pila_txt}", gr.update(value=_stack_html(pila)))
-        return updates + (f"Preset «{name}» acumulado. {preset.get('description', '')}{pila_txt}",)
+            return updates + (f"Preset «{name}» aplicado. {preset.get('description', '')}{pila_txt}", gr.update(value=_stack_html(pila)))
+        return updates + (f"Preset «{name}» aplicado. {preset.get('description', '')}{pila_txt}",)
 
     preset_apply_btn.click(
         fn=apply_preset,
@@ -1310,6 +1324,8 @@ def wire_events(ui_components):
         ],
         outputs=[status_msg, result_summary],
         queue=True,
+        concurrency_id="enhance_processing",
+        concurrency_limit=1,
     )
 
     # ------------------------------------------------------------------

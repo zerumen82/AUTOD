@@ -228,7 +228,8 @@ def comfy_base_url():
 
 
 def generate(image_path, prompt, output_path, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
-             frames=DEFAULT_FRAMES, fps=DEFAULT_FPS, seed=None, timeout=3600, progress=None):
+             frames=DEFAULT_FRAMES, fps=DEFAULT_FPS, seed=None, timeout=3600, progress=None,
+             cancel_check=None):
     """Ejecuta el grafo en ComfyUI y devuelve (ruta_mp4, mensaje).
 
     `image_path` puede ser cualquier fichero local; se sube a `ComfyUI/input`.
@@ -249,6 +250,8 @@ def generate(image_path, prompt, output_path, width=DEFAULT_WIDTH, height=DEFAUL
             except Exception:
                 pass
 
+    if cancel_check and cancel_check():
+        return None, "Animación cancelada"
     missing = missing_models()
     if missing:
         return None, f"Faltan modelos LTX-2: {', '.join(missing)}"
@@ -295,6 +298,8 @@ def generate(image_path, prompt, output_path, width=DEFAULT_WIDTH, height=DEFAUL
     )
 
     _say(f"Enviando a ComfyUI: {width}x{height}, {frames} fotogramas, {fps} fps")
+    if cancel_check and cancel_check():
+        return None, "Animación cancelada"
     response = requests.post(f"{base}/prompt", json={"prompt": workflow, "client_id": uuid.uuid4().hex}, timeout=60)
     if response.status_code != 200:
         return None, f"ComfyUI rechazó el grafo ({response.status_code}): {response.text[:300]}"
@@ -304,6 +309,14 @@ def generate(image_path, prompt, output_path, width=DEFAULT_WIDTH, height=DEFAUL
     last_note = started
     history = None
     while time.time() - started < timeout:
+        if cancel_check and cancel_check():
+            # The UI requests /interrupt for the running job. Remove this
+            # prompt from pending queue too, so it cannot start after cancel.
+            try:
+                requests.post(f"{base}/queue", json={"delete": [prompt_id]}, timeout=5)
+            except requests.exceptions.RequestException:
+                pass
+            return None, "Animación cancelada"
         time.sleep(3)
         # Un /history lento (VAE decodificando en el mismo proceso) no debe
         # matar una ejecución de 30 minutos: se reintenta en la siguiente vuelta.

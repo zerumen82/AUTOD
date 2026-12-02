@@ -184,7 +184,7 @@ class AnimateManager:
             cached = self._rewrite_cache[cache_key]
             self._last_magnitude = cached.get("mag", 0.5)
             self._last_speech_intensity = cached.get("speech", 0.0)
-            self._last_user_motion_prompt = cached.get("composed", "")
+            self._last_user_motion_prompt = cached["translated"]
             self._last_user_prompt_raw = prompt
             return cached.get("composed", "")
         from roop.img_editor.prompt_translator import translate_prompt
@@ -227,6 +227,7 @@ class AnimateManager:
             "mag": mag,
             "speech": self._last_speech_intensity,
             "composed": composed,
+            "translated": translated,
         }
         # Limit cache size to avoid memory growth.
         if len(self._rewrite_cache) > 50:
@@ -338,13 +339,16 @@ class AnimateManager:
         rgb = cv2.cvtColor(last_frame, cv2.COLOR_BGR2RGB)
         return Image.fromarray(rgb)
 
-    def _concat_video_chunks(self, chunk_paths, output_path, fps):
+    def _concat_video_chunks(self, chunk_paths, output_path, fps, preserve_audio=False):
         if not chunk_paths:
             return False
 
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        if self._concat_video_chunks_ffmpeg(chunk_paths, output_path, fps):
+        if self._concat_video_chunks_ffmpeg(chunk_paths, output_path, fps, preserve_audio=preserve_audio):
             return True
+        if preserve_audio:
+            # Never report a silent OpenCV fallback as native audio success.
+            return False
 
         first = cv2.VideoCapture(chunk_paths[0])
         width = int(first.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -381,7 +385,7 @@ class AnimateManager:
         print(f"[AnimateManager] Autoregressive concat: {len(chunk_paths)} chunks, {written} frames -> {output_path}")
         return written > 0 and valid
 
-    def _concat_video_chunks_ffmpeg(self, chunk_paths, output_path, fps):
+    def _concat_video_chunks_ffmpeg(self, chunk_paths, output_path, fps, preserve_audio=False):
         try:
             from roop.utils import get_ffmpeg_path
             ffmpeg = get_ffmpeg_path()
@@ -399,7 +403,25 @@ class AnimateManager:
                 else:
                     filters.append(f"[{index}:v]trim=start_frame=1,setpts=PTS-STARTPTS[{label}]")
                 labels.append(f"[{label}]")
-            filter_complex = ";".join(filters) + ";" + "".join(labels) + f"concat=n={len(chunk_paths)}:v=1:a=0[outv]"
+                if preserve_audio:
+                    cap = cv2.VideoCapture(chunk_paths[index])
+                    try:
+                        count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+                        rate = float(cap.get(cv2.CAP_PROP_FPS))
+                    finally:
+                        cap.release()
+                    if count <= 1 or rate <= 0:
+                        return False
+                    start = 1.0 / rate if index else 0.0
+                    filters.append(
+                        f"[{index}:a]atrim=start={start:.9f}:end={count / rate:.9f},"
+                        f"asetpts=PTS-STARTPTS[a{index}]"
+                    )
+                    labels.append(f"[a{index}]")
+            outputs = "[outv][outa]" if preserve_audio else "[outv]"
+            filter_complex = ";".join(filters) + ";" + "".join(labels) + (
+                f"concat=n={len(chunk_paths)}:v=1:a={int(preserve_audio)}{outputs}"
+            )
 
             cmd.extend([
                 "-filter_complex", filter_complex,
@@ -411,6 +433,8 @@ class AnimateManager:
                 output_path
             ])
 
+            if preserve_audio:
+                cmd[-1:-1] = ["-map", "[outa]", "-c:a", "aac"]
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
             if result.returncode != 0:
                 print(f"[AnimateManager] FFmpeg concat failed: {result.stderr[-500:]}")
@@ -465,19 +489,45 @@ class AnimateManager:
         if engine == "ltx2_audio":
             from roop.animate import ltx2_audio
             spec = ltx2_audio.resolve_generation(get_vram_gb(), p["frames"])
-            prompt_ltx = ltx2_audio.compose_prompt(
-                getattr(self, "_last_user_motion_prompt", "") or prompt,
-                audio_prompt,
-            )
-            print(f"[AnimateManager] LTX-2: {spec['width']}x{spec['height']}, {p['frames']} frames, {spec['fps']} fps")
-            self._emit_progress(progress_callback, "Generando con LTX-2 (vídeo + audio nativo)...")
-            path, message = ltx2_audio.generate(
-                img_path, prompt_ltx, output_path,
-                width=spec["width"], height=spec["height"],
-                frames=p["frames"], fps=spec["fps"],
-                progress=progress_callback,
-            )
-            return path, message
+            chunks = max(1, int(autoregressive_chunks or 1))
+            chunk_paths = []
+            try:
+                for index in range(chunks):
+                    if cancel_check and cancel_check():
+                        return None, "Animación cancelada"
+                    # Keep global constraints and dialogue intact in every block.
+                    # The last generated image supplies continuation context.
+                    action = getattr(self, "_last_user_motion_prompt", "") or prompt
+                    prompt_ltx = ltx2_audio.compose_prompt(action, audio_prompt)
+                    print(f"[AnimateManager] LTX-2 prompt efectivo {index + 1}/{chunks}: {prompt_ltx}")
+                    print(f"[AnimateManager] LTX-2: {spec['width']}x{spec['height']}, {p['frames']} frames, {spec['fps']} fps")
+                    self._emit_progress(progress_callback, f"LTX-2: bloque {index + 1}/{chunks} (vídeo + audio nativo)...")
+                    chunk_path = output_path if chunks == 1 else output_path.replace(".mp4", f"_chunk{index + 1:02d}.mp4")
+                    path, message = ltx2_audio.generate(
+                        img_path, prompt_ltx, chunk_path,
+                        width=spec["width"], height=spec["height"],
+                        frames=p["frames"], fps=spec["fps"],
+                        progress=progress_callback, cancel_check=cancel_check,
+                    )
+                    if cancel_check and cancel_check():
+                        return None, "Animación cancelada"
+                    if not path or not self._video_has_frames(path):
+                        return None, f"Bloque {index + 1}/{chunks}: {message}"
+                    chunk_paths.append(path)
+                    if index < chunks - 1:
+                        last_frame = self._extract_last_frame(path)
+                        if last_frame is None:
+                            return None, f"No se pudo leer el último fotograma del bloque {index + 1}"
+                        last_frame.save(img_path)
+                if chunks > 1:
+                    self._emit_progress(progress_callback, "Uniendo bloques LTX-2 con su audio...")
+                    if not self._concat_video_chunks(chunk_paths, output_path, spec["fps"], preserve_audio=True):
+                        return None, "No se pudieron unir los bloques con audio; se conservan los bloques generados"
+                if cancel_check and cancel_check():
+                    return None, "Animación cancelada"
+                return output_path, f"OK ({time.time() - t0:.0f}s, {chunks} bloque(s), vídeo + audio nativo LTX-2)"
+            except Exception as exc:
+                return None, f"Error LTX-2: {exc}"
 
         try:
             from animate_photo import AnimatePhoto

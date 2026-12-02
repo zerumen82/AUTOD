@@ -113,7 +113,10 @@ def detect_foreground_occlusion(
 
         sob_mean = np.mean(tgt_sob_mag)
         sob_thresh = max(25, min(40, sob_mean * 1.5))
-        _, texture_mask = cv2.threshold(tgt_sob_mag.astype(np.uint8), sob_thresh, 255, cv2.THRESH_BINARY)
+        # Derivadas mayores de 255 no son intensidades de imagen: el cast
+        # previo envolvía 256 a cero y eliminaba los bordes más fuertes.
+        _, texture_mask = cv2.threshold(tgt_sob_mag, sob_thresh, 255, cv2.THRESH_BINARY)
+        texture_mask = texture_mask.astype(np.uint8)
 
         # 2. Análisis de color (piel)
         tgt_hsv = cv2.cvtColor(target_region, cv2.COLOR_BGR2HSV)
@@ -163,7 +166,8 @@ def detect_foreground_occlusion(
         tgt_lap = cv2.Laplacian(tgt_gray, cv2.CV_32F)
         tgt_lap_abs = np.abs(tgt_lap)
         lap_thresh = max(35, np.mean(tgt_lap_abs[tgt_lap_abs > 0]) * 0.6 if np.any(tgt_lap_abs > 0) else 40)
-        _, detail_mask = cv2.threshold(tgt_lap_abs.astype(np.uint8), lap_thresh, 255, cv2.THRESH_BINARY)
+        _, detail_mask = cv2.threshold(tgt_lap_abs, lap_thresh, 255, cv2.THRESH_BINARY)
+        detail_mask = detail_mask.astype(np.uint8)
 
         protect_mask = np.zeros((h, w), dtype=np.uint8)
         mouth_area = np.zeros((h, w), dtype=np.uint8)

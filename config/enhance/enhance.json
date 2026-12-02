@@ -76,5 +76,16 @@
       "deband_strength": 0.8,
       "vibrance": 0.4
     }
+  },
+  "stack_caps": {
+    "denoise_strength": 60.0,
+    "sharpen_strength": 45.0,
+    "deband_strength": 60.0,
+    "grain_strength": 30.0,
+    "recover_faces_strength": 0.8
+  },
+  "noise_measurement": {
+    "blur_sigma": 1.4,
+    "normalization": 18.0
   }
 }

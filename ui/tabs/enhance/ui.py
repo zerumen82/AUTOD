@@ -356,7 +356,7 @@ def build_enhance_ui():
                 allow_custom_value=True,
             )
             btn_next_photo = gr.Button("Siguiente", variant="secondary", scale=1, min_width=90, interactive=False, elem_classes=["btn-secondary"])
-            btn_preview = gr.Button("Actualizar vista", variant="secondary", scale=1, elem_classes=["btn-secondary"])
+            btn_preview = gr.Button("Comprobar resultado final", variant="secondary", scale=1, elem_classes=["btn-secondary"])
         preview_counter = gr.Markdown("_0 / 0 fotos_", elem_classes=["enhance-summary"])
         preview_status = gr.Markdown("_Importa fotos para ver el antes/después._")
         with gr.Row(elem_classes=["enhance-stack-row"]):

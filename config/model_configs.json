@@ -339,6 +339,8 @@
     "mouth_occlusion_ring_outer_kernel": 25,
     "mouth_occlusion_ring_inner_kernel": 7,
     "shaped_fallback": true,
-    "shaped_fallback_floor": 0.55
+    "shaped_fallback_floor": 0.55,
+    "raw_detail_strength": 0.35,
+    "raw_detail_sigma": 1.5
   }
 }

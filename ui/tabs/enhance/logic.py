@@ -127,10 +127,20 @@ def measure_sharpness_laplacian(image: Image.Image) -> float:
 
 
 def measure_noise_laplacian(image: Image.Image) -> float:
-    """Proxy de ruido: varianza del Laplaciano normalizada 0-1."""
-    g = _to_gray_u8(image)
-    var = float(cv2.Laplacian(g, cv2.CV_64F).var())
-    return var / 255.0
+    """Residuo mediano normalizado: los bordes aislados no dominan el ruido.
+
+    Conserva el nombre de API. Usa la medición del acabado del Image Editor,
+    con escala y suavizado configurados, en lugar de duplicar la nitidez.
+    Es una estimación: una textura densa aún puede confundirse con ruido.
+    """
+    config = load_enhance_config().get("noise_measurement", {})
+    gray = _to_gray_u8(image).astype(np.float32)
+    sigma = float(config.get("blur_sigma", 1.4))
+    normalization = float(config.get("normalization", 18.0))
+    if sigma <= 0 or normalization <= 0:
+        raise ValueError("La medición de ruido requiere sigma y normalización positivos")
+    blur = cv2.GaussianBlur(gray, (0, 0), sigma)
+    return float(np.clip(np.median(np.abs(gray - blur)) / normalization, 0.0, 1.0))
 
 
 def _get_face_analyser():

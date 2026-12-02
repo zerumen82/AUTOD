@@ -4146,63 +4146,64 @@ class ImgEditorManager:
             # con tope por pasada, hasta 70% de la nitidez fuente o 2 rondas.
             # Validado en diagnostics/test_sharpness_fix.py sobre foto real:
             # 8->268 de 424 (63%) con desvío en zonas planas p99=21,6.
-            if scale_up > 1.5:
+            from roop.img_editor.config.editor_selection import load_settings
+
+            sharp_cfg = load_settings()["edit"]["paste_sharpness"]
+            if scale_up > float(sharp_cfg["minimum_scale"]):
                 try:
                     import cv2 as _cv2
-                    src_arr = np.asarray(
-                        source.convert("RGB").crop((x1, y1, x2, y2)).convert("L"),
-                        dtype=np.uint8,
-                    )
-                    ed_arr = np.asarray(edited.convert("L"), dtype=np.uint8)
-                    # Medir SOLO donde se pega. El recorte incluye pared/fondo
-                    # liso: su varianza domina y un parche de cabeza a 5 de
-                    # nitidez contra 9 de «fuente» pasaba por bueno (log
-                    # 00:08) aunque en la cabeza real la textura se hubiera
-                    # perdido casi entera. Se compara la misma zona en la
-                    # fuente y en el parche, píxel a píxel.
-                    region = np.asarray(
-                        local_mask.resize((crop_w, crop_h), Image.Resampling.NEAREST)
-                    ) >= 96
-                    if int(region.sum()) < 256:
+
+                    region = np.asarray(local_mask) >= int(sharp_cfg["mask_threshold"])
+                    if int(region.sum()) < int(sharp_cfg["minimum_region_pixels"]):
                         region = np.ones((crop_h, crop_w), dtype=bool)
-                    src_lap = _cv2.Laplacian(src_arr, _cv2.CV_64F)
-                    ed_lap = _cv2.Laplacian(ed_arr, _cv2.CV_64F)
-                    src_sharp = float(src_lap[region].var())
-                    ed_sharp = float(ed_lap[region].var())
-                    if src_sharp > 1.0 and ed_sharp < src_sharp * 0.80:
-                        arr = np.asarray(edited, dtype=np.float32)
+
+                    def measured_sharpness(rgb):
+                        gray = _cv2.cvtColor(
+                            np.rint(np.clip(rgb, 0, 255)).astype(np.uint8), _cv2.COLOR_RGB2GRAY,
+                        )
+                        return float(_cv2.Laplacian(gray, _cv2.CV_64F)[region].var())
+
+                    src_sharp = measured_sharpness(np.asarray(source.convert("RGB").crop((x1, y1, x2, y2))))
+                    arr = np.asarray(edited, dtype=np.float32)
+                    ed_sharp = measured_sharpness(arr)
+                    if (src_sharp > float(sharp_cfg["minimum_source_variance"])
+                            and ed_sharp < src_sharp * float(sharp_cfg["trigger_ratio"])):
                         ed_initial = ed_sharp
-                        target = src_sharp * 0.70
+                        target = src_sharp * float(sharp_cfg["target_ratio"])
                         passes_used = 0
-                        for _round in range(2):
-                            if ed_sharp >= target:
-                                break
-                            for sigma, cap in ((1.0, 0.6), (2.0, 0.6), (4.0, 0.5)):
+                        for _round in range(int(sharp_cfg["rounds"])):
+                            for sigma, cap in sharp_cfg["bands"]:
                                 if ed_sharp >= target:
                                     break
                                 deficit = src_sharp / max(1.0, ed_sharp) - 1.0
-                                strength = float(min(cap, 0.50 * deficit))
-                                if strength < 0.05:
+                                strength = min(float(cap), float(sharp_cfg["deficit_gain"]) * deficit)
+                                if strength < float(sharp_cfg["minimum_strength"]):
                                     continue
-                                blur = _cv2.GaussianBlur(arr, (0, 0), sigma)
-                                arr = _cv2.addWeighted(
-                                    arr, 1.0 + strength, blur, -strength, 0,
-                                )
-                                passes_used += 1
-                                ed_sharp = float(
-                                    _cv2.Laplacian(
-                                        np.clip(arr, 0, 255).astype(np.uint8),
-                                        _cv2.CV_64F,
-                                    ).var()
-                                )
-                        edited = Image.fromarray(
-                            np.clip(arr, 0, 255).astype(np.uint8)
-                        )
+                                blur = _cv2.GaussianBlur(arr, (0, 0), float(sigma))
+                                candidate = np.clip(arr + strength * (arr - blur), 0, 255)
+                                candidate_sharp = measured_sharpness(candidate)
+                                if candidate_sharp > target:
+                                    # Search using the same quantized gray ROI metric;
+                                    # never accept a pass that overshoots its target.
+                                    low, high = 0.0, 1.0
+                                    delta = candidate - arr
+                                    for _ in range(int(sharp_cfg["backtrack_steps"])):
+                                        mid = (low + high) / 2.0
+                                        if measured_sharpness(arr + mid * delta) <= target:
+                                            low = mid
+                                        else:
+                                            high = mid
+                                    candidate = arr + low * delta
+                                    candidate_sharp = measured_sharpness(candidate)
+                                if candidate_sharp > ed_sharp:
+                                    arr, ed_sharp = candidate, candidate_sharp
+                                    passes_used += 1
+                        edited = Image.fromarray(np.rint(np.clip(arr, 0, 255)).astype(np.uint8))
                         print(
                             f"[ImgEditor] Paste x{scale_up:.2f}: nitidez parche "
                             f"{ed_initial:.0f} -> {ed_sharp:.0f} (original "
                             f"{src_sharp:.0f}, {ed_sharp / max(1.0, src_sharp):.0%} "
-                            f"de fuente, {passes_used} pasadas multi)",
+                            f"de fuente, {passes_used} pasadas multi; gris/ROI)",
                             flush=True,
                         )
                 except Exception as sharp_err:
