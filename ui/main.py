@@ -229,7 +229,7 @@ def open_sd_webview():
 
 def create_ui():
     
-    with gr.Blocks(title="AutoAuto - AI Editor") as demo:
+    with gr.Blocks(title="AutoAuto - AI Editor v5.1484") as demo:
         # Header simple
         gr.Markdown("# AutoAuto")
         
@@ -396,7 +396,7 @@ def open_sd_webview():
 
 def create_ui():
     
-    with gr.Blocks(title="AutoAuto - AI Editor") as demo:
+    with gr.Blocks(title="AutoAuto - AI Editor v5.1484") as demo:
         # Header simple
         gr.Markdown("# AutoAuto")
         

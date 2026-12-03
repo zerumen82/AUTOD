@@ -952,6 +952,7 @@ def process_batch(
     def process_one(idx: int, path: Path):
         if cancel_check and cancel_check():
             return None
+        preset_name = None
         try:
             if progress_cb:
                 progress_cb({"phase": "batch", "progress": idx / total,
@@ -960,7 +961,6 @@ def process_batch(
             img_settings = (settings_by_path or {}).get(str(path), settings)
             if img_settings is None:
                 img_settings = settings
-            preset_name = None
             if autopilot:
                 with Image.open(path) as _img:
                     probe_img = ImageOps.exif_transpose(_img).convert("RGB")
@@ -1037,6 +1037,7 @@ def process_batch(
                 "input": str(path),
                 "output": None,
                 "error": str(e),
+                "preset": preset_name,
                 "success": False,
             }
 

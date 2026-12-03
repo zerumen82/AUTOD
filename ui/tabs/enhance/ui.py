@@ -375,9 +375,9 @@ def build_enhance_ui():
             btn_browse_pc = gr.Button("Buscar fotos en el PC (recomendado para lotes grandes)", variant="secondary", visible=False)
             input_folder = gr.File(visible=False)
             autopilot = gr.Checkbox(
-                label="Autopilot (analiza y mejora cada foto con su preset)",
+                label="Autopilot (analiza, recomienda y mejora cada foto)",
                 value=False,
-                info="Analiza cada foto por separado y aplica el preset que mejor encaje.",
+                info="Revisa la recomendación de la vista previa; al procesar, analiza cada foto por separado y aplica su mejor preset.",
             )
             with gr.Row():
                 with gr.Column(scale=4, min_width=200):

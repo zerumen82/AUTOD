@@ -15,7 +15,7 @@ from roop.core import find_existing_autoauto_server
 
 
 class ConfigHandler(BaseHTTPRequestHandler):
-    title = "AutoAuto - AI Editor"
+    title = "AutoAuto - AI Editor v5.1484"
 
     def do_GET(self):
         body = json.dumps({"title": self.title}).encode("utf-8")

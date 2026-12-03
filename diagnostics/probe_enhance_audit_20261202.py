@@ -108,21 +108,31 @@ def main():
         clean_image.convert("RGB").save(path)
         recommendation = {"settings": catalog["Ultra realista"]["sliders"], "preset": "Ultra realista", "description": "", "reasons": []}
         seen = []
+        recommendation_calls = []
 
         def capture(path, settings):
             seen.append((Path(path), dict(settings)))
             return Image.new("RGB", (256, 256)), "contract interception", {}
 
+        def recommend(image, preset_catalog=None):
+            recommendation_calls.append(image.size)
+            return recommendation
+
         events._PER_IMAGE_SETTINGS.clear()
         events._RECOMMENDATION_CACHE.clear()
-        with patch.object(events, "process_single_image", side_effect=capture), patch.object(logic, "recommend_preset", return_value=recommendation):
+        with patch.object(events, "process_single_image", side_effect=capture), patch.object(logic, "recommend_preset", side_effect=recommend):
             args = [[str(path)], None, str(path), *values, True]
             fast = handlers["make_pair"](*args)
             assert fast[1] is not None, fast[2]
+            assert "Mejor preset recomendado para esta foto" in fast[2]
             assert seen[-1][1]["sharpen_strength"] == 26
             assert seen[-1][1]["recover_faces_strength"] == 0
             assert seen[-1][1]["upscale_factor"] == 1
             assert "Vista rápida" in fast[2]
+            calls_before_selection = len(recommendation_calls)
+            selected_again = handlers["make_pair_for_selection"](*args)
+            assert selected_again[1] is not None, selected_again[2]
+            assert len(recommendation_calls) == calls_before_selection + 1
             full = handlers["make_full_pair"](*args)
             assert full[1] is not None, full[2]
             assert seen[-1][0] == path
@@ -144,6 +154,27 @@ def main():
             assert f"1 / {count}" in imported[3], imported[3]
             assert "Vista previa de la primera" in imported[2]
             assert all("value" not in update for update in imported[6:])
+
+            batch_paths = [Path(temp) / "batch_a.png", Path(temp) / "batch_b.png"]
+            for batch_path in batch_paths:
+                clean_image.save(batch_path)
+            batch_results = [
+                {"input": str(batch_paths[0]), "preset": "Retrato", "success": True, "notes": ""},
+                {"input": str(batch_paths[1]), "preset": "Archivo", "success": True, "notes": ""},
+            ]
+            with patch.object(events, "process_batch", return_value=batch_results), patch.object(
+                logic, "save_persisted_output_dir"
+            ):
+                batch_chunks = list(
+                    handlers["do_batch"](
+                        [str(path) for path in batch_paths], None, None, *values,
+                        "png", True, True, str(Path(temp) / "batch_out"),
+                    )
+                )
+            batch_summary = batch_chunks[-1][1]
+            assert "**Autopilot — preset recomendado por foto:**" in batch_summary
+            assert "batch_a.png: Retrato" in batch_summary
+            assert "batch_b.png: Archivo" in batch_summary
 
         # A real local image and CPU recipe: complete preview must equal export
         # processing on the original, not processing on the 1024px thumbnail.
@@ -171,9 +202,12 @@ def main():
 
         def render(path, img_settings, *args, **kwargs):
             seen_settings.append(dict(img_settings))
+            if Path(path).name == "b.png":
+                raise RuntimeError("simulated processing failure")
             return Image.open(path).copy(), "probe", {}
 
         results = []
+        autopilot_progress = []
         with patch.object(logic, "recommend_preset", side_effect=lambda image, preset_catalog=None: next(recommendations)), patch.object(logic, "process_single_image", side_effect=render):
             results = logic.process_batch(
                 [photo_a, photo_b],
@@ -182,9 +216,15 @@ def main():
                 "png",
                 True,
                 True,
+                progress_cb=autopilot_progress.append,
                 autopilot=True,
             )
-        assert [res["preset"] for res in results] == ["Retrato", "Archivo"]
+        results_by_name = {Path(res["input"]).name: res for res in results}
+        assert results_by_name["a.png"]["preset"] == "Retrato"
+        assert results_by_name["b.png"]["preset"] == "Archivo"
+        assert results_by_name["b.png"]["success"] is False
+        suggestions = [item["detail"] for item in autopilot_progress if item.get("phase") == "autopilot"]
+        assert suggestions == ["a.png: preset «Retrato»", "b.png: preset «Archivo»"]
         assert seen_settings[0]["denoise_strength"] == catalog["Retrato"]["sliders"]["denoise_strength"]
         assert seen_settings[1]["denoise_strength"] == catalog["Archivo"]["sliders"]["denoise_strength"]
 

@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 from collections import OrderedDict
+from html import escape
 from pathlib import Path
 
 import gradio as gr
@@ -406,10 +407,12 @@ def wire_events(ui_components):
             gr.update(interactive=bool(paths) and index < len(paths) - 1),
         )
 
-    def _recommendation_for_path(path):
+    def _recommendation_for_path(path, refresh=False):
         stat = path.stat()
         key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
-        recommendation = _RECOMMENDATION_CACHE.get(key)
+        if refresh:
+            _RECOMMENDATION_CACHE.pop(key, None)
+        recommendation = None if refresh else _RECOMMENDATION_CACHE.get(key)
         if recommendation is None:
             with Image.open(path) as opened:
                 image = ImageOps.exif_transpose(opened).convert("RGB")
@@ -434,7 +437,7 @@ def wire_events(ui_components):
             detail = f" — {description}" if description else ""
             rationale = f" Medición: {reasons}." if reasons else ""
             return (
-                f"**Preset sugerido para esta foto:** «{recommendation['preset']}»"
+                f"**Mejor preset recomendado para esta foto:** «{recommendation['preset']}»"
                 f"{detail}.{rationale} Puedes elegirlo entre los presets."
             )
         except Exception as exc:
@@ -494,6 +497,7 @@ def wire_events(ui_components):
 
     def make_pair(*args, **kwargs):
         automatic = bool(kwargs.get("automatic", False))
+        refresh_recommendation = bool(kwargs.get("refresh_recommendation", False))
         if args and isinstance(args[-1], bool):
             automatic = args[-1]
             args = args[:-1]
@@ -524,6 +528,8 @@ def wire_events(ui_components):
             _PER_IMAGE_SETTINGS[str(path)] = settings
             updates = tuple(gr.update() for _ in range(_N_SLIDERS))
         try:
+            if refresh_recommendation:
+                _recommendation_for_path(path, refresh=True)
             before = _load_before(path)
             effective = _effective_preview_settings(path, settings, automatic)
             full_preview = bool(kwargs.get("full_preview", False))
@@ -542,10 +548,13 @@ def wire_events(ui_components):
         except Exception as e:
             return (None, None, f"Vista previa falló: {e}", _photo_position(paths, path), *_nav_updates(paths, path)) + tuple(gr.update() for _ in range(_N_SLIDERS))
 
+    def make_pair_for_selection(*args):
+        return make_pair(*args, refresh_recommendation=True)
+
     def make_pair_on_import(selected, *slider_vals):
         """Carga solo la foto seleccionada, sin reenviar los FileData del lote."""
         paths = _LAST_QUEUE_PATHS
-        result = make_pair(paths, None, selected, *slider_vals)
+        result = make_pair(paths, None, selected, *slider_vals, refresh_recommendation=True)
         limit = int(enh_logic.load_enhance_config().get("large_batch", {}).get("auto_preview_max_files", 60))
         if len(paths) > limit:
             # Un solo render y sin repintar sliders en lotes grandes.
@@ -555,6 +564,7 @@ def wire_events(ui_components):
 
     def make_after(*args, **kwargs):
         automatic = bool(kwargs.get("automatic", False))
+        refresh_recommendation = bool(kwargs.get("refresh_recommendation", False))
         if args and isinstance(args[-1], bool):
             automatic = args[-1]
             args = args[:-1]
@@ -585,6 +595,8 @@ def wire_events(ui_components):
         if path is not None:
             _PER_IMAGE_SETTINGS[str(path)] = settings
         try:
+            if path is not None and refresh_recommendation:
+                _recommendation_for_path(path, refresh=True)
             before = _load_before(path)
             effective = _effective_preview_settings(path, settings, automatic)
             full_preview = bool(kwargs.get("full_preview", False))
@@ -602,6 +614,9 @@ def wire_events(ui_components):
             return after, status
         except Exception as e:
             return None, f"Vista previa falló: {e}"
+
+    def make_after_for_autopilot(*args):
+        return make_after(*args, refresh_recommendation=True)
 
     pair_inputs = [input_files, input_folder, preview_photo] + slider_inputs + [face_model, autopilot]
 
@@ -728,7 +743,7 @@ def wire_events(ui_components):
         )
 
     preview_photo.input(
-        fn=make_pair,
+        fn=make_pair_for_selection,
         inputs=pair_inputs,
         outputs=_mp_outputs,
         queue=True,
@@ -757,7 +772,7 @@ def wire_events(ui_components):
             outputs=[preview_photo, preview_counter, btn_prev_photo, btn_next_photo],
             queue=False,
         ).then(
-            fn=make_pair,
+            fn=make_pair_for_selection,
             inputs=pair_inputs,
             outputs=_mp_outputs,
             queue=True,
@@ -803,7 +818,7 @@ def wire_events(ui_components):
 
     def on_autopilot_changed(enabled):
         if enabled:
-            return gr.update(value="**Autopilot activo:** se analizará cada foto y se aplicará su preset recomendado al procesar el lote.")
+            return gr.update(value="**Autopilot activo:** analiza, recomienda y aplica un preset distinto para cada foto al procesar el lote.")
         return gr.update(value="**Autopilot desactivado:** elige presets por foto; la vista previa sugerirá uno para la foto seleccionada.")
 
     autopilot.change(
@@ -812,7 +827,7 @@ def wire_events(ui_components):
         outputs=[preset_status],
         queue=False,
     ).then(
-        fn=make_after,
+        fn=make_after_for_autopilot,
         inputs=pair_inputs,
         outputs=[preview_after, preview_status],
         concurrency_limit=1,
@@ -1297,13 +1312,15 @@ def wire_events(ui_components):
         if autopilot_enabled:
             selected_presets = [
                 f"{Path(res['input']).name}: {res['preset']}"
-                for res in results if res.get("success") and res.get("preset")
+                for res in results if res.get("preset")
             ]
-            summary += " · Autopilot: " + (
-                "; ".join(selected_presets[:5]) if selected_presets else "sin preset aplicado"
-            )
-            if len(selected_presets) > 5:
-                summary += f" y {len(selected_presets) - 5} más"
+            if selected_presets:
+                summary += (
+                    "\n\n**Autopilot — preset recomendado por foto:**\n\n"
+                    "<pre>" + escape("\n".join(selected_presets)) + "</pre>"
+                )
+            else:
+                summary += " · Autopilot: no se pudo recomendar ningún preset"
         if "Se mantiene" in dest_msg:
             summary += f" · aviso: {dest_msg}"
         if reverted:
