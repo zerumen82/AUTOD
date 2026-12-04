@@ -234,6 +234,10 @@ def _merge_settings(base: dict, add: dict) -> dict:
     config = enh_logic.load_enhance_config()
     limits = config.get("control_limits", {})
     stack_caps = config.get("stack_caps", {})
+    extreme_name = config.get("preset_recommendation", {}).get("extreme_preset")
+    extreme_in_stack = extreme_name in (
+        list(base.get("accumulated_presets", [])) + list(add.get("accumulated_presets", []))
+    )
 
     def _clamp(key, value):
         rule = limits.get(key, {})
@@ -246,8 +250,11 @@ def _merge_settings(base: dict, add: dict) -> dict:
     capped = []
     for key in ("denoise_strength", "sharpen_strength", "deband_strength", "grain_strength"):
         total = float(base.get(key, 0)) + float(add.get(key, 0))
+        cap = stack_caps.get(key, limits.get(key, {}).get("maximum", 100))
+        if key == "deband_strength" and extreme_in_stack:
+            cap = stack_caps["extreme_deband_strength"]
         limit = min(
-            float(stack_caps.get(key, limits.get(key, {}).get("maximum", 100))),
+            float(cap),
             float(limits.get(key, {}).get("maximum", 100)),
         )
         if total > limit:

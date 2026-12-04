@@ -459,6 +459,11 @@ class ProcessMgr:
                 frame, min_score=None, for_target=True,
                 prefer_fast=_closeup_hint or _is_video_hint,
                 include_180=not _is_video_hint,
+                video_mode=_is_video_hint,
+                track_embedding=(
+                    getattr(self, f'_tracking_embedding_{_vbn_hint}', None)
+                    if _is_video_hint else None
+                ),
             )
             with open(_log, 'a') as lf:
                 lf.write(f"[PROC_FRAME] detectadas {len(target_faces_detected)} caras\n")
@@ -3365,6 +3370,13 @@ class ProcessMgr:
             if current_frame is not None:
                 _fh_f, _fw_f = current_frame.shape[:2]
                 _frame_area = max(1.0, _fh_f * _fw_f)
+                _video_partial_settings = get_faceswap_config()
+                _near_complete_min = float(
+                    _video_partial_settings['video_partial_near_complete_min_visible_fraction']
+                )
+                _almost_complete_min = float(
+                    _video_partial_settings['video_partial_almost_complete_min_visible_fraction']
+                )
                 _kept_faces = []
                 for _f in valid_faces:
                     try:
@@ -3378,7 +3390,7 @@ class ProcessMgr:
                         _area = _bw * _bh
                         if _ok and _area > 0.08 * _frame_area:
                             _det = float(getattr(_f, 'det_score', 1.0))
-                            if _visible_frac < 0.75:
+                            if _visible_frac < _near_complete_min:
                                 # v5.1476: Si la cara tiene continuidad con el swap previo o es la
                                 # única cara presente (sin alternativa inflada tipo Sabrina 4K),
                                 # visible_frac >= 0.50 es un plano corto legítimo al borde del frame
@@ -3417,13 +3429,14 @@ class ProcessMgr:
                                 # mediocra el det legítimo es 0.30-0.69 → el gate mataba
                                 # la cara en 76 frames (log Aggressivebbc: Lost 53 vs
                                 # Success 88, saltos 20% por el ciclo aceptar→rechazar).
-                                # Rescate SOLO si: casi-completa (>=85% visible), det
-                                # >=0.30, y es la MISMA cara física (IoU>=0.40 con la
-                                # última swap) o la única del frame. El caso zoom-inflado
-                                # (fuerte corte + cara real alternativa presente) sigue
-                                # rechazado como antes.
+                                # Rescate de cara casi completa (>=85%) por continuidad
+                                # espacial o unicidad. Entre 75% y 85% se exige además
+                                # identidad, landmarks y ancla verificados por el gate
+                                # de cara parcial. Esto cubre la oscilación real del det
+                                # 0.69/0.70 al entrar por el borde superior sin aceptar
+                                # un zoom inflado de otra persona.
                                 _rescued = False
-                                if _det >= 0.30 and _visible_frac >= 0.85:
+                                if _det >= 0.30 and _visible_frac >= _near_complete_min:
                                     _last_bb_gate = self._last_swap_bbox.get(video_basename) if hasattr(self, '_last_swap_bbox') and isinstance(self._last_swap_bbox, dict) else None
                                     if _last_bb_gate is not None:
                                         try:
@@ -3432,15 +3445,20 @@ class ProcessMgr:
                                             _ih = max(0.0, min(_by2, _ly2) - max(_by1, _ly1))
                                             _inter = _iw * _ih
                                             _union = (_bw * _bh) + max(1.0, (_lx2 - _lx1) * (_ly2 - _ly1)) - _inter
-                                            if _inter / max(1.0, _union) >= 0.40:
+                                            if (_inter / max(1.0, _union) >= 0.40
+                                                    and (_visible_frac >= _almost_complete_min
+                                                         or not self._recovery_face_clipped(
+                                                             _f, current_frame.shape, video_basename,
+                                                         ))):
                                                 _rescued = True
                                         except Exception:
                                             _rescued = False
-                                    if not _rescued:
+                                    if not _rescued and _visible_frac >= _almost_complete_min:
                                         _rescued = self._selected_target_is_unique(
                                             _f, valid_faces, video_basename,
                                         )
-                                    if not _rescued and not self._get_user_reference_embeddings(video_basename):
+                                    if (_visible_frac >= _almost_complete_min and not _rescued
+                                            and not self._get_user_reference_embeddings(video_basename)):
                                         _rescued = len(valid_faces) == 1
                                 if not _rescued:
                                     _ok = False
@@ -5828,6 +5846,57 @@ class ProcessMgr:
             return None
 
     @staticmethod
+    def _fit_kps_similarity_to_bbox(kps, bbox):
+        """v5.1493 — encaja los kps en el bbox con una escala uniforme.
+
+        En fotos grandes el margen relajado (5 % del lado mayor) permite que
+        el clamp por punto mueva un landmark hasta ~20 px en una cara de
+        405 px. Mover cada punto a su borde cambia la geometría (ojos, nariz
+        y boca dejan de ser la misma forma) y el warp sale deformado. Una
+        escala uniforme alrededor del centroide conserva ángulos y
+        proporciones; la alineación normaliza la escala, así que el único
+        efecto es un ajuste de tamaño acotado.
+
+        Devuelve kps (5,2) float32 dentro del bbox ESTRICTO, o None si el
+        centroide cae fuera o la escala necesaria es degenerada.
+        """
+        try:
+            pts = np.asarray(kps, dtype=np.float64)
+            bb = np.asarray(bbox, dtype=np.float64).reshape(-1)
+            if (pts.shape != (5, 2) or bb.size != 4
+                    or not np.isfinite(pts).all() or not np.isfinite(bb).all()):
+                return None
+            if np.any(bb[2:] <= bb[:2]):
+                return None
+            center = pts.mean(axis=0)
+            if np.any(center <= bb[:2]) or np.any(center >= bb[2:]):
+                return None
+            scale = 1.0
+            for axis in range(2):
+                low, high = bb[axis], bb[axis + 2]
+                for value in pts[:, axis]:
+                    delta = float(value - center[axis])
+                    if delta > 0 and value > high:
+                        scale = min(scale, (high - center[axis]) / delta)
+                    elif delta < 0 and value < low:
+                        scale = min(scale, (low - center[axis]) / delta)
+            if not np.isfinite(scale) or scale <= 0:
+                return None
+            # No encoger más de lo que un ajuste de borde razonable exige:
+            # una escala diminuta indica kps rotos, no una cara real.
+            floor = float(get_faceswap_config().get(
+                "align_photo_min_shape_scale", 0.85))
+            if not np.isfinite(floor) or not 0 < floor <= 1:
+                raise ValueError("align_photo_min_shape_scale must be in (0, 1]")
+            scale = min(1.0, scale * 0.999)
+            if scale < floor:
+                return None
+            fitted = (center + (pts - center) * scale).astype(np.float32)
+            return fitted
+        except Exception:
+            return None
+
+    @staticmethod
     def _clamp_kps_to_bbox(kps, bbox):
         """v5.1488 — proyecta landmarks que caen SOLO un poco fuera del bbox
         hacia su borde, conservando la geometría medida (movimiento <= margen
@@ -5860,10 +5929,13 @@ class ProcessMgr:
         """v5.1488 — reconstruye kps coherentes cuando el gate de alineación
         rechaza la detección.
 
-        1) CLAMP (FOTO y VÍDEO): si los kps caen solo un poco fuera del bbox
-           (contención relajada, det>=0.50) los proyecta al borde conservando
-           la geometría medida (movimiento <=5% = <=5px, no deforma). Esto
-           reconcilia la inconsistencia detección-relaxed↔swap-strict.
+        1) AJUSTE (FOTO y VÍDEO): si los kps caen fuera del bbox dentro de la
+           contención relajada (det>=0.50), los devuelve dentro del margen
+           estricto. En FOTO aplica una escala uniforme alrededor del centroide
+           (conserva la forma: un clamp por punto mueve hasta un 5 % del lado
+           mayor y deforma caras grandes). En VÍDEO mantiene el clamp por punto,
+           donde el tracking ya limita el cambio de un frame al siguiente.
+           Así se reconcilia la inconsistencia detección-relaxed↔swap-strict.
         2) SÍNTESIS (SOLO VÍDEO): si la geometría es degenerada, sintetiza kps
            sanos desde las proporciones del source / último kps sano del
            tracker (`_recovered_coherent_kps`), que en vídeo conserva la pose.
@@ -5880,15 +5952,19 @@ class ProcessMgr:
             kps = np.asarray(getattr(target_face, "kps", None), dtype=np.float32)
             if bbox.size != 4 or kps.shape != (5, 2):
                 return None
-            # 1) Clamp si la contención relajada pasa (det>=0.50, <=5% fuera).
+            # 1) Ajuste si la contención relajada pasa (det>=0.50, <=5% fuera).
+            #    En FOTO se conserva la forma con escala uniforme; el clamp por
+            #    punto queda para vídeo, donde el tracking ya limita el cambio.
             if not landmarks_fit_bbox(kps, bbox):
                 det = float(getattr(target_face, "det_score", 0.0) or 0.0)
                 if det >= 0.50 and landmarks_fit_bbox(kps, bbox, relaxed=True):
-                    clamped = self._clamp_kps_to_bbox(kps, bbox)
-                    if (clamped is not None
-                            and landmarks_fit_bbox(clamped, bbox)
-                            and self._coherent_face_geometry(clamped, bbox)[0]):
-                        return clamped
+                    is_photo = not getattr(self.options, "current_video_path", None)
+                    fit = (self._fit_kps_similarity_to_bbox(kps, bbox)
+                           if is_photo else self._clamp_kps_to_bbox(kps, bbox))
+                    if (fit is not None
+                            and landmarks_fit_bbox(fit, bbox)
+                            and self._coherent_face_geometry(fit, bbox)[0]):
+                        return fit
             # 2) Síntesis desde el source / histórico SOLO en vídeo (misma pose
             #    por tracking). En foto no se inventa geometría.
             if getattr(self.options, "current_video_path", None):

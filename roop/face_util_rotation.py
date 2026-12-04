@@ -3,7 +3,7 @@ import numpy as np
 from typing import List, Optional
 from roop.face_util import get_face_analyser, Face, _has_face_geometry
 import roop.globals
-from roop.faceswap_config import landmarks_fit_bbox
+from roop.faceswap_config import get_faceswap_config, landmarks_fit_bbox
 
 """
 Funciones auxiliares para detección de caras con rotación automática
@@ -242,7 +242,56 @@ def filter_duplicate_faces(faces: List[Face], iou_threshold: float = 0.5) -> Lis
     return filtered
 
 
-def get_all_faces_with_rotation(frame: np.ndarray, min_score: float = None, for_target: bool = False, prefer_fast: bool = False, include_180: bool = False) -> List[Face]:
+def _rotated_box_inflates_frontal(rotated: Face, frontal_faces: List[Face],
+                                 settings: dict, track_embedding=None) -> bool:
+    """Prefer the previous identity only when the rotated duplicate inflates it."""
+    try:
+        if track_embedding is None:
+            return False
+        track = np.asarray(track_embedding, dtype=np.float32).reshape(-1)
+        rotated_embedding = np.asarray(rotated.embedding, dtype=np.float32).reshape(-1)
+        if (track.shape != rotated_embedding.shape or not np.isfinite(track).all()
+                or not np.isfinite(rotated_embedding).all()):
+            return False
+        track_norm = float(np.linalg.norm(track))
+        rotated_norm = float(np.linalg.norm(rotated_embedding))
+        if track_norm <= 0 or rotated_norm <= 0:
+            return False
+        rotated_similarity = float(np.dot(track, rotated_embedding) / (track_norm * rotated_norm))
+        rb = np.asarray(rotated.bbox, dtype=np.float32)
+        if rb.shape != (4,) or not np.isfinite(rb).all():
+            return False
+        rotated_area = float(np.prod(rb[2:] - rb[:2]))
+        if rotated_area <= 0:
+            return False
+        for frontal in frontal_faces:
+            fb = np.asarray(frontal.bbox, dtype=np.float32)
+            if fb.shape != (4,) or not np.isfinite(fb).all():
+                continue
+            frontal_embedding = np.asarray(frontal.embedding, dtype=np.float32).reshape(-1)
+            if (frontal_embedding.shape != track.shape
+                    or not np.isfinite(frontal_embedding).all()):
+                continue
+            frontal_norm = float(np.linalg.norm(frontal_embedding))
+            if frontal_norm <= 0:
+                continue
+            frontal_similarity = float(np.dot(track, frontal_embedding) / (track_norm * frontal_norm))
+            frontal_area = float(np.prod(fb[2:] - fb[:2]))
+            if (frontal_area > 0
+                    and _same_face_boxes(rb, fb)
+                    and rotated_area / frontal_area >= float(settings['video_rotated_duplicate_min_area_ratio'])
+                    and float(rotated.det_score) - float(frontal.det_score)
+                    <= float(settings['video_rotated_duplicate_max_score_advantage'])
+                    and frontal_similarity >= float(settings['video_rotated_duplicate_min_track_similarity'])
+                    and frontal_similarity - rotated_similarity
+                    >= float(settings['video_rotated_duplicate_min_track_advantage'])):
+                return True
+    except (TypeError, ValueError, KeyError):
+        return False
+    return False
+
+
+def get_all_faces_with_rotation(frame: np.ndarray, min_score: float = None, for_target: bool = False, prefer_fast: bool = False, include_180: bool = False, video_mode: bool = False, track_embedding=None) -> List[Face]:
     """
     Detecta caras en la orientación original y en 90°/270°; puede incluir 180° para fotos.
     Retorna las caras encontradas con sus coordenadas corregidas a la orientación original.
@@ -287,6 +336,8 @@ def get_all_faces_with_rotation(frame: np.ndarray, min_score: float = None, for_
         try:
             def _run_passes():
                 found = []
+                frontal_faces = []
+                video_duplicate_settings = get_faceswap_config() if video_mode else None
                 # 1. Intentar orientación original (fast path)
                 faces = analizador.get(frame_rgb)
                 if faces and len(faces) > 0:
@@ -301,6 +352,8 @@ def get_all_faces_with_rotation(frame: np.ndarray, min_score: float = None, for_
                     if valid_faces:
                         converted = convert_faces_to_face_objects(valid_faces)
                         found.extend(converted)
+                        if video_mode:
+                            frontal_faces = _filter_false_positive_faces(converted)
 
                 # 2. Probar rotaciones adicionales para capturar perfiles extremos
                 #    v5.11: siempre intentar rotaciones (no solo si original falló)
@@ -326,12 +379,27 @@ def get_all_faces_with_rotation(frame: np.ndarray, min_score: float = None, for_
                                     valid_rot.append(f)
                             if valid_rot:
                                 transformed = transform_faces_from_rotation(valid_rot, angle, w, h)
+                                if video_mode and frontal_faces:
+                                    transformed = [
+                                        face for face in transformed
+                                        if not _rotated_box_inflates_frontal(
+                                            face, frontal_faces, video_duplicate_settings,
+                                            track_embedding,
+                                        )
+                                    ]
                                 found.extend(transformed)
                     except Exception as exc:
                         print(f"[FACE] Rotación {angle}° falló: {exc}", flush=True)
 
-                # Filtrar duplicados si hay múltiples detecciones
-                return filter_duplicate_faces(found) if found else []
+                # Validar antes de deduplicar: una pasada rotada puede puntuar
+                # ligeramente más que la frontal, pero tener kps fuera de su
+                # bbox. Si gana primero, se descarta después y se pierde la
+                # detección frontal válida del mismo rostro.
+                if not found:
+                    return []
+                if video_mode:
+                    return filter_duplicate_faces(_filter_false_positive_faces(found))
+                return filter_duplicate_faces(found)
 
             orig_det_size = analizador.det_size
             orig_input_size = analizador.det_model.input_size

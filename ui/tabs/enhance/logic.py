@@ -312,6 +312,36 @@ def apply_grain_cv2(
     return Image.fromarray((out * 255).astype(np.uint8))
 
 
+def suppress_vertical_stripes_cv2(luma: np.ndarray, repair: Dict[str, Any]) -> np.ndarray:
+    """Resta un campo local de franjas verticales medido solo en zonas lisas.
+
+    Un único perfil de columna modela franjas constantes en toda la altura; en
+    estas fotos la amplitud y la fase cambian con la escena, así que restarlo
+    dejaba líneas visibles. Aquí el sesgo de cada columna se estima en ventanas
+    verticales cortas sobre los píxeles lisos y se desvanece donde no hay
+    soporte suficiente (pelo, ropa, bordes), de modo que la textura no recibe
+    corrección inventada.
+    """
+    base = luma.astype(np.float32)
+    height = base.shape[0]
+    window = max(3, min(int(repair["stripe_field_window"]), height))
+    residual = base - cv2.GaussianBlur(base, (0, 1), float(repair["stripe_blur_sigma"]), 0)
+    gradient = np.abs(cv2.Sobel(base, cv2.CV_32F, 1, 0, ksize=3) / 8.0)
+    # El umbral es más permisivo que el del detector: el borde de una franja
+    # suave (~12 niveles) debe entrar en la medición, pero un borde real de la
+    # escena, mucho más contrastado, queda fuera.
+    strong_edges = (gradient >= float(repair["stripe_scene_edge_gradient_min"])).astype(np.uint8)
+    radius = int(repair["stripe_edge_guard_radius"])
+    edge_guard = cv2.dilate(strong_edges, np.ones((1, 2 * radius + 1), dtype=np.uint8)) > 0
+    flat = ((gradient < float(repair["stripe_field_gradient_max"])) & ~edge_guard).astype(np.float32)
+    support = cv2.boxFilter(flat, -1, (1, window))
+    field = cv2.boxFilter(residual * flat, -1, (1, window)) / np.maximum(support, 1.0 / window)
+    gate = np.clip(support / float(repair["stripe_field_flat_share_min"]), 0.0, 1.0)
+    limit = float(repair["stripe_correction_limit"])
+    corrected = base - np.clip(field * gate, -limit, limit)
+    return np.clip(corrected, 0, 255).astype(np.uint8)
+
+
 def apply_deband_cv2(image: Image.Image, strength: float, seed: Optional[int] = None) -> Image.Image:
     """Suaviza bandas de cuantización en LAB y añade dither fino.
 
@@ -326,11 +356,9 @@ def apply_deband_cv2(image: Image.Image, strength: float, seed: Optional[int] = 
     luma, a, b = cv2.split(lab)
     repair = load_enhance_config()["extreme_repair"]
     if strength >= float(repair["activation_deband_strength"]):
-        metrics, column_bias = measure_extreme_artifacts(image, max_side=int(repair["correction_max_side"]))
+        metrics, _ = measure_extreme_artifacts(image)
         if metrics["stripes"] >= float(load_enhance_config()["preset_recommendation"]["extreme_stripes_min"]):
-            bias = cv2.resize(column_bias[None, :], (luma.shape[1], 1), interpolation=cv2.INTER_LINEAR)[0]
-            correction = np.clip(bias, -float(repair["stripe_max_correction"]), float(repair["stripe_max_correction"]))
-            luma = np.clip(luma.astype(np.float32) - correction[None, :], 0, 255).astype(np.uint8)
+            luma = suppress_vertical_stripes_cv2(luma, repair)
         if metrics["posterization"] >= float(load_enhance_config()["preset_recommendation"]["extreme_posterization_min"]):
             base = luma.astype(np.float32)
             diameter = int(repair["luma_filter_diameter"])

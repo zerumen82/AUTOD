@@ -86,6 +86,7 @@
     "denoise_strength": 60.0,
     "sharpen_strength": 45.0,
     "deband_strength": 60.0,
+    "extreme_deband_strength": 90.0,
     "grain_strength": 30.0,
     "recover_faces_strength": 0.8
   },
@@ -96,7 +97,12 @@
   "extreme_repair": {
     "activation_deband_strength": 80,
     "analysis_max_side": 512,
-    "correction_max_side": 2048,
+    "stripe_field_window": 201,
+    "stripe_field_gradient_max": 16.0,
+    "stripe_scene_edge_gradient_min": 12.0,
+    "stripe_edge_guard_radius": 20,
+    "stripe_field_flat_share_min": 0.55,
+    "stripe_correction_limit": 16.0,
     "smooth_gradient_max": 6.0,
     "posterization_step_min": 3.0,
     "posterization_step_max": 18.0,
