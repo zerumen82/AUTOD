@@ -11,11 +11,11 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from roop.core import find_existing_autoauto_server
+from roop.core import APP_VERSION, find_existing_autoauto_server
 
 
 class ConfigHandler(BaseHTTPRequestHandler):
-    title = "AutoAuto - AI Editor v5.1484"
+    title = f"AutoAuto - AI Editor {APP_VERSION}"
 
     def do_GET(self):
         body = json.dumps({"title": self.title}).encode("utf-8")
@@ -35,18 +35,24 @@ thread.start()
 try:
     port = server.server_address[1]
     assert find_existing_autoauto_server(port, 1) == f"http://127.0.0.1:{port}"
+    ConfigHandler.title = "AutoAuto - AI Editor v5.1489 (2026-12-04)"
+    assert find_existing_autoauto_server(port, 1) is None
     ConfigHandler.title = "Unrelated service"
     assert find_existing_autoauto_server(port, 1) is None
 finally:
     server.shutdown()
     server.server_close()
 
-from ui.main import cleanup_comfyui
+if "--discovery-only" in sys.argv:
+    print("UI discovery probe: accept current version, reject old version and unrelated server")
+    sys.exit(0)
+
+from ui.main import cleanup_comfyui  # noqa: E402
 
 with patch("ui.tabs.comfy_launcher.stop", side_effect=AssertionError("shared backend stopped")):
     cleanup_comfyui()
 
-import roop.core as core
+import roop.core as core  # noqa: E402
 
 fake_webview = types.ModuleType("webview")
 fake_webview.created_urls = []

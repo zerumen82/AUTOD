@@ -38,7 +38,7 @@
     "face_model": {"choices": ["GFPGAN", "CodeFormer", "RestoreFormer++", "GPEN"]}
   },
   "preset_order": [
-    "realista", "ultrarealista", "sin_ruido", "sin_bandas", "color_vivo",
+    "realista", "ultrarealista", "sin_ruido", "sin_bandas", "restauracion_extrema", "color_vivo",
     "retrato", "paisaje", "nocturna", "producto", "archivo",
     "blanco_y_negro", "hdr", "selfie", "vintage", "noche_clara"
   ],
@@ -64,6 +64,9 @@
   "preset_recommendation": {
     "portrait_presets": ["Retrato", "Selfie", "Ultra realista", "Realista"],
     "landscape_presets": ["Paisaje", "HDR", "Producto"],
+    "extreme_preset": "Restauración extrema",
+    "extreme_posterization_min": 0.35,
+    "extreme_stripes_min": 0.72,
     "weights": {
       "denoise_strength": 1.0,
       "sharpen_strength": 1.0,
@@ -89,5 +92,29 @@
   "noise_measurement": {
     "blur_sigma": 1.4,
     "normalization": 18.0
+  },
+  "extreme_repair": {
+    "activation_deband_strength": 80,
+    "analysis_max_side": 512,
+    "correction_max_side": 2048,
+    "smooth_gradient_max": 6.0,
+    "posterization_step_min": 3.0,
+    "posterization_step_max": 18.0,
+    "posterization_zero_tolerance": 0.5,
+    "posterization_zero_weight": 1.0,
+    "stripe_blur_sigma": 14.0,
+    "stripe_min_consistency": 1.0,
+    "stripe_flat_coverage_min": 0.65,
+    "stripe_band_count": 4,
+    "stripe_min_valid_share": 0.125,
+    "stripe_min_amplitude": 2.0,
+    "stripe_max_amplitude": 9.0,
+    "stripe_min_transition_rate": 0.035,
+    "stripe_max_correction": 8.0,
+    "luma_bilateral_sigma": 22.0,
+    "luma_blend": 0.72,
+    "flat_detail_max": 7.0,
+    "detail_blur_sigma": 1.2,
+    "luma_filter_diameter": 7
   }
 }

@@ -2,7 +2,7 @@
 
 Verifica con ejecución real (servidor aislado, sin tocar la UI activa):
 1. El tab construye con un único control `autopilot`; no existe `select_all`.
-2. Los 15 presets de fábrica cargan con su receta e icono.
+2. Los 16 presets de fábrica cargan con su receta e icono.
 3. El modo carpeta (payload de lista de archivos) deduplica y descarta no-imágenes.
 4. El lote exporta PNG y JPG con perfil ICC sRGB y 254 PPP configurados.
 5. Con Autopilot apagado, cada foto conserva su preset manual.
@@ -63,13 +63,13 @@ def check_build():
 def check_presets():
     catalog = load_presets()
     factory = {name: data for name, data in catalog.items() if data["_factory"]}
-    assert len(factory) == 15, f"catálogo incompleto: {list(factory)}"
+    assert len(factory) == 16, f"catálogo incompleto: {list(factory)}"
     for name, data in factory.items():
         assert icon_for_preset(data).is_file(), f"sin icono: {name}"
         for key in SLIDER_KEYS:
             assert key in data["sliders"], f"receta incompleta {name}: {key}"
     assert factory["Blanco y negro"]["sliders"]["vibrance"] == 0, "blanco y negro roto"
-    print(f"[PRESETS] {len(factory)}/15 válidos con receta e icono; vibrance=0 correcto")
+    print(f"[PRESETS] {len(factory)}/16 válidos con receta e icono; vibrance=0 correcto")
 
 
 def check_folder_mode():

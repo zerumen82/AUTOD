@@ -1,5 +1,30 @@
 # spec/03 — Pendientes y deudas declaradas
 
+## 2026-12-04 — v5.1492: restauración extrema en Mejorar fotos
+
+- Se añadió el preset «Restauración extrema» (deband 90, denoise 24, sharpen 8, caras 0,2, grano 3, escala 1x, GFPGAN) al catálogo, con icono propio y 16 presets válidos. La recomendación detecta posterización severa y franjas verticales coherentes en zonas suaves con `measure_extreme_artifacts`, y lo propone antes de la selección ponderada; el preset normal se excluye de esa selección.
+- `apply_deband_cv2` corrige el sesgo medido por columna (±8) y suaviza luminancia solo en píxeles lisos cuando la posterización es alta; los parámetros están en `config/enhance/enhance.json` (`extreme_repair`) y no se aplican a deband por debajo de 80.
+- Verificación técnica 2026-12-04: `probe_enhance_extreme_20261204.py` PASS (sintético 0,988→0,066 y 0,825→0,593; foto real de CARETU 0,845→0,205; foto limpia 0,000 y sin recomendación), `probe_enhance_audit_20261202.py` PASS con 16 recetas, `py_compile`, Ruff y build PyInstaller v5.1492 PASS. El rechazo de falsos positivos solo cubre una foto limpia y casos sintéticos. Sin PASS visual del usuario ni reviewer independiente de este preset: `H-ENHANCE-EXTREMO-20261204` permanece abierto.
+
+## 2026-12-04 — v5.1491: grano y deformación residual en FaceSwap fotográfico
+
+- Lote real v5.1489 `logs/process_20261204_012229.log`: 137 fotos, 136 con destino seleccionado y una (`623145188.jpg`) entregada sin swap por falta de referencia inequívoca (mejor similitud 0,206 < 0,28), no por rechazo de landmarks. Hubo 0 trazas `ALIGN_RECOVER`, así que el clamp de v5.1488 no explica por sí mismo las deformaciones reportadas en este lote. Entre 99 compensaciones pegadas con pasadas, 13 tuvieron al menos seis y el máximo fue 12; `1283490758.jpg` registró 285→2296 de Laplaciano frente a 2701 del original. Es una señal de posible sobreenfoque, no una valoración visual de esa foto.
+- Reproducción aislada con borde y zona lisa: el código previo amplificó detalle de grano 1,35→8,98 mientras el borde pasó 51,66→58,69. El primer límite global frenaba grano pero redujo el borde a 52,20; reviewer pidió cambios. La versión corregida atenúa solo píxeles lisos dentro del recorte de soporte: grano 1,35→1,89, borde 51,66→57,88, exterior idéntico. Ganancia configurable 1,3 y tolerancia de medición 5 % evitan recortar diferencias mínimas; el contrato previo de nitidez U1 vuelve a 70 %. La prueba exige mejora de borde ≥10 %. Es sintética y no sustituye pares reales.
+- El mismo log eligió una vista frontal de origen para los 46 destinos que clasificó como perfil (90 frontales restantes). La causa puede ser la distribución/calidad del banco y el filtro de identidad, pero **no está demostrada** sin inspeccionar el banco y los resultados concretos. No se altera la selección de fuente ni la geometría por inferencia. El probe de distribución de 743 archivos se detuvo tras 100 para no ocupar varios minutos de GPU; no produjo veredicto.
+- El usuario no conoce los nombres de las fotos defectuosas y confirmó que no conserva las fotos originales de destino. Se localizaron salidas sueltas de v5.1489 en `D:/PROJECTS/uee/tlk/IA/newIMGA/FALTAeXALAR/` por nombre y hora. Recortes faciales de `1283490758.jpg` y `2113690220.jpg` en `diagnostics/out/faceswap_grain_20261204/` muestran grano visible en al menos una cara; el segundo muestra boca parcialmente tapada. Sin originales ni selección visual preservada no se puede atribuir cada rasgo al swap ni comparar A/B; la nueva versión tampoco ha rerenderizado esas fotos. El PASS visual requiere un nuevo lote con entradas conservadas. Corrección de grano: tester PASS técnico acotado y reviewer APPROVE técnico; `probe_faceswap_photo_sharpness.py` 12/12, `probe_faceswap_frontal_halo.py` exterior 0, `probe_faceswap_landmark_bbox_guard.py` 10/10, `probe_faceswap_constrained_align.py` 53/53, Ruff/py_compile/JSON/diff y PyInstaller `AutoAuto.spec` exit 0. No se reinició la UI v5.1489 ni se modificó el AVI temporal del render interrumpido. H-FS-GRAIN-20261204 permanece abierta.
+
+## 2026-12-04 — v5.1490: revisión de Enhance y trazabilidad
+
+- Verificación actual: `probe_enhance_per_image_state_20261203.py` PASS; `probe_enhance_audit_20261202.py` PASS; `probe_ui_lifecycle.py --discovery-only` PASS (título vigente aceptado, versión anterior y servicio ajeno rechazados); Ruff de archivos tocados, `py_compile`, `git diff --check` y PyInstaller `AutoAuto.spec` PASS. El probe completo `probe_ui_lifecycle.py` no terminó al importar la UI y se interrumpió el proceso diagnóstico; su parte de limpieza/reuso sigue sin PASS nuevo.
+- `H-ENHANCE-AUTOPILOT-20261201` sigue abierto por falta de PASS visual sobre fotos del usuario. La vista rápida aplica la receta efectiva salvo recuperación facial y ampliación; «Comprobar resultado final» usa el original y la receta completa. Los probes de despacho y píxeles CPU no validan por sí solos la calidad de piel, textura y nitidez exportadas.
+- **Aislamiento entre sesiones pendiente:** `ui/tabs/enhance/events.py` mantiene `_PER_IMAGE_SETTINGS`, `_LAST_QUEUE_PATHS` y `_RECOMMENDATION_CACHE` a nivel de módulo. El probe por foto prueba navegación en una sesión, pero no dos sesiones Gradio simultáneas. Una importación puede limpiar ajustes de otra sesión; antes de modificar el contrato de callbacks hay que reproducirlo en dos sesiones y pasar los probes de drop nativo, lotes grandes y navegación. No se declara resuelto.
+- La bitácora v5.1488 decía que FaceSwap sintetizaba landmarks también en foto; el código solo permite clamp geométrico en foto y reserva la síntesis para vídeo. La explicación actual se corrige sin relajar el gate de alineación; falta render real y PASS visual del lote fotográfico.
+
+## 2026-12-03 — v5.1487: sobreenfoque duplicado en el acabado post-edición
+
+- En `run_top_tier_edit_finish`, las ramas de nitidez normal y de realismo se solapaban para magnitud 0.48–0.72: el clamp podía afilar dos veces la misma salida, y un perfil bajo podía recibir una pasada a 1.00 seguida de otra a 1.05. El sharpen acotado de realismo se calcula ahora antes de la pasada y se aplica una sola vez; la segunda ruta solo actúa si aún no se afiló.
+- `diagnostics/probe_editor_over_sharpen_20261203.py` reproduce ambos extremos y comprueba el cruce entre magnitud y posterización; `probe_quality_checkbox_finish.py` termina `TOTAL FAIL=0`. Ruff, `py_compile`, `git diff --check` y PyInstaller v5.1487 PASS. La corrección técnica no equivale a PASS visual: `H-QUALITY-AUDIT-20261202` sigue abierto para la revisión de muestras reales, oclusiones de FaceSwap y validación de Animate/Enhance.
+
 ## 2026-11-30 — v5.1476: corrección de estabilidad de tracking y re-enganche en vídeos
 
 - **Auditoría forense del lote 30/11 (PID 26068, 19:31–21:25)**:
@@ -19,6 +44,7 @@
 
 ## 2026-11-30 — v5.1475: deuda de verificación del parpadeo facial
 
+- **Avance v5.1486 (2026-12-03):** el reinicio prematuro de tracking pasa de umbrales internos 8–11 a configuración con 14 frames normales y 18 closeup. La corrección tiene probe técnico 5/5 y continuidad 8/8, pero `H-FS-FLICKER-20261130` sigue abierto hasta re-renderizar un lote representativo y recibir PASS visual.
 - `diagnostics/probe_faceswap_tracking_20261119.py` no puede completarse: intenta leer `logs/ui_start_20261118_235534.log`, borrado por la retención de 30 días aprobada en v5.1402. El fallo es de falta de evidencia histórica, no una regresión del cambio de continuidad; el probe `probe_faceswap_recent_reacquire_20261120.py` sí pasa. Para cerrar `H-FS-FLICKER-20261130` hace falta un render nuevo con el banco destino real y PASS visual del usuario, no solo probes.
 
 ## 2026-11-27 — v5.1463: el destino de FaceSwap vuelve a elegirse a mano
@@ -1187,14 +1213,23 @@ El estado de entonces es el de este resumen; los intentos anteriores quedan en e
 - Veredicto: segundo pase elimina mayoria de tiras; borde intacto; solucion practica probada.
 ## Auditoría 2026-12-02 — calidad conservando las pestañas funcionales
 
-Versión de continuación: **v5.1482 (2026-12-03)**. Los cambios técnicos
+Versión de continuación: **v5.1487 (2026-12-03)**. Los cambios técnicos
 PASAN sus probes locales, pero las categorías visuales permanecen abiertas.
 
 El usuario confirma buen funcionamiento general. Evidencia y límites en la entrada 2026-12-02 de MEMORY.md; revisión documental, sin cambios de procesamiento.
 
-- Editor: homogeneizar la medición de nitidez (gris/ROI frente a RGB/global en el bucle actual) y contrastar artefactos antes/después de ampliación, enfoque y pegado con las últimas fotos. No tocar el motor/rutas por hipótesis sin prueba.
+- Editor: la medición homogénea gris/ROI se implementó en v5.1480 y el sharpen duplicado post-edición se limita a una pasada en v5.1487. Probes CPU PASS; contrastar ampliación, enfoque y pegado con fotos reales antes de declarar calidad visual.
 - FaceSwap: reproducir boca cerrada con oclusión real y distinguir el veto por diferencia swap/original de falsos positivos por barba/cavidad; contrastar alineación, reinyección RAW y enfoque con fotos afectadas. Conteos de logs no son PASS/FAIL visual.
-- Animate: LTX-2 ignora bloques y produce 3,88 s con la UI actual; decidir duración objetivo antes de ampliar coste. Corregir incoherencia de texto entre cache hit/miss y registrar prompt efectivo para poder comparar cumplimiento. Validación con acción y duración reales, no solo existencia de MP4.
-- Mejorar fotos: decidir base del primer preset conservando acumulación solicitada; coherencia de preview con receta exportada/Autopilot; motor explícito GFPGAN; deband 60/65 según modo; distinguir ruido de textura antes de calibrar recomendaciones. Reviewer de auditoría solicita cambios; no se declara defecto visual universal de los 15 presets.
+- Animate: v5.1480 corrigió los bloques autoregresivos LTX, continuidad desde el último fotograma, prompt y audio; `probe_animate_audit_20261202.py` revalidado el 2026-12-03 con caché estable y concat AV real PASS. El probe no ejecuta generación LTX ni acredita cumplimiento visual de acciones reales.
+- Mejorar fotos: v5.1480–v5.1485 corrigieron receta, preview/exportación, GFPGAN explícito, deband, mediciones y recomendación; pruebas CPU/UI PASS. Revisar la UI y calidad visual en fotos reales; no se declara defecto universal de los 15 presets.
 - v5.1482: la recomendación ya mide cobertura aproximada de caras y excluye Retrato/Selfie/Ultra realista para caras pequeñas y paisajes para fotos sin cara. Falta revisar lotes reales para confirmar que deja de sugerir siempre Retrato; no equivale a PASS visual.
+- v5.1483: calvicie confirmó PASS visual del usuario. «Sin blusa» recibe ahora escritura completa y verificaciones de ropa/piel para reintentar residual; falta render real nuevo y PASS visual.
 - Cierre de correcciones futuras: alcance aprobado, cambios mínimos configurados, pruebas pertinentes, lint/build, reviewer independiente y evidencia visual real. Ninguna categoría se cierra con esta auditoría.
+
+- Revalidación Animate 2026-12-03: `diagnostics/probe_animate_audit_20261202.py` PASS: rewrite cache hit/miss mantiene la misma acción traducida; concat de dos clips de fixture produce 193 frames, 7.72 s y audio decodificable; dispatcher LTX hace dos llamadas y pasa el último fotograma real del fixture como entrada siguiente, mantiene el prompt y falla explícitamente ante error/cancelación. **No se generó un vídeo LTX nuevo**; faltan muestras con la acción real del usuario y PASS visual.
+## 2026-12-03 — Revisión de v5.1485: defectos reproducidos y documentación
+
+- FaceSwap: el setup inicial de una cara usa IoU para elevar el score de identidad (`ProcessMgr.py:2851`). Reproducción controlada con método real: similitud 0,00, bbox idéntica, score 0,80 y embedding ajeno guardado como original. Falta corregir el contrato de identidad y verificar el recorrido completo; no se ha renderizado un vídeo nuevo.
+- Enhance: al visitar por primera vez otra foto, `events.py:534` hereda los sliders de la anterior; Autopilot puede convertir esa receta recomendada en estado manual de la nueva foto. Con Auto apagado y defaults, el render autoaplica recomendación pero los sliders conservan defaults (`events.py:542`). Reviewer independiente reprodujo los tres casos con handlers reales y entradas controladas; **CHANGES_REQUESTED**.
+- Documentación: README:68 y spec/02:18 contradicen la autoaplicación con defaults de v5.1485. La auditoría anterior de spec/03 enumera correcciones ya implementadas en v5.1480 como pendientes de código; separar ese estado de la validación visual aún abierta.
+- Lint: Ruff en 12 archivos principales devuelve 25 errores, todos en `ui/main.py`, incluidas seis funciones duplicadas. Compilación en memoria de 14 archivos y tres probes focales pasan; eso no aprueba el workspace ni sustituye un build o PASS visual. Evidencia y límites en la entrada de revisión 2026-12-03 de MEMORY.md. Revisión sin cambios de código/procesamiento.

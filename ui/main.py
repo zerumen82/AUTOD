@@ -5,7 +5,6 @@ Main UI - Interfaz Gradio principal
 """
 
 import os
-import sys
 import gradio as gr
 import socket
 import threading
@@ -112,7 +111,7 @@ def find_available_port(start_port: int = 7861, max_attempts: int = 10) -> int:
                 return port
         except OSError:
             continue
-    raise OSError(f"No hay puerto libre")
+    raise OSError("No hay puerto libre")
 
 
 # Alias for backward compatibility
@@ -180,7 +179,7 @@ def check_sd_status():
                 s.settimeout(1)
                 if s.connect_ex(('127.0.0.1', port)) == 0:
                     return f"🟢 running (port {port})"
-        except:
+        except OSError:
             pass
     
     url = get_last_url()
@@ -221,15 +220,16 @@ def open_sd_webview():
             urllib.request.urlopen(url, timeout=2)
             webbrowser.open(url)
             return f"Abriendo: {url}"
-        except:
+        except OSError:
             pass
     
     return "SD no está disponible"
 
 
 def create_ui():
-    
-    with gr.Blocks(title="AutoAuto - AI Editor v5.1484") as demo:
+    from roop.core import APP_VERSION
+
+    with gr.Blocks(title=f"AutoAuto - AI Editor {APP_VERSION}") as demo:
         # Header simple
         gr.Markdown("# AutoAuto")
         
@@ -254,174 +254,7 @@ def create_ui():
         gr.Markdown("---")
         
         # Tabs
-        with gr.Tabs() as tabs:
-            # Tab 1: Generation
-            gen_components = None
-            with gr.Tab("🚀 Generate"):
-                try:
-                    from ui.tabs.gen.gen_tab import create_gen_tab
-                    gen_components = create_gen_tab()
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-                
-                with gr.Accordion("🔌 Server Controls", open=False):
-                    with gr.Row():
-                        sd_status = gr.Text(
-                            value=check_sd_status(),
-                            label="Estado del Servidor",
-                            interactive=False,
-                            scale=2
-                        )
-                        sd_btn_refresh = gr.Button("↻", size="sm", variant="secondary", scale=1)
-                    
-                    with gr.Row():
-                        sd_btn_start = gr.Button("▶ Iniciar Servidor", variant="primary", scale=1)
-                        sd_btn_stop = gr.Button("⏹ Detener Servidor", variant="stop", scale=1)
-                        sd_btn_open = gr.Button("🌐 Abrir WebUI Completa", variant="secondary", scale=1)
-                    
-                    sd_msg = gr.Textbox(label="Mensaje", interactive=False, visible=False)
-            
-            # Tab 2: Image Editor
-            with gr.Tab("🎨 Image Editor"):
-                try:
-                    editor_components = create_img_editor_tab()
-                    if gen_components:
-                        from ui.tabs.gen.events import wire_editor_bridge
-                        wire_editor_bridge(gen_components, editor_components)
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-            
-            # Tab 3: Face Swap
-            with gr.Tab("Face Swap"):
-                try:
-                    from ui.tabs.faceswap_tab import faceswap_tab
-                    faceswap_tab()
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-            
-            # Tab 4: Animate Image
-            with gr.Tab("Animate Image"):
-                try:
-                    from ui.tabs.animate.ui import build_animate_ui
-                    from ui.tabs.animate.events import wire_animate_events
-                    animate_components = build_animate_ui()
-                    wire_animate_events(animate_components)
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-
-            # Tab 5: Mejorar fotos (Topaz-style)
-            with gr.Tab("Mejorar fotos"):
-                try:
-                    from ui.tabs.enhance.tab import create_enhance_tab
-                    create_enhance_tab()
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-
-            # Tab 6: Settings
-            with gr.Tab("Settings"):
-                try:
-                    from ui.tabs.settings_tab import settings_tab
-                    settings_tab()
-                except Exception as e:
-                    gr.Markdown(f"Error: {e}")
-        
-
-
-def stop_comfyui():
-    from ui.tabs.comfy_launcher import stop
-    stop()
-    return check_comfy_status()
-
-
-# ============== SD Launcher Functions ==============
-
-def check_sd_status():
-    """Verifica si SD WebUI está corriendo"""
-    from ui.tabs.sd_launcher import get_last_url
-    import socket
-    
-    # Verificar puertos comunes de SD
-    for port in [9871, 9872, 9873, 9874, 9875]:
-        try:
-            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-                s.settimeout(1)
-                if s.connect_ex(('127.0.0.1', port)) == 0:
-                    return f"🟢 running (port {port})"
-        except:
-            pass
-    
-    url = get_last_url()
-    if url:
-        return f"🟡 {url}"
-    return "🔴 stopped"
-
-
-def start_sd():
-    """Inicia SD WebUI"""
-    from ui.tabs.sd_launcher import start as sd_start
-    sd_start()
-    return check_sd_status()
-
-
-def stop_sd():
-    """Detiene SD WebUI"""
-    from ui.tabs.sd_launcher import stop as sd_stop
-    sd_stop()
-    return check_sd_status()
-
-
-def open_sd_webview():
-    """Abre SD en navegador/webview"""
-    from ui.tabs.sd_launcher import get_last_url
-    import webbrowser
-    
-    url = get_last_url()
-    if url:
-        webbrowser.open(url)
-        return f"Abriendo: {url}"
-    
-    # Intentar puertos comunes
-    for port in [9871, 9872, 9873]:
-        url = f"http://127.0.0.1:{port}"
-        try:
-            import urllib.request
-            urllib.request.urlopen(url, timeout=2)
-            webbrowser.open(url)
-            return f"Abriendo: {url}"
-        except:
-            pass
-    
-    return "SD no está disponible"
-
-
-def create_ui():
-    
-    with gr.Blocks(title="AutoAuto - AI Editor v5.1484") as demo:
-        # Header simple
-        gr.Markdown("# AutoAuto")
-        
-        # Controles ComfyUI - compacto, mitad del ancho
-        with gr.Row(elem_id="comfy-controls", variant="compact"):
-            # Incognito toggle
-            gr.HTML(INCOGNITO_HTML, elem_id="incognito-toggle")
-            # Status pequeno a la izquierda
-            comfy_status = gr.Text(
-                value=check_comfy_status(),
-                interactive=False,
-                elem_id="comfy-status",
-                show_label=False,
-                min_width=100
-            )
-            # Botones pegados a la derecha
-            with gr.Group(elem_id="comfy-buttons"):
-                btn_refresh = gr.Button("↻", size="xs", variant="secondary")
-                btn_start = gr.Button("▶", size="xs", variant="primary")
-                btn_stop = gr.Button("⏹", size="xs", variant="stop")
-        
-        gr.Markdown("---")
-        
-        # Tabs
-        with gr.Tabs() as tabs:
+        with gr.Tabs():
             # Tab 1: Generation
             gen_components = None
             with gr.Tab("🚀 Generate"):

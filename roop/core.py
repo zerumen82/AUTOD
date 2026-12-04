@@ -94,7 +94,7 @@ def live_swap(frame, options):
         return frame
 
 
-APP_VERSION = "v5.1484 (2026-12-03)"
+APP_VERSION = "v5.1492 (2026-12-04)"
 
 
 def _active_server_path():
@@ -216,7 +216,7 @@ def find_existing_autoauto_server(start_port=7861, max_attempts=10):
             continue
         try:
             response = requests.get(f"{url}/config", timeout=0.5)
-            if response.status_code == 200 and response.json().get("title") == "AutoAuto - AI Editor v5.1484":
+            if response.status_code == 200 and response.json().get("title") == f"AutoAuto - AI Editor {APP_VERSION}":
                 return url
         except (requests.RequestException, ValueError):
             continue

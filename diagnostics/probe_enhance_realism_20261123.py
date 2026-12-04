@@ -86,7 +86,7 @@ def detail_correlation(image: Image.Image, reference: Image.Image) -> float:
 def check_presets() -> None:
     """Guardia: ningún preset de caras puede volver a la receta «muñeco»."""
     catalog = presets.load_presets()
-    assert len(catalog) == 15, f"catálogo incompleto: {list(catalog)}"
+    assert len(catalog) == 16, f"catálogo incompleto: {list(catalog)}"
     face_presets = ("Realista", "Ultra realista", "Retrato", "Selfie", "Archivo", "Color vivo", "Nocturna", "Noche clara")
     for name in face_presets:
         s = catalog[name]["sliders"]
@@ -94,7 +94,7 @@ def check_presets() -> None:
         assert s["grain_size"] <= 4, f"{name}: grano {s['grain_size']} demasiado grueso"
         assert s["denoise_strength"] <= 60, f"{name}: denoise {s['denoise_strength']} vuelve a borrar el poro"
         assert s["sharpen_strength"] <= 35, f"{name}: sharpen {s['sharpen_strength']} deja halo"
-    print("PASS — 15 presets válidos y sin recetas de piel de cera")
+    print("PASS — 16 presets válidos y sin recetas de piel de cera")
 
 
 def main() -> int:

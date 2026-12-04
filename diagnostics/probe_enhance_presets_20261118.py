@@ -26,7 +26,7 @@ NEW_PRESETS = ("Blanco y negro", "HDR", "Selfie", "Vintage", "Noche clara")
 def main():
     catalog = presets.load_presets()
     factory = {name: data for name, data in catalog.items() if data["_factory"]}
-    assert len(factory) == 15, f"catálogo de fábrica incompleto: {list(factory)}"
+    assert len(factory) == 16, f"catálogo de fábrica incompleto: {list(factory)}"
     for name, data in factory.items():
         icon = presets.icon_for_preset(data)
         assert icon.is_file(), f"sin icono: {name}"
@@ -83,7 +83,7 @@ def main():
         sheet_path = OUT / f"{source.parent.name}_sheet.png"
         sheet.save(sheet_path)
         print(f"HOJA {sheet_path}")
-    print("PASS — presets 15/15 válidos, iconos SVG, guardado y renders reales")
+    print("PASS — presets 16/16 válidos, iconos SVG, guardado y renders reales")
 
 
 if __name__ == "__main__":

@@ -1729,10 +1729,55 @@ class ProcessMgr:
                 if closeup_active and has_history:
                     return True
                 return False
-        lost_limit = 14 if closeup_active else 6
+        settings = get_faceswap_config()
+        lost_limit = (
+            int(settings.get('tracking_lost_hold_closeup_frames', 14))
+            if closeup_active
+            else int(settings.get('tracking_lost_hold_normal_frames', 6))
+        )
         if lost_count >= lost_limit:
             return False
         return True
+
+    def _tracking_lost_reset_threshold(self, video_basename: str,
+                                       scene_state: dict = None) -> int:
+        """Devuelve el número máximo de pérdidas antes de borrar el track.
+
+        El reset temprano dividía un perfil/oclusión temporal en dos estados
+        alternantes. Normaliza por configuración y conserva closeup durante
+        más frames sin anular los gates de identidad.
+        """
+        settings = get_faceswap_config()
+        if not isinstance(scene_state, dict):
+            scene_state = getattr(self, f'_scene_state_{video_basename}', {})
+        closeup = bool(
+            getattr(self, f'_closeup_active_{video_basename}', False)
+            or (isinstance(scene_state, dict) and scene_state.get('is_close_up'))
+        )
+        key = (
+            'tracking_lost_reset_closeup_frames'
+            if closeup
+            else 'tracking_lost_reset_normal_frames'
+        )
+        default = 18 if closeup else 14
+        return max(8, int(settings.get(key, default)))
+
+    def _tracking_ghost_limit(self, video_basename: str,
+                              scene_state: dict = None) -> int:
+        settings = get_faceswap_config()
+        if not isinstance(scene_state, dict):
+            scene_state = getattr(self, f'_scene_state_{video_basename}', {})
+        closeup = bool(
+            getattr(self, f'_closeup_active_{video_basename}', False)
+            or (isinstance(scene_state, dict) and scene_state.get('is_close_up'))
+        )
+        key = (
+            'tracking_ghost_closeup_frames'
+            if closeup
+            else 'tracking_ghost_normal_frames'
+        )
+        default = 12 if closeup else 10
+        return max(6, int(settings.get(key, default)))
 
     def _last_verified_swap_frame(self, video_basename: str) -> int:
         """Último frame con swap real confirmado (no ghost/hold)."""
@@ -2829,8 +2874,6 @@ class ProcessMgr:
                 _bank_refs = self._as_ref_list(face_ref_data)
                 _primary = _bank_refs[0] if _bank_refs else {}
                 user_selected_face = _primary.get('face_obj')
-                _user_embedding = _primary.get('embedding')
-                _user_bbox = _primary.get('bbox')
 
                 if user_selected_face is not None:
                     best_match = None
@@ -2843,18 +2886,11 @@ class ProcessMgr:
                         score = -1.0
                         for _br in _bank_refs:
                             _be = _br.get('embedding')
-                            _bb = _br.get('bbox')
                             if _be is not None:
                                 score = max(score, self._calculate_similarity(_be, face.embedding))
-                            if _bb is not None and face.bbox is not None:
-                                _iou = self._bbox_iou(_bb, face.bbox)
-                                if len(valid_faces) == 1 and _iou >= 0.35:
-                                    # v5.1476: Cara única que coincide espacialmente con la selección del usuario
-                                    score = max(score, 0.40 + 0.40 * _iou)
-                                elif _be is None:
-                                    score = max(score, _iou)
-                        if not _bank_refs:
-                            score = 0
+                        # La referencia puede proceder de otro fotograma: una
+                        # bbox coincidente no demuestra que sea la misma persona.
+                        # Antes del primer anclaje solo cuenta la identidad del banco.
 
                         if score > best_score:
                             best_score = score
@@ -4164,10 +4200,9 @@ class ProcessMgr:
                     # v5.1020: Ghost limits +2 para evitar que el tracking se quede
                     # sin swap durante RE-BUSQUEDA largas (swap congelado en Video 3).
                     avg_det_g = getattr(self, f'_avg_det_score_{video_basename}', 0.5)
-                    # v5.1069d: ghost limits +3 (11/10/9) — oclusiones breves no deben matar el track
-                    ghost_limit = 11 if avg_det_g < 0.30 else (10 if avg_det_g < 0.45 else 9)
-                    if scene_state.get('is_close_up'):
-                        ghost_limit += 1
+                    ghost_limit = self._tracking_ghost_limit(video_basename, scene_state)
+                    if avg_det_g >= 0.45:
+                        ghost_limit = max(6, ghost_limit - 1)
                     if not hold_suppressed and lost_count < ghost_limit and prediction and assigned_face:
                         import copy
                         ghost_face = copy.copy(assigned_face)
@@ -4272,16 +4307,33 @@ class ProcessMgr:
                             )
                     
                     # Reset y preparar re-intento periódico
-                    if lost_count >= 8:  # v5.1020: 15→8 — reacquire más rápido tras pérdida
+                    reset_threshold = self._tracking_lost_reset_threshold(
+                        video_basename, scene_state,
+                    )
+                    if lost_count >= reset_threshold:
                         print(f"[TRACK] Resetting state after {lost_count} failures")
                         setattr(self, assigned_attr, None)
                         setattr(self, position_history_attr, [])
-                        setattr(self, f'_hold_suppressed_until_{video_basename}', frame_count + 8)
+                        suppress_frames = int(get_faceswap_config().get(
+                            'tracking_reset_suppress_frames', 8,
+                        ))
+                        setattr(
+                            self,
+                            f'_hold_suppressed_until_{video_basename}',
+                            frame_count + max(2, suppress_frames),
+                        )
                         # Reset profile hysteresis para arrancar limpio en re-adquisición
                         for k in list(self.__dict__.keys()):
                             if k.startswith(f'_profile_hysteresis_video_{video_basename}'):
                                 delattr(self, k)
-                        self._open_reacquire_window(video_basename, frame_count, frames=90)
+                        reacquire_frames = int(get_faceswap_config().get(
+                            'tracking_reacquire_window_frames', 90,
+                        ))
+                        self._open_reacquire_window(
+                            video_basename,
+                            frame_count,
+                            frames=max(30, reacquire_frames),
+                        )
                         # v5.1069c: NO forzar closeup_mode=True — usar estado real de closeup
                         # para evitar RE-BUSQUEDA closeup innecesarias con sim 0.84-0.99
                         global_match = self._reacquire_face_global(
@@ -4313,11 +4365,15 @@ class ProcessMgr:
                 setattr(self, tracking_lost_attr, lost_count)
                 setattr(self, consecutive_success_attr, 0)
                 avg_det_g = getattr(self, f'_avg_det_score_{video_basename}', 0.5)
-                # v5.1069d: ghost limits +3 para más persistencia en oclusiones
-                ghost_limit_g = 11 if avg_det_g < 0.30 else (10 if avg_det_g < 0.45 else 9)
-                if scene_state.get('is_close_up'):
-                    ghost_limit_g += 1
-                if lost_count >= max(ghost_limit_g, 8):
+                ghost_limit_g = self._tracking_ghost_limit(
+                    video_basename, scene_state,
+                )
+                if avg_det_g >= 0.45:
+                    ghost_limit_g = max(6, ghost_limit_g - 1)
+                reset_threshold_g = self._tracking_lost_reset_threshold(
+                    video_basename, scene_state,
+                )
+                if lost_count >= max(ghost_limit_g, reset_threshold_g):
                     if frame_count % 25 == 1:
                         print(
                             f"[TRACK] Frame {frame_count}: candidato rechazado x{lost_count} "
@@ -4325,8 +4381,22 @@ class ProcessMgr:
                         )
                     setattr(self, assigned_attr, None)
                     setattr(self, position_history_attr, [])
-                    setattr(self, f'_hold_suppressed_until_{video_basename}', frame_count + 8)
-                    self._open_reacquire_window(video_basename, frame_count, frames=90)
+                    suppress_frames = int(get_faceswap_config().get(
+                        'tracking_reset_suppress_frames', 8,
+                    ))
+                    setattr(
+                        self,
+                        f'_hold_suppressed_until_{video_basename}',
+                        frame_count + max(2, suppress_frames),
+                    )
+                    reacquire_frames = int(get_faceswap_config().get(
+                        'tracking_reacquire_window_frames', 90,
+                    ))
+                    self._open_reacquire_window(
+                        video_basename,
+                        frame_count,
+                        frames=max(30, reacquire_frames),
+                    )
                     global_match = self._reacquire_face_global(
                         valid_faces, video_basename, frame_count,
                         after_scene_cut=True,
@@ -4468,6 +4538,82 @@ class ProcessMgr:
             return candidate_faces[0] if candidate_faces else None
 
     @staticmethod
+    def _limit_photo_flat_noise(candidate, baseline, region=None):
+        """Keep sharpening from chasing high-frequency noise on smooth skin.
+
+        Flat support is measured from the pre-sharpen image, so the proposed
+        sharpening cannot change which pixels are considered smooth. The
+        correction is reduced only in smooth pixels. Strong measured edges
+        keep the proposed detail. Processing stays within the support crop.
+        """
+        settings = get_faceswap_config()
+        max_gain = float(settings.get("photo_flat_noise_max_gain", 1.3))
+        quantile = float(settings.get("photo_flat_noise_gradient_quantile", 0.6))
+        edge_quantile = float(settings.get("photo_flat_noise_edge_quantile", 0.9))
+        measure_tolerance = float(settings.get("photo_flat_noise_measure_tolerance", 0.05))
+        structure_sigma = float(settings.get("photo_flat_noise_structure_sigma", 2.0))
+        detail_sigma = float(settings.get("photo_flat_noise_detail_sigma", 1.0))
+        min_std = float(settings.get("photo_flat_noise_min_std", 1.0))
+        if (not np.isfinite((max_gain, quantile, edge_quantile, measure_tolerance,
+                             structure_sigma, detail_sigma, min_std)).all()
+                or max_gain < 1 or not 0 < quantile < edge_quantile < 1
+                or not 0 <= measure_tolerance < 1 or structure_sigma <= 0
+                or detail_sigma <= 0 or min_std < 0):
+            raise ValueError("Invalid photo flat-noise settings")
+        if candidate.shape != baseline.shape:
+            raise ValueError("Photo sharpness candidate and baseline differ in shape")
+        support = (np.ones(baseline.shape[:2], dtype=bool) if region is None
+                   else np.asarray(region, dtype=bool))
+        if support.shape != baseline.shape[:2] or int(support.sum()) < 64:
+            return candidate, "sin soporte liso medible"
+
+        ys, xs = np.where(support)
+        pad = int(np.ceil(3 * max(structure_sigma, detail_sigma)))
+        y0, y1 = max(0, int(ys.min()) - pad), min(support.shape[0], int(ys.max()) + pad + 1)
+        x0, x1 = max(0, int(xs.min()) - pad), min(support.shape[1], int(xs.max()) + pad + 1)
+        roi = np.s_[y0:y1, x0:x1]
+        base_roi, cand_roi, support_roi = baseline[roi], candidate[roi], support[roi]
+        gray = (cv2.cvtColor(base_roi, cv2.COLOR_BGR2GRAY)
+                if base_roi.ndim == 3 else base_roi).astype(np.float32)
+        structure = cv2.GaussianBlur(gray, (0, 0), structure_sigma)
+        gx = cv2.Sobel(structure, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(structure, cv2.CV_32F, 0, 1, ksize=3)
+        gradient = cv2.magnitude(gx, gy)
+        low, high = np.quantile(gradient[support_roi], (quantile, edge_quantile))
+        flat = support_roi & (gradient <= low)
+        if int(flat.sum()) < 64:
+            return candidate, "sin zona lisa suficiente"
+
+        def flat_detail(image):
+            value = (cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+                     if image.ndim == 3 else image).astype(np.float32)
+            high = value - cv2.GaussianBlur(value, (0, 0), detail_sigma)
+            return float(high[flat].std())
+
+        before = flat_detail(base_roi)
+        after = flat_detail(cand_roi)
+        ceiling = max(before, min_std) * max_gain
+        if after <= ceiling * (1.0 + measure_tolerance):
+            return candidate, f"grano plano {before:.2f}->{after:.2f}; intacto"
+        flat_weight = float(np.clip((ceiling - before) / max(after - before, 1e-6), 0, 1))
+        edge_weight = np.clip((gradient - low) / max(float(high - low), 1e-6), 0, 1)
+        spatial_weight = flat_weight + (1.0 - flat_weight) * edge_weight
+        spatial_weight[~support_roi] = 1.0
+        if base_roi.ndim == 3:
+            spatial_weight = spatial_weight[:, :, None]
+        adjusted_roi = np.clip(
+            base_roi.astype(np.float32)
+            + (cand_roi.astype(np.float32) - base_roi.astype(np.float32)) * spatial_weight,
+            0, 255,
+        ).astype(np.uint8)
+        adjusted = candidate.copy()
+        adjusted[roi] = adjusted_roi
+        return adjusted, (
+            f"grano plano {before:.2f}->{flat_detail(adjusted_roi):.2f} "
+            f"(propuesto {after:.2f}, mezcla lisa {flat_weight:.2f})"
+        )
+
+    @staticmethod
     def _compensate_face_sharpness(patch, original_frame, M):
         """v5.1203 — H-FS-004: compensa el déficit de nitidez del parche de cara
         en FOTOS midiendo contra el original alineado por M.
@@ -4512,7 +4658,9 @@ class ProcessMgr:
                 f"{patch_sharp / src_sharp:.0%}); parche intacto"
             )
         initial = patch_sharp
-        target = src_sharp * 0.70
+        _aligned_target = float(get_faceswap_config().get(
+            "photo_aligned_sharpness_target", 0.70))
+        target = src_sharp * _aligned_target
         arr = patch.astype(np.float32)
         passes = 0
         for _ in range(2):
@@ -4548,9 +4696,11 @@ class ProcessMgr:
                     arr = pre + (arr - pre) * _t
                     patch_sharp = _lap(np.clip(arr, 0, 255).astype(np.uint8))
         out = np.clip(arr, 0, 255).astype(np.uint8)
+        out, grain_note = ProcessMgr._limit_photo_flat_noise(out, patch)
+        patch_sharp = _lap(out)
         note = (
             f"parche {initial:.0f} -> {patch_sharp:.0f} (original {src_sharp:.0f}, "
-            f"{patch_sharp / max(1.0, src_sharp):.0%} de fuente, {passes} pasadas)"
+            f"{patch_sharp / max(1.0, src_sharp):.0%} de fuente, {passes} pasadas); {grain_note}"
         )
         return out, note
 
@@ -4608,7 +4758,9 @@ class ProcessMgr:
                 f"{cur_sharp / src_sharp:.0%}); resultado intacto"
             )
         initial = cur_sharp
-        target = src_sharp * 0.85
+        _pasted_target = float(get_faceswap_config().get(
+            "photo_pasted_sharpness_target", 0.85))
+        target = src_sharp * _pasted_target
         w3 = np.asarray(mask, dtype=np.float32)
         if w3.ndim == 2:
             w3 = w3[:, :, None]
@@ -4638,9 +4790,11 @@ class ProcessMgr:
                     cur_sharp = _lvar(np.clip(cand, 0, 255).astype(np.uint8))
                 arr = cand
         out = np.clip(arr, 0, 255).astype(np.uint8)
+        out, grain_note = ProcessMgr._limit_photo_flat_noise(out, result_frame, region)
+        cur_sharp = _lvar(out)
         note = (
             f"pegada {initial:.0f} -> {cur_sharp:.0f} (original {src_sharp:.0f}, "
-            f"{cur_sharp / max(1.0, src_sharp):.0%} de fuente, {passes} pasadas)"
+            f"{cur_sharp / max(1.0, src_sharp):.0%} de fuente, {passes} pasadas); {grain_note}"
         )
         return out, note
 
@@ -5673,6 +5827,78 @@ class ProcessMgr:
         except Exception:
             return None
 
+    @staticmethod
+    def _clamp_kps_to_bbox(kps, bbox):
+        """v5.1488 — proyecta landmarks que caen SOLO un poco fuera del bbox
+        hacia su borde, conservando la geometría medida (movimiento <= margen
+        relajado, 5% o 5px según el tamaño de la cara). Devuelve kps (5,2)
+        float32 dentro del bbox o None.
+
+        La detección conserva caras det>=0.50 con el margen RELAJADO, pero el
+        swap aplicaba el gate ESTRICTO y las descartaba (salían sin swap). Este
+        clamp reconcilia ambos: la cara real se mantiene y el warp queda acotado
+        al bbox (el desplazamiento queda limitado por la contención relajada).
+        """
+        try:
+            pts = np.asarray(kps, dtype=np.float32)
+            bb = np.asarray(bbox, dtype=np.float32).reshape(-1)
+            if pts.shape != (5, 2) or bb.size != 4:
+                return None
+            if not (np.isfinite(pts).all() and np.isfinite(bb).all()):
+                return None
+            if float(bb[2] - bb[0]) <= 0 or float(bb[3] - bb[1]) <= 0:
+                return None
+            # Proyección al bbox ESTRICTO: garantiza landmarks_fit_bbox estricto
+            # tras el clamp y acota el warp a la cara real.
+            clamped = np.clip(pts, bb[:2], bb[2:]).astype(np.float32)
+            return clamped
+        except Exception:
+            return None
+
+    def _recover_target_kps(self, source_face, target_face, person_idx,
+                            photo_path=None):
+        """v5.1488 — reconstruye kps coherentes cuando el gate de alineación
+        rechaza la detección.
+
+        1) CLAMP (FOTO y VÍDEO): si los kps caen solo un poco fuera del bbox
+           (contención relajada, det>=0.50) los proyecta al borde conservando
+           la geometría medida (movimiento <=5% = <=5px, no deforma). Esto
+           reconcilia la inconsistencia detección-relaxed↔swap-strict.
+        2) SÍNTESIS (SOLO VÍDEO): si la geometría es degenerada, sintetiza kps
+           sanos desde las proporciones del source / último kps sano del
+           tracker (`_recovered_coherent_kps`), que en vídeo conserva la pose.
+           En FOTO NO se sintetiza (una pose frontal inventada sobre un target
+           degenerado es lo que el usuario ve como «cara deforme»): se devuelve
+           None y el llamador cae a la referencia guardada o conserva el frame.
+
+        Devuelve kps (5,2) o None. Acotado al bbox: nunca empeora el warp.
+        """
+        try:
+            bbox = np.asarray(
+                getattr(target_face, "bbox", None), dtype=np.float32,
+            ).reshape(-1)
+            kps = np.asarray(getattr(target_face, "kps", None), dtype=np.float32)
+            if bbox.size != 4 or kps.shape != (5, 2):
+                return None
+            # 1) Clamp si la contención relajada pasa (det>=0.50, <=5% fuera).
+            if not landmarks_fit_bbox(kps, bbox):
+                det = float(getattr(target_face, "det_score", 0.0) or 0.0)
+                if det >= 0.50 and landmarks_fit_bbox(kps, bbox, relaxed=True):
+                    clamped = self._clamp_kps_to_bbox(kps, bbox)
+                    if (clamped is not None
+                            and landmarks_fit_bbox(clamped, bbox)
+                            and self._coherent_face_geometry(clamped, bbox)[0]):
+                        return clamped
+            # 2) Síntesis desde el source / histórico SOLO en vídeo (misma pose
+            #    por tracking). En foto no se inventa geometría.
+            if getattr(self.options, "current_video_path", None):
+                return self._recovered_coherent_kps(
+                    source_face, target_face, person_idx,
+                )
+            return None
+        except Exception:
+            return None
+
     def _swap_from_saved_reference(self, source_face, target_face, result_frame,
                                    original_frame, call_num, photo_path=None):
         """v5.1202: Swap de emergencia cuando los kps del detector son incoherentes
@@ -5781,12 +6007,19 @@ class ProcessMgr:
                         "o geometría no válida; se busca una referencia coherente",
                         flush=True,
                     )
-                    # v5.1319: en vídeo se reconstruye la geometría a partir del
-                    # tracker/último kps sano en vez de entregar el frame sin swap.
+                    # v5.1488: recuperación en FOTO y VÍDEO. Antes el rescate se
+                    # limitaba a vídeo (`current_video_path or not photo_path`) y
+                    # las fotos con kps ligeramente fuera del bbox salían SIN swap
+                    # (log: IMG_20260823_183445_083.jpg → SIN_SWAP). `_recover_
+                    # target_kps` proyecta los kps al borde del bbox si la
+                    # contención relajada pasa (det>=0.50); en vídeo además
+                    # sintetiza desde el tracker. En foto NO inventa pose (evita
+                    # la «cara deforme»); si no hay clamp, cae a la referencia.
                     _fixed_kps = None
-                    if getattr(self.options, 'current_video_path', None) or not photo_path:
-                        _fixed_kps = self._recovered_coherent_kps(
-                            source_face, target_face, person_idx,
+                    if bool(get_faceswap_config().get(
+                            "align_recover_photo_kps", True)):
+                        _fixed_kps = self._recover_target_kps(
+                            source_face, target_face, person_idx, photo_path,
                         )
                     if _fixed_kps is not None:
                         print(
@@ -5841,10 +6074,14 @@ class ProcessMgr:
                             # persona (trasladado/escalado al bbox del tracker) o
                             # sintetiza los del source; el frame NO se queda sin
                             # swap si la geometría reconstruida pasa el gate.
+                            # v5.1488: en FOTO solo se permite clamp de kps
+                            # próximos al bbox. Una geometría degenerada que
+                            # siga sin pasar el gate no se sintetiza en foto.
                             _fixed_kps = None
-                            if getattr(self.options, 'current_video_path', None) or not photo_path:
-                                _fixed_kps = self._recovered_coherent_kps(
-                                    source_face, target_face, person_idx,
+                            if bool(get_faceswap_config().get(
+                                    "align_recover_photo_kps", True)):
+                                _fixed_kps = self._recover_target_kps(
+                                    source_face, target_face, person_idx, photo_path,
                                 )
                             if _fixed_kps is not None:
                                 print(

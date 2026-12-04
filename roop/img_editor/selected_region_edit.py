@@ -112,7 +112,27 @@ def _clothing_residual_threshold() -> float:
             value, "clothing_residual_failure_fraction", positive=True,
         )
     except Exception:
-        return 0.4
+        return 0.25
+
+
+def _uncover_verification_flags(direction, zone_label, target_on_body=False):
+    """Return the residual guards for a measured uncover operation."""
+    uncover = str(direction or "").lower() == "uncover"
+    if not uncover:
+        return False, False
+    check_clothing = zone_label in (
+        "zona de ropa medida",
+        "persona medida menos la cabeza",
+        "zona medida de la instrucción (segmentador)",
+    )
+    check_state_skin = (
+        zone_label in (
+            "zona medida del estado (piel del sujeto)",
+            "zona medida de la instrucción (segmentador)",
+        )
+        or bool(target_on_body)
+    )
+    return check_clothing, check_state_skin
 
 
 def _harmonization_settings() -> dict:
@@ -771,6 +791,11 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         # el suelo alrededor mientras el calzado quedaba intacto: 0 de 4248 px
         # cambiados en las cuatro variantes de render. Kontext ya escribía la
         # zona entera (write_mask=target_zone); con visión, la misma medida.
+        write_zone = zone
+    elif check_clothing_residual or check_state_skin:
+        # State/uncover verifications operate on the whole measured support.
+        # Protecting only non-skin pixels leaves exposed clothing residual
+        # untouched by the write contract and makes a weak visual output pass.
         write_zone = zone
     else:
         write_zone = (zone & ~skin) if (skin is not None and skin.any() and int(garment.sum()) >= 400) else zone
@@ -2894,13 +2919,8 @@ def edit_described_subject(
         # False y la ruta declaraba «Validación visual OK: cambio real» aunque
         # la ropa siguiera puesta. La referencia es la ropa MEDIDA en la imagen
         # original dentro de la zona pegada; no depende del tipo de prenda.
-        _check_clothing = (
-            not target_query
-            and str(regime.get("direction", "")).lower() == "uncover"
-            and zone_label in (
-                "zona de ropa medida", "persona medida menos la cabeza",
-            )
-        )
+        _check_clothing = False
+        _check_state_skin = False
         # Un estado medido por el segmentador («descalza») se verifica por la
         # piel descubierta en su propia zona. Un objetivo que se lleva PUESTO
         # («sin medias», «sin zapatos»: ≥80 % dentro de la persona) se verifica
@@ -2913,12 +2933,10 @@ def edit_described_subject(
                      & np.asarray(subject, dtype=bool)).sum())
             >= 0.8 * max(1, int(np.asarray(initial_target_zone, dtype=bool).sum()))
         )
-        _check_state_skin = bool(
-            str(regime.get("direction", "")).lower() == "uncover"
-            and (
-                zone_label == "zona medida del estado (piel del sujeto)"
-                or _target_on_body
-            )
+        _check_clothing, _check_state_skin = _uncover_verification_flags(
+            regime.get("direction"),
+            zone_label,
+            target_on_body=_target_on_body,
         )
         result, note = _vision_zone_pass(
             manager, client, image, zone, compose_support, body_prompt,

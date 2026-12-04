@@ -4,7 +4,11 @@ from roop.faceswap_config import get_faceswap_config
 
 def build_faceswap_ui():
     """Define la estructura visual de la pestaña FaceSwap"""
-    
+
+    # v5.1489 — tamaño de las galerías de caras (origen/destino) desde config.
+    _fs_cfg = get_faceswap_config()
+    _gallery_columns = int(_fs_cfg.get("ui_gallery_columns", 4))
+    _gallery_height = int(_fs_cfg.get("ui_gallery_height", 560))
     gr.HTML("""
         <style>
             .faceswap-container {
@@ -126,13 +130,13 @@ def build_faceswap_ui():
 
         with gr.Row():
             # COLUMNA IZQUIERDA: Selección de Caras
-            with gr.Column(scale=2):
+            with gr.Column(scale=3):
                 with gr.Row():
                     # Origen
                     with gr.Column():
                         gr.HTML('<div class="face-counter">👤 CARAS DE ORIGEN</div>')
                         input_faces = gr.Gallery(
-                            label="Origen", columns=3, height=400,
+                            label="Origen", columns=_gallery_columns, height=_gallery_height,
                             elem_classes=["origin-gallery"], interactive=True,
                             allow_preview=False, preview=False,
                             visible=True, object_fit="cover"
@@ -147,7 +151,7 @@ def build_faceswap_ui():
                     with gr.Column():
                         gr.HTML('<div class="face-counter">🎯 CARAS DE DESTINO SELECCIONADAS</div>')
                         target_faces = gr.Gallery(
-                            label="Destino", columns=3, height=400,
+                            label="Destino", columns=_gallery_columns, height=_gallery_height,
                             elem_classes=["target-gallery"], interactive=True,
                             allow_preview=False, preview=False,
                             visible=True, object_fit="cover"

@@ -13,6 +13,7 @@ import json
 import time
 import threading
 import zlib
+import warnings
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -323,6 +324,21 @@ def apply_deband_cv2(image: Image.Image, strength: float, seed: Optional[int] = 
     img = np.array(image.convert("RGB"))
     lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)
     luma, a, b = cv2.split(lab)
+    repair = load_enhance_config()["extreme_repair"]
+    if strength >= float(repair["activation_deband_strength"]):
+        metrics, column_bias = measure_extreme_artifacts(image, max_side=int(repair["correction_max_side"]))
+        if metrics["stripes"] >= float(load_enhance_config()["preset_recommendation"]["extreme_stripes_min"]):
+            bias = cv2.resize(column_bias[None, :], (luma.shape[1], 1), interpolation=cv2.INTER_LINEAR)[0]
+            correction = np.clip(bias, -float(repair["stripe_max_correction"]), float(repair["stripe_max_correction"]))
+            luma = np.clip(luma.astype(np.float32) - correction[None, :], 0, 255).astype(np.uint8)
+        if metrics["posterization"] >= float(load_enhance_config()["preset_recommendation"]["extreme_posterization_min"]):
+            base = luma.astype(np.float32)
+            diameter = int(repair["luma_filter_diameter"])
+            softened = cv2.bilateralFilter(luma, diameter, float(repair["luma_bilateral_sigma"]), diameter).astype(np.float32)
+            detail = np.abs(base - cv2.GaussianBlur(base, (0, 0), float(repair["detail_blur_sigma"])))
+            protection = np.clip(1.0 - detail / float(repair["flat_detail_max"]), 0.0, 1.0)
+            blend = float(repair["luma_blend"]) * protection
+            luma = np.clip(base * (1.0 - blend) + softened * blend, 0, 255).astype(np.uint8)
     d = 3 + int(strength / 100 * 9)
     sigma_color = 8 + int(strength / 100 * 30)
     sigma_space = 8 + int(strength / 100 * 30)
@@ -332,6 +348,63 @@ def apply_deband_cv2(image: Image.Image, strength: float, seed: Optional[int] = 
     luma = np.clip(luma.astype(np.float32) + noise, 0, 255).astype(np.uint8)
     out = cv2.cvtColor(cv2.merge([luma, a, b]), cv2.COLOR_LAB2RGB)
     return Image.fromarray(out)
+
+
+def measure_extreme_artifacts(image: Image.Image, max_side: Optional[int] = None) -> Tuple[Dict[str, float], np.ndarray]:
+    """Measure flat-area tonal steps and coherent column bias at bounded resolution."""
+    cfg = load_enhance_config()["extreme_repair"]
+    sample = image.convert("RGB")
+    max_side = int(max_side or cfg["analysis_max_side"])
+    if max(sample.size) > max_side:
+        sample.thumbnail((max_side, max_side), Image.Resampling.BOX)
+    luma = cv2.cvtColor(np.asarray(sample), cv2.COLOR_RGB2LAB)[:, :, 0].astype(np.float32)
+    if min(luma.shape) < int(cfg["stripe_band_count"]):
+        return {"posterization": 0.0, "stripes": 0.0}, np.zeros(luma.shape[1], dtype=np.float32)
+    gx = np.abs(np.diff(luma, axis=1))
+    gy = np.abs(np.diff(luma, axis=0))
+    smooth_limit = float(cfg["smooth_gradient_max"])
+    fine = np.concatenate((gx.ravel(), gy.ravel()))
+    if fine.size:
+        zero_tol = float(cfg["posterization_zero_tolerance"])
+        zero = float(np.mean(fine < zero_tol))
+        small = float(np.mean((fine >= zero_tol) & (fine < float(cfg["posterization_step_min"]))))
+        steps = float(np.mean((fine >= float(cfg["posterization_step_min"])) & (fine <= float(cfg["posterization_step_max"]))))
+        posterization = zero * steps / max(steps + small, 1e-6) * float(cfg["posterization_zero_weight"])
+    else:
+        posterization = 0.0
+    # A true stripe leaves a similar horizontal residual in several separated
+    # rows; doors, people and edges are inconsistent or outside smooth areas.
+    low = cv2.GaussianBlur(luma, (0, 1), float(cfg["stripe_blur_sigma"]), 0)
+    residual = luma - low
+    gradient = cv2.Sobel(luma, cv2.CV_32F, 1, 0, ksize=3) / 8.0
+    flat = np.abs(gradient) < smooth_limit
+    bands = np.array_split(np.arange(luma.shape[0]), int(cfg["stripe_band_count"]))
+    profiles = []
+    for rows in bands:
+        masked = np.where(flat[rows], residual[rows], np.nan)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            profile = np.nanmedian(masked, axis=0)
+        profile = np.where(np.mean(flat[rows], axis=0) >= float(cfg["stripe_flat_coverage_min"]), profile, 0.0)
+        profiles.append(np.nan_to_num(profile, nan=0.0))
+    profiles = np.stack(profiles)
+    bias = np.median(profiles, axis=0)
+    consistent = np.mean(np.sign(profiles) == np.sign(bias)[None, :], axis=0)
+    valid = (consistent >= float(cfg["stripe_min_consistency"])) & (np.abs(bias) >= float(cfg["stripe_min_amplitude"]))
+    amplitude = float(np.percentile(np.abs(bias[valid]), 75)) if np.any(valid) else 0.0
+    signed = np.where(valid, np.sign(bias), 0)
+    signed = signed[signed != 0]
+    transitions = float(np.mean(signed[1:] != signed[:-1])) if signed.size > 1 else 0.0
+    transition_rate = transitions * signed.size / max(luma.shape[1], 1)
+    stripes = (
+        min(1.0, amplitude / max(float(cfg["stripe_max_correction"]), 1e-6))
+        * min(1.0, np.mean(valid) / float(cfg["stripe_min_valid_share"]))
+        * min(1.0, transition_rate / float(cfg["stripe_min_transition_rate"]))
+    ) if amplitude <= float(cfg["stripe_max_amplitude"]) else 0.0
+    if np.any(valid):
+        indices = np.flatnonzero(valid)
+        bias = np.interp(np.arange(bias.size), indices, bias[indices]).astype(np.float32)
+    return {"posterization": float(np.clip(posterization, 0, 1)), "stripes": float(stripes)}, bias
 
 
 def apply_vibrance_cv2(image: Image.Image, vibrance: float) -> Image.Image:
@@ -734,9 +807,33 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
 
     from .presets import load_presets
 
-    candidates = []
     catalog = preset_catalog if preset_catalog is not None else load_presets()
+    artifact_metrics, _ = measure_extreme_artifacts(image)
+    analysis["metrics"].update(artifact_metrics)
+    extreme_name = recommendation_config.get("extreme_preset")
+    extreme = catalog.get(extreme_name)
+    if extreme and (
+        artifact_metrics["posterization"] >= float(recommendation_config["extreme_posterization_min"])
+        or artifact_metrics["stripes"] >= float(recommendation_config["extreme_stripes_min"])
+    ):
+        reasons = list(analysis["reasons"])
+        reasons.append(
+            f"artefactos extremos: posterización={artifact_metrics['posterization']:.2f}, "
+            f"franjas={artifact_metrics['stripes']:.2f}"
+        )
+        return {
+            "preset": extreme_name,
+            "description": extreme.get("description", ""),
+            "settings": dict(extreme["sliders"]),
+            "score": 0.0,
+            "metrics": analysis["metrics"],
+            "reasons": reasons,
+        }
+
+    candidates = []
     for name, preset in catalog.items():
+        if name == extreme_name and len(catalog) > 1:
+            continue
         if faces <= 0 and name in portrait_presets:
             continue
         if faces > 0 and name in landscape_presets:
@@ -782,6 +879,40 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
         "metrics": analysis["metrics"],
         "reasons": list(analysis["reasons"]),
     }
+
+
+def should_use_recommended_preset(settings: Dict[str, Any], autopilot: bool = False) -> bool:
+    """Use a per-image recommendation for Autopilot or untouched defaults."""
+    if autopilot:
+        return True
+    if settings.get("accumulated_presets"):
+        return False
+
+    defaults = load_enhance_config().get("default_slider_values", {})
+    keys = (
+        "denoise_strength", "sharpen_strength", "recover_faces_strength",
+        "upscale_factor", "exposure", "shadow", "highlight", "temperature",
+        "grain_strength", "grain_size", "deband_strength", "vibrance", "face_model",
+    )
+    for key in keys:
+        if key not in settings or key not in defaults:
+            return False
+        if key == "face_model":
+            if str(settings[key]) != str(defaults[key]):
+                return False
+            continue
+        try:
+            actual = float(settings[key])
+            expected = float(defaults[key])
+        except (TypeError, ValueError):
+            return False
+        if key == "recover_faces_strength" and expected > 1.0:
+            expected /= 100.0
+        if key == "upscale_factor":
+            actual, expected = int(actual), int(expected)
+        if abs(actual - expected) > 1e-6:
+            return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -944,7 +1075,13 @@ def process_batch(
     total = len(file_paths)
     output_dir.mkdir(parents=True, exist_ok=True)
     preset_catalog = None
-    if autopilot:
+    needs_recommendation = autopilot or any(
+        should_use_recommended_preset(
+            (settings_by_path or {}).get(str(path)) or settings,
+        )
+        for path in file_paths
+    )
+    if needs_recommendation:
         from .presets import load_presets
 
         preset_catalog = load_presets()
@@ -961,7 +1098,7 @@ def process_batch(
             img_settings = (settings_by_path or {}).get(str(path), settings)
             if img_settings is None:
                 img_settings = settings
-            if autopilot:
+            if should_use_recommended_preset(img_settings, autopilot):
                 with Image.open(path) as _img:
                     probe_img = ImageOps.exif_transpose(_img).convert("RGB")
                 recommendation = recommend_preset(probe_img, preset_catalog)
@@ -969,7 +1106,7 @@ def process_batch(
                 preset_name = recommendation["preset"]
                 if progress_cb:
                     progress_cb({
-                        "phase": "autopilot",
+                        "phase": "autopilot" if autopilot else "recommendation",
                         "progress": idx / total,
                         "detail": f"{path.name}: preset «{preset_name}»",
                     })

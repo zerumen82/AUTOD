@@ -1,0 +1,72 @@
+"""Real and synthetic checks for the severe artifact preset."""
+
+from pathlib import Path
+import sys
+
+import numpy as np
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from ui.tabs.enhance.logic import (  # noqa: E402
+    apply_deband_cv2,
+    measure_extreme_artifacts,
+    load_enhance_config,
+    recommend_preset,
+)
+from ui.tabs.enhance.presets import load_presets, icon_for_preset  # noqa: E402
+
+
+def main() -> None:
+    cfg = load_enhance_config()
+    reco = cfg["preset_recommendation"]
+    presets = load_presets()
+    extreme = presets[reco["extreme_preset"]]
+    assert len(presets) == len(cfg["preset_order"])
+    assert icon_for_preset(extreme).is_file()
+    assert extreme["sliders"]["deband_strength"] >= cfg["extreme_repair"]["activation_deband_strength"]
+
+    height, width = 256, 384
+    ramp = np.tile(np.linspace(45, 180, width, dtype=np.float32), (height, 1))
+    clean = np.stack((ramp, ramp, ramp), axis=-1).astype(np.uint8)
+    poster = clean // 16 * 16
+    stripe = np.clip(clean.astype(np.float32) + ((np.arange(width) // 8) % 2 * 12 - 6)[None, :, None], 0, 255).astype(np.uint8)
+    clean_metrics, _ = measure_extreme_artifacts(Image.fromarray(clean))
+    poster_before, _ = measure_extreme_artifacts(Image.fromarray(poster))
+    stripe_before, _ = measure_extreme_artifacts(Image.fromarray(stripe))
+    poster_after, _ = measure_extreme_artifacts(apply_deband_cv2(Image.fromarray(poster), 90, 42))
+    stripe_after, _ = measure_extreme_artifacts(apply_deband_cv2(Image.fromarray(stripe), 90, 42))
+    assert clean_metrics["posterization"] < reco["extreme_posterization_min"]
+    assert clean_metrics["stripes"] < reco["extreme_stripes_min"]
+    assert poster_before["posterization"] >= reco["extreme_posterization_min"]
+    assert stripe_before["stripes"] >= reco["extreme_stripes_min"]
+    assert poster_after["posterization"] < poster_before["posterization"]
+    assert stripe_after["stripes"] < stripe_before["stripes"]
+    assert recommend_preset(Image.fromarray(poster))["preset"] == reco["extreme_preset"]
+    assert recommend_preset(Image.fromarray(stripe))["preset"] == reco["extreme_preset"]
+    assert recommend_preset(Image.fromarray(clean))["preset"] != reco["extreme_preset"]
+
+    photo_dir = Path(r"D:\PROJECTS\uee\tlk\IA\CARETU")
+    stripe_photo = photo_dir / "grok_image_1771263061991.jpg"
+    plain_photo = photo_dir / "grok_image_1770056838848.jpg"
+    if stripe_photo.is_file() and plain_photo.is_file():
+        with Image.open(stripe_photo) as raw:
+            image = ImageOps.exif_transpose(raw).convert("RGB")
+        real_before, _ = measure_extreme_artifacts(image)
+        processed = apply_deband_cv2(image, extreme["sliders"]["deband_strength"], 42)
+        real_after, _ = measure_extreme_artifacts(processed)
+        with Image.open(plain_photo) as raw:
+            plain, _ = measure_extreme_artifacts(ImageOps.exif_transpose(raw))
+        assert real_before["stripes"] >= reco["extreme_stripes_min"]
+        assert real_after["stripes"] < real_before["stripes"]
+        assert plain["stripes"] < reco["extreme_stripes_min"]
+        assert recommend_preset(image)["preset"] == reco["extreme_preset"]
+        with Image.open(plain_photo) as raw:
+            assert recommend_preset(ImageOps.exif_transpose(raw))["preset"] != reco["extreme_preset"]
+        print(f"REAL stripe {real_before['stripes']:.3f} -> {real_after['stripes']:.3f}; plain {plain['stripes']:.3f}")
+    print(f"PASS: {len(presets)} presets; poster {poster_before['posterization']:.3f}->{poster_after['posterization']:.3f}; stripes {stripe_before['stripes']:.3f}->{stripe_after['stripes']:.3f}")
+
+
+if __name__ == "__main__":
+    main()

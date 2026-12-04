@@ -118,6 +118,47 @@ def swap_gate():
         assert rescue.call_args.kwargs["photo_path"] == EXACT_PATH
 
 
+def clamp_recovers_slightly_out_photo():
+    """v5.1488 — una cara FOTO det>=0.50 con un landmark solo un poco fuera del
+    bbox (relajado pasa, estricto no) se RECUPERA por clamp y el swap continúa,
+    en vez de saltarse (salida idéntica al original). kps realmente inválidos
+    (boca muy fuera) siguen rechazándose (cubierto por swap_gate)."""
+    good = good_face()
+    # Mover solo el ojo izquierdo 30px fuera del borde izquierdo del bbox: fuera
+    # del margen estricto (2% del extent ≈ 18.5px) pero dentro del relajado
+    # (5% ≈ 46px).
+    pts = good.kps.copy()
+    pts[0] = (BAD_BOX[0] - 30.0, pts[0][1])
+    slightly_out = face(pts)
+    assert not config_module.landmarks_fit_bbox(slightly_out.kps, slightly_out.bbox)
+    assert config_module.landmarks_fit_bbox(slightly_out.kps, slightly_out.bbox, relaxed=True)
+    instance = manager()
+    log = io.StringIO()
+    with (patch.object(Process, "_swap_call_count", 99),
+          patch.object(instance, "_swap_from_saved_reference", return_value=PRIOR) as rescue,
+          patch.object(Process, "_is_profile_face", return_value=False) as profile,
+          contextlib.redirect_stdout(log), contextlib.redirect_stderr(log)):
+        instance._process_face_swap_v21(good, slightly_out, PRIOR, ORIGINAL, photo_path=EXACT_PATH)
+    assert rescue.call_count == 0, "slightly-out photo landmarks were skipped instead of clamped"
+    assert profile.called, "clamped photo did not reach the swap boundary"
+    assert "[ALIGN_RECOVER]" in log.getvalue(), "clamp recovery not traced"
+
+
+def clamp_rejects_far_out_photo():
+    """v5.1488 — en FOTO, kps degenerados/muy fuera NO se sintetizan (eso daba
+    «cara deforme»): se rechazan sin swap aunque det>=0.50."""
+    instance = manager()
+    log = io.StringIO()
+    with (patch.object(Process, "_swap_call_count", 99),
+          patch.object(instance, "_swap_from_saved_reference", return_value=PRIOR) as rescue,
+          patch.object(Process, "_is_profile_face", side_effect=RuntimeError("synthesized photo geometry reached inference")) as profile,
+          contextlib.redirect_stdout(log), contextlib.redirect_stderr(log)):
+        output = instance._process_face_swap_v21(good_face(), face(), PRIOR, ORIGINAL, photo_path=EXACT_PATH)
+    assert rescue.call_count == 1, "far-out photo landmarks were synthesized instead of rejected"
+    assert not profile.called, "far-out photo geometry reached the inference boundary"
+    assert output is PRIOR
+
+
 def saved_reference_rejected():
     instance = manager()
     bad = face()
@@ -192,7 +233,8 @@ def rotated_controls():
 
 
 results = []
-for test in (shared_shape_and_config, swap_gate, validation_error_stops_swap, saved_reference_rejected, later_valid_reference,
+for test in (shared_shape_and_config, swap_gate, clamp_recovers_slightly_out_photo, clamp_rejects_far_out_photo,
+             validation_error_stops_swap, saved_reference_rejected, later_valid_reference,
              filter_high_confidence_invalid, alignment_invalid, rotated_controls):
     try:
         if BASELINE and test in (shared_shape_and_config, validation_error_stops_swap, filter_high_confidence_invalid):

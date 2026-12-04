@@ -84,11 +84,13 @@ def main():
             )
 
     results_by_name = {Path(result["input"]).name: result for result in results}
-    for color, (settings, expected_preset) in expected_by_color.items():
+    for color, (_measurement, expected_preset) in expected_by_color.items():
         result = results_by_name[f"photo_{color}.png"]
         assert result["success"], result
         assert result["preset"] == expected_preset, result
-        assert applied[f"photo_{color}.png"] == settings
+        # A measurement seeded from one recipe need not recommend that same
+        # recipe: measured face coverage also filters the eligible catalog.
+        assert applied[f"photo_{color}.png"] == catalog[expected_preset]["sliders"]
 
     print(
         "PASS — Autopilot aplicó presets distintos por imagen: "

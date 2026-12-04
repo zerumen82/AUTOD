@@ -1297,19 +1297,27 @@ def run_top_tier_edit_finish(
     if faces_revert:
         notes.append(faces_revert)
 
-    if poster < 0.48 and mag < 0.72:
-        amt = min(1.10, float(profile.get("sharpen", 1.06)))
-        out = finisher.sharpen(out, amount=amt)
-        notes.append(f"nitidez {amt:.2f}")
-
-# --- New: ultra-realistic post-finish based on quality_mode.json realism config ---
     quality = quality_settings().get("realism", {})
+    profile_sharpen = float(profile.get("sharpen", 1.06))
+    quality_sharpen = None
     if quality.get("preserve_skin_texture") and mag >= 0.48:
-        # Ajustar sharpen dentro de los rangos configurados para evitar piel de plástico
         sharpen_floor = float(quality.get("sharpen_floor", 1.05))
         sharpen_ceiling = float(quality.get("sharpen_ceiling", 1.10))
-        amt = max(sharpen_floor, min(sharpen_ceiling, float(profile.get("sharpen", 1.06))))
-        if amt != float(profile.get("sharpen", 1.06)):
+        quality_sharpen = max(sharpen_floor, min(sharpen_ceiling, profile_sharpen))
+
+    sharpened = False
+    if poster < 0.48 and mag < 0.72:
+        amt = min(1.10, profile_sharpen)
+        if quality_sharpen is not None:
+            amt = quality_sharpen
+        out = finisher.sharpen(out, amount=amt)
+        sharpened = True
+        realism_note = " (realismo)" if quality_sharpen is not None and amt != profile_sharpen else ""
+        notes.append(f"nitidez {amt:.2f}{realism_note}")
+
+    if quality.get("preserve_skin_texture") and mag >= 0.48:
+        amt = quality_sharpen
+        if not sharpened and amt is not None and amt != profile_sharpen:
             out = finisher.sharpen(out, amount=amt)
             notes.append(f"nitidez ajustada {amt:.2f} (realismo)")
         # Boost de detalle local ligero para recuperar textura de piel sin subir ruido

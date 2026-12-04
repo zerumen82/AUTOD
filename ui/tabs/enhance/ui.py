@@ -377,7 +377,7 @@ def build_enhance_ui():
             autopilot = gr.Checkbox(
                 label="Autopilot (analiza, recomienda y mejora cada foto)",
                 value=False,
-                info="Revisa la recomendación de la vista previa; al procesar, analiza cada foto por separado y aplica su mejor preset.",
+                info="Autopilot analiza cada foto. Sin Autopilot, aplica la recomendación si no eliges preset ni cambias los ajustes; lo manual se respeta.",
             )
             with gr.Row():
                 with gr.Column(scale=4, min_width=200):

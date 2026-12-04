@@ -139,8 +139,16 @@ def main():
             assert seen[-1][1] == recommendation["settings"]
             assert "Comprobación completa" in full[2]
             assert events._PER_IMAGE_SETTINGS[str(path)]["sharpen_strength"] == defaults["sharpen_strength"]
-            handlers["make_full_pair"](*args[:-1], False)
-            assert seen[-1][1]["sharpen_strength"] == defaults["sharpen_strength"]
+            no_autopilot = handlers["make_full_pair"](*args[:-1], False)
+            assert seen[-1][1] == recommendation["settings"]
+            assert "Preset auto-aplicado" in no_autopilot[2]
+            assert no_autopilot[6]["value"] == recommendation["settings"]["denoise_strength"]
+            events._PER_IMAGE_SETTINGS[str(path)] = dict(
+                events._neutral_settings(), denoise_strength=28,
+            )
+            manual_preview = handlers["make_pair"](*args[:-1], False)
+            assert seen[-1][1]["denoise_strength"] == 28
+            assert "Puedes elegirlo entre los presets" in manual_preview[2]
             count = logic.load_enhance_config()["large_batch"]["auto_preview_max_files"] + 1
             many_paths = []
             for index in range(count):
@@ -153,16 +161,25 @@ def main():
             assert len(seen) == previous_calls + 1
             assert f"1 / {count}" in imported[3], imported[3]
             assert "Vista previa de la primera" in imported[2]
-            assert all("value" not in update for update in imported[6:])
+            assert imported[6]["value"] == recommendation["settings"]["denoise_strength"]
 
             batch_paths = [Path(temp) / "batch_a.png", Path(temp) / "batch_b.png"]
             for batch_path in batch_paths:
                 clean_image.save(batch_path)
-            batch_results = [
-                {"input": str(batch_paths[0]), "preset": "Retrato", "success": True, "notes": ""},
-                {"input": str(batch_paths[1]), "preset": "Archivo", "success": True, "notes": ""},
-            ]
-            with patch.object(events, "process_batch", return_value=batch_results), patch.object(
+            batch_recommendations = iter([
+                {"settings": dict(catalog["Retrato"]["sliders"]), "preset": "Retrato"},
+                {"settings": dict(catalog["Archivo"]["sliders"]), "preset": "Archivo"},
+            ])
+            batch_applied = []
+
+            def capture_batch(path, img_settings, *args, **kwargs):
+                batch_applied.append((Path(path).name, dict(img_settings)))
+                return Image.open(path).copy(), "probe", {}
+
+            with patch.object(
+                logic, "recommend_preset",
+                side_effect=lambda image, preset_catalog=None: next(batch_recommendations),
+            ), patch.object(logic, "process_single_image", side_effect=capture_batch), patch.object(
                 logic, "save_persisted_output_dir"
             ):
                 batch_chunks = list(
@@ -175,6 +192,37 @@ def main():
             assert "**Autopilot — preset recomendado por foto:**" in batch_summary
             assert "batch_a.png: Retrato" in batch_summary
             assert "batch_b.png: Archivo" in batch_summary
+            assert batch_applied[0][1] == catalog["Retrato"]["sliders"]
+            assert batch_applied[1][1] == catalog["Archivo"]["sliders"]
+
+            fallback_recommendations = iter([
+                {"settings": dict(catalog["Realista"]["sliders"]), "preset": "Realista"},
+                {"settings": dict(catalog["Paisaje"]["sliders"]), "preset": "Paisaje"},
+            ])
+            fallback_applied = []
+
+            def capture_fallback(path, img_settings, *args, **kwargs):
+                fallback_applied.append((Path(path).name, dict(img_settings)))
+                return Image.open(path).copy(), "probe", {}
+
+            with patch.object(
+                logic, "recommend_preset",
+                side_effect=lambda image, preset_catalog=None: next(fallback_recommendations),
+            ), patch.object(logic, "process_single_image", side_effect=capture_fallback), patch.object(
+                logic, "save_persisted_output_dir"
+            ):
+                fallback_chunks = list(
+                    handlers["do_batch"](
+                        [str(path) for path in batch_paths], None, None, *values,
+                        "png", True, False, str(Path(temp) / "batch_fallback_out"),
+                    )
+                )
+            fallback_summary = fallback_chunks[-1][1]
+            assert "**Preset recomendado aplicado automáticamente" in fallback_summary
+            assert "batch_a.png: Realista" in fallback_summary
+            assert "batch_b.png: Paisaje" in fallback_summary
+            assert fallback_applied[0][1] == catalog["Realista"]["sliders"]
+            assert fallback_applied[1][1] == catalog["Paisaje"]["sliders"]
 
         # A real local image and CPU recipe: complete preview must equal export
         # processing on the original, not processing on the 1024px thumbnail.
@@ -228,7 +276,62 @@ def main():
         assert seen_settings[0]["denoise_strength"] == catalog["Retrato"]["sliders"]["denoise_strength"]
         assert seen_settings[1]["denoise_strength"] == catalog["Archivo"]["sliders"]["denoise_strength"]
 
-    print("PASS: 15 first recipes exact, cumulative stack, explicit GFPGAN, deband, noise/edges, per-image Autopilot, wired preview/full preview, real CPU preview/export pixels")
+        # Without Autopilot, untouched defaults must also apply a per-photo
+        # recommendation; explicitly selected presets and edited sliders win.
+        defaults = events._neutral_settings()
+        recommendations = iter([
+            {"preset": "Retrato", "settings": dict(catalog["Retrato"]["sliders"])},
+            {"preset": "Archivo", "settings": dict(catalog["Archivo"]["sliders"])},
+        ])
+        manual_seen = []
+
+        def capture_manual(path, img_settings, *args, **kwargs):
+            manual_seen.append((Path(path).name, dict(img_settings)))
+            return Image.open(path).copy(), "probe", {}
+
+        with patch.object(
+            logic, "recommend_preset",
+            side_effect=lambda image, preset_catalog=None: next(recommendations),
+        ), patch.object(logic, "process_single_image", side_effect=capture_manual):
+            automatic_defaults = logic.process_batch(
+                [photo_a, photo_b],
+                defaults,
+                temp_dir / "out-defaults",
+                "png",
+                True,
+                True,
+                settings_by_path={str(photo_a): defaults, str(photo_b): defaults},
+            )
+        defaults_by_name = {
+            Path(result["input"]).name: result for result in automatic_defaults
+        }
+        assert defaults_by_name["a.png"]["preset"] == "Retrato"
+        assert defaults_by_name["b.png"]["preset"] == "Archivo"
+        assert manual_seen[0][1] == catalog["Retrato"]["sliders"]
+        assert manual_seen[1][1] == catalog["Archivo"]["sliders"]
+
+        for manual_settings in (
+            dict(catalog["Paisaje"]["sliders"], accumulated_presets=["Paisaje"]),
+            dict(defaults, denoise_strength=28),
+        ):
+            manual_seen.clear()
+            with patch.object(
+                logic, "recommend_preset",
+                side_effect=AssertionError("a manual choice must not auto-recommend"),
+            ), patch.object(logic, "process_single_image", side_effect=capture_manual):
+                manual_result = logic.process_batch(
+                    [photo_a],
+                    manual_settings,
+                    temp_dir / f"manual-{len(manual_seen)}",
+                    "png",
+                    True,
+                    True,
+                    settings_by_path={str(photo_a): manual_settings},
+                )
+            assert manual_result[0]["preset"] is None
+            assert manual_seen[0][1] == manual_settings
+
+    print("PASS: 16 recipes, cumulative stack, explicit GFPGAN, deband/noise, per-image Autopilot, auto-recommendation without a selection, manual overrides, wired preview/export")
 
 
 if __name__ == "__main__":

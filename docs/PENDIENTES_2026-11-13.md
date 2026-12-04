@@ -1,5 +1,9 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
+## Nota de vigencia 2026-12-04 — v5.1492
+
+Esta auditoría conserva los resultados y límites históricos de P1–P15. Para el estado de aceptación actual consultar `spec/02-REQUISITOS.md`, `spec/03-PENDIENTES.md` y las entradas recientes de `MEMORY.md`. En particular, los probes CPU o de despacho de «Mejorar fotos» no sustituyen el PASS visual de las fotos exportadas; el estado de Autopilot, el preset «Restauración extrema» (v5.1492) y el riesgo de sesiones simultáneas están documentados en `spec/03`.
+
 ## Auditoría 2026-11-18 — v5.1396
 
 Se revisaron los estados frente a `spec/02`, `spec/03`, `MEMORY.md` y los logs

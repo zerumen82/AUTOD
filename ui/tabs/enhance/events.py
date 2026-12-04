@@ -424,21 +424,28 @@ def wire_events(ui_components):
         return recommendation
 
     def _effective_preview_settings(path, settings, automatic):
-        if not automatic:
+        if not enh_logic.should_use_recommended_preset(settings, automatic):
             return settings
         recommendation = _recommendation_for_path(path)
         return dict(recommendation["settings"])
 
-    def _recommendation_line(path):
+    def _recommendation_line(path, applied=False):
         try:
             recommendation = _recommendation_for_path(path)
             reasons = "; ".join(recommendation["reasons"])
             description = recommendation["description"]
+            if description.startswith("Preset de fábrica"):
+                _, separator, description = description.partition("—")
+                description = description.strip() if separator else ""
             detail = f" — {description}" if description else ""
             rationale = f" Medición: {reasons}." if reasons else ""
+            action = (
+                "Aplicado automáticamente a esta vista previa."
+                if applied else "Puedes elegirlo entre los presets."
+            )
             return (
                 f"**Mejor preset recomendado para esta foto:** «{recommendation['preset']}»"
-                f"{detail}.{rationale} Puedes elegirlo entre los presets."
+                f"{detail}.{rationale} {action}"
             )
         except Exception as exc:
             print(f"[Enhance] No se pudo recomendar preset para {path}: {exc}")
@@ -504,17 +511,12 @@ def wire_events(ui_components):
         files_val = kwargs.get("files_val")
         folder_val = kwargs.get("folder_val")
         selected = kwargs.get("selected")
-        slider_vals = []
-
         if len(args) >= _N_SLIDERS + 3:
             files_val, folder_val, selected = args[0], args[1], args[2]
-            slider_vals = list(args[3:])
         elif len(args) >= _N_SLIDERS + 1:
             selected = args[0]
-            slider_vals = list(args[1:])
         elif len(args) > 0:
             selected = args[0]
-            slider_vals = list(args[1:])
 
         paths = _queue_paths(files_val, folder_val) if (files_val or folder_val) else _LAST_QUEUE_PATHS
         if not paths:
@@ -522,16 +524,20 @@ def wire_events(ui_components):
         path = _pick_path(paths, selected)
         if str(path) in _PER_IMAGE_SETTINGS:
             settings = dict(_PER_IMAGE_SETTINGS[str(path)])
-            updates = _slider_updates_from_settings(settings)
         else:
-            settings = _settings(*slider_vals) if slider_vals else _neutral_settings()
+            # The incoming controls still belong to the previous photo (or
+            # to its Autopilot preview). Navigation is not a manual edit.
+            settings = _neutral_settings()
             _PER_IMAGE_SETTINGS[str(path)] = settings
-            updates = tuple(gr.update() for _ in range(_N_SLIDERS))
         try:
             if refresh_recommendation:
                 _recommendation_for_path(path, refresh=True)
             before = _load_before(path)
+            apply_recommendation = enh_logic.should_use_recommended_preset(settings, automatic)
             effective = _effective_preview_settings(path, settings, automatic)
+            # Display the applied recipe without changing this photo's saved
+            # manual state. A subsequent user input starts from these values.
+            updates = _slider_updates_from_settings(effective)
             full_preview = bool(kwargs.get("full_preview", False))
             after, notes = _render_after(
                 before, effective, return_notes=True, source_path=path if full_preview else None,
@@ -539,9 +545,11 @@ def wire_events(ui_components):
             status = _status_line(path.name, effective, full_preview)
             if automatic:
                 status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
+            elif apply_recommendation:
+                status += f" · Preset auto-aplicado: «{_recommendation_for_path(path)['preset']}»"
             if notes:
                 status = f"{status}\n\n{notes}"
-            recommendation = _recommendation_line(path)
+            recommendation = _recommendation_line(path, applied=apply_recommendation)
             if recommendation:
                 status = f"{status}\n\n{recommendation}"
             return (before, after, status, _photo_position(paths, path), *_nav_updates(paths, path)) + updates
@@ -557,9 +565,9 @@ def wire_events(ui_components):
         result = make_pair(paths, None, selected, *slider_vals, refresh_recommendation=True)
         limit = int(enh_logic.load_enhance_config().get("large_batch", {}).get("auto_preview_max_files", 60))
         if len(paths) > limit:
-            # Un solo render y sin repintar sliders en lotes grandes.
-            result = (result[0], result[1], "Vista previa de la primera foto. " + result[2], *result[3:6])
-            return result + tuple(gr.skip() for _ in range(_N_SLIDERS))
+            # Only the selected image is rendered. The controls must still
+            # describe that image's effective recipe, even in a large queue.
+            return (result[0], result[1], "Vista previa de la primera foto. " + result[2], *result[3:])
         return result
 
     def make_after(*args, **kwargs):
@@ -598,6 +606,7 @@ def wire_events(ui_components):
             if path is not None and refresh_recommendation:
                 _recommendation_for_path(path, refresh=True)
             before = _load_before(path)
+            apply_recommendation = enh_logic.should_use_recommended_preset(settings, automatic)
             effective = _effective_preview_settings(path, settings, automatic)
             full_preview = bool(kwargs.get("full_preview", False))
             after, notes = _render_after(
@@ -606,17 +615,16 @@ def wire_events(ui_components):
             status = _status_line(path.name, effective, full_preview)
             if automatic:
                 status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
+            elif apply_recommendation:
+                status += f" · Preset auto-aplicado: «{_recommendation_for_path(path)['preset']}»"
             if notes:
                 status = f"{status}\n\n{notes}"
-            recommendation = _recommendation_line(path)
+            recommendation = _recommendation_line(path, applied=apply_recommendation)
             if recommendation:
                 status = f"{status}\n\n{recommendation}"
             return after, status
         except Exception as e:
             return None, f"Vista previa falló: {e}"
-
-    def make_after_for_autopilot(*args):
-        return make_after(*args, refresh_recommendation=True)
 
     pair_inputs = [input_files, input_folder, preview_photo] + slider_inputs + [face_model, autopilot]
 
@@ -819,7 +827,7 @@ def wire_events(ui_components):
     def on_autopilot_changed(enabled):
         if enabled:
             return gr.update(value="**Autopilot activo:** analiza, recomienda y aplica un preset distinto para cada foto al procesar el lote.")
-        return gr.update(value="**Autopilot desactivado:** elige presets por foto; la vista previa sugerirá uno para la foto seleccionada.")
+        return gr.update(value="**Autopilot desactivado:** se aplica la recomendación si no eliges preset ni cambias los ajustes; las selecciones manuales se respetan.")
 
     autopilot.change(
         fn=on_autopilot_changed,
@@ -827,9 +835,9 @@ def wire_events(ui_components):
         outputs=[preset_status],
         queue=False,
     ).then(
-        fn=make_after_for_autopilot,
+        fn=make_pair_for_selection,
         inputs=pair_inputs,
-        outputs=[preview_after, preview_status],
+        outputs=_mp_outputs,
         concurrency_limit=1,
         trigger_mode="always_last",
         show_progress="minimal",
@@ -1213,6 +1221,12 @@ def wire_events(ui_components):
             pass
         output_dir = Path(chosen_dir)
         total = len(paths)
+        # Snapshot each photo's own manual state. Unvisited photos must not
+        # inherit the currently visible controls as the batch fallback.
+        settings_by_path = {
+            str(p): dict(_PER_IMAGE_SETTINGS.get(str(p)) or _neutral_settings())
+            for p in paths
+        }
         updates: "queue.Queue" = queue.Queue()
         result: dict = {"results": None, "error": None}
 
@@ -1231,9 +1245,7 @@ def wire_events(ui_components):
                     progress_cb=progress_cb,
                     cancel_check=enh_logic.is_cancel_requested,
                     autopilot=bool(autopilot_enabled),
-                    settings_by_path={
-                        str(p): _PER_IMAGE_SETTINGS.get(str(p)) for p in paths
-                    },
+                    settings_by_path=settings_by_path,
                 )
             except Exception as exc:
                 result["error"] = exc
@@ -1266,6 +1278,8 @@ def wire_events(ui_components):
                 if payload is None:
                     break
                 phase = str(payload.get("phase", ""))
+                if phase == "recommendation":
+                    phase = "Recomendación automática"
                 detail = str(payload.get("detail", ""))
                 pct = int(float(payload.get("progress", 0.0)) * 100)
                 if 0 < pct < 100:
@@ -1309,18 +1323,22 @@ def wire_events(ui_components):
             f"**{ok_count}/{len(results)} fotos procesadas** en {elapsed:.1f} s"
             f" · salida: `{output_dir}`"
         )
-        if autopilot_enabled:
-            selected_presets = [
-                f"{Path(res['input']).name}: {res['preset']}"
-                for res in results if res.get("preset")
-            ]
-            if selected_presets:
-                summary += (
-                    "\n\n**Autopilot — preset recomendado por foto:**\n\n"
-                    "<pre>" + escape("\n".join(selected_presets)) + "</pre>"
-                )
-            else:
-                summary += " · Autopilot: no se pudo recomendar ningún preset"
+        selected_presets = [
+            f"{Path(res['input']).name}: {res['preset']}"
+            for res in results if res.get("preset")
+        ]
+        if selected_presets:
+            recommendation_label = (
+                "Autopilot — preset recomendado por foto"
+                if autopilot_enabled
+                else "Preset recomendado aplicado automáticamente (sin selección manual)"
+            )
+            summary += (
+                f"\n\n**{recommendation_label}:**\n\n"
+                "<pre>" + escape("\n".join(selected_presets)) + "</pre>"
+            )
+        elif autopilot_enabled:
+            summary += " · Autopilot: no se pudo recomendar ningún preset"
         if "Se mantiene" in dest_msg:
             summary += f" · aviso: {dest_msg}"
         if reverted:

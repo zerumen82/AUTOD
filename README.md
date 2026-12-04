@@ -8,7 +8,7 @@
 
 <br>
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1484-2563eb?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1492-2563eb?style=for-the-badge)
 ![Procesamiento](https://img.shields.io/badge/procesamiento-local-16a34a?style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-64748b?style=for-the-badge)
 
@@ -65,7 +65,7 @@ combinar presets, afinar los controles manuales y exportar el lote.
 
 | Modo | Qué hace |
 | --- | --- |
-| **Autopilot desactivado** | Mantiene los ajustes y presets que elijas para cada foto. La vista previa recomienda un preset para la imagen seleccionada; la sugerencia no se aplica hasta que tú eliges el preset. |
+| **Autopilot desactivado** | Mantiene los ajustes y presets que elijas para cada foto. Si no hay intervención manual y los controles siguen en valores por defecto, aplica automáticamente la recomendación de esa foto en vista previa y lote. Cambiar un control o elegir un preset preserva tu selección manual. |
 | **Autopilot activado** | Analiza cada imagen por separado y aplica a esa foto el preset del catálogo que mejor encaja con sus mediciones. El resumen del lote indica el preset aplicado a cada archivo. |
 
 Las recetas están en `config/enhance/presets/`; los pesos que usa la recomendación
@@ -139,7 +139,7 @@ docs/                Guías e historial del proyecto
 
 ## ✅ Calidad y estado
 
-**Versión actual: v5.1484.** AutoAuto está en desarrollo activo. Los probes
+**Versión actual: v5.1492.** AutoAuto está en desarrollo activo. Los probes
 técnicos comprueban contratos, ejecución y regresiones; no prueban por sí solos
 que una edición o mejora sea visualmente correcta. Las funciones de imagen se
 consideran validadas visualmente solo después de revisar resultados reales y
