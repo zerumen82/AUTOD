@@ -8,7 +8,7 @@
 
 <br>
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1496-2563eb?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1497-2563eb?style=for-the-badge)
 ![Procesamiento](https://img.shields.io/badge/procesamiento-local-16a34a?style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-64748b?style=for-the-badge)
 
@@ -143,7 +143,7 @@ docs/                Guías e historial del proyecto
 
 ## ✅ Calidad y estado
 
-**Versión actual: v5.1495.** AutoAuto está en desarrollo activo. Los probes
+**Versión actual: v5.1497.** AutoAuto está en desarrollo activo. Los probes
 técnicos comprueban contratos, ejecución y regresiones; no prueban por sí solos
 que una edición o mejora sea visualmente correcta. Las funciones de imagen se
 consideran validadas visualmente solo después de revisar resultados reales y

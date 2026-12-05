@@ -1,5 +1,10 @@
 # spec/03 — Pendientes y deudas declaradas
 
+## 2026-12-04 — v5.1497: validación pendiente de FaceSwap foto y Autopilot extremo
+
+- En tres fotos CARETU con la fuente real, la guarda del enhancer y la selección frontal estabilizan grano y geometría; la boca cerrada se restaura solo cuando la fuente medida está más abierta. La muestra principal queda en grano 1,695→1,710 y boca cerrada visible; dos detecciones solapadas en la salida hacen inestable la métrica automática de parecido y forma. Falta lote amplio con referencias originales conservadas y PASS visual del usuario.
+- Autopilot exportó una foto real con «Restauración extrema» y eligió «Archivo» para el control limpio; la pared tratada conserva variación tenue. Falta PASS visual y batería de falsos positivos.
+
 ## 2026-12-04 — v5.1496: cortes de FaceSwap en vídeo y revisión de fotos
 
 - En los MP4 del lote v5.1491 se midieron retornos al original en `obloog2` f617/824/828 y `goodinterracial` f725/731. La deduplicación antes del filtro de landmarks perdía la cara frontal válida; una caja a 270° de doble área causaba cambios de forma/embedding; y la compuerta de cara recortada dejaba un hueco entre 75 % y 85 % de visibilidad al oscilar `det_score` alrededor de 0,70. Corrección v5.1496 solo para vídeo, con identidad del track para preferir la caja frontal y gate existente de identidad/geometría/ancla para el intervalo parcial. Umbrales en config.

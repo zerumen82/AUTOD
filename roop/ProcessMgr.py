@@ -4556,7 +4556,7 @@ class ProcessMgr:
             return candidate_faces[0] if candidate_faces else None
 
     @staticmethod
-    def _limit_photo_flat_noise(candidate, baseline, region=None):
+    def _limit_photo_flat_noise(candidate, baseline, region=None, min_std_override=None):
         """Keep sharpening from chasing high-frequency noise on smooth skin.
 
         Flat support is measured from the pre-sharpen image, so the proposed
@@ -4571,7 +4571,8 @@ class ProcessMgr:
         measure_tolerance = float(settings.get("photo_flat_noise_measure_tolerance", 0.05))
         structure_sigma = float(settings.get("photo_flat_noise_structure_sigma", 2.0))
         detail_sigma = float(settings.get("photo_flat_noise_detail_sigma", 1.0))
-        min_std = float(settings.get("photo_flat_noise_min_std", 1.0))
+        min_std = float(settings.get("photo_flat_noise_min_std", 1.0)
+                        if min_std_override is None else min_std_override)
         if (not np.isfinite((max_gain, quantile, edge_quantile, measure_tolerance,
                              structure_sigma, detail_sigma, min_std)).all()
                 or max_gain < 1 or not 0 < quantile < edge_quantile < 1
@@ -4942,6 +4943,75 @@ class ProcessMgr:
         brightness = float(getattr(roop.globals, 'brightness_strength', 0.0))
         brightness *= 1.20
         return gfpgan_mix, color_match, brightness
+
+    def _source_mouth_ratio_for_photo(self, source_face):
+        """Measure source expression once from its image; never infer it from identity."""
+        path = getattr(source_face, 'source_image', None)
+        if not path or not os.path.isfile(path):
+            return None
+        cache = getattr(self, '_photo_source_mouth_ratios', None)
+        if cache is None:
+            cache = self._photo_source_mouth_ratios = {}
+        try:
+            settings = get_faceswap_config()
+            max_side = int(settings['photo_source_mouth_probe_max_side'])
+            min_similarity = float(settings['photo_source_mouth_min_identity_similarity'])
+            max_anchor_offset = float(settings['photo_source_mouth_max_anchor_offset'])
+            if max_side < 64 or not 0 <= min_similarity <= 1 or not 0 < max_anchor_offset < 1:
+                raise ValueError('Invalid photo source mouth settings')
+            source_embedding = np.asarray(source_face.embedding, dtype=np.float32).reshape(-1)
+            source_norm = float(np.linalg.norm(source_embedding))
+            if source_norm <= 0 or not np.isfinite(source_embedding).all():
+                return None
+            if path not in cache:
+                cache[path] = []
+                image = cv2.imdecode(np.fromfile(path, dtype=np.uint8), cv2.IMREAD_COLOR)
+                if image is None:
+                    return None
+                height, width = image.shape[:2]
+                scale = min(1.0, max_side / max(height, width))
+                if scale < 1.0:
+                    image = cv2.resize(image, (round(width * scale), round(height * scale)),
+                                       interpolation=cv2.INTER_AREA)
+                from roop.face_util import get_face_analyser
+                analyser = get_face_analyser()
+                if analyser is None:
+                    return None
+                candidates = analyser.get(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+            else:
+                candidates = None
+            if candidates is not None:
+                for candidate in candidates:
+                    embedding = np.asarray(getattr(candidate, 'embedding', None), dtype=np.float32).reshape(-1)
+                    landmarks = np.asarray(getattr(candidate, 'landmark_2d_106', None), dtype=np.float32)
+                    kps = np.asarray(getattr(candidate, 'kps', None), dtype=np.float32)
+                    box = np.asarray(getattr(candidate, 'bbox', None), dtype=np.float32)
+                    if (embedding.shape != source_embedding.shape or landmarks.shape != (106, 2)
+                            or kps.shape != (5, 2) or box.shape != (4,)
+                            or not np.isfinite(embedding).all() or not np.isfinite(landmarks).all()
+                            or not np.isfinite(kps).all() or not np.isfinite(box).all()):
+                        continue
+                    diagonal = float(np.linalg.norm(box[2:] - box[:2]))
+                    width_box = float(box[2] - box[0])
+                    candidate_norm = float(np.linalg.norm(embedding))
+                    if diagonal <= 0 or width_box <= 0 or candidate_norm <= 0:
+                        continue
+                    offset = float(np.linalg.norm(landmarks[52:72].mean(axis=0)
+                                                  - kps[3:5].mean(axis=0)) / diagonal)
+                    if offset <= max_anchor_offset:
+                        ratio = float(np.ptp(landmarks[52:72, 1]) / width_box)
+                        cache[path].append((embedding / candidate_norm, ratio))
+            best_similarity = min_similarity
+            best_ratio = None
+            for candidate_embedding, ratio in cache[path]:
+                similarity = float(np.dot(source_embedding, candidate_embedding) / source_norm)
+                if similarity >= best_similarity:
+                    best_similarity = similarity
+                    best_ratio = ratio
+            return best_ratio
+        except (OSError, ValueError, TypeError, cv2.error) as error:
+            print(f'[MOUTH_SOURCE] Sin medida fiable: {error}', flush=True)
+            return None
 
     def _profile_head_window(self, frame_shape, bbox, is_profile=True):
         """Ventana del bbox detector, con margen corto y borde suave.
@@ -6429,6 +6499,11 @@ class ProcessMgr:
                         target_face, landmarks_106, mouth_probe,
                         face_bbox=getattr(target_face, 'bbox', None),
                     )
+                    # The 106-point fallback returns full-frame coordinates,
+                    # even when MediaPipe was attempted on a closeup crop.
+                    if isinstance(mouth_region, np.ndarray):
+                        mouth_crop_origin = (0, 0)
+                        mouth_crop_size = None
                     if isinstance(mouth_region, dict) and landmarks_106 is not None:
                         try:
                             mp_left = np.asarray(mouth_region['mouth_left'], dtype=np.float32)
@@ -6781,6 +6856,12 @@ class ProcessMgr:
                             swapped_face_aligned = cv2.addWeighted(
                                 raw_for_blend, 1.0 - gfpgan_mix, enhanced, gfpgan_mix, 0.0,
                             )
+                            if getattr(self, '_is_single_photo', False):
+                                swapped_face_aligned, _enh_grain_note = self._limit_photo_flat_noise(
+                                    swapped_face_aligned, raw_for_blend,
+                                    min_std_override=get_faceswap_config()["photo_enhancer_flat_noise_min_std"],
+                                )
+                                print(f"[QUALITY] grano enhancer foto: {_enh_grain_note}", flush=True)
                             
                             # Estabilización temporal EMA del enhancer
                             if enable_temporal_smoothing and video_key:
@@ -7184,6 +7265,7 @@ class ProcessMgr:
             mask_before_mouth = final_mask.copy() if final_mask is not None else None
             mouth_force_paste = False
             mouth_paste_strength = 0.0
+            mouth_source_ratio = None
 
             # ============================================
             # 5c. Preservación oral: expresión actual y oclusión medida.
@@ -7226,11 +7308,18 @@ class ProcessMgr:
                     # y su expresión se perdía al pegar la cara.
                     _open_cut = float(getattr(self, '_mouth_open_threshold', 0.22))
                     if not mouth_open and mouth_open_ratio <= _open_cut:
-                        # Boca CERRADA en foto: nada que preservar (sin expresión
-                        # ni objeto) — conservar 18% seguía dejando visibles los
-                        # labios/dientes del destino en una FOTO estática. Solo un
-                        # residual 6% suaviza la costura sin cambiar la identidad.
-                        m_blend = 0.06
+                        # Preserve the closed target expression only when the
+                        # measured source mouth is more open. Both ratios must
+                        # come from the same 106-point landmark convention.
+                        photo_settings = get_faceswap_config()
+                        m_blend = float(photo_settings['photo_closed_mouth_default_blend'])
+                        if isinstance(mouth_region, np.ndarray):
+                            mouth_source_ratio = self._source_mouth_ratio_for_photo(source_face)
+                            if (mouth_source_ratio is not None
+                                    and mouth_source_ratio >= float(photo_settings['photo_closed_source_mouth_min_ratio'])
+                                    and mouth_source_ratio - mouth_open_ratio
+                                    >= float(photo_settings['photo_closed_source_mouth_min_gap'])):
+                                m_blend = float(photo_settings['photo_closed_mouth_expression_blend'])
                     else:
                         m_blend = 0.32
                 elif is_profile:
@@ -7491,6 +7580,7 @@ class ProcessMgr:
                         f"[MOUTH_DECISION] file={os.path.basename(photo_path or video_basename)!r} "
                         f"person={person_idx} reason={mouth_reason} temporal={use_mouth_temporal_state} "
                         f"ratio={mouth_open_ratio:.3f} smooth={mouth_open_ratio_smooth:.3f} "
+                        f"source_ratio={mouth_source_ratio if mouth_source_ratio is not None else 'unavailable'} "
                         f"open={mouth_open} occ={mouth_occ_score:.5f} rel={mouth_occ_rel:.3f} "
                         f"ring={mouth_occ_ring:.3f} occ_frac={occ_frac:.3f} occ_applied={occ_applied} "
                         f"geometry={mouth_geometry_preserve} axis={mouth_grounding_axis_corrected} "
