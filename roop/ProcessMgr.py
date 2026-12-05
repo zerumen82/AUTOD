@@ -4944,8 +4944,48 @@ class ProcessMgr:
         brightness *= 1.20
         return gfpgan_mix, color_match, brightness
 
+    @staticmethod
+    def _mouth_ratio_106(face):
+        """Measure the 106-point lip extent only when it matches the mouth anchor."""
+        settings = get_faceswap_config()
+        max_anchor_offset = float(settings['photo_source_mouth_max_anchor_offset'])
+        max_point_distance = float(settings['photo_106_mouth_max_point_anchor_distance'])
+        max_ratio = float(settings['photo_106_mouth_max_ratio'])
+        if (not np.isfinite((max_anchor_offset, max_point_distance, max_ratio)).all()
+                or not 0 < max_anchor_offset < 1
+                or not 0 < max_point_distance < 1
+                or not 0 < max_ratio <= 1):
+            raise ValueError('Invalid photo 106-point mouth settings')
+        points = getattr(face, 'landmark_2d_106', None)
+        if points is None:
+            points = getattr(face, 'landmark_106', None)
+        landmarks = np.asarray(points, dtype=np.float32)
+        kps = np.asarray(getattr(face, 'kps', None), dtype=np.float32)
+        box = np.asarray(getattr(face, 'bbox', None), dtype=np.float32)
+        if (landmarks.shape == (106, 2) and kps.shape == (5, 2)
+                and box.shape == (4,) and np.isfinite(landmarks).all()
+                and np.isfinite(kps).all() and np.isfinite(box).all()):
+            width_box = float(box[2] - box[0])
+            diagonal = float(np.linalg.norm(box[2:] - box[:2]))
+            if width_box > 0 and diagonal > 0:
+                mouth_points = landmarks[52:72]
+                mouth_anchor = kps[3:5].mean(axis=0)
+                offset = float(np.linalg.norm(mouth_points.mean(axis=0)
+                                              - mouth_anchor) / diagonal)
+                point_distance = np.linalg.norm(mouth_points - mouth_anchor, axis=1)
+                ratio = float(np.ptp(mouth_points[:, 1]) / width_box)
+                if (offset <= max_anchor_offset
+                        and np.max(point_distance) / width_box <= max_point_distance
+                        and ratio <= max_ratio):
+                    return ratio
+        return None
+
     def _source_mouth_ratio_for_photo(self, source_face):
         """Measure source expression once from its image; never infer it from identity."""
+        direct_ratio = self._mouth_ratio_106(source_face)
+        if direct_ratio is not None:
+            return direct_ratio
+        settings = get_faceswap_config()
         path = getattr(source_face, 'source_image', None)
         if not path or not os.path.isfile(path):
             return None
@@ -4953,11 +4993,9 @@ class ProcessMgr:
         if cache is None:
             cache = self._photo_source_mouth_ratios = {}
         try:
-            settings = get_faceswap_config()
             max_side = int(settings['photo_source_mouth_probe_max_side'])
             min_similarity = float(settings['photo_source_mouth_min_identity_similarity'])
-            max_anchor_offset = float(settings['photo_source_mouth_max_anchor_offset'])
-            if max_side < 64 or not 0 <= min_similarity <= 1 or not 0 < max_anchor_offset < 1:
+            if max_side < 64 or not 0 <= min_similarity <= 1:
                 raise ValueError('Invalid photo source mouth settings')
             source_embedding = np.asarray(source_face.embedding, dtype=np.float32).reshape(-1)
             source_norm = float(np.linalg.norm(source_embedding))
@@ -4996,10 +5034,8 @@ class ProcessMgr:
                     candidate_norm = float(np.linalg.norm(embedding))
                     if diagonal <= 0 or width_box <= 0 or candidate_norm <= 0:
                         continue
-                    offset = float(np.linalg.norm(landmarks[52:72].mean(axis=0)
-                                                  - kps[3:5].mean(axis=0)) / diagonal)
-                    if offset <= max_anchor_offset:
-                        ratio = float(np.ptp(landmarks[52:72, 1]) / width_box)
+                    ratio = self._mouth_ratio_106(candidate)
+                    if ratio is not None:
                         cache[path].append((embedding / candidate_norm, ratio))
             best_similarity = min_similarity
             best_ratio = None
@@ -7266,6 +7302,7 @@ class ProcessMgr:
             mouth_force_paste = False
             mouth_paste_strength = 0.0
             mouth_source_ratio = None
+            mouth_target_106_ratio = None
 
             # ============================================
             # 5c. Preservación oral: expresión actual y oclusión medida.
@@ -7313,11 +7350,12 @@ class ProcessMgr:
                         # come from the same 106-point landmark convention.
                         photo_settings = get_faceswap_config()
                         m_blend = float(photo_settings['photo_closed_mouth_default_blend'])
-                        if isinstance(mouth_region, np.ndarray):
+                        mouth_target_106_ratio = self._mouth_ratio_106(target_face)
+                        if mouth_target_106_ratio is not None:
                             mouth_source_ratio = self._source_mouth_ratio_for_photo(source_face)
                             if (mouth_source_ratio is not None
                                     and mouth_source_ratio >= float(photo_settings['photo_closed_source_mouth_min_ratio'])
-                                    and mouth_source_ratio - mouth_open_ratio
+                                    and mouth_source_ratio - mouth_target_106_ratio
                                     >= float(photo_settings['photo_closed_source_mouth_min_gap'])):
                                 m_blend = float(photo_settings['photo_closed_mouth_expression_blend'])
                     else:
@@ -7580,6 +7618,7 @@ class ProcessMgr:
                         f"[MOUTH_DECISION] file={os.path.basename(photo_path or video_basename)!r} "
                         f"person={person_idx} reason={mouth_reason} temporal={use_mouth_temporal_state} "
                         f"ratio={mouth_open_ratio:.3f} smooth={mouth_open_ratio_smooth:.3f} "
+                        f"target_106_ratio={mouth_target_106_ratio if mouth_target_106_ratio is not None else 'unavailable'} "
                         f"source_ratio={mouth_source_ratio if mouth_source_ratio is not None else 'unavailable'} "
                         f"open={mouth_open} occ={mouth_occ_score:.5f} rel={mouth_occ_rel:.3f} "
                         f"ring={mouth_occ_ring:.3f} occ_frac={occ_frac:.3f} occ_applied={occ_applied} "

@@ -316,6 +316,8 @@
     "photo_source_mouth_probe_max_side": 1024,
     "photo_source_mouth_min_identity_similarity": 0.55,
     "photo_source_mouth_max_anchor_offset": 0.1,
+    "photo_106_mouth_max_point_anchor_distance": 0.3,
+    "photo_106_mouth_max_ratio": 0.55,
     "photo_flat_noise_gradient_quantile": 0.6,
     "photo_flat_noise_edge_quantile": 0.9,
     "photo_flat_noise_measure_tolerance": 0.05,

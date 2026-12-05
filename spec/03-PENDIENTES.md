@@ -1,5 +1,11 @@
 # spec/03 — Pendientes y deudas declaradas
 
+## 2026-12-05 — v5.1498: boca de primeros planos y grano residual
+
+- El lote v5.1497 terminó 113/113 fotos. En `IMG_20261012_000434_425.jpg` la referencia `[003856].jpg` sonríe y el destino tiene la boca cerrada. La ruta MediaPipe medía `ratio=0.000` pero dejaba `source_ratio=unavailable` porque la comparación 106 solo se ejecutaba cuando MediaPipe fallaba. El rerender real con la misma referencia mide destino 106=0,138 y origen 106=0,202 y conserva el cierre con mezcla 0,72; la salida anterior conservaba solo 0,054. La detección inicial del faceset ahora retiene sus 106 puntos, escalados a las coordenadas originales. La medida 106 exige ancla, distancia de cada punto y rango configurados, tanto en ruta directa como en redetección. Probe con fuente real y dos outliers opuestos PASS. Falta revisión visual del usuario y lote amplio; no cerrar H-FS-GRAIN.
+- Dos casos reales con objetos visibles delante de la boca, `614862446.jpg` y `663651869.jpg`, registran `[MOUTH_OBJECT] Descartado` por diferencia swap/original 0,133 y 0,119 pese al objeto. La mezcla de expresión preserva parte, pero no demuestra un contorno correcto. No relajar el veto con solo estos ejemplos: la regla previa evitó ocho falsos positivos de barba/cavidad. Necesita una señal geométrica independiente y prueba de vídeo.
+- Un límite de grano de 1,20/1,25 falló el contrato U1 de nitidez (58–59 % frente al mínimo 60 %). Un límite adaptativo conservó 12/12 contratos, pero en `1608405967.jpg` cambió 348 píxeles de 1024×683 y la medida facial pasó 12,549→12,506; beneficio visual no acreditado. Se retiró. El grano reportado por el usuario sigue abierto hasta comparar las fotos afectadas con sus originales y localizar la etapa que lo causa.
+
 ## 2026-12-04 — v5.1497: validación pendiente de FaceSwap foto y Autopilot extremo
 
 - En tres fotos CARETU con la fuente real, la guarda del enhancer y la selección frontal estabilizan grano y geometría; la boca cerrada se restaura solo cuando la fuente medida está más abierta. La muestra principal queda en grano 1,695→1,710 y boca cerrada visible; dos detecciones solapadas en la salida hacen inestable la métrica automática de parecido y forma. Falta lote amplio con referencias originales conservadas y PASS visual del usuario.

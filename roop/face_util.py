@@ -1251,6 +1251,9 @@ def extract_face_images(
                     )
                     face_obj.source_image = str(image_path)
                     face_obj.source_image_size = (w, h)
+                    source_landmarks = getattr(face_data_full, 'landmark_2d_106', None)
+                    if source_landmarks is not None:
+                        face_obj.landmark_2d_106 = np.asarray(source_landmarks, dtype=np.float32).copy()
                     
                     # Extraer el recorte real para la UI
                     current_padding = ui_padding if ui_padding is not None else face_detection_padding
@@ -1283,6 +1286,8 @@ def extract_face_images(
                         face_obj.bbox = [int(round(c / scale_factor)) for c in face_obj.bbox]
                         if face_obj.kps is not None:
                             face_obj.kps = [[p[0] / scale_factor, p[1] / scale_factor] for p in face_obj.kps]
+                        if getattr(face_obj, 'landmark_2d_106', None) is not None:
+                            face_obj.landmark_2d_106 /= scale_factor
                         face_obj.source_image_size = (w_orig, h_orig)
                         face_obj.face_img_origin = (int(round(x1p / scale_factor)), int(round(y1p / scale_factor)))
                     
