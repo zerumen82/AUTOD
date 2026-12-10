@@ -1619,6 +1619,51 @@ class ImgEditorManager:
             print(f"[ImgEditor] Estado corporal no confirmado: {error}", flush=True)
             return ""
         if body_direction == "uncover" and intensity >= minimum_intensity:
+            # v5.1530 — direcciones mezcladas: «sin blusa y con sujetador»
+            # mide uncover por la cláusula fuerte, pero otra cláusula
+            # pide cubrirse. El sufijo «ninguna prenda puede quedar»
+            # contradice la petición (log 2026-12-10 21:03, prompt
+            # enviado con la contradicción literal). Medido por
+            # cláusula con el mismo analizador: si alguna mide cover
+            # sobre el mínimo, no se añade sufijo y manda el texto.
+            try:
+                _scorer = self._get_semantic_analyzer(full_ai=False)
+            except Exception:
+                _scorer = None
+            if _scorer is not None:
+                _mixed_cover = False
+                # «and»/«y» reparten la petición en subcláusulas que el
+                # divisor principal no separa («go without a blouse and
+                # wear a bra» es una sola cláusula para él, pero la
+                # segunda mitad mide cover por sí sola). La forma
+                # elíptica («y con sujetador») no mide nada en el
+                # analizador: ahí el sufijo sigue saliendo (límite de
+                # medición conocido, sin inventar vocabulario).
+                _parts = []
+                for _clause_text in self._instruction_clauses(raw):
+                    _parts.extend(
+                        part.strip() for part in re.split(
+                            r"\s+(?:and|y)\s+", _clause_text, flags=re.I,
+                        ) if part.strip()
+                    )
+                for _scope in _parts:
+                    try:
+                        if (
+                            str(_scorer.get_body_direction(_scope)) == "cover"
+                            and float(_scorer.get_body_transform_intensity(_scope)) > 0
+                        ):
+                            _mixed_cover = True
+                            break
+                    except Exception:
+                        continue
+                if _mixed_cover:
+                    print(
+                        "[ImgEditor] Sufijo de desnudez omitido: otra "
+                        "cláusula mide cover (direcciones mezcladas); "
+                        "manda el texto del usuario",
+                        flush=True,
+                    )
+                    return ""
             measured_clauses = self._full_body_exposure_clauses(raw)
             if measured_clauses:
                 _suffix_clause = max(measured_clauses, key=lambda item: item[1])[0]
