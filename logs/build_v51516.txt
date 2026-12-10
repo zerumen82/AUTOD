@@ -1,0 +1,59 @@
+645 INFO: PyInstaller: 6.20.0, contrib hooks: 2026.6
+645 INFO: Python: 3.10.6
+658 INFO: Platform: Windows-10-10.0.26300-SP0
+659 INFO: Python environment: D:\PROJECTS\AUTOAUTO\venv
+664 INFO: Removing temporary files and cleaning cache in C:\Users\INdaHouse\AppData\Local\pyinstaller
+710 INFO: Module search paths (PYTHONPATH):
+['D:\\PROJECTS\\AUTOAUTO',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\python310.zip',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\DLLs',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\lib',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310',
+ 'D:\\PROJECTS\\AUTOAUTO\\venv',
+ 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages',
+ 'D:\\PROJECTS\\AUTOAUTO']
+1936 INFO: checking Analysis
+1936 INFO: Building Analysis because Analysis-00.toc is non existent
+1936 INFO: Looking for Python shared library...
+1937 INFO: Using Python shared library: C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\python310.dll
+1937 INFO: Running Analysis Analysis-00.toc
+1937 INFO: Target bytecode optimization level: 0
+1937 INFO: Initializing module dependency graph...
+1939 INFO: Initializing module graph hook caches...
+2050 INFO: Analyzing modules for base_library.zip ...
+2811 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages\\PyInstaller\\hooks'
+2869 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages\\PyInstaller\\hooks'
+4069 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages\\PyInstaller\\hooks'
+5071 INFO: Caching module dependency graph...
+5119 INFO: Analyzing D:\PROJECTS\AUTOAUTO\launcher.py
+5129 INFO: Processing module hooks (post-graph stage)...
+5136 INFO: Performing binary vs. data reclassification (1 entries)
+5138 INFO: Looking for ctypes DLLs
+5140 INFO: Analyzing run-time hooks ...
+5141 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+5155 INFO: Creating base_library.zip...
+5174 INFO: Looking for dynamic libraries
+5334 INFO: Extra DLL search directories (AddDllDirectory): []
+5334 INFO: Extra DLL search directories (PATH): []
+5693 INFO: Warnings written to D:\PROJECTS\AUTOAUTO\build\AutoAuto\warn-AutoAuto.txt
+5713 INFO: Graph cross-reference written to D:\PROJECTS\AUTOAUTO\build\AutoAuto\xref-AutoAuto.html
+5763 INFO: checking PYZ
+5763 INFO: Building PYZ because PYZ-00.toc is non existent
+5763 INFO: Building PYZ (ZlibArchive) D:\PROJECTS\AUTOAUTO\build\AutoAuto\PYZ-00.pyz
+5857 INFO: Building PYZ (ZlibArchive) D:\PROJECTS\AUTOAUTO\build\AutoAuto\PYZ-00.pyz completed successfully.
+5864 INFO: checking PKG
+5864 INFO: Building PKG because PKG-00.toc is non existent
+5864 INFO: Building PKG (CArchive) AutoAuto.pkg
+7324 INFO: Building PKG (CArchive) AutoAuto.pkg completed successfully.
+7326 INFO: Bootloader D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+7326 INFO: checking EXE
+7326 INFO: Building EXE because EXE-00.toc is non existent
+7326 INFO: Building EXE from EXE-00.toc
+7327 INFO: Copying bootloader EXE to D:\PROJECTS\AUTOAUTO\dist\AutoAuto.exe
+7337 INFO: Copying icon to EXE
+7351 INFO: Copying 0 resources to EXE
+7351 INFO: Embedding manifest in EXE
+7352 INFO: Appending PKG archive to EXE
+7357 INFO: Fixing EXE headers
+7458 INFO: Building EXE from EXE-00.toc completed successfully.
+7461 INFO: Build complete! The results are available in: D:\PROJECTS\AUTOAUTO\dist

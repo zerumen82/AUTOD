@@ -979,6 +979,47 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
         return None, f"resultado rechazado: {destroyed}"
+    # v5.1516: shares de piel calculadas una sola vez y compartidas por las
+    # verificaciones de objetivo/ropa/estado. Log 2026-12-10: el residual
+    # segmentado («blouse» 12 %) declaraba fallo con la piel entregada al
+    # 78 % — los pliegues de piel se segmentan como prenda residual. Cuando
+    # la piel cumple (efectiva ≥55% o ≥antes+10pp: negación del fallo de
+    # piel), su evidencia manda sobre el residual segmentado (que sigue
+    # mandando cuando la piel no cumple).
+    _skin_shares = None
+
+    def _compute_skin_shares():
+        nonlocal _skin_shares
+        if _skin_shares is None and check_state_skin and write_crop.any():
+            try:
+                _before = np.asarray(crop.convert("RGB"))
+                _after = np.asarray(raw_patch.convert("RGB"))
+                _area = max(1, int(write_crop.sum()))
+                _before_share = float(
+                    (_skin_pixels(_before) & write_crop).sum()) / _area
+                _after_share = float(
+                    (_skin_pixels(_after) & write_crop).sum()) / _area
+                _delivered_zone = write_limit & original_zone
+                _delivered_area = max(1, int(_delivered_zone.sum()))
+                _delivered_share = float(
+                    (_skin_pixels(np.asarray(composed.convert("RGB")))
+                     & _delivered_zone).sum()) / _delivered_area
+            except Exception:
+                # v5.1516 (delta F1 revisor): un fallo midiendo piel nunca
+                # debe tirar una imagen ya generada; sin shares no hay
+                # veredicto de piel y mandan objetivo/ropa como antes.
+                return None
+            _skin_shares = (_before_share, _after_share, _delivered_share)
+        return _skin_shares
+
+    def _skin_passes_strongly():
+        shares = _compute_skin_shares()
+        if shares is None:
+            return False
+        _before_share, _after_share, _delivered_share = shares
+        _effective = min(_after_share, _delivered_share)
+        return not (_effective < 0.55 and _effective < _before_share + 0.10)
+
     if target_query:
         # v5.1285 — «no cambia bien ropa» no se veía en ninguna parte: el guard
         # de la ruta descrita solo exige que ALGO haya cambiado, así que un
@@ -994,7 +1035,16 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         if residual is not None:
             before = max(1, int(_verify_zone.sum()))
             ratio = float(residual) / float(before)
-            if _residual_ratio_failed(residual, _verify_zone):
+            _failed = _residual_ratio_failed(residual, _verify_zone)
+            if _failed and _skin_passes_strongly():
+                _shares = _compute_skin_shares()
+                print(
+                    f"[ImgEditor] Verificación del objetivo: «{target_query}» "
+                    f"residual {ratio:.0%} pero la piel entregada cumple "
+                    f"({_shares[2]:.0%}); se acepta por piel",
+                    flush=True,
+                )
+            elif _failed:
                 message = (
                     f"el objetivo «{target_query}» sigue medido en la zona "
                     f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
@@ -1024,14 +1074,22 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         if before_count > 0 and (
                             float(after_count) / float(before_count)
                         ) >= _clothing_residual_threshold():
-                            message = (
-                                f"la ropa sigue medida en la zona "
-                                f"({after_count} px, "
-                                f"{100.0 * after_count / before_count:.0f} % de lo "
-                                f"medido antes): {TARGET_RESIDUAL_FAIL}"
-                            )
-                            print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
-                            note = f"{note} | {message}" if note else message
+                            if _skin_passes_strongly():
+                                print(
+                                    "[ImgEditor] Verificación de ropa: "
+                                    f"residual {100.0 * after_count / before_count:.0f} % "
+                                    f"pero la piel entregada cumple; se acepta por piel",
+                                    flush=True,
+                                )
+                            else:
+                                message = (
+                                    f"la ropa sigue medida en la zona "
+                                    f"({after_count} px, "
+                                    f"{100.0 * after_count / before_count:.0f} % de lo "
+                                    f"medido antes): {TARGET_RESIDUAL_FAIL}"
+                                )
+                                print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                                note = f"{note} | {message}" if note else message
         except Exception:
             pass
     if check_state_skin:
@@ -1047,19 +1105,9 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         # de la zona: si la armonización se llevó la evidencia de piel, el
         # estado ya no se cumple aunque el parche la tuviera.
         try:
-            if write_crop.any():
-                _before = np.asarray(crop.convert("RGB"))
-                _after = np.asarray(raw_patch.convert("RGB"))
-                _area = max(1, int(write_crop.sum()))
-                before_share = float(
-                    (_skin_pixels(_before) & write_crop).sum()) / _area
-                after_share = float(
-                    (_skin_pixels(_after) & write_crop).sum()) / _area
-                _delivered_zone = write_limit & original_zone
-                _delivered_area = max(1, int(_delivered_zone.sum()))
-                delivered_share = float(
-                    (_skin_pixels(np.asarray(composed.convert("RGB")))
-                     & _delivered_zone).sum()) / _delivered_area
+            shares = _compute_skin_shares()
+            if shares is not None:
+                before_share, after_share, delivered_share = shares
                 print(
                     f"[ImgEditor] Piel en la zona: parche {before_share:.0%} → "
                     f"{after_share:.0%}; entregada {delivered_share:.0%}",

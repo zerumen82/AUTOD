@@ -289,6 +289,100 @@ def main():
         (note or "")[:110],
     )
 
+    # v5.1516: un residual segmentado pequeño no veta un estado de piel que
+    # cumple con claridad; sin piel, el residual sigue mandando.
+    def _target_vs_skin(solid_color, residual_px, clothing=False):
+        image = build_image()
+        client = FakeClient(solid_color=solid_color)
+        zone = _rect((H, W), BLOCK_SHOES)
+        support = _rect((H, W), BLOCK_PERSON)
+        settings = {
+            "crop_context": 0.25, "crop_max_area": 1.0,
+            "minimum_reference_side": 64, "maximum_reference_side": 768,
+        }
+        # La verificación de objetivo exige la política residual real.
+        from roop.img_editor.element_selection import load_settings as _load_real
+        _real_edit = _load_real()["edit"]
+        for _key in (
+            "residual_failure_fraction", "residual_retry_growth_fraction",
+            "residual_retry_growth_fraction_2",
+            "residual_retry_min_radius_pixels",
+        ):
+            settings[_key] = _real_edit[_key]
+
+        class _ClothingStub:
+            """Before: full shoes block. After: half of it (ratio 0.5)."""
+
+            def __init__(self):
+                self.calls = 0
+
+            def is_available(self):
+                return True
+
+            def segment_clothing(self, img, threshold=0.45):
+                self.calls += 1
+                arr = np.zeros((img.height, img.width), np.uint8)
+                if self.calls == 1:
+                    arr[330:380, 140:260] = 255
+                else:
+                    arr[330:355, 140:260] = 255
+                return Image.fromarray(arr, "L"), None
+
+        patches = [
+            patch.object(manager, "_release_local_gpu_before_comfy", noop),
+            patch.object(manager, "_covered_surface_view", return_value=None),
+            patch("roop.img_editor.selected_region_edit._harmonize_patch",
+                  side_effect=lambda patch_img, *a, **k: patch_img),
+            patch("roop.img_editor.selected_region_edit._measured_residual",
+                  return_value=residual_px),
+            patch("cv2.seamlessClone", side_effect=cv2.error("skip")),
+        ]
+        if clothing:
+            patches.append(patch.object(
+                manager, "_get_clothing_segmenter", return_value=_ClothingStub()))
+        for _p in patches:
+            _p.start()
+        try:
+            return sre._vision_zone_pass(
+                manager, client, image, zone, support, "barefoot skin",
+                "", 424242, settings, noop, lambda: False,
+                recipe={"steps": 4, "guidance": 3.5, "denoise": 1.0,
+                        "no_kontext": True},
+                label="probe",
+                target_query="" if clothing else "blouse",
+                check_state_skin=True,
+                check_clothing_residual=clothing,
+            )
+        finally:
+            for _p in reversed(patches):
+                _p.stop()
+
+    _zone_px = int(_rect((H, W), BLOCK_SHOES).sum())
+    _c, _n = _target_vs_skin((205, 155, 135), int(_zone_px * 0.12))
+    check(
+        "piel fuerte manda: residual segmentado 12% no veta el estado",
+        _c is not None and sre.TARGET_RESIDUAL_FAIL not in (_n or ""),
+        (_n or "")[:130],
+    )
+    _c, _n = _target_vs_skin((20, 20, 120), int(_zone_px * 0.50))
+    check(
+        "sin piel: el residual del objetivo sigue declarando fallo",
+        _c is not None and sre.TARGET_RESIDUAL_FAIL in (_n or ""),
+        (_n or "")[:130],
+    )
+    _c, _n = _target_vs_skin((205, 155, 135), 0, clothing=True)
+    check(
+        "ropa: residual 50% no veta cuando la piel cumple",
+        _c is not None and sre.TARGET_RESIDUAL_FAIL not in (_n or ""),
+        (_n or "")[:130],
+    )
+    _c, _n = _target_vs_skin((20, 20, 120), 0, clothing=True)
+    check(
+        "ropa: sin piel, el residual de ropa sigue declarando fallo",
+        _c is not None and sre.TARGET_RESIDUAL_FAIL in (_n or ""),
+        (_n or "")[:130],
+    )
+
     passed = sum(ok)
     print(f"\n{passed}/{len(ok)} comprobaciones")
     return 0 if passed == len(ok) else 1
