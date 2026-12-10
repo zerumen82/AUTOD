@@ -185,7 +185,7 @@ def noop(*args, **kwargs):
 def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
                   translated="The woman must go barefoot", masker=None,
                   pass_note="ok", pass_budget=None, clothing_rect=None,
-                  null_target_state=False):
+                  null_target_state=False, faces=None):
     image = build_image()
     client = FakeClient()
     clothing = _rect((H, W), clothing_rect or BLOCK_TORSO)
@@ -223,11 +223,15 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
     with ExitStack() as stack:
         for _p in _patches:
             stack.enter_context(_p)
-        result, message, mask = sre.edit_described_subject(
+        _out = sre.edit_described_subject(
             manager, image, raw_prompt, translated,
-            [SimpleNamespace(bbox=np.array([170, 50, 230, 110], dtype=float))],
+            faces or [SimpleNamespace(bbox=np.array([170, 50, 230, 110], dtype=float))],
             engine="longcat", automatic=True, pass_budget=pass_budget,
         )
+    if _out is None:
+        captured["out_none"] = True
+        return captured, None, None
+    result, message, mask = _out
     return captured, result, message
 
 
@@ -693,6 +697,30 @@ def main():
         and not bool(_dilated[800, 600 + 500]),
         f"{_elapsed:.2f}s dentro@300={bool(_dilated[800, 600 + 300])} "
         f"fuera@500={bool(_dilated[800, 600 + 500])}",
+    )
+
+    # v5.1523: sujeto con dos caras dentro -> la ruta de un pase cede a la
+    # ruta por sujetos (devuelve None sin llamar al motor).
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="las dos mujeres deben ir sin ropa",
+        translated="the two women must go without clothes",
+        faces=[
+            SimpleNamespace(bbox=np.array([100, 50, 150, 100], dtype=float)),
+            SimpleNamespace(bbox=np.array([220, 50, 270, 100], dtype=float)),
+        ],
+    )
+    check(
+        "multipersona: cede a la ruta por sujetos sin generar",
+        captured.get("out_none") is True and not captured.get("calls"),
+        f"out_none={captured.get('out_none')} calls={captured.get('calls')}",
+    )
+    _cloth_flag, _skin_flag = sre._uncover_verification_flags(
+        "uncover", "persona medida menos la cabeza")
+    check(
+        "cuerpo entero: la verificación por piel queda activa",
+        _skin_flag is True,
+        f"ropa={_cloth_flag} piel={_skin_flag}",
     )
 
     passed = sum(ok)

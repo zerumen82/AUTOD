@@ -137,6 +137,7 @@ def _uncover_verification_flags(direction, zone_label, target_on_body=False):
         zone_label in (
             "zona medida del estado (piel del sujeto)",
             "zona de ropa medida (estado)",
+            "persona medida menos la cabeza",
             "zona medida de la instrucción (segmentador)",
         )
         or bool(target_on_body)
@@ -2690,6 +2691,24 @@ def edit_described_subject(
             "no se pudo localizar a una sola persona descrita; "
             "se conserva la foto"
         )
+
+    # v5.1523: si el sujeto medido contiene DOS O MÁS caras, esta ruta (un
+    # pase, una zona) no sirve: medido 2026-12-10 («las dos mujeres deben
+    # ir sin ropa», log 160822): zona fusionada de ambas, cabezas excluidas
+    # y un cuerpo en miniatura desconectado de la cabeza grande. Se
+    # devuelve None y la ruta directa aplica sus pases por sujeto (uno por
+    # persona, a su resolución). La señal es geométrica medida (centros de
+    # cara dentro del sujeto), no el número de componentes: dos personas
+    # abrazadas son una sola masa conexa.
+    _faces_in_subject = len(_faces_inside(subject, people))
+    if _faces_in_subject >= 2:
+        print(
+            "[ImgEditor] Sin selección: el sujeto medido contiene "
+            f"{_faces_in_subject} caras; esta ruta de un solo pase no "
+            "aplica: se devuelve a la ruta por sujetos",
+            flush=True,
+        )
+        return None
 
     regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
     full_body = manager.measured_full_body_exposure(instruction)
