@@ -440,11 +440,54 @@ class ImgEditorManager:
             facts.get("local_appearance") or facts.get("surface_recolor")
             or facts.get("local_region")
         ) or (hint == "features" and applied is not False)
-        if not wants_addition and not wants_zone:
+        _removal_problem = None
+        _removal_detail: Dict[str, Any] = {}
+        if facts.get("structural_remove") and zone is not None:
+            # v5.1522: la eliminación se verifica por residual medido del
+            # objetivo en la zona («elimina al chico» con caras 4→4 era un
+            # fantasma/redibujado que nadie declaraba). Sin medida no hay
+            # veredicto inventado.
+            _removal_target = (
+                self._extract_removal_target(translated_prompt)
+                or self._extract_removal_target(raw_prompt)
+            )
+            if _removal_target:
+                try:
+                    from roop.img_editor.selected_region_edit import (
+                        _measured_residual, _residual_ratio_failed,
+                    )
+                    _zone_bool = (
+                        np.asarray(zone.convert("L")) >= 128
+                        if hasattr(zone, "convert")
+                        else np.asarray(zone, dtype=bool)
+                    )
+                    _resid = _measured_residual(
+                        self, edited, _zone_bool, _removal_target,
+                    )
+                    if _resid is not None and _residual_ratio_failed(
+                            _resid, _zone_bool):
+                        _ratio = float(_resid) / max(1, int(_zone_bool.sum()))
+                        # v5.1522 (delta F3 revisor): se acumula, no retorna
+                        # — en compuestos el resto de verificaciones manda.
+                        _removal_problem = (
+                            f"el objetivo «{_removal_target}» sigue "
+                            f"medido en la zona ({_resid} px, "
+                            f"{_ratio:.0%}): el motor no lo quitó"
+                        )
+                        _removal_detail = {
+                            "removal_residual": int(_resid),
+                            "removal_target": _removal_target,
+                        }
+                except Exception:
+                    pass
+        if not wants_addition and not wants_zone and _removal_problem is None:
             return None
 
         detail: Dict[str, Any] = {}
         problems: list = []
+        if _removal_problem is not None:
+            problems.append(_removal_problem)
+            detail["removal"] = _removal_detail
         if wants_addition:
             faces_before = len(self._detect_edit_faces(original))
             faces_after = len(self._detect_edit_faces(edited))
@@ -6652,6 +6695,81 @@ class ImgEditorManager:
         )
         return result
 
+    @staticmethod
+    def _removal_face_component(mask_arr, faces):
+        """Keep only removal-mask components that contain a detected face.
+
+        v5.1522: CLIPSeg paint for «boy» can cover several people or stray
+        fragments; the writable target is the component(s) holding a face
+        (measured geometry, no word lists). With no face inside any
+        component, keep the largest (previous behaviour for cropped people).
+        """
+        arr = np.asarray(mask_arr)
+        binary = (arr >= 128).astype(np.uint8)
+        if not binary.any():
+            return mask_arr
+        num, labels = cv2.connectedComponents(binary, connectivity=8)
+        if num <= 2:
+            return mask_arr
+        height, width = binary.shape[:2]
+        keep = np.zeros(num, dtype=bool)
+        for face in faces or ():
+            bbox = getattr(face, "bbox", None)
+            if bbox is None or len(bbox) < 4:
+                continue
+            cx = int(min(max((float(bbox[0]) + float(bbox[2])) / 2.0, 0), width - 1))
+            cy = int(min(max((float(bbox[1]) + float(bbox[3])) / 2.0, 0), height - 1))
+            label = int(labels[cy, cx])
+            if label > 0:
+                keep[label] = True
+        if not keep[1:].any():
+            # v5.1522 (delta F2 revisor): voto por solape bbox∩componente
+            # antes de caer al mayor (centro fuera no es ausencia de cara).
+            _best_label, _best_overlap = 0, 0
+            for face in faces or ():
+                _bbox = getattr(face, "bbox", None)
+                if _bbox is None or len(_bbox) < 4:
+                    continue
+                _x1 = max(0, int(float(_bbox[0])))
+                _y1 = max(0, int(float(_bbox[1])))
+                _x2 = min(width - 1, int(float(_bbox[2])))
+                _y2 = min(height - 1, int(float(_bbox[3])))
+                if _x2 < _x1 or _y2 < _y1:
+                    continue
+                _counts = np.bincount(
+                    labels[_y1:_y2 + 1, _x1:_x2 + 1].ravel(), minlength=num)
+                _counts[0] = 0
+                _lab = int(np.argmax(_counts))
+                if _lab and int(_counts[_lab]) > _best_overlap:
+                    _best_label, _best_overlap = _lab, int(_counts[_lab])
+            if _best_label:
+                keep[_best_label] = True
+        if not keep[1:].any():
+            print(
+                "[ImgEditor] Eliminación: ninguna cara en la máscara; "
+                "se conserva el componente mayor",
+                flush=True,
+            )
+            sizes = np.bincount(labels.ravel())
+            sizes[0] = 0
+            keep[int(np.argmax(sizes))] = True
+        filtered = keep[labels]
+        return np.where(filtered, arr, 0).astype(np.uint8)
+
+    @staticmethod
+    def _dilated_removal_mask(mask_image):
+        """Grow a removal mask by a measured margin (edges + cast shadow)."""
+        arr = np.asarray(mask_image.convert("L")) >= 128
+        ys, xs = np.nonzero(arr)
+        if not xs.size:
+            return mask_image
+        span = max(int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1))
+        radius = float(min(80, max(8, round(span * 0.05))))
+        dilated = cv2.distanceTransform(
+            (~arr).astype(np.uint8), cv2.DIST_L2, 5,
+        ) <= radius
+        return Image.fromarray((dilated.astype(np.uint8) * 255), "L")
+
     def _measured_region_passes(
         self, image: Image.Image, raw_prompt: str, translated_prompt: str,
         surface_recolor: bool = False, faces=(), structural_remove: bool = False,
@@ -6771,6 +6889,27 @@ class ImgEditorManager:
                 image, (translated_prompt or raw_prompt or "").strip(), masker, faces,
                 allow_multiple=allow_multiple_regions,
             )
+            if structural_remove and faces:
+                # v5.1522 (delta F4 revisor): la vía de propuestas también
+                # filtra por componente con cara.
+                filtered = []
+                for item in proposed:
+                    _item_mask = item.get("mask")
+                    if _item_mask is not None:
+                        _arr = (
+                            np.asarray(_item_mask.convert("L"))
+                            if hasattr(_item_mask, "convert")
+                            else np.asarray(_item_mask)
+                        )
+                        item = {
+                            **item,
+                            "mask": Image.fromarray(
+                                self._removal_face_component(_arr, faces)),
+                        }
+                    filtered.append(item)
+                return [
+                    {**item, "measured_request": True} for item in filtered
+                ]
             return [
                 {**item, "measured_request": True} for item in proposed
             ] if structural_remove else proposed
@@ -6778,6 +6917,17 @@ class ImgEditorManager:
             f"[ImgEditor] Región medida, cobertura={best_coverage:.1%}",
             flush=True,
         )
+        if structural_remove and faces:
+            # v5.1522: solo componentes con cara (el objetivo correcto).
+            _before_px = int((np.asarray(best) >= 128).sum())
+            best = self._removal_face_component(best, faces)
+            _after_px = int((np.asarray(best) >= 128).sum())
+            if _after_px < _before_px:
+                print(
+                    "[ImgEditor] Eliminación: componentes sin cara "
+                    f"descartados ({_before_px} → {_after_px} px)",
+                    flush=True,
+                )
         subject = Image.fromarray(best).convert("L")
         requested = None
         if surface_recolor:
@@ -10844,6 +10994,39 @@ class ImgEditorManager:
                                 and generation_mask is not None):
                             try:
                                 from roop.img_editor.lama_inpaint import is_available, lama_inpaint
+                                # v5.1522 (delta F1 revisor): la dilatación va
+                                # antes de LaMa/disponibilidad (también vale
+                                # para el hueco Turbo si LaMa no está) y crece
+                                # también la zona de PEGADO (subject_mask):
+                                # sin eso, el margen rellenado se recortaba al
+                                # pegar y la sombra quedaba fuera. Se restan
+                                # las personas de los pases restantes.
+                                generation_mask = self._dilated_removal_mask(
+                                    generation_mask,
+                                )
+                                if sampling_mask is not None:
+                                    sampling_mask = self._dilated_removal_mask(
+                                        sampling_mask,
+                                    )
+                                if subject_mask is not None:
+                                    _dilated_subject = self._dilated_removal_mask(
+                                        subject_mask,
+                                    )
+                                    _zone_arr = (
+                                        np.asarray(_dilated_subject.convert("L")) >= 128
+                                    )
+                                    for _other in (subject_passes or [])[1:]:
+                                        _pm = (
+                                            _other.get("person")
+                                            if isinstance(_other, dict) else None
+                                        )
+                                        if _pm is not None:
+                                            _zone_arr &= ~(
+                                                np.asarray(_pm.convert("L")) >= 128
+                                            )
+                                    subject_mask = Image.fromarray(
+                                        (_zone_arr.astype(np.uint8) * 255), "L",
+                                    )
                                 if is_available():
                                     print(
                                         "[ImgEditor] Eliminación con inpaint LaMa "
@@ -11318,9 +11501,21 @@ class ImgEditorManager:
                                 retry_prompt += self._bald_recipe_tail(
                                     edit_text if prompt_authority else prompt
                                 )
+                                _retry_image = generation_image
+                                if ghost and local_box is not None and output.size == img.size:
+                                    # v5.1522: el reintento parte del resultado
+                                    # ya rellenado (LaMa), no de la foto con el
+                                    # objetivo: el modelo rellena fondo en vez
+                                    # de redibujar a la persona eliminada.
+                                    _retry_image = output.crop(local_box)
+                                    if _retry_image.size != generation_image.size:
+                                        _retry_image = _retry_image.resize(
+                                            generation_image.size,
+                                            Image.Resampling.LANCZOS,
+                                        )
                                 try:
                                     retry_result, retry_msg = fast_client.generate(
-                                        image=generation_image, prompt=retry_prompt,
+                                        image=_retry_image, prompt=retry_prompt,
                                         negative_prompt=negative_prompt,
                                         guidance_scale=1.0,
                                         seed=seed,

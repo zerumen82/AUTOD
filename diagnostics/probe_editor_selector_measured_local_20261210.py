@@ -235,6 +235,101 @@ def verification_skips_addition_for_measured_removal() -> None:
     check(result is None, "eliminación medida no marca añadido incumplido")
 
 
+def removal_component_keeps_face_blob() -> None:
+    # v5.1522: de dos blobs «boy», solo sobrevive el que contiene la cara.
+    import numpy as np
+    from types import SimpleNamespace
+
+    arr = np.zeros((100, 100), dtype=np.uint8)
+    arr[10:30, 10:30] = 255
+    arr[60:85, 60:85] = 255
+    faces = [SimpleNamespace(bbox=[65, 65, 80, 80])]
+    out = ImgEditorManager._removal_face_component(arr, faces)
+    check(int(out[70, 70]) == 255, "componente con cara se conserva")
+    check(int(out[15, 15]) == 0, "componente sin cara se descarta")
+    # Sin cara en ningún componente: se conserva el mayor.
+    out = ImgEditorManager._removal_face_component(
+        arr, [SimpleNamespace(bbox=[0, 0, 5, 5])])
+    check(int(out[70, 70]) == 255 and int(out[15, 15]) == 0,
+          "sin cara en componentes: queda el mayor")
+    # v5.1522 (delta F2 revisor): centro fuera pero bbox solapando el
+    # componente menor -> manda el solape, no el tamaño.
+    out = ImgEditorManager._removal_face_component(
+        arr, [SimpleNamespace(bbox=[76, 62, 110, 80])])
+    check(int(out[70, 70]) == 255 and int(out[15, 15]) == 0,
+          "solape bbox sin centro: manda el componente solapado")
+
+
+def removal_mask_dilation_covers_margin() -> None:
+    # v5.1522: la máscara de LaMa crece un margen corto (borde/sombra).
+    import numpy as np
+
+    arr = np.zeros((200, 200), dtype=np.uint8)
+    arr[75:125, 75:125] = 255
+    mask = Image.fromarray(arr, "L")
+    grown = ImgEditorManager._dilated_removal_mask(mask)
+    g = np.asarray(grown)
+    check(int(g[100, 100]) == 255, "dilatación conserva el núcleo")
+    check(int(g[100, 125 + 5]) == 255, "dilatación cubre el margen corto")
+    check(int(g[100, 125 + 30]) == 0, "dilatación no se pasa de lejos")
+
+
+def verification_removal_residual_flagged() -> None:
+    # v5.1522: residual alto del objetivo -> NO cumple honesto; residual
+    # bajo -> sin veredicto de añadido (la eliminación se da por buena).
+    from unittest.mock import patch
+
+    for residual_px, should_fail in ((240, True), (8, False)):
+        m = verifier_manager(facts(structural_remove=True), applied=True)
+        zone = Image.new("L", (20, 20), 255)
+        hint_token = _SCOPE_HINT.set("people")
+        try:
+            with patch(
+                "roop.img_editor.selected_region_edit._measured_residual",
+                return_value=residual_px,
+            ):
+                result = m._measure_requested_change(
+                    Image.new("RGB", (20, 20)), Image.new("RGB", (20, 20)),
+                    "elimina al chico", "remove the boy", zone,
+                )
+        finally:
+            _SCOPE_HINT.reset(hint_token)
+        if should_fail:
+            check(
+                result is not None and result.get("ok") is False
+                and "sigue medido" in result.get("unmet", ""),
+                "residual alto de eliminación se declara",
+            )
+        else:
+            check(result is None, "residual bajo de eliminación no marca fallo")
+
+    # v5.1522 (delta F3 revisor): compuesto añadir+eliminar acumula ambos
+    # incumplimientos en vez de retornar solo el de eliminación.
+    m = verifier_manager(
+        facts(structural_remove=True, structural_add=True), applied=True)
+    m._detect_edit_faces = lambda *args: []
+    m._extract_addition_target = lambda *args: ""
+    zone = Image.new("L", (20, 20), 255)
+    hint_token = _SCOPE_HINT.set("people")
+    try:
+        with patch(
+            "roop.img_editor.selected_region_edit._measured_residual",
+            return_value=240,
+        ):
+            result = m._measure_requested_change(
+                Image.new("RGB", (20, 20)), Image.new("RGB", (20, 20)),
+                "elimina al chico", "remove the boy, add a plant", zone,
+            )
+    finally:
+        _SCOPE_HINT.reset(hint_token)
+    check(
+        result is not None and result.get("ok") is False
+        and "sigue medido" in result.get("unmet", "")
+        and "añadido" in result.get("unmet", ""),
+        "compuesto: residual y añadido se acumulan",
+    )
+
+
 def real_analyzer_premise() -> None:
     m = ImgEditorManager.__new__(ImgEditorManager)
     m.clip_masker = None
@@ -270,5 +365,8 @@ if __name__ == "__main__":
     verification_respects_ignored_category()
     verification_still_checks_applied_addition()
     verification_skips_addition_for_measured_removal()
+    removal_component_keeps_face_blob()
+    removal_mask_dilation_covers_margin()
+    verification_removal_residual_flagged()
     real_analyzer_premise()
     print("PASS — selector keeps measured local axes")
