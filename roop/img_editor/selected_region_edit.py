@@ -463,6 +463,40 @@ def _measured_residual(manager, image, zone, query):
     return int((arr & np.asarray(zone, dtype=bool)).sum())
 
 
+def _target_globally_remains(manager, before, after, support, query, settings):
+    """True when the named target still measures on the whole support.
+
+    v5.1533 — measured 2026-12-10 23:30 («sin zapatos y sin medias»):
+    the measured target zone (1574 px) sat on the wrong patch, the
+    residual inside it fell to 1 % and the pass was approved while both
+    shoes and stockings remained untouched outside the zone (whole-photo
+    «shoes and stockings» barely moved: 5,9 % → 5,5 %). The zone-local
+    residual alone cannot see a target its own zone missed, so the same
+    query is re-measured over the whole measured person before/after.
+    Only consulted when the zone-local residual already passes; a zone
+    failure keeps its existing verdict.
+    """
+    if support is None or not query:
+        return False
+    fraction = _residual_fraction(
+        settings["target_global_max_remaining_fraction"],
+        "target_global_max_remaining_fraction", positive=True,
+    )
+    min_pixels = settings["target_global_min_pixels"]
+    if isinstance(min_pixels, bool) or not isinstance(min_pixels, int) or min_pixels < 0:
+        raise ValueError(
+            "edit.target_global_min_pixels debe ser un entero no negativo"
+        )
+    zone = np.asarray(support, dtype=bool)
+    if not zone.any():
+        return False
+    before_px = _measured_residual(manager, before, zone, query)
+    after_px = _measured_residual(manager, after, zone, query)
+    if not before_px or before_px < min_pixels or after_px is None:
+        return False
+    return float(after_px) > fraction * float(before_px)
+
+
 def _residual_fraction(value, name, *, positive=False):
     if (isinstance(value, bool) or not isinstance(value, (int, float))
             or not math.isfinite(value) or not 0 <= value <= 1
@@ -1225,6 +1259,27 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     "medido antes)",
                     flush=True,
                 )
+                # v5.1533 — la zona puede estar limpia y el objetivo
+                # seguir fuera de ella (zona medida en el sitio
+                # equivocado, log 2026-12-10 23:30). Solo se consulta
+                # cuando la zona ya aprobó: un fallo de zona conserva
+                # su veredicto y la reconciliación por piel manda igual.
+                try:
+                    if _target_globally_remains(
+                            manager, image, composed, support,
+                            target_query, settings):
+                        message = (
+                            f"el objetivo «{target_query}» sigue medido "
+                            f"sobre la persona fuera de la zona verificada: "
+                            f"{TARGET_RESIDUAL_FAIL}"
+                        )
+                        print(
+                            f"[ImgEditor] Verificación del objetivo: {message}",
+                            flush=True,
+                        )
+                        note = f"{note} | {message}" if note else message
+                except Exception:
+                    pass
     if check_clothing_residual:
         try:
             seg = manager._get_clothing_segmenter()
@@ -1854,6 +1909,48 @@ def _measured_target_zone(manager, image, support, query, faces=(),
     except Exception:
         body_zone = None
     zone = body_zone
+    if zone is not None:
+        # v5.1533 — la medición en mitades puede quedarse en un
+        # fragmento del objeto (1435 px sobre un muslo cuando los
+        # zapatos reales miden miles, log 2026-12-10 23:30). La medida
+        # a foto completa del mismo objetivo aporta los componentes
+        # que tocan la semilla de mitades: se unen enteros, recortados
+        # a la silueta extendida de la persona como en la zona de
+        # cuerpo. Sin solape no se añade nada.
+        try:
+            import cv2 as _cv2
+
+            whole = masker.generate_mask(image, query)
+        except Exception:
+            whole = None
+        if whole is not None:
+            wb = np.asarray(whole.convert("L"))
+            if wb.shape[:2] != support.shape:
+                wb = _cv2.resize(
+                    wb, (support.shape[1], support.shape[0]),
+                    interpolation=_cv2.INTER_NEAREST,
+                )
+            wb = wb > 127
+            if wb.any():
+                grow = max(8, int(round(0.03 * (int(ys.max()) - int(ys.min()) + 1))))
+                near_person = _dilate(support, grow)
+                count, labels = _cv2.connectedComponents(
+                    wb.astype(np.uint8), connectivity=8,
+                )
+                keep = np.zeros(wb.shape, dtype=bool)
+                for label in range(1, count):
+                    component = labels == label
+                    if int((component & zone).sum()) >= 1:
+                        keep |= component
+                united = zone | (keep & near_person)
+                if int(united.sum()) > int(zone.sum()):
+                    print(
+                        f"[ImgEditor] Objetivo «{query}»: la medida global "
+                        f"une componentes completos ({int(zone.sum())} → "
+                        f"{int(united.sum())} px)",
+                        flush=True,
+                    )
+                    zone = united
     if zone is None:
         # Queda fuera del cuerpo: buscar, sobre todo el lienzo, un objeto que
         # la consulta encienda, como mínimo el tamaño mínimo y sin invadir más
