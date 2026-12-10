@@ -217,6 +217,24 @@ def verification_still_checks_applied_addition() -> None:
           "añadido no evidenciado se marca")
 
 
+def verification_skips_addition_for_measured_removal() -> None:
+    # v5.1520: «elimina al chico» con categoría people aplicada no debe
+    # exigir evidencia de añadido (caras nuevas) — lo medido es eliminar.
+    data = facts(structural_remove=True)
+    m = verifier_manager(data, applied=True)
+    called: list = []
+    m._detect_edit_faces = lambda *args: called.append(1) or []
+    hint_token = _SCOPE_HINT.set("people")
+    try:
+        result = m._measure_requested_change(
+            Image.new("RGB", (8, 8)), Image.new("RGB", (8, 8)), "x", "x",
+        )
+    finally:
+        _SCOPE_HINT.reset(hint_token)
+    check(not called, "eliminación medida no exige caras nuevas")
+    check(result is None, "eliminación medida no marca añadido incumplido")
+
+
 def real_analyzer_premise() -> None:
     m = ImgEditorManager.__new__(ImgEditorManager)
     m.clip_masker = None
@@ -251,5 +269,6 @@ if __name__ == "__main__":
     applied_flag_tracks_the_category()
     verification_respects_ignored_category()
     verification_still_checks_applied_addition()
+    verification_skips_addition_for_measured_removal()
     real_analyzer_premise()
     print("PASS — selector keeps measured local axes")

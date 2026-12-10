@@ -429,8 +429,12 @@ class ImgEditorManager:
         settings = load_verification_settings()
         # v5.1509: si la categoría se ignoró por una medición local, su eje no
         # pide un añadido ni una zona propia. Sigue mandando lo medido.
+        # v5.1520: una eliminación medida («elimina al chico») tampoco pide
+        # evidencia de añadido aunque la categoría people se aplicara: el
+        # log 2026-12-10 marcó NO cumple por «caras 4→4» en una eliminación.
         wants_addition = bool(facts.get("structural_add")) or (
             hint in ("add", "people") and applied is not False
+            and not facts.get("structural_remove")
         )
         wants_zone = bool(
             facts.get("local_appearance") or facts.get("surface_recolor")
