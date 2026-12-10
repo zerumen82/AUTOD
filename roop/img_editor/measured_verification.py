@@ -220,6 +220,8 @@ _FOREHEAD_TOP = 10
 _BROW_LEFT, _BROW_RIGHT = 105, 334
 _CHIN = 152
 _MOUTH_LEFT, _MOUTH_RIGHT = 13, 14
+_NOSE_TIP = 1
+_EYE_OUTER_RIGHT, _EYE_OUTER_LEFT = 33, 263
 
 
 def _landmarks(image: Image.Image):
@@ -245,10 +247,20 @@ def face_framing(image: Image.Image) -> Optional[Dict[str, float]]:
         total = float(abs(chin[1] - forehead[1]))
         brow_dx = float(points[_BROW_LEFT][0] - points[_BROW_RIGHT][0])
         brow_dy = float(points[_BROW_LEFT][1] - points[_BROW_RIGHT][1])
+        # v5.1529: asimetría de yaw nariz↔esquinas externas de los ojos.
+        # Es la firma directa del AZIMUT: de frente ambas distancias se
+        # igualan; de perfil la nariz se acerca a un ojo y se aleja del
+        # otro. Sin ella, un giro de cámara solo dejaba rastro en la
+        # frente (jitter de regeneración) y se daba por cambiado.
+        nose = points[_NOSE_TIP]
+        dist_right = float(np.linalg.norm(points[_EYE_OUTER_RIGHT] - nose))
+        dist_left = float(np.linalg.norm(points[_EYE_OUTER_LEFT] - nose))
+        yaw_asymmetry = abs(dist_right - dist_left) / max(dist_right + dist_left, 1e-6)
         return {
             "center_y": float(points[:, 1].mean()),
             "area": float(np.abs(brow_dx * (chin[1] - brow[1]) - brow_dy * (chin[0] - brow[0]))),
             "roll": float(np.degrees(np.arctan2(brow_dy, brow_dx))),
+            "yaw_asymmetry": float(yaw_asymmetry),
             "forehead_ratio": float(abs(brow[1] - forehead[1]) / max(total, 1e-6)),
             "upper_lower_ratio": float(
                 abs(chin[1] - brow[1]) / max(abs(chin[1] - mouth[1]), 1e-6),
@@ -296,14 +308,25 @@ def framing_change(before: Image.Image, after: Image.Image) -> Dict[str, Any]:
     forehead_change = abs(after_frame["forehead_ratio"] - before_frame["forehead_ratio"])
     roll_change = abs(after_frame["roll"] - before_frame["roll"])
 
+    yaw_change = abs(after_frame["yaw_asymmetry"] - before_frame["yaw_asymmetry"])
     indicators = {
         "center_shift": center_shift / max(settings["min_face_center_shift"], 1e-6),
         "area_change": area_change / max(settings["min_face_area_ratio_change"], 1e-6),
         "forehead_change": forehead_change / max(settings["min_forehead_ratio_change"], 1e-6),
+        "yaw_change": yaw_change / max(settings["min_yaw_asymmetry_change"], 1e-6),
         "roll_change": roll_change / 10.0,
         "landmark_shift": landmark_shift / max(settings["landmark_shift_reference"], 1e-6),
     }
     score = float(min(1.0, max(indicators.values())))
+    # v5.1529: un solo indicador sobre su referencia ya no basta. Medido
+    # el 2026-12-10 («cambia el angulo», edit_1796930475): la frente se
+    # movió 0,0094 de jitter de regeneración (indicador 0,47) y el
+    # cambio se declaró medido con el ángulo visualmente intacto. Un
+    # cambio de viewpoint real mueve varios indicadores a la vez.
+    passed_indicators = int(sum(
+        1 for value in indicators.values()
+        if value >= settings["min_change_score"]
+    ))
     report.update({
         "medible": True,
         "score": round(score, 4),
@@ -315,7 +338,10 @@ def framing_change(before: Image.Image, after: Image.Image) -> Dict[str, Any]:
         "landmark_changed": bool(landmark_shift >= settings["landmark_score_threshold"]),
         "indicators": {key: round(value, 3) for key, value in indicators.items()},
         "threshold": settings["min_change_score"],
-        "changed": bool(score >= settings["min_change_score"]),
+        "changed_indicators": passed_indicators,
+        "changed": bool(
+            score >= settings["min_change_score"] and passed_indicators >= 2
+        ),
     })
     return report
 

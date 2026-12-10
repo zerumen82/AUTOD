@@ -57,6 +57,40 @@ CAMERA_ROUTE_BUDGET_S = 720
 CAMERA_RETRY_MIN_S = 300
 
 
+# Azimuts entrenados de la LoRA de ángulos, en orden circular alrededor
+# del sujeto. El genérico sin medida elige por hash del prompt; el
+# reintento (v5.1529) rota sobre esta misma lista.
+CAMERA_AZIMUTHS = (
+    "front view",
+    "front-right quarter view",
+    "right side view",
+    "back-right quarter view",
+    "back view",
+    "back-left quarter view",
+    "left side view",
+    "front-left quarter view",
+)
+
+
+def rotate_camera_pose(pose: str, steps: int = 2) -> str:
+    """Rotate the azimuth of a built pose by `steps` trained positions.
+
+    Used when a generic angle request produced no measured viewpoint
+    change (the hash pick landed on the photo's own azimuth): +2 steps
+    is a quarter turn, unmistakably a different side. Unknown poses are
+    returned unchanged so the caller can skip the retry.
+    """
+    text = (pose or "").strip()
+    prefix = "<sks> " if text.startswith("<sks> ") else ""
+    rest = text[len(prefix):]
+    for azimuth in sorted(CAMERA_AZIMUTHS, key=len, reverse=True):
+        if rest == azimuth or rest.startswith(azimuth + " "):
+            index = CAMERA_AZIMUTHS.index(azimuth)
+            rotated = CAMERA_AZIMUTHS[(index + int(steps)) % len(CAMERA_AZIMUTHS)]
+            return f"{prefix}{rotated}{rest[len(azimuth):]}"
+    return pose
+
+
 def camera_pose(raw_prompt: str, translated_prompt: str = ""):
     """Pick one of the angle LoRA's 96 trained poses by measured concepts.
 
@@ -82,16 +116,7 @@ def camera_pose(raw_prompt: str, translated_prompt: str = ""):
         else:
             # Genérico sin medida: variar azimut determinísticamente por prompt
             # para que "cambia el ángulo" produzca poses distintas.
-            azimuth_options = [
-                "front view",
-                "front-right quarter view",
-                "right side view",
-                "back-right quarter view",
-                "back view",
-                "back-left quarter view",
-                "left side view",
-                "front-left quarter view",
-            ]
+            azimuth_options = list(CAMERA_AZIMUTHS)
             # Hash determinístico del prompt crudo para elegir azimut
             prompt_hash = hashlib.md5(raw_prompt.encode("utf-8")).hexdigest()
             idx = int(prompt_hash, 16) % len(azimuth_options)

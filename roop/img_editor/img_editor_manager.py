@@ -9768,6 +9768,60 @@ class ImgEditorManager:
                     except (TypeError, ValueError):
                         pass_budget["used"] = 1
                     output = camera_result.image.convert("RGB")
+                    # v5.1529 — si la firma de encuadre dice que el
+                    # viewpoint NO cambió («cambia el angulo» con el
+                    # azimut genérico cayendo en el de la propia foto,
+                    # edit_1796930475), un reintento con el azimut rotado
+                    # un cuarto de giro, si queda presupuesto. Solo mide
+                    # y reintenta; la verificación final sigue abajo.
+                    try:
+                        from roop.img_editor.measured_verification import (
+                            framing_change as _framing_change_retry,
+                        )
+                        from roop.img_editor.qwen_camera_comfy_client import (
+                            rotate_camera_pose,
+                        )
+
+                        _retry_report = _framing_change_retry(img, output)
+                    except Exception:
+                        _retry_report = {}
+                    if (
+                        _retry_report.get("medible")
+                        and not _retry_report.get("changed")
+                        and not (cancel_check and cancel_check())
+                        and self._active_budget_left()
+                    ):
+                        _rotated_pose = rotate_camera_pose(pose, 2)
+                        if _rotated_pose != pose:
+                            print(
+                                "[ImgEditor] Cámara: encuadre sin cambio "
+                                f"medido (score={_retry_report.get('score')}); "
+                                f"reintento con «{_rotated_pose}»",
+                                flush=True,
+                            )
+                            _retry_prompt = (
+                                _rotated_pose + camera_prompt[len(pose):]
+                            )
+                            _retry_seed = (
+                                int(seed) + 1 if seed is not None else None
+                            )
+                            _retry_result, _retry_message = (
+                                QwenCameraComfyClient().generate(
+                                    img, _retry_prompt, seed=_retry_seed,
+                                    progress_callback=progress_callback,
+                                    cancel_check=cancel_check,
+                                )
+                            )
+                            if _retry_result is not None:
+                                try:
+                                    pass_budget["used"] = (
+                                        int(pass_budget.get("used", 0)) + 1
+                                    )
+                                except (TypeError, ValueError):
+                                    pass_budget["used"] = 1
+                                output = _retry_result.image.convert("RGB")
+                                pose = _rotated_pose
+                                camera_message = _retry_message
                     from roop.img_editor.edit_execution import record_execution_scope
                     record_execution_scope("fotograma completo (cambio de cámara)")
                     route_note = f"Qwen Camera {camera_message} ({pose})"

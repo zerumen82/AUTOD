@@ -4,6 +4,7 @@
     "min_face_center_shift": 0.012,
     "min_face_area_ratio_change": 0.15,
     "min_forehead_ratio_change": 0.02,
+    "min_yaw_asymmetry_change": 0.12,
     "landmark_shift_reference": 0.1,
     "landmark_score_threshold": 0.15,
     "min_change_score": 0.35
