@@ -26,6 +26,19 @@ def on_cancel_animate():
     return _status("Cancelando animación…"), *btn_idle()
 
 
+def _on_prompt_hints_animate(text):
+    """Chips en vivo (contexto animate: las personas están en la foto)."""
+    try:
+        from roop.img_editor.img_editor_manager import get_img_editor_manager
+        from ui.tabs.img_editor.events import _render_prompt_hints
+
+        chips = get_img_editor_manager().analyze_prompt_structure(
+            text or "", context="animate")
+    except Exception:
+        chips = []
+    return _render_prompt_hints(chips)
+
+
 def wire_animate_events(ui):
     def on_animate_click(img_data, p, engine, l_name, l_strength, stabilize_face, ar_chunks, add_audio,
                          frames, steps, audio_prompt):
@@ -139,6 +152,14 @@ def wire_animate_events(ui):
         ],
         outputs=[ui["video_output"], ui["progress_html"], ui["btn_animate"], ui["btn_cancel"]],
     )
+
+    if "prompt_hints" in ui:
+        ui["prompt"].change(
+            fn=_on_prompt_hints_animate,
+            inputs=[ui["prompt"]],
+            outputs=[ui["prompt_hints"]],
+            queue=False, api_name=False,
+        )
 
     ui["engine"].change(
         fn=lambda eng: gr.Slider(interactive=(eng != "ltx2_audio")),

@@ -5773,6 +5773,97 @@ class ImgEditorManager:
             )
         return facts
 
+    def analyze_prompt_structure(self, text, context="editor") -> list:
+        """Live prompt advice from the measurements the editor routes on.
+
+        v5.1527 — the chips under the prompt box reuse the existing
+        machinery (`_prompt_authority_facts` axes, `_visual_subject_description`,
+        `_determiner_phrases`, `_split_compound_instruction`): no new word
+        lists decide anything, the advice only names what was measured and
+        what was not. Pure text analysis (no image, no generation); any
+        failure returns no chips and editing is unaffected. Messages and
+        axis labels live in `prompt_help` (config/editor_selection.json).
+        """
+        try:
+            import json
+
+            root = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+            with open(os.path.join(root, "config", "editor_selection.json"),
+                      encoding="utf-8") as stream:
+                help_cfg = json.load(stream)["prompt_help"]
+            messages = dict(help_cfg["messages"])
+            # v5.1527: Generate (sin foto) y Animate (video) comparten la
+            # medición; solo cambian los textos que presuponen foto.
+            context_cfg = help_cfg.get("contexts", {}).get(context, {})
+            messages.update(context_cfg.get("messages", {}))
+            axis_labels = help_cfg["axis_labels"]
+        except Exception:
+            return []
+        raw = (text or "").strip()
+        if not raw:
+            return [{"level": "info", "text": messages["empty"]}]
+        chips = []
+        tokens = re.findall(r"[a-záéíóúñ]+", raw.casefold())
+        subject = self._visual_subject_description(raw)
+        subject_tokens = re.findall(r"[a-záéíóúñ]+", (subject or "").casefold())
+        phrases = self._determiner_phrases(raw)
+        plural_pronouns = {"they", "them", "themselves", "ellos", "ellas"}
+        singular_pronouns = {"she", "he", "it", "him", "ella", "esto", "eso"}
+        first = tokens[0] if tokens else ""
+        # El sujeto gramatical manda sobre el resto de avisos de sujeto:
+        # el pronombre decide si el referente es medible (v5.1526).
+        bare_whole_clause = (
+            bool(subject)
+            and subject.casefold() == raw.casefold()
+            and not phrases
+        )
+        if first in plural_pronouns:
+            chips.append({"level": "info", "text": messages["plural_pronoun"]})
+        elif first in singular_pronouns and not phrases:
+            chips.append({"level": "warn", "text": messages["singular_pronoun"]})
+        elif phrases:
+            chips.append({
+                "level": "ok",
+                "text": messages["subject_ok"].format(subject=phrases[0]),
+            })
+        elif subject and not bare_whole_clause:
+            chips.append({
+                "level": "ok",
+                "text": messages["subject_ok"].format(subject=subject),
+            })
+        elif subject and len(subject_tokens) <= 3:
+            # Bare noun phrase («vestido rojo»): the whole clause IS the
+            # named thing; longer bare clauses are verb phrases with no
+            # named subject («más saturado y nítido»).
+            chips.append({
+                "level": "ok",
+                "text": messages["subject_ok"].format(subject=subject),
+            })
+        else:
+            chips.append({"level": "warn", "text": messages["no_subject"]})
+        try:
+            facts = self._prompt_authority_facts(raw, raw)
+        except Exception:
+            facts = {}
+        measured = [
+            axis_labels[key] for key in axis_labels if facts.get(key)
+        ]
+        if measured:
+            chips.append({
+                "level": "ok",
+                "text": messages["axis_measured"].format(
+                    axes=", ".join(measured)),
+            })
+        else:
+            chips.append({"level": "warn", "text": messages["no_axis"]})
+        try:
+            clauses = self._split_compound_instruction(raw) or []
+        except Exception:
+            clauses = []
+        if len(clauses) > 1:
+            chips.append({"level": "info", "text": messages["multi_clause"]})
+        return chips
+
     def _visual_subject_descriptions(self, text: str) -> list:
         """Visual subject phrases of one instruction, deduped by spelling."""
         if not text or not text.strip():

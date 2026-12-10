@@ -1,4 +1,5 @@
 import gradio as gr
+from roop.img_editor import element_selection as _selection
 from roop.output_paths import get_animate_output_dir
 from roop.utils import get_vram_gb
 
@@ -38,6 +39,14 @@ def build_animate_ui():
                     lines=3,
                     elem_classes=["prompt-box-anim"]
                 )
+
+                # v5.1527: avisos en vivo + guía (contexto animate).
+                prompt_hints = gr.HTML("", elem_id="animate-prompt-hints")
+                with gr.Accordion("📝 Cómo escribir el prompt", open=False):
+                    gr.Markdown(
+                        _selection.load_settings()["prompt_help"]["contexts"]
+                        ["animate"]["guide"]
+                    )
 
                 with gr.Row():
                     btn_animate = gr.Button(
@@ -117,6 +126,7 @@ def build_animate_ui():
     return {
         "input_img": input_img,
         "prompt": prompt,
+        "prompt_hints": prompt_hints,
         "engine": engine,
         "autoregressive_chunks": autoregressive_chunks,
         "add_audio": add_audio,

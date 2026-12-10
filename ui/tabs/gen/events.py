@@ -372,12 +372,33 @@ def on_generate_image(
             state.is_generating = False
 
 
+def _on_prompt_hints_generate(text):
+    """Chips en vivo (contexto generate: sin foto de la que tomar sujetos)."""
+    try:
+        from roop.img_editor.img_editor_manager import get_img_editor_manager
+        from ui.tabs.img_editor.events import _render_prompt_hints
+
+        chips = get_img_editor_manager().analyze_prompt_structure(
+            text or "", context="generate")
+    except Exception:
+        chips = []
+    return _render_prompt_hints(chips)
+
+
 def wire_events(ui_comp):
     def _on_engine_change(engine, selected):
         from .ui import _lora_dropdown_choices
         choices = _lora_dropdown_choices(engine)
         valid = {value for _, value in choices}
         return gr.update(choices=choices, value=selected if selected in valid else "Auto")
+
+    if "prompt_hints" in ui_comp:
+        ui_comp["prompt"].change(
+            fn=_on_prompt_hints_generate,
+            inputs=[ui_comp["prompt"]],
+            outputs=[ui_comp["prompt_hints"]],
+            queue=False, api_name=False,
+        )
 
     ui_comp["engine_model"].change(
         fn=_on_engine_change,

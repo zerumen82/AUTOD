@@ -3,6 +3,7 @@ from roop.img_editor.flux_gen_comfy_client import (
     get_default_generation_engine,
     get_installed_generation_engines,
 )
+from roop.img_editor import element_selection as _selection
 from roop.img_editor.gen_prompt_modifiers import get_dropdown_choices, preview_modifiers
 from roop.img_editor.gen_prompt_config import get_generate_ui_config
 from roop.img_editor.gen_lora_resolver import get_available_lora_catalog
@@ -90,6 +91,14 @@ def build_gen_ui():
             lines=4,
             elem_classes=["prompt-box-gen"],
         )
+
+        # v5.1527: avisos en vivo + guía (contexto generate, sin foto).
+        prompt_hints = gr.HTML("", elem_id="gen-prompt-hints")
+        with gr.Accordion("📝 Cómo escribir el prompt", open=False):
+            gr.Markdown(
+                _selection.load_settings()["prompt_help"]["contexts"]
+                ["generate"]["guide"]
+            )
 
         with gr.Accordion(
             "🖼️ Imagen de referencia (opcional — img2img)",
@@ -275,6 +284,7 @@ def build_gen_ui():
 
     return {
         "prompt": prompt,
+        "prompt_hints": prompt_hints,
         "ref_image": ref_image,
         "route": route,
         "image_style": image_style,

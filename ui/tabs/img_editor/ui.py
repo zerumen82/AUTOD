@@ -1,5 +1,6 @@
 import gradio as gr
 
+from roop.img_editor import element_selection as _selection
 from roop.img_editor.gen_prompt_config import get_editor_ui_config
 from .state import SelectionSession
 
@@ -152,6 +153,13 @@ def build_img_editor_ui():
                     lines=4,
                     elem_classes=["prompt-box-img"]
                 )
+                # v5.1527: avisos en vivo (mismos hechos medidos que
+                # enruta el editor) + guía de estructura desde config.
+                prompt_hints = gr.HTML("", elem_id="prompt-hints")
+                with gr.Accordion("📝 Cómo escribir el prompt", open=False):
+                    gr.Markdown(
+                        _selection.load_settings()["prompt_help"]["guide"]
+                    )
                 category_help = gr.Markdown("")
 
                 # Oculto por decisión del usuario (2026-11-03): la zona se delimita
@@ -302,6 +310,7 @@ def build_img_editor_ui():
         "category": category,
         "category_help": category_help,
         "prompt": prompt,
+        "prompt_hints": prompt_hints,
         "gen_btn": gen_btn,
         "output_img": output_img,
         "status": status,

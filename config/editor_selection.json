@@ -75,6 +75,47 @@
     "min_outline_width": 1,
     "selected_alpha": 0.22
   },
+  "prompt_help": {
+    "guide": "**Estructura que funciona mejor:** `[sujeto concreto] + [acción o estado] + [con quién / dónde / qué lleva si aplica]`, una cláusula por cambio separadas por comas.\n\n- ✅ «la mujer debe ir descalza» · «la mujer de bikini negro debe besar a la otra mujer» · «pon a la mujer de la izquierda una falda roja»\n- ❌ Sin sujeto («se masturban», «hazla más joven»): el pronombre no dice a quién va. Con plural se usará a las personas medidas de la foto; en singular es ambiguo.\n- ❌ Mezclar cambios sin repetir el sujeto cuando hay varias personas («descalza y sin blusa» a secas): nombra el sujeto en cada cláusula.\n- ❌ Objeto sin ancla entre varias personas parecidas: distingue («la de la izquierda», «la del vestido rojo»).\n\nLos avisos bajo la caja miden tu texto con el mismo analizador que enruta la edición: no cambian nada, solo avisan antes de enviar.",
+    "axis_labels": {
+      "pose": "postura",
+      "body": "cuerpo/estado",
+      "local_appearance": "rasgo o parte",
+      "local_region": "región u objeto",
+      "surface_recolor": "color de superficie",
+      "structural_add": "añadir",
+      "structural_remove": "quitar",
+      "scenario": "escenario"
+    },
+    "messages": {
+      "empty": "Escribe qué quieres cambiar: sujeto + acción o estado.",
+      "subject_ok": "Sujeto detectado: «{subject}».",
+      "no_subject": "Sin sujeto concreto: nombra a la persona («la mujer de la izquierda») o el objeto.",
+      "plural_pronoun": "Pronombre plural: se editará a las personas medidas de la foto.",
+      "singular_pronoun": "Pronombre sin referente claro: nombra a quién va dirigido.",
+      "axis_measured": "Medido: {axes}.",
+      "no_axis": "Sin eje medido: se tratará como cambio general; nombra sujeto y acción o estado.",
+      "multi_clause": "Varias cláusulas: nombra el sujeto en cada una si son personas distintas."
+    },
+    "contexts": {
+      "generate": {
+        "guide": "**Estructura que funciona mejor:** `[sujeto concreto] + [acción, pose o estado] + [escena, ropa y estilo si aplica]`.\n\n- ✅ «una mujer con vestido rojo bailando en la playa al atardecer» · «dos hombres estrechándose la mano en una oficina»\n- ❌ Solo la acción («bailando»): sin sujeto no hay quién genere.\n- ❌ Pronombres sin referente («ellos bailan»): nombra a las personas; en Generate no hay foto de la que tomarlas.\n\nLos avisos bajo la caja miden tu texto con el mismo analizador del editor: no cambian nada, solo avisan antes de generar.",
+        "messages": {
+          "empty": "Describe la escena: sujeto + acción + lugar.",
+          "plural_pronoun": "Pronombre plural: nombra a las personas («dos mujeres…»); no hay foto de la que tomarlas.",
+          "no_axis": "Sin eje medido: describe sujeto, acción y escena."
+        }
+      },
+      "animate": {
+        "guide": "**Estructura que funciona mejor:** `[quién en la foto] + [qué hace o cómo se mueve] + [cámara o sonido si aplica]`.\n\n- ✅ «la mujer de la izquierda saluda a cámara» · «los dos niños corren hacia la cámara» · «el perro mueve la cola»\n- ❌ Solo el movimiento («se mueven»): nombra a quién se mueve en la foto.\n- ❌ Pronombre sin referente en foto con varias personas: distingue («la de la izquierda»).\n\nLos avisos bajo la caja miden tu texto con el mismo analizador del editor: no cambian nada, solo avisan antes de animar.",
+        "messages": {
+          "empty": "Escribe qué debe pasar: quién + movimiento.",
+          "plural_pronoun": "Pronombre plural: se animará a las personas de la foto.",
+          "no_axis": "Describe el movimiento: quién se mueve y cómo."
+        }
+      }
+    }
+  },
   "edit": {
     "qwen_version": "nsfw",
     "crop_max_area": 1.0,

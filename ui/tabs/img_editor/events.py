@@ -550,6 +550,39 @@ def on_category_change(category):
     return gr.update(interactive=True, value=default_engine), text
 
 
+def _render_prompt_hints(chips):
+    """HTML de los chips de aviso (compartido con Generate y Animate)."""
+    import html as _html
+    if not chips:
+        return ""
+    # Discreto a propósito (pedido del usuario): fondo casi transparente,
+    # solo un filete de color a la izquierda y texto pequeño apagado.
+    accents = {
+        "ok": "#4ade80",
+        "warn": "#fbbf24",
+        "info": "#60a5fa",
+    }
+    rendered = []
+    for chip in chips:
+        accent = accents.get(chip.get("level", "info"), accents["info"])
+        rendered.append(
+            f'<span style="display:inline-block;background:rgba(148,163,184,0.10);'
+            f'color:#cbd5e1;border-left:3px solid {accent};border-radius:4px;'
+            f'padding:1px 8px;margin:2px 6px 2px 0;font-size:11px;line-height:1.5;">'
+            f'{_html.escape(str(chip.get("text", "")))}</span>'
+        )
+    return "".join(rendered)
+
+
+def _on_prompt_hints(text):
+    """Chips en vivo bajo la caja: lo medido y lo que falta, sin tocar el texto."""
+    try:
+        chips = get_img_editor_manager().analyze_prompt_structure(text or "")
+    except Exception:
+        chips = []
+    return _render_prompt_hints(chips)
+
+
 def _on_generate_desktop(*args, **kwargs):
     """Botón ✨ TRANSFORMAR del escritorio; el origen va al log."""
     if len(args) == 17:
@@ -706,6 +739,13 @@ def wire_events(ui_comp):
         inputs=[ui_comp["quality_mode"]],
         outputs=[ui_comp["quality_options"]],
     )
+    if "prompt_hints" in ui_comp:
+        ui_comp["prompt"].change(
+            fn=_on_prompt_hints,
+            inputs=[ui_comp["prompt"]],
+            outputs=[ui_comp["prompt_hints"]],
+            queue=False, api_name=False,
+        )
     if "category" in ui_comp and "category_help" in ui_comp:
         ui_comp["category"].change(
             fn=on_category_change,
