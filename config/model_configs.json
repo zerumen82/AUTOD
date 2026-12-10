@@ -138,6 +138,7 @@
     "region_proposal": {
       "enabled": true,
       "max_coverage": 0.9,
+      "people_fallback_query": "person",
       "model_path": "models/llm/qwen2.5-3b-instruct-q4_k_m.gguf",
       "context_size": 8192,
       "gpu_layers": 0,
@@ -171,6 +172,7 @@
     "region_proposal": {
       "enabled": true,
       "max_coverage": 0.9,
+      "people_fallback_query": "person",
       "model_path": "models/llm/qwen2.5-3b-instruct-q4_k_m.gguf",
       "context_size": 8192,
       "gpu_layers": 0,

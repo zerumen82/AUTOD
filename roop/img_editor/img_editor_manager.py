@@ -5904,6 +5904,31 @@ class ImgEditorManager:
         return False
 
     @staticmethod
+    def _region_contained_face_count(region: np.ndarray, faces, width: int, height: int) -> int:
+        """How many detected faces sit wholly inside the measured region.
+
+        Same containment definition as `_region_contains_a_face`, counted:
+        a region holding two or more whole faces is the group those faces
+        belong to, not a surface fragment that grazes one face.
+        """
+        binary = np.asarray(region) > 96
+        if binary.shape[:2] != (height, width):
+            binary = cv2.resize(
+                binary.astype(np.uint8), (width, height),
+                interpolation=cv2.INTER_NEAREST,
+            ) > 0
+        count = 0
+        for face in faces or ():
+            x1, y1, x2, y2 = [int(v) for v in face.bbox]
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(width, x2), min(height, y2)
+            if x2 <= x1 or y2 <= y1:
+                continue
+            if bool(binary[y1:y2, x1:x2].all()):
+                count += 1
+        return count
+
+    @staticmethod
     def _masks_are_same_subject(first: np.ndarray, second: np.ndarray) -> bool:
         left = np.asarray(first) > 96
         right = np.asarray(second) > 96
@@ -6078,6 +6103,72 @@ class ImgEditorManager:
             print(f"[ImgEditor] Traducción local no disponible: {exc}", flush=True)
             return None
 
+    def _people_fallback_passes(
+        self, image: Image.Image, instruction: str, masker, faces=(),
+        query: str = "", max_coverage: float = 0.9,
+    ) -> list:
+        """People of the photo when the instruction names nobody concrete.
+
+        v5.1526 — «They masturbate» (log 2026-12-10 18:56): the planner
+        proposed the support «bed», the grammar subject is the whole
+        clause («they masturbate» segments empty) and the edit died as
+        «Región no medida» although the photo holds the people the
+        pronoun refers to. The referent is measured, not guessed: the
+        configured people query segments the photo and only components
+        holding a detected face survive. Plural pronouns only (grammar,
+        no edit vocabulary): a singular pronoun or an imperative keeps
+        the previous abstention instead of editing everyone in frame.
+        """
+        tokens = re.findall(r"[a-z]+", (instruction or "").casefold())
+        plural_pronouns = {"they", "them", "themselves", "ellos", "ellas"}
+        if not tokens or tokens[0] not in plural_pronouns or not faces:
+            return []
+        try:
+            measured = masker.generate_mask(image, query)
+        except Exception:
+            return []
+        if measured is None:
+            return []
+        measured = measured.convert("L")
+        if measured.size != image.size:
+            measured = measured.resize(image.size, Image.Resampling.BILINEAR)
+        coverage = self._mask_coverage(measured)
+        if not 0.0 < coverage <= max_coverage:
+            return []
+        filtered = np.asarray(
+            self._removal_face_component(np.asarray(measured), faces)
+        )
+        binary = filtered >= 128
+        centers_inside = 0
+        for face in faces or ():
+            bbox = getattr(face, "bbox", None)
+            if bbox is None or len(bbox) < 4:
+                continue
+            cx = int(min(max((float(bbox[0]) + float(bbox[2])) / 2.0, 0), image.width - 1))
+            cy = int(min(max((float(bbox[1]) + float(bbox[3])) / 2.0, 0), image.height - 1))
+            if bool(binary[cy, cx]):
+                centers_inside += 1
+        if not centers_inside:
+            return []
+        coverage = self._mask_coverage(Image.fromarray(filtered, "L"))
+        if not 0.0 < coverage <= max_coverage:
+            return []
+        continued = self._continue_measured_region(
+            Image.fromarray(filtered, "L"), filtered,
+        )
+        final_mask = continued if continued is not None else Image.fromarray(filtered, "L")
+        print(
+            f"[ImgEditor] Sin sujeto nombrado: las personas medidas con "
+            f"cara ({centers_inside}) son la zona ({coverage:.1%})",
+            flush=True,
+        )
+        return [{
+            "text": instruction,
+            "mask": final_mask,
+            "coverage": coverage,
+            "measured_request": True,
+        }]
+
     def _proposed_region_passes(
         self, image: Image.Image, instruction: str, masker, faces=(),
         allow_multiple: bool = False,
@@ -6102,6 +6193,9 @@ class ImgEditorManager:
             max_coverage = float(config["max_coverage"])
             if not 0.0 < max_coverage < 1.0:
                 raise ValueError("region_proposal.max_coverage debe estar entre 0 y 1")
+            people_query = config["people_fallback_query"]
+            if not isinstance(people_query, str) or not people_query.strip():
+                raise ValueError("region_proposal.people_fallback_query debe ser texto no vacío")
             proposals = self._region_proposals(instruction, config)
             tokens = set(re.findall(
                 r"\w+", _strip_possessive(instruction.casefold())
@@ -6139,7 +6233,12 @@ class ImgEditorManager:
                         "de la instrucción",
                         flush=True,
                     )
-                    return []
+                    # v5.1526: sin sujeto gramatical, el pronombre plural
+                    # refiere a las personas de la foto (medidas abajo).
+                    return self._people_fallback_passes(
+                        image, instruction, masker, faces,
+                        people_query, max_coverage,
+                    )
             best = None
             best_coverage = 0.0
             measured_regions = []
@@ -6164,6 +6263,13 @@ class ImgEditorManager:
                     best, best_coverage = measured, coverage
             if allow_multiple:
                 if len(measured_regions) != len(grounded):
+                    # v5.1526: nada medido con sujeto plural sin nombre
+                    # («they masturbate») → las personas de la foto.
+                    if not measured_regions:
+                        return self._people_fallback_passes(
+                            image, instruction, masker, faces,
+                            people_query, max_coverage,
+                        )
                     return []
                 final = np.zeros((image.height, image.width), dtype=np.uint8)
                 for measured in measured_regions:
@@ -6182,7 +6288,12 @@ class ImgEditorManager:
                 if best_coverage > max_coverage:
                     return []
             elif best is None:
-                return []
+                # v5.1526: sujeto gramatical sin medición y pronombre
+                # plural → las personas medidas de la foto son la zona.
+                return self._people_fallback_passes(
+                    image, instruction, masker, faces,
+                    people_query, max_coverage,
+                )
             else:
                 continued = self._continue_measured_region(best, np.asarray(best))
                 final_mask = continued if continued is not None else best
@@ -6968,6 +7079,33 @@ class ImgEditorManager:
             # pintaba. Una persona contiene su cara; una superficie solo la
             # roza — la contención de la cara dentro de la región separa las
             # dos medidas sin preguntar por palabras y sin umbral.
+            contained = self._region_contained_face_count(
+                best, faces, width, height,
+            )
+            if contained >= 2:
+                # v5.1526 — una región que contiene DOS caras enteras no
+                # es una superficie con una parte sin medir: es el grupo
+                # medido, y una instrucción entre personas («la mujer de
+                # bikini negro debe besar a la otra mujer», log
+                # 2026-12-10 18:56: región de ambas al 53,3 % descartada
+                # sin generar). `requested_part` la exime del completado
+                # de superficie y de restar personas aguas abajo, que la
+                # vaciarían. Con una sola cara la guarda sigue intacta.
+                print(
+                    f"[ImgEditor] Región medida contiene {contained} caras: "
+                    "es el grupo pedido; se genera sobre él en vez de descartarlo",
+                    flush=True,
+                )
+                continued = self._continue_measured_region(subject, best)
+                zone = continued if continued is not None else subject
+                return [{
+                    "text": (translated_prompt or raw_prompt or "").strip(),
+                    "mask": zone,
+                    "person": subject,
+                    "coverage": best_coverage,
+                    "measured_request": True,
+                    "requested_part": True,
+                }]
             print(
                 "[ImgEditor] Parte pedida no medida en la persona; no se sustituye la foto",
                 flush=True,
