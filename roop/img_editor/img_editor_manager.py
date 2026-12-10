@@ -8338,7 +8338,34 @@ class ImgEditorManager:
         subject_px = int(subject.sum())
         share_person = float(covered_px.sum()) / max(1, subject_px)
         share_photo = float(covered_px.sum()) / float(covered_px.size)
-        if share_person > 0.35 or share_photo > 0.15:
+        # v5.1535 — los topes salen a config. Una zona objetivo grande
+        # (zapatos+medias: 37 % de la persona medido el 2026-12-11) ya
+        # no se descarta si el relleno sale de un anillo mayoritariamente
+        # de piel: ahí ocultar el objetivo es exactamente la vista que
+        # la remoción necesita. Sin relleno de piel (el desastre de
+        # v5.1323: piernas pintadas de beige desde un anillo de ropa),
+        # la guarda sigue descartando igual.
+        from roop.img_editor.element_selection import load_settings
+
+        _cover_cfg = load_settings()["edit"]
+        _max_person = float(_cover_cfg["covered_surface_max_person_share"])
+        _max_photo = float(_cover_cfg["covered_surface_max_photo_share"])
+        _skin_fill_min = float(_cover_cfg["covered_surface_skin_fill_min_share"])
+        _skin_fill_share = 0.0
+        if int(usable.sum()) >= 48:
+            try:
+                _skin_fill_share = float(
+                    (_skin_pixels(np.clip(photo, 0, 255).astype(np.uint8))
+                     & usable).sum()
+                ) / float(usable.sum())
+            except Exception:
+                _skin_fill_share = 0.0
+        _oversize_allowed = (
+            share_photo <= _max_photo
+            and _skin_fill_share >= _skin_fill_min
+        )
+        if (share_person > _max_person or share_photo > _max_photo) \
+                and not _oversize_allowed:
             print(
                 f"[ImgEditor] Cubierta descartada: {int(covered_px.sum())} px "
                 f"({share_person:.0%} de la persona, {share_photo:.0%} de la "
