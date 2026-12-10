@@ -23,8 +23,11 @@ from roop.utilities import resolve_relative_path
 # Selector «Tipo de edición» del Image Editor (v5.1349).
 # Es un PRIOR de ruta y una ayuda para la caja: con "auto" el comportamiento es
 # idéntico al anterior. Con una categoría solo se eleva su eje medido, salvo que
-# el prompt mida una señal muy alta de otro eje (entonces el selector se ignora
-# y queda registrado). Nunca prohíbe ni sustituye un prompt.
+# el prompt ya lidere otro eje (postura, cuerpo/escenario muy fuertes,
+# apariencia o región locales ya medidas, o POV); entonces el selector se ignora
+# y queda registrado. Una categoría estructural explícita (añadir/quitar/
+# personas) no se desplaza por un descriptor local del mismo pedido. Nunca
+# prohíbe ni sustituye un prompt.
 _SCOPE_HINT = contextvars.ContextVar("img_editor_scope_hint", default="auto")
 # Mientras se evalúa el propio selector no se vuelve a aplicar el hint: evita
 # recursión al medir el POV dentro de _apply_scope_hint.
@@ -60,6 +63,11 @@ _SCOPE_HINT_STRONG_INTENSITY = 0.60
 # Medidas del prompt ya hechas en esta petición (fact una vez por texto).
 _SCOPE_HINT_MEASURED = contextvars.ContextVar(
     "img_editor_scope_hint_measured", default=None,
+)
+# v5.1509: la categoría puede ignorarse por una medición local; la verificación
+# necesita saber si su eje llegó a aplicarse para no exigir un añadido ajeno.
+_SCOPE_HINT_APPLIED = contextvars.ContextVar(
+    "img_editor_scope_hint_applied", default=None,
 )
 
 
@@ -414,14 +422,20 @@ class ImgEditorManager:
             zone_change,
         )
 
+        _SCOPE_HINT_APPLIED.set(None)
         facts = self._prompt_authority_facts(raw_prompt, translated_prompt)
         hint = (_SCOPE_HINT.get() or "auto").strip().lower()
+        applied = _SCOPE_HINT_APPLIED.get()
         settings = load_verification_settings()
-        wants_addition = bool(facts.get("structural_add")) or hint in ("add", "people")
+        # v5.1509: si la categoría se ignoró por una medición local, su eje no
+        # pide un añadido ni una zona propia. Sigue mandando lo medido.
+        wants_addition = bool(facts.get("structural_add")) or (
+            hint in ("add", "people") and applied is not False
+        )
         wants_zone = bool(
             facts.get("local_appearance") or facts.get("surface_recolor")
             or facts.get("local_region")
-        ) or hint == "features"
+        ) or (hint == "features" and applied is not False)
         if not wants_addition and not wants_zone:
             return None
 
@@ -5273,6 +5287,18 @@ class ImgEditorManager:
             axis = "body"
         elif float(facts.get("scenario_strength") or 0.0) >= _SCOPE_HINT_STRONG_INTENSITY:
             axis = "scenario"
+        # v5.1509: una apariencia o una región YA medidas ganan a una categoría
+        # de otro eje. Antes solo postura/cuerpo/escenario/POV podían hacerlo y
+        # la categoría borraba, por ejemplo, «calvo», «pelo rojo» o «vestido
+        # rojo» medidos. Se usan los hechos booleanos de la competición (eje
+        # líder de la cláusula), no un umbral nuevo: el analizador asigna los
+        # scores y la categoría solo puede mandar cuando el prompt no midió el
+        # eje (v5.1353). `region_ambiguous` NO entra: «hazlo más musculoso» lo
+        # mide y la categoría cuerpo debe seguir mandando.
+        elif facts.get("local_appearance"):
+            axis = "local_appearance"
+        elif facts.get("local_region"):
+            axis = "region"
         elif point_of_view:
             axis = "camera"
         else:
@@ -5286,16 +5312,20 @@ class ImgEditorManager:
     ) -> dict:
         """Elevate the axis chosen in the editor's category selector.
 
-        Precedence: the selector commands unless the measured prompt carries a
-        very high signal of another axis. The result keeps the existing
-        mutual exclusion of facts (pose > body > scenario > appearance >
-        region), so a hint only promotes its axis and never invents a region.
+        Precedence: the selector commands unless the prompt already leads with
+        another axis (pose, very strong body/scenario, measured local
+        appearance/region, or POV). The result keeps the existing mutual
+        exclusion of facts (pose > body > scenario > appearance > region), so
+        a hint only promotes its axis and never invents a region. An explicit
+        structural category (add/remove/people) is not displaced by a local
+        descriptor of the same request.
         """
         hint = (hint or "auto").strip().lower()
-        effect = _SCOPE_HINT_EFFECTS.get(hint)
-        if not effect:
+        base_effect = _SCOPE_HINT_EFFECTS.get(hint)
+        if not base_effect:
+            _SCOPE_HINT_APPLIED.set(False)
             return facts
-        axis = effect["axis"]
+        axis = base_effect["axis"]
         logged = _SCOPE_HINT_LOGGED.get()
 
         def _log_once(key, text):
@@ -5306,7 +5336,38 @@ class ImgEditorManager:
                 print(text, flush=True)
 
         strong = self._strong_prompt_axis(facts, raw_prompt, translated_prompt)
+        # v5.1509: una categoría estructural explícita (añadir, quitar,
+        # personas) no se pisa con un descriptor local del mismo pedido:
+        # «añade una persona con pelo rojo» mide el pelo, pero la operación
+        # pedida es añadir. Decide el verbo medido (suelo 0,20 ya usado por
+        # `structural_remove`), no una lista de palabras.
+        structural_request = bool(
+            (hint == "add" and facts.get("structural_add_present"))
+            or (hint == "remove" and facts.get("structural_remove"))
+            or (hint == "people" and (
+                facts.get("structural_add_present")
+                or facts.get("structural_remove")))
+        )
+        if structural_request and strong in ("local_appearance", "region"):
+            strong = ""
+        # A background request can name one measured scenery region inside a
+        # photo, not necessarily a replacement scene. Keep the already-measured
+        # localized recolor when no separate scenario or stronger axis wins.
+        localized_recolor_candidate = bool(
+            hint == "background"
+            and facts.get("surface_recolor")
+            and not facts.get("scenario")
+        )
+        if localized_recolor_candidate and strong != "scenario":
+            effect = {
+                "axis": "region",
+                "facts": {"local_region": True, "surface_recolor": True},
+            }
+            axis = "region"
+        else:
+            effect = base_effect
         if strong and strong != axis:
+            _SCOPE_HINT_APPLIED.set(False)
             _log_once(
                 ("ignored", hint, strong),
                 f"[ImgEditor] Selector ignorado: medición fuerte de «{strong}» "
@@ -5338,6 +5399,7 @@ class ImgEditorManager:
                 float(hinted.get("body_intensity") or 0.0), 0.45,
             )
         hinted["authority"] = bool(hinted.get("pose") or hinted.get("body"))
+        _SCOPE_HINT_APPLIED.set(True)
         _log_once(
             ("applied", hint, strong),
             f"[ImgEditor] Selector «{hint}»: eje {axis} elevado"
@@ -5386,6 +5448,10 @@ class ImgEditorManager:
             "local_appearance": False,
             "local_region": False,
             "structural_add": False,
+            # v5.1509: el verbo de añadir medido aunque no lidere la cláusula
+            # (suelo 0,20). Permite que la categoría estructural no se pierda
+            # ante un descriptor local del objeto añadido.
+            "structural_add_present": False,
             # v5.1215: el usuario prima que la escena quede BIEN aunque la
             # cara original cambie («mientras me repintes la escenario al 95 %
             # me vale»). Un pedido de escenario NO es una región local: manda
@@ -5531,6 +5597,7 @@ class ImgEditorManager:
                     "appearance": appearance_leads,
                     "region": region_leads,
                     "structural_add": structural_add_leads,
+                    "structural_add_present": bool(structural_add_score >= 0.20),
                     "recolor": bool(
                         region_leads and recolor_score >= 0.20
                         # v5.1209: mismo factor 1,25 del resto de
@@ -5621,6 +5688,9 @@ class ImgEditorManager:
         )
         facts["structural_add"] = bool(
             any(item["structural_add"] for item in judged)
+        )
+        facts["structural_add_present"] = bool(
+            any(item["structural_add_present"] for item in judged)
         )
         facts["scenario_strength"] = float(scenario_strength)
         hint = _SCOPE_HINT.get()
@@ -6583,11 +6653,21 @@ class ImgEditorManager:
             # no tiene predicado que dividir y solo llegaba la frase completa,
             # 1,33 %). Gana la cobertura con los mismos suelos y guards.
             variants = []
+            article = re.compile(
+                r"^(?:a|an|the|el|la|los|las|un|una|unos|unas)\s+",
+                re.I,
+            )
             for item in queries:
                 singular = self._singular_surface_query(item)
                 variants.append(item)
                 if singular != item and singular not in variants:
                     variants.append(singular)
+                # CLIPSeg measures the same surface differently with a leading
+                # article. Keep both morphology, not a concept vocabulary.
+                for candidate in (item, singular):
+                    bare = article.sub("", candidate.strip(), count=1).strip()
+                    if bare and bare not in variants:
+                        variants.append(bare)
             for text in (raw_prompt, translated_prompt):
                 for phrase in self._determiner_phrases(text):
                     for candidate in (phrase, self._singular_surface_query(phrase)):
@@ -8794,9 +8874,11 @@ class ImgEditorManager:
         token = _SCOPE_HINT.set(scope_hint or "auto")
         logged_token = _SCOPE_HINT_LOGGED.set(set())
         measured_token = _SCOPE_HINT_MEASURED.set({})
+        applied_token = _SCOPE_HINT_APPLIED.set(None)
         try:
             return self._generate_intelligent(*args, **kwargs)
         finally:
+            _SCOPE_HINT_APPLIED.reset(applied_token)
             _SCOPE_HINT_MEASURED.reset(measured_token)
             _SCOPE_HINT_LOGGED.reset(logged_token)
             _SCOPE_HINT.reset(token)

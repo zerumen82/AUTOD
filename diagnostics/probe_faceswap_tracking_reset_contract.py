@@ -76,7 +76,7 @@ def seed(cls, closeup):
             'video_b.mp4_p0': object(), 'video_a.mp4.part_p0': object(),
         })
     for field in ('_occ_frame_ema', '_prev_frame_result', '_prev_face_bbox',
-                  '_prev_face_kps'):
+                  '_prev_face_kps', '_enhancer_ema', '_color_ema', '_brightness_ema'):
         setattr(manager, field, {'video_a.mp4': object(), 'video_b.mp4': object()})
     for field in ('_last_swap_bbox', '_last_swap_mask'):
         setattr(manager, field, {'a.mp4': object(), 'b.mp4': object()})
@@ -90,6 +90,8 @@ def seed(cls, closeup):
         ):
             setattr(manager, field + name, value)
         setattr(manager, '_profile_hysteresis_video_' + name, object())
+        setattr(manager, '_m_ema_' + name, np.eye(2, 3, dtype=np.float32))
+        setattr(manager, '_m_diff_' + name, 0.0)
         for lock in manager._video_source_lock_keys(name):
             setattr(manager, lock, object())
     manager.selected_face_references = {'a.mp4': object(), 'b.mp4': object()}
@@ -132,6 +134,8 @@ def run_variant(cls):
                           value.get(key) is map_before[field][key])
             for field, key in (
                 ('_occ_frame_ema', 'video_a.mp4'), ('_prev_frame_result', 'video_a.mp4'),
+                ('_enhancer_ema', 'video_a.mp4'), ('_color_ema', 'video_a.mp4'),
+                ('_brightness_ema', 'video_a.mp4'),
                 ('_last_swap_bbox', 'a.mp4'), ('_last_swap_mask', 'a.mp4'),
             ):
                 value = getattr(manager, field)
@@ -142,6 +146,16 @@ def run_variant(cls):
                 check(label + '/' + field, not hasattr(manager, field))
             profile = '_profile_hysteresis_video_a.mp4'
             check(label + '/profile', not hasattr(manager, profile) if hard else getattr(manager, profile) is before[profile])
+            for field in ('_m_ema_a.mp4', '_m_diff_a.mp4'):
+                check(label + '/' + field,
+                      not hasattr(manager, field) if hard else getattr(manager, field) is before[field])
+            if hard:
+                # The next shot may start with the same M: no old pixels or
+                # matrix may survive to be mixed into its first swap.
+                check(label + '/first post-cut same M',
+                      not hasattr(manager, '_m_ema_a.mp4')
+                      and 'video_a.mp4' not in manager._enhancer_ema
+                      and 'video_a.mp4' not in manager._color_ema)
             for field, value in before.items():
                 if field.endswith('b.mp4') or field.startswith('_video_locked_'):
                     check(label + '/untouched/' + field, getattr(manager, field) is value)

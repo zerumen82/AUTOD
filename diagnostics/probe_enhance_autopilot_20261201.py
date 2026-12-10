@@ -84,13 +84,21 @@ def main():
             )
 
     results_by_name = {Path(result["input"]).name: result for result in results}
-    for color, (_measurement, expected_preset) in expected_by_color.items():
+    for color, (measurement, expected_preset) in expected_by_color.items():
         result = results_by_name[f"photo_{color}.png"]
         assert result["success"], result
         assert result["preset"] == expected_preset, result
         # A measurement seeded from one recipe need not recommend that same
         # recipe: measured face coverage also filters the eligible catalog.
-        assert applied[f"photo_{color}.png"] == catalog[expected_preset]["sliders"]
+        effective = dict(
+            catalog[expected_preset]["sliders"],
+            grain_strength=logic.load_enhance_config()["autopilot"]["recommended_grain_strength"],
+            upscale_factor=measurement["upscale_factor"],
+        )
+        caps = logic.load_enhance_config()["preset_recommendation"]["max_technical_applied_ratio"]
+        for key, ratio in caps.items():
+            effective[key] = min(float(effective[key]), float(measurement[key]) * float(ratio))
+        assert applied[f"photo_{color}.png"] == effective
 
     print(
         "PASS — Autopilot aplicó presets distintos por imagen: "

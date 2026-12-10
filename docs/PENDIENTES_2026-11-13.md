@@ -1,8 +1,8 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Nota de vigencia 2026-12-04 — v5.1492
+## Nota de vigencia 2026-12-04 — v5.1495
 
-Esta auditoría conserva los resultados y límites históricos de P1–P15. Para el estado de aceptación actual consultar `spec/02-REQUISITOS.md`, `spec/03-PENDIENTES.md` y las entradas recientes de `MEMORY.md`. En particular, los probes CPU o de despacho de «Mejorar fotos» no sustituyen el PASS visual de las fotos exportadas; el estado de Autopilot, el preset «Restauración extrema» (v5.1492) y el riesgo de sesiones simultáneas están documentados en `spec/03`.
+Esta auditoría conserva los resultados y límites históricos de P1–P15. Para el estado de aceptación actual consultar `spec/02-REQUISITOS.md`, `spec/03-PENDIENTES.md` y las entradas recientes de `MEMORY.md`. Los probes CPU o de despacho de «Mejorar fotos» no sustituyen el PASS visual de las fotos exportadas; el estado de Autopilot, el preset «Restauración extrema» y el riesgo de sesiones simultáneas están documentados en `spec/03`. La receta completa baja las franjas medidas de 0,845 a 0,000 en una foto real y el recorte inspeccionado ya no muestra franjas fuertes, aunque quedan variaciones tenues. v5.1495 protege los bordes verticales reales y conserva Deband 90 al apilar el preset. El falso positivo del medidor (0,000→0,330 en una foto con juntas verticales reales) y el PASS visual del usuario siguen pendientes; la historia permanece abierta.
 
 ## Auditoría 2026-11-18 — v5.1396
 

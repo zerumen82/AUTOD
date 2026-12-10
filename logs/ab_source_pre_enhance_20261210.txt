@@ -1,0 +1,39 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[INFO] Enhance_GFPGAN initialized (providers=['CPUExecutionProvider'])
+
+== P1010496.JPG emb_dim=512 grain0=2.92
+  degraded(80px up) drift vs clean = 0.9691 grain=1.00
+  original         clean drift=1.0000 grain=2.92 | degraded drift=0.9691 grain=1.00
+  gfpgan           clean drift=0.9437 grain=2.95 | degraded drift=0.8963 grain=2.88
+  codeformer85     clean drift=0.9455 grain=2.85 | degraded drift=0.9134 grain=2.72
+  denoise_sharpen  clean drift=0.8869 grain=0.99 | degraded drift=0.8360 grain=0.61
+NO FACE D:\PROJECTS\AUTOAUTO\testdata\test_face.webp
+
+== astronaut.png emb_dim=512 grain0=2.24
+  degraded(80px up) drift vs clean = 0.9680 grain=1.02
+  original         clean drift=1.0000 grain=2.24 | degraded drift=0.9680 grain=1.02
+  gfpgan           clean drift=0.9054 grain=3.72 | degraded drift=0.8848 grain=3.24
+  codeformer85     clean drift=0.9513 grain=3.97 | degraded drift=0.9094 grain=3.90
+  denoise_sharpen  clean drift=0.8817 grain=1.19 | degraded drift=0.8093 grain=0.72
+
+== grace_hopper.jpg emb_dim=512 grain0=4.56
+  degraded(80px up) drift vs clean = 0.9723 grain=1.56
+  original         clean drift=1.0000 grain=4.56 | degraded drift=0.9723 grain=1.56
+  gfpgan           clean drift=0.9236 grain=2.96 | degraded drift=0.9421 grain=2.62
+  codeformer85     clean drift=0.9468 grain=3.55 | degraded drift=0.9265 grain=3.15
+  denoise_sharpen  clean drift=0.9030 grain=2.39 | degraded drift=0.8815 grain=1.25

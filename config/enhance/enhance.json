@@ -57,16 +57,25 @@
   },
   "autopilot": {
     "noise_threshold": 0.15,
+    "noise_flat_fraction": 0.5,
     "sharpness_threshold": 0.1,
     "face_confidence": 0.7,
-    "min_image_size": 640
+    "face_brightness_min_area_ratio": 0.005,
+    "face_brightness_weight": 0.5,
+    "min_image_size": 640,
+    "recommended_grain_strength": 0
   },
   "preset_recommendation": {
     "portrait_presets": ["Retrato", "Selfie", "Ultra realista", "Realista"],
     "landscape_presets": ["Paisaje", "HDR", "Producto"],
+    "manual_only_presets": ["Vintage", "Blanco y negro", "Color vivo", "HDR", "Producto"],
+    "max_technical_applied_ratio": {
+      "denoise_strength": 1.0,
+      "deband_strength": 1.5
+    },
     "extreme_preset": "Restauración extrema",
-    "extreme_posterization_min": 0.35,
-    "extreme_stripes_min": 0.72,
+    "extreme_posterization_min": 0.2,
+    "extreme_stripes_min": 0.12,
     "weights": {
       "denoise_strength": 1.0,
       "sharpen_strength": 1.0,

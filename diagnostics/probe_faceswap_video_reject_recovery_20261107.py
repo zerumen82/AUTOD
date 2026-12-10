@@ -80,6 +80,11 @@ KPS_DEGEN_V3 = np.array([
     [322.0, 582.0],
 ], dtype=np.float32)
 
+# El caso real tiene span vertical 0,235 y el gate de perfil lo acepta.
+# Esta variante colapsada ejercita el rechazo que comprueban A2/A7.
+KPS_COLLAPSED = KPS_DEGEN_V3.copy()
+KPS_COLLAPSED[3:, 1] = 580.0
+
 # KPS sanos para ese mismo bbox (proporciones normales: eye_rel ≈ 0,41)
 KPS_GOOD_V3 = np.array([
     [307.0, 567.0],
@@ -131,7 +136,7 @@ check("A1 copia con kps sanos, tracker intacto "
 # ----------------------------------------------------------------------------
 mgr = make_manager()
 mgr._remember_good_face_geom(mgr._current_video_key, 0, face(BBOX_V3, KPS_GOOD_V3))
-mgr._remember_good_face_geom(mgr._current_video_key, 1, face(BBOX_V3, KPS_DEGEN_V3))
+mgr._remember_good_face_geom(mgr._current_video_key, 1, face(BBOX_V3, KPS_COLLAPSED))
 hist = getattr(mgr, "_last_good_face_geom", {})
 check("A2 historia guarda la sana y rechaza la degenerada "
       f"(entradas={len(hist)})",
@@ -186,17 +191,17 @@ rec = mgr._recovered_coherent_kps(None, tgt, 1)  # persona 1, sin source
 check("A6 la historia es por persona (persona 1 no reusa la 0)", rec is None)
 
 # ----------------------------------------------------------------------------
-# A7. Histórico degenerado (basura) no se reutiliza → cae al source
+# A7. Histórico degenerado no se reutiliza ni impone pose frontal del source
 # ----------------------------------------------------------------------------
 mgr = make_manager()
 # Entrada corrupta metida a mano (el guardado la rechaza, pero defensa en caliente)
 mgr._last_good_face_geom = {
-    f"{mgr._current_video_key}|0": (KPS_DEGEN_V3.copy(), BBOX_V3.copy()),
+    f"{mgr._current_video_key}|0": (KPS_COLLAPSED.copy(), BBOX_V3.copy()),
 }
 tgt = face(BBOX_V3, KPS_DEGEN_V3)
 rec = mgr._recovered_coherent_kps(face(SRC_BBOX, SRC_KPS), tgt, 0)
-check("A7 historia corrupta → se ignora y se sintetiza desde el source",
-      rec is not None and not gate_eye_rel(rec, BBOX_V3))
+check("A7 historia corrupta → puente/skip seguro, sin pose frontal inventada",
+      rec is None)
 
 # ----------------------------------------------------------------------------
 # B. Hold temporal en «Contorno medido insuficiente» (helpers reales)

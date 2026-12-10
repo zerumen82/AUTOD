@@ -8,6 +8,7 @@ del proceso de intercambio de caras.
 import cv2
 import numpy as np
 from typing import Tuple
+from roop.faceswap_config import get_faceswap_config
 
 
 def match_color_histogram(
@@ -84,6 +85,7 @@ def detect_foreground_occlusion(
     target_region: np.ndarray,
     feature_points=None,
     interior_mask=None,
+    video_mode=False,
 ) -> np.ndarray:
     """
     Detecta pelo, flequillo, manos u objetos sobre la cara para protegerlos durante el swap.
@@ -118,11 +120,23 @@ def detect_foreground_occlusion(
         _, texture_mask = cv2.threshold(tgt_sob_mag, sob_thresh, 255, cv2.THRESH_BINARY)
         texture_mask = texture_mask.astype(np.uint8)
 
-        # 2. Análisis de color (piel)
+        # 2. Análisis de color (piel). El rango ampliado se aplica solo al vídeo.
         tgt_hsv = cv2.cvtColor(target_region, cv2.COLOR_BGR2HSV)
-        lower_skin = np.array([0, 12, 40])
-        upper_skin = np.array([20, 170, 220])
+        if video_mode:
+            settings = get_faceswap_config()
+            lower_skin = np.array(settings['video_occlusion_skin_hsv_lower'], dtype=np.uint8)
+            upper_skin = np.array(settings['video_occlusion_skin_hsv_upper'], dtype=np.uint8)
+        else:
+            lower_skin = np.array([0, 12, 40])
+            upper_skin = np.array([20, 170, 220])
         skin_mask = cv2.inRange(tgt_hsv, lower_skin, upper_skin)
+        if video_mode:
+            skin_wrap = cv2.inRange(
+                tgt_hsv,
+                np.array(settings['video_occlusion_skin_wrap_hsv_lower'], dtype=np.uint8),
+                np.array(settings['video_occlusion_skin_wrap_hsv_upper'], dtype=np.uint8),
+            )
+            skin_mask = cv2.bitwise_or(skin_mask, skin_wrap)
 
         # Zona facial expandida (mejillas, mandíbula, frente, sienes)
         center_mask = np.zeros((h, w), dtype=np.uint8)
@@ -243,6 +257,10 @@ def detect_foreground_occlusion(
             detail_mask = cv2.bitwise_and(detail_mask, cv2.bitwise_not(mouth_area))
 
         detail_mask = cv2.bitwise_and(detail_mask, cv2.bitwise_not(protect_mask))
+        # Restrict detail-only occlusion to non-skin or LAB-divergent regions so
+        # eyebrows, forehead shadows and skin pores do not become false grey patches.
+        if video_mode:
+            detail_mask = cv2.bitwise_and(detail_mask, cv2.bitwise_or(not_skin_mask, skin_occ_mask))
         occlusion = cv2.bitwise_or(occlusion, detail_mask)
 
         kernel_open = np.ones((3, 3), np.uint8)

@@ -178,7 +178,12 @@ def _render_after(before: Image.Image, settings: dict, return_notes: bool = Fals
     """
     if source_path is not None:
         after, notes, _metrics = process_single_image(Path(source_path), dict(settings))
+        processed_size = after.size
         after = _cap_size(after, _PREVIEW_AFTER_MAX)
+        notes = (
+            f"{notes} · resolución procesada {processed_size[0]}×{processed_size[1]} px; "
+            f"muestra en pantalla {after.width}×{after.height} px"
+        )
         return (after, notes) if return_notes else after
     preview_settings = dict(settings)
     preview_settings["upscale_factor"] = 1
@@ -312,11 +317,18 @@ def _stack_html(names):
 
 
 def _status_line(name: str, s: dict, full_preview=False) -> str:
+    requested_scale = int(s["upscale_factor"])
+    scale_note = (
+        f" · escala procesada {requested_scale}x"
+        if full_preview else f" · escala solicitada {requested_scale}x (vista rápida 1x)"
+    )
+    if requested_scale == 6:
+        scale_note += " · 6x combina Real-ESRGAN 4x y remuestreo 1,5x"
     return (
         f"{'Comprobación completa' if full_preview else 'Vista rápida'}: **{name}** · denoise {float(s['denoise_strength']):g}"
         f" · sharpen {float(s['sharpen_strength']):g}"
         f" · caras {s.get('face_model', 'GFPGAN')} {float(s['recover_faces_strength']) * 100:g}"
-        f" · escala {s['upscale_factor']}x"
+        + scale_note
         + (" · receta completa aplicada al original (vista reducida)." if full_preview else
            " · caras y ampliación pendientes: pulsa Comprobar resultado final.")
     )
@@ -448,10 +460,15 @@ def wire_events(ui_components):
             rationale = f" Medición: {reasons}." if reasons else ""
             action = (
                 "Aplicado automáticamente a esta vista previa."
-                if applied else "Puedes elegirlo entre los presets."
+                if applied else "Si lo eliges manualmente, se aplicará la receta guardada del preset, incluidos su grano y escala."
             )
             return (
                 f"**Mejor preset recomendado para esta foto:** «{recommendation['preset']}»"
+                f" (base; grano automático {float(recommendation['settings']['grain_strength']):g},"
+                f" escala automática {int(recommendation['settings']['upscale_factor'])}x,"
+                f" denoise/deband automáticos "
+                f"{float(recommendation['settings']['denoise_strength']):g}/"
+                f"{float(recommendation['settings']['deband_strength']):g})"
                 f"{detail}.{rationale} {action}"
             )
         except Exception as exc:
@@ -1322,7 +1339,7 @@ def wire_events(ui_components):
                 ok_count += 1
                 continue
             entry = Path(res.get("input", "")).name
-            errors.append(f"{entry}: {notes or 'error'}")
+            errors.append(f"{entry}: {res.get('error') or notes or 'error'}")
 
         elapsed = time.time() - t0
         msg = f"Procesados {ok_count}/{len(results)} archivos en {elapsed:.1f} s."
@@ -1336,7 +1353,7 @@ def wire_events(ui_components):
         ]
         if selected_presets:
             recommendation_label = (
-                "Autopilot — preset recomendado por foto"
+                "Autopilot — preset base recomendado por foto (grano, escala y denoise/deband automáticos)"
                 if autopilot_enabled
                 else "Preset recomendado aplicado automáticamente (sin selección manual)"
             )

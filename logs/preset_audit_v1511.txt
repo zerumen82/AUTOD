@@ -1,0 +1,203 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+images: 6
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+
+== P1010496.JPG size=(768, 1024) faces=1 noise=0.099 sharp=1159.7
+  BEFORE      poster=0.067 stripes=0.000 noise=0.2 sharp=1159.7
+  RECOMMEND   preset='Retrato' dn=15 db=10 sh=12 rf=0.4 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> False
+[INFO] Enhance_GFPGAN initialized (providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+[Enhance] Motor de caras listo (GFPGAN, cuda)
+[TopTier] Malla facial 468 puntos inicializada
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[Enhance] Frame_Upscale listo (esrganx2, cuda)
+[Frame_Upscale] esrganx2 2x ÔÇö 768├ù1024, 20 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/20
+[Frame_Upscale] Progreso 2/20
+[Frame_Upscale] Progreso 4/20
+[Frame_Upscale] Progreso 6/20
+[Frame_Upscale] Progreso 8/20
+[Frame_Upscale] Progreso 10/20
+[Frame_Upscale] Progreso 12/20
+[Frame_Upscale] Progreso 14/20
+[Frame_Upscale] Progreso 16/20
+[Frame_Upscale] Progreso 18/20
+[Frame_Upscale] Progreso 20/20
+[Frame_Upscale] esrganx2 2x ÔÇö 768├ù1024, 20 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/20
+[Frame_Upscale] Progreso 2/20
+[Frame_Upscale] Progreso 4/20
+[Frame_Upscale] Progreso 6/20
+[Frame_Upscale] Progreso 8/20
+[Frame_Upscale] Progreso 10/20
+[Frame_Upscale] Progreso 12/20
+[Frame_Upscale] Progreso 14/20
+[Frame_Upscale] Progreso 16/20
+[Frame_Upscale] Progreso 18/20
+[Frame_Upscale] Progreso 20/20
+  AFTER-REC   poster=0.078 stripes=0.000 noise=0.1 sharp=568.0  notes=denoise 15 + deband 10 + sharpen 7.2 + recover_faces GFPGAN 40% (1 cara) + upscale 2x + lighting_color + color 101
+  AFTER-EXT   poster=0.070 stripes=0.000 noise=0.1 sharp=526.5  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (1 cara) + upscale 2x
+
+== grok_image_1771263061991.jpg size=(1024, 772) faces=3 noise=0.102 sharp=153.5
+  BEFORE      poster=0.163 stripes=0.863 noise=0.1 sharp=153.5
+  RECOMMEND   preset='Restauraci├│n extrema' dn=24 db=90 sh=8 rf=0.2 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> True
+[Frame_Upscale] esrganx2 2x ÔÇö 1024├ù772, 20 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/20
+[Frame_Upscale] Progreso 2/20
+[Frame_Upscale] Progreso 4/20
+[Frame_Upscale] Progreso 6/20
+[Frame_Upscale] Progreso 8/20
+[Frame_Upscale] Progreso 10/20
+[Frame_Upscale] Progreso 12/20
+[Frame_Upscale] Progreso 14/20
+[Frame_Upscale] Progreso 16/20
+[Frame_Upscale] Progreso 18/20
+[Frame_Upscale] Progreso 20/20
+[Frame_Upscale] esrganx2 2x ÔÇö 1024├ù772, 20 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/20
+[Frame_Upscale] Progreso 2/20
+[Frame_Upscale] Progreso 4/20
+[Frame_Upscale] Progreso 6/20
+[Frame_Upscale] Progreso 8/20
+[Frame_Upscale] Progreso 10/20
+[Frame_Upscale] Progreso 12/20
+[Frame_Upscale] Progreso 14/20
+[Frame_Upscale] Progreso 16/20
+[Frame_Upscale] Progreso 18/20
+[Frame_Upscale] Progreso 20/20
+  AFTER-REC   poster=0.089 stripes=0.072 noise=0.0 sharp=60.0  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (3 caras) + upscale 2x
+  AFTER-EXT   poster=0.089 stripes=0.072 noise=0.0 sharp=60.0  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (3 caras) + upscale 2x
+
+== edit_1796854105.png size=(1024, 682) faces=2 noise=0.106 sharp=574.5
+  BEFORE      poster=0.127 stripes=0.042 noise=0.0 sharp=574.5
+  RECOMMEND   preset='Retrato' dn=15 db=10 sh=12 rf=0.4 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> False
+[Frame_Upscale] esrganx2 2x ÔÇö 1024├ù682, 15 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/15
+[Frame_Upscale] Progreso 2/15
+[Frame_Upscale] Progreso 3/15
+[Frame_Upscale] Progreso 4/15
+[Frame_Upscale] Progreso 5/15
+[Frame_Upscale] Progreso 6/15
+[Frame_Upscale] Progreso 7/15
+[Frame_Upscale] Progreso 8/15
+[Frame_Upscale] Progreso 9/15
+[Frame_Upscale] Progreso 10/15
+[Frame_Upscale] Progreso 11/15
+[Frame_Upscale] Progreso 12/15
+[Frame_Upscale] Progreso 13/15
+[Frame_Upscale] Progreso 14/15
+[Frame_Upscale] Progreso 15/15
+[Frame_Upscale] esrganx2 2x ÔÇö 1024├ù682, 15 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/15
+[Frame_Upscale] Progreso 2/15
+[Frame_Upscale] Progreso 3/15
+[Frame_Upscale] Progreso 4/15
+[Frame_Upscale] Progreso 5/15
+[Frame_Upscale] Progreso 6/15
+[Frame_Upscale] Progreso 7/15
+[Frame_Upscale] Progreso 8/15
+[Frame_Upscale] Progreso 9/15
+[Frame_Upscale] Progreso 10/15
+[Frame_Upscale] Progreso 11/15
+[Frame_Upscale] Progreso 12/15
+[Frame_Upscale] Progreso 13/15
+[Frame_Upscale] Progreso 14/15
+[Frame_Upscale] Progreso 15/15
+  AFTER-REC   poster=0.116 stripes=0.070 noise=0.0 sharp=310.0  notes=denoise 15 + deband 10 + sharpen 7.2 + recover_faces GFPGAN 40% (2 caras) + upscale 2x + lighting_color + color 101
+  AFTER-EXT   poster=0.113 stripes=0.038 noise=0.0 sharp=281.8  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (2 caras) + upscale 2x
+
+== test_face.webp size=(336, 489) faces=1 noise=0.031 sharp=64.9
+  BEFORE      poster=0.168 stripes=0.186 noise=0.1 sharp=64.9
+  RECOMMEND   preset='Restauraci├│n extrema' dn=24 db=90 sh=8 rf=0.2 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> True
+[Frame_Upscale] esrganx2 2x ÔÇö 336├ù489, 6 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/6
+[Frame_Upscale] Progreso 2/6
+[Frame_Upscale] Progreso 3/6
+[Frame_Upscale] Progreso 4/6
+[Frame_Upscale] Progreso 5/6
+[Frame_Upscale] Progreso 6/6
+[Frame_Upscale] esrganx2 2x ÔÇö 336├ù489, 6 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/6
+[Frame_Upscale] Progreso 2/6
+[Frame_Upscale] Progreso 3/6
+[Frame_Upscale] Progreso 4/6
+[Frame_Upscale] Progreso 5/6
+[Frame_Upscale] Progreso 6/6
+  AFTER-REC   poster=0.087 stripes=0.000 noise=0.0 sharp=46.6  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces omitido (sin caras detectadas) + upscale 2x
+  AFTER-EXT   poster=0.087 stripes=0.000 noise=0.0 sharp=46.6  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces omitido (sin caras detectadas) + upscale 2x
+
+== grace_hopper.jpg size=(512, 600) faces=4 noise=0.243 sharp=1034.4
+  BEFORE      poster=0.066 stripes=0.029 noise=0.2 sharp=1034.4
+  RECOMMEND   preset='Sin ruido' dn=45 db=30 sh=10 rf=0.2 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> False
+[Frame_Upscale] esrganx2 2x ÔÇö 512├ù600, 9 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/9
+[Frame_Upscale] Progreso 2/9
+[Frame_Upscale] Progreso 3/9
+[Frame_Upscale] Progreso 4/9
+[Frame_Upscale] Progreso 5/9
+[Frame_Upscale] Progreso 6/9
+[Frame_Upscale] Progreso 7/9
+[Frame_Upscale] Progreso 8/9
+[Frame_Upscale] Progreso 9/9
+[Frame_Upscale] esrganx2 2x ÔÇö 512├ù600, 9 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/9
+[Frame_Upscale] Progreso 2/9
+[Frame_Upscale] Progreso 3/9
+[Frame_Upscale] Progreso 4/9
+[Frame_Upscale] Progreso 5/9
+[Frame_Upscale] Progreso 6/9
+[Frame_Upscale] Progreso 7/9
+[Frame_Upscale] Progreso 8/9
+[Frame_Upscale] Progreso 9/9
+  AFTER-REC   poster=0.090 stripes=0.000 noise=0.0 sharp=217.8  notes=denoise 45 + deband 30 + sharpen 6 + recover_faces GFPGAN 20% (2 caras) + upscale 2x
+  AFTER-EXT   poster=0.085 stripes=0.000 noise=0.0 sharp=215.1  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (3 caras) + upscale 2x
+
+== astronaut.png size=(512, 512) faces=2 noise=0.187 sharp=860.6
+  BEFORE      poster=0.119 stripes=0.000 noise=0.1 sharp=860.6
+  RECOMMEND   preset='Sin ruido' dn=45 db=30 sh=10 rf=0.2 up=2 gr=0
+  EXTREME-TRIGGER post>=0.2 stripes>=0.12 -> False
+[Frame_Upscale] esrganx2 2x ÔÇö 512├ù512, 9 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/9
+[Frame_Upscale] Progreso 2/9
+[Frame_Upscale] Progreso 3/9
+[Frame_Upscale] Progreso 4/9
+[Frame_Upscale] Progreso 5/9
+[Frame_Upscale] Progreso 6/9
+[Frame_Upscale] Progreso 7/9
+[Frame_Upscale] Progreso 8/9
+[Frame_Upscale] Progreso 9/9
+[Frame_Upscale] esrganx2 2x ÔÇö 512├ù512, 9 tile(s), tile=256px
+[Frame_Upscale] Progreso 1/9
+[Frame_Upscale] Progreso 2/9
+[Frame_Upscale] Progreso 3/9
+[Frame_Upscale] Progreso 4/9
+[Frame_Upscale] Progreso 5/9
+[Frame_Upscale] Progreso 6/9
+[Frame_Upscale] Progreso 7/9
+[Frame_Upscale] Progreso 8/9
+[Frame_Upscale] Progreso 9/9
+  AFTER-REC   poster=0.135 stripes=0.000 noise=0.0 sharp=252.7  notes=denoise 45 + deband 30 + sharpen 6 + recover_faces GFPGAN 20% (2 caras) + upscale 2x
+  AFTER-EXT   poster=0.112 stripes=0.000 noise=0.0 sharp=248.1  notes=denoise 24 + deband 90 + sharpen 4.8 + recover_faces GFPGAN 20% (2 caras) + upscale 2x

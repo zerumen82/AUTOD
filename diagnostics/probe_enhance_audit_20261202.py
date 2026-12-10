@@ -24,6 +24,14 @@ from ui.tabs.enhance.ui import build_enhance_ui  # noqa: E402
 def main():
     catalog = load_presets()
     defaults = events._neutral_settings()
+    with patch.object(logic, "get_upscale_processor", side_effect=RuntimeError("modelo ausente")):
+        try:
+            logic.apply_upscale_onnx(Image.new("RGB", (16, 16)), 2)
+        except RuntimeError as exc:
+            assert "Real-ESRGAN 2x falló" in str(exc)
+        else:
+            raise AssertionError("Upscale sustituyó el modelo silenciosamente")
+    assert "vista rápida 1x" in events._status_line("foto.png", defaults)
     for name, preset in catalog.items():
         recipe = dict(preset["sliders"], accumulated_presets=[name])
         first = events._merge_settings(defaults, recipe)
@@ -81,9 +89,17 @@ def main():
     with patch.object(logic, "autopilot_propose", return_value=normal):
         no_face = logic.recommend_preset(recommendation_image, catalog)
         assert no_face["preset"] not in {"Retrato", "Selfie", "Ultra realista", "Realista"}
+        assert no_face["preset"] not in logic.load_enhance_config()["preset_recommendation"]["manual_only_presets"]
+        assert no_face["settings"]["grain_strength"] == 0
     with patch.object(logic, "autopilot_propose", return_value=close_portrait):
         close = logic.recommend_preset(recommendation_image, catalog)
         assert close["preset"] in {"Retrato", "Selfie", "Ultra realista"}
+        assert close["settings"]["grain_strength"] == 0
+    small_photo = dict(normal, upscale_factor=2,
+                       metrics=dict(normal["metrics"], size=[640, 480]))
+    with patch.object(logic, "autopilot_propose", return_value=small_photo):
+        small_recommendation = logic.recommend_preset(recommendation_image, catalog)
+        assert small_recommendation["settings"]["upscale_factor"] == 2
     with patch.object(logic, "autopilot_propose", return_value=small_faces):
         distant = logic.recommend_preset(recommendation_image, catalog)
         assert distant["preset"] not in {"Retrato", "Selfie", "Ultra realista"}
@@ -148,7 +164,7 @@ def main():
             )
             manual_preview = handlers["make_pair"](*args[:-1], False)
             assert seen[-1][1]["denoise_strength"] == 28
-            assert "Puedes elegirlo entre los presets" in manual_preview[2]
+            assert "se aplicará la receta guardada del preset, incluidos su grano y escala" in manual_preview[2]
             count = logic.load_enhance_config()["large_batch"]["auto_preview_max_files"] + 1
             many_paths = []
             for index in range(count):
@@ -189,7 +205,7 @@ def main():
                     )
                 )
             batch_summary = batch_chunks[-1][1]
-            assert "**Autopilot — preset recomendado por foto:**" in batch_summary
+            assert "**Autopilot — preset base recomendado por foto" in batch_summary
             assert "batch_a.png: Retrato" in batch_summary
             assert "batch_b.png: Archivo" in batch_summary
             assert batch_applied[0][1] == catalog["Retrato"]["sliders"]

@@ -144,6 +144,25 @@ def measure_noise_laplacian(image: Image.Image) -> float:
     return float(np.clip(np.median(np.abs(gray - blur)) / normalization, 0.0, 1.0))
 
 
+def _measure_flat_noise_gray(gray: np.ndarray) -> float:
+    """Estimate visible noise where scene edges and texture have least influence."""
+    cfg = load_enhance_config()
+    noise_cfg = cfg["noise_measurement"]
+    sigma = float(noise_cfg["blur_sigma"])
+    normalization = float(noise_cfg["normalization"])
+    flat_fraction = float(cfg["autopilot"]["noise_flat_fraction"])
+    if sigma <= 0 or normalization <= 0 or not 0 < flat_fraction <= 1:
+        raise ValueError("La medición de ruido plano requiere parámetros positivos")
+    gray_f = gray.astype(np.float32)
+    blur = cv2.GaussianBlur(gray_f, (0, 0), sigma)
+    residual = np.abs(gray_f - blur)
+    gx = cv2.Sobel(blur, cv2.CV_32F, 1, 0)
+    gy = cv2.Sobel(blur, cv2.CV_32F, 0, 1)
+    gradient = np.abs(gx) + np.abs(gy)
+    flat = residual[gradient <= np.quantile(gradient, flat_fraction)]
+    return float(np.clip(np.median(flat) / normalization, 0.0, 1.0))
+
+
 def _get_face_analyser():
     """Analizador facial CUDA si está disponible; si no, CPU."""
     import roop.face_util as fu
@@ -161,18 +180,69 @@ def detect_faces_count(image: Image.Image) -> int:
     return detect_faces_metrics(image)["count"]
 
 
+def _detect_faces_mapped(analyser, bgr):
+    """Detect faces and return copies with bbox in ORIGINAL image coords.
+
+    v5.1511: small photos and frame-filling faces come back empty from the
+    raw detector (measured on test_face 336x489: raw/2x/1024/CLAHE = 0 faces;
+    with a grey pad it detects at score 0.26). Detection runs on a 2x copy
+    for small sides and retries once with padding only when the first pass
+    finds nothing. Only bbox is remapped — current consumers (metrics and
+    recover_faces) use bbox/det_score, not kps.
+    """
+    import types as _types
+
+    scale = 2.0 if max(bgr.shape[:2]) < 640 else 1.0
+    det_img = (cv2.resize(bgr, None, fx=scale, fy=scale,
+                          interpolation=cv2.INTER_LINEAR)
+               if scale != 1.0 else bgr)
+    faces = analyser.get(det_img) or []
+    pad = 0
+    if not faces:
+        pad = max(16, int(0.15 * max(bgr.shape[:2])))
+        padded = cv2.copyMakeBorder(
+            det_img, pad, pad, pad, pad,
+            cv2.BORDER_CONSTANT, value=(128, 128, 128),
+        )
+        faces = analyser.get(padded) or []
+        if not faces:
+            pad = 0
+    if scale == 1.0 and pad == 0:
+        return faces
+    mapped = []
+    for face in faces:
+        # copy.copy() fails on InsightFace Face objects (broken reducer,
+        # measured TypeError); consumers here only read bbox/det_score.
+        clone = _types.SimpleNamespace(**vars(face))
+        bbox = getattr(face, "bbox", None)
+        if bbox is not None and len(bbox) >= 4:
+            clone.bbox = np.asarray(
+                [(float(value) - pad) / scale for value in bbox[:4]],
+                dtype=np.float32,
+            )
+        mapped.append(clone)
+    return mapped
+
+
 def detect_faces_metrics(image: Image.Image) -> dict:
     """Cuenta caras y mide la cobertura aproximada de la cara principal."""
     try:
         analyser = _get_face_analyser()
         if analyser is None:
-            return {"count": 0, "largest_ratio": 0.0}
+            return {"count": 0, "largest_ratio": 0.0,
+                    "face_brightness": None, "face_noise": None}
         bgr = cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2BGR)
-        faces = analyser.get(bgr) or []
+        faces = _detect_faces_mapped(analyser, bgr)
         if not faces:
-            return {"count": 0, "largest_ratio": 0.0}
+            return {"count": 0, "largest_ratio": 0.0,
+                    "face_brightness": None, "face_noise": None}
         h, w = bgr.shape[:2]
         largest_ratio = 0.0
+        cfg = load_enhance_config()["autopilot"]
+        face_confidence = float(cfg["face_confidence"])
+        min_area_ratio = float(cfg["face_brightness_min_area_ratio"])
+        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        face_measurements = []
         for face in faces:
             bbox = getattr(face, "bbox", None)
             if bbox is None or len(bbox) < 4:
@@ -180,10 +250,28 @@ def detect_faces_metrics(image: Image.Image) -> dict:
             x1, y1, x2, y2 = [float(value) for value in bbox[:4]]
             fw = max(0.0, x2 - x1)
             fh = max(0.0, y2 - y1)
-            largest_ratio = max(largest_ratio, (fw * fh) / max(1.0, float(w * h)))
-        return {"count": len(faces), "largest_ratio": largest_ratio}
+            area_ratio = (fw * fh) / max(1.0, float(w * h))
+            largest_ratio = max(largest_ratio, area_ratio)
+            confidence = float(getattr(face, "det_score", 0.0) or 0.0)
+            if confidence < face_confidence or area_ratio < min_area_ratio:
+                continue
+            ix1, iy1 = max(0, int(x1)), max(0, int(y1))
+            ix2, iy2 = min(w, int(x2)), min(h, int(y2))
+            if ix2 <= ix1 or iy2 <= iy1:
+                continue
+            roi = gray[iy1:iy2, ix1:ix2]
+            face_measurements.append((float(roi.mean() / 255.0),
+                                      _measure_flat_noise_gray(roi), confidence * roi.size))
+        face_brightness = face_noise = None
+        if face_measurements:
+            total_weight = sum(weight for _, _, weight in face_measurements)
+            face_brightness = sum(value * weight for value, _, weight in face_measurements) / total_weight
+            face_noise = sum(value * weight for _, value, weight in face_measurements) / total_weight
+        return {"count": len(faces), "largest_ratio": largest_ratio,
+                "face_brightness": face_brightness, "face_noise": face_noise}
     except Exception:
-        return {"count": 0, "largest_ratio": 0.0}
+        return {"count": 0, "largest_ratio": 0.0,
+                "face_brightness": None, "face_noise": None}
 
 
 # ---------------------------------------------------------------------------
@@ -550,7 +638,7 @@ def get_gfpgan_processor():
 
 
 def apply_upscale_onnx(image: Image.Image, factor: int, progress_cb=None, resample_mix: float = 0.25) -> Image.Image:
-    """Upscale con Real-ESRGAN por tiles (CUDA). Fallback Lanczos si falla.
+    """Upscale con Real-ESRGAN por tiles (CUDA); informa el fallo del modelo.
 
     v5.1438 — Real-ESRGAN sintetiza detalle pero se come el grano real de la
     foto: medido a 2x nativo, la barba y el poro desaparecen y la piel queda
@@ -582,10 +670,13 @@ def apply_upscale_onnx(image: Image.Image, factor: int, progress_cb=None, resamp
             tone_sigma = float(np.clip(0.004 * max(out_rgb.shape[:2]), 3.0, 12.0))
             mixed = mixed + cv2.GaussianBlur(plain_f, (0, 0), tone_sigma) - cv2.GaussianBlur(mixed, (0, 0), tone_sigma)
             out_rgb = np.clip(mixed, 0, 255).astype(np.uint8)
-        return Image.fromarray(out_rgb)
+        result = Image.fromarray(out_rgb)
+        expected = (image.width * factor, image.height * factor)
+        if result.size != expected:
+            raise RuntimeError(f"Real-ESRGAN devolvió {result.size}; se esperaba {expected}")
+        return result
     except Exception as e:
-        print(f"[Enhance] Upscale falló ({e}); fallback Lanczos", flush=True)
-        return image.resize((image.width * factor, image.height * factor), Image.LANCZOS)
+        raise RuntimeError(f"Real-ESRGAN {factor}x falló: {e}") from e
 
 
 def apply_recover_faces_onnx(
@@ -595,6 +686,7 @@ def apply_recover_faces_onnx(
     progress_cb=None,
     cancel_check=None,
     tone_match: bool = True,
+    status: Optional[Dict[str, int]] = None,
 ) -> Image.Image:
     """Recupera caras con el motor elegido (GFPGAN/CodeFormer/RestoreFormer++/GPEN).
 
@@ -605,19 +697,23 @@ def apply_recover_faces_onnx(
     muestra del probe no había blanqueo medible; esto lo previene.
     """
     try:
-        proc = get_face_processor(model_name)
         analyser = _get_face_analyser()
         if analyser is None:
-            return image
+            raise RuntimeError("analizador facial no disponible")
         bgr = cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2BGR)
-        faces = analyser.get(bgr) or []
+        # v5.1511: misma detección mapeada que las métricas; sin esto, las
+        # caras que llenan el encuadre se contaban pero GFPGAN las omitía.
+        faces = _detect_faces_mapped(analyser, bgr)
+        if status is not None:
+            status.update(detected=len(faces), applied=0)
         if not faces:
             return image
+        proc = get_face_processor(model_name)
         out_bgr = bgr.copy()
         total_faces = len(faces)
         for fi, face in enumerate(faces):
             if cancel_check and cancel_check():
-                return image
+                raise RuntimeError("recuperación facial cancelada")
             if progress_cb:
                 progress_cb({"phase": "recover_faces", "progress": 0.3 + 0.1 * (fi / max(1, total_faces)),
                             "detail": f"{model_name} cara {fi + 1}/{total_faces}"})
@@ -652,11 +748,12 @@ def apply_recover_faces_onnx(
                 low_roi = cv2.GaussianBlur(roi, (0, 0), tone_sigma)
                 blended = blended - low_blend + low_roi
             out_bgr[y1:y2, x1:x2] = np.clip(blended, 0, 255).astype(np.uint8)
+            if status is not None:
+                status["applied"] += 1
         out_rgb = cv2.cvtColor(out_bgr, cv2.COLOR_BGR2RGB)
         return Image.fromarray(out_rgb)
     except Exception as e:
-        print(f"[Enhance] Recover faces falló ({e})", flush=True)
-        return image
+        raise RuntimeError(f"Recuperación facial {model_name} falló: {e}") from e
 
 
 def _create_face_mask(crop_bgr: np.ndarray, blend: float) -> Optional[np.ndarray]:
@@ -736,19 +833,28 @@ def quality_gate_check(before: Image.Image, after: Image.Image, name: str) -> Tu
 # ---------------------------------------------------------------------------
 def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     """Mide la foto y devuelve los ajustes propuestos + explicación."""
-    noise = measure_noise_laplacian(image)
+    gray = _to_gray_u8(image)
+    global_noise = _measure_flat_noise_gray(gray)
     sharp = measure_sharpness_laplacian(image)
     face_metrics = detect_faces_metrics(image)
+    face_noise = face_metrics.get("face_noise")
+    noise = max(global_noise, float(face_noise)) if face_noise is not None else global_noise
     faces = int(face_metrics["count"])
     face_ratio = float(face_metrics["largest_ratio"])
     w, h = image.size
-    gray = _to_gray_u8(image)
-    brightness = float(gray.mean() / 255.0)
+    global_brightness = float(gray.mean() / 255.0)
 
     cfg = load_enhance_config().get("autopilot", {})
     noise_th = float(cfg.get("noise_threshold", 0.15))
     sharp_th = float(cfg.get("sharpness_threshold", 0.10))
     min_size = int(cfg.get("min_image_size", 640))
+    recommended_grain = float(cfg["recommended_grain_strength"])
+    face_brightness = face_metrics.get("face_brightness")
+    face_weight = float(cfg["face_brightness_weight"])
+    if not 0.0 <= face_weight <= 1.0:
+        raise ValueError("El peso de iluminación facial debe estar entre 0 y 1")
+    brightness = (global_brightness if face_brightness is None else
+                  (1.0 - face_weight) * global_brightness + face_weight * float(face_brightness))
 
     # v5.1437 — menos denoise/sharpen y recuperación de caras más suave: la
     # receta anterior (65/55/80) era la que dejaba la piel de cera.
@@ -766,11 +872,23 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     exposure = 1.3 if brightness < 0.35 else (0.9 if brightness > 0.75 else 1.0)
     shadow = 1.3 if brightness < 0.35 else 1.0
     highlight = 0.7 if brightness > 0.75 else 1.0
-    deband = 30 if noise > noise_th else 12
+    # v5.1511: deband propuesto 20/55 (antes 12/30). Medido en 6 fotos reales:
+    # la extrema (deband 90) igualaba/superaba a la recomendada en
+    # posterizacion/franjas en 5/5 sin dispararse, con -2..9% de nitidez.
+    deband = 55 if noise > noise_th else 20
     vibrance = 103 if 0.35 <= brightness <= 0.75 else 100
     face_model = "GFPGAN"
 
     reasons = []
+    if face_brightness is not None:
+        reasons.append(
+            f"luz global {global_brightness:.2f} + caras {face_brightness:.2f} "
+            f"→ evaluación {brightness:.2f}"
+        )
+    reasons.append(
+        f"ruido en zonas lisas global {global_noise:.3f}"
+        + (f", caras {face_noise:.3f}" if face_noise is not None else "")
+    )
     if noise > noise_th:
         reasons.append(f"ruido σ={noise:.3f} → denoise {denoise}")
     if sharp < sharp_th * 100:
@@ -798,17 +916,21 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
         "shadow": shadow,
         "highlight": highlight,
         "temperature": 50,
-        "grain_strength": 6,
+        "grain_strength": recommended_grain,
         "grain_size": 2,
         "deband_strength": deband,
         "vibrance": vibrance,
         "face_model": face_model,
         "metrics": {
             "noise": noise,
+            "noise_global_flat": global_noise,
+            "noise_face_flat": face_noise,
             "sharpness": sharp,
             "faces": faces,
             "face_ratio": face_ratio,
             "brightness": brightness,
+            "brightness_global": global_brightness,
+            "brightness_face": face_brightness,
             "size": [w, h],
         },
         "reasons": reasons,
@@ -819,6 +941,8 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
     """Recomienda la receta del catálogo más cercana a las necesidades medidas."""
     analysis = autopilot_propose(image)
     config = load_enhance_config()
+    recommended_grain = float(config["autopilot"]["recommended_grain_strength"])
+    recommended_scale = int(analysis["upscale_factor"])
     recommendation_config = config.get("preset_recommendation", {})
     weights = recommendation_config.get("weights", {})
     limits = config.get("control_limits", {})
@@ -830,6 +954,11 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
         "landscape_presets",
         ["Paisaje", "HDR", "Producto"],
     ))
+    manual_only_presets = set(recommendation_config["manual_only_presets"])
+    max_technical_applied_ratio = recommendation_config["max_technical_applied_ratio"]
+    if any(not np.isfinite(float(ratio)) or float(ratio) <= 0.0
+           for ratio in max_technical_applied_ratio.values()):
+        raise ValueError("Los límites técnicos automáticos deben ser positivos y finitos")
     faces = int(analysis["metrics"].get("faces", 0))
     face_ratio = float(analysis["metrics"].get("face_ratio", 0.0))
 
@@ -849,10 +978,13 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
             f"artefactos extremos: posterización={artifact_metrics['posterization']:.2f}, "
             f"franjas={artifact_metrics['stripes']:.2f}"
         )
+        reasons.append(f"grano automático ajustado a {recommended_grain:g}")
+        reasons.append(f"escala automática ajustada a {recommended_scale}x")
         return {
             "preset": extreme_name,
             "description": extreme.get("description", ""),
-            "settings": dict(extreme["sliders"]),
+            "settings": dict(extreme["sliders"], grain_strength=recommended_grain,
+                             upscale_factor=recommended_scale),
             "score": 0.0,
             "metrics": analysis["metrics"],
             "reasons": reasons,
@@ -860,6 +992,8 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
 
     candidates = []
     for name, preset in catalog.items():
+        if name in manual_only_presets:
+            continue
         if name == extreme_name and len(catalog) > 1:
             continue
         if faces <= 0 and name in portrait_presets:
@@ -872,7 +1006,10 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
             continue
         if faces == 1 and face_ratio >= 0.08 and name == "Realista":
             continue
-        sliders = preset["sliders"]
+        sliders = dict(preset["sliders"], grain_strength=recommended_grain,
+                       upscale_factor=recommended_scale)
+        for key, max_ratio in max_technical_applied_ratio.items():
+            sliders[key] = min(float(sliders[key]), float(analysis[key]) * float(max_ratio))
         weighted_error = 0.0
         total_weight = 0.0
         for key, raw_weight in weights.items():
@@ -893,19 +1030,26 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
             weighted_error += weight * difference * difference
             total_weight += weight
         if total_weight:
-            candidates.append((weighted_error / total_weight, name, preset))
+            candidates.append((weighted_error / total_weight, name, preset, sliders))
 
     if not candidates:
         raise ValueError("No hay presets válidos para recomendar.")
 
-    score, name, preset = min(candidates, key=lambda item: item[0])
+    score, name, preset, settings = min(candidates, key=lambda item: item[0])
+    reasons = list(analysis["reasons"])
+    reasons.append(f"grano automático ajustado a {recommended_grain:g}")
+    reasons.append(f"escala automática ajustada a {recommended_scale}x")
+    reasons.append(
+        f"denoise/deband automáticos {float(settings['denoise_strength']):g}/"
+        f"{float(settings['deband_strength']):g}"
+    )
     return {
         "preset": name,
         "description": preset.get("description", ""),
-        "settings": dict(preset["sliders"]),
+        "settings": settings,
         "score": score,
         "metrics": analysis["metrics"],
-        "reasons": list(analysis["reasons"]),
+        "reasons": reasons,
     }
 
 
@@ -1012,9 +1156,17 @@ def process_single_image(
         if progress_cb:
             progress_cb({"phase": "recover_faces", "progress": 0.3, "detail": f"{model_name} blend={rfs}"})
         step_before = current
-        current = apply_recover_faces_onnx(current, rfs, model_name, progress_cb=progress_cb, cancel_check=cancel_check)
-        current, note = quality_gate_check(step_before, current, "recover_faces")
-        notes.append(note if note else f"recover_faces {model_name} {rfs:.0%}")
+        face_status: Dict[str, int] = {}
+        current = apply_recover_faces_onnx(current, rfs, model_name, progress_cb=progress_cb,
+                                           cancel_check=cancel_check, status=face_status)
+        if face_status["applied"]:
+            current, note = quality_gate_check(step_before, current, "recover_faces")
+            count = face_status["applied"]
+            notes.append(note if note else
+                         f"recover_faces {model_name} {rfs:.0%} ({count} cara{'s' if count != 1 else ''})")
+        else:
+            notes.append("recover_faces omitido (sin caras detectadas)" if not face_status["detected"]
+                         else "recover_faces omitido (sin recortes faciales válidos)")
 
     # 4. Upscale
     if uf > 1:
@@ -1023,6 +1175,8 @@ def process_single_image(
         step_before = current
         current = apply_upscale_onnx(current, uf, progress_cb=progress_cb)
         current, note = quality_gate_check(step_before, current, "upscale")
+        if current.size != (step_before.width * uf, step_before.height * uf):
+            raise RuntimeError(note or f"Upscale {uf}x no conservó la resolución solicitada")
         notes.append(note if note else f"upscale {uf}x")
 
     # 5. Luz y color

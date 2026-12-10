@@ -159,6 +159,33 @@ def main():
           a_prev < a_smooth <= limit and a_smooth < a_raw,
           f"prev={a_prev} crudo={a_raw} suavizado={a_smooth} limite={limit:.0f}")
 
+    # La racha que antes cortaba en el cuarto frame ahora decae hasta el 12.
+    mgr = make_manager(prev, prev_mask, bbox8, face9.embedding)
+    blends = [mgr._faded_hold_blend(BASENAME, 0.82) for _ in range(13)]
+    check("hold decae durante 12 frames sin salto en el cuarto",
+          len(blends) == 13 and blends[3] > 0.5
+          and all(blends[i] > blends[i + 1] for i in range(12))
+          and blends[11] > 0 and blends[12] == 0,
+          f"f4={blends[3]:.3f} f12={blends[11]:.3f} f13={blends[12]:.3f}")
+
+    invalid = mgr._hold_previous_face_region(
+        f9, prev, bbox8, prev_mask=prev_mask, target_bbox=(0, 0, 0, 0))
+    check("bbox inválida no pega el swap viejo", np.array_equal(invalid, f9))
+
+    # A full mask must apply the configured blend once, not square it.
+    from unittest.mock import patch
+    current_flat = np.zeros((96, 96, 3), dtype=np.uint8)
+    previous_flat = np.full_like(current_flat, 200)
+    full_mask = np.ones((96, 96), dtype=np.float32)
+    with patch("roop.ProcessMgr.match_color_histogram", return_value=previous_flat):
+        held_flat = mgr._hold_previous_face_region(
+            current_flat, previous_flat, (0, 0, 96, 96), blend=0.8,
+            prev_mask=full_mask,
+        )
+    check("hold conserva fuerza configurada una sola vez",
+          155 <= int(held_flat[48, 48, 0]) <= 161,
+          f"nivel central={int(held_flat[48, 48, 0])}")
+
     failed = [name for name, ok, _ in checks if not ok]
     print(f"\nRESULTADO: {len(checks) - len(failed)}/{len(checks)} PASS")
     if failed:

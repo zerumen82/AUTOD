@@ -215,6 +215,7 @@ class ProcessMgr:
                 delattr(self, attr)
         for attr in (
             '_mouth_blend_ema_by_person',
+            '_mouth_closed_expression_by_person',
             '_mouth_force_paste_by_person',
             '_mouth_paste_ema_by_person',
             '_mouth_state_history',
@@ -619,7 +620,7 @@ class ProcessMgr:
                         if prev_full is not None and last_bbox is not None:
                             # v5.1054c: fade-out — elipse se desvanece en vez de congelarse
                             fade_blend = self._faded_hold_blend(video_basename, 0.88)
-                            if fade_blend < 0.10:
+                            if fade_blend <= 0.0:
                                 return frame
                             prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                             return self._hold_previous_face_region(frame, prev_full, last_bbox, blend=fade_blend, prev_mask=prev_mask)
@@ -968,7 +969,7 @@ class ProcessMgr:
                             # la elipse del swap anterior se desvanece en ~6 frames
                             base_blend = 0.95 if getattr(self, f'_closeup_active_{video_basename}', False) else 0.88
                             fade_blend = self._faded_hold_blend(video_basename, base_blend)
-                            if fade_blend < 0.10:
+                            if fade_blend <= 0.0:
                                 return frame
                             prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                             return self._hold_previous_face_region(
@@ -1036,7 +1037,7 @@ class ProcessMgr:
                                 if prev_full is not None and last_bbox is not None:
                                     # v5.1054c: fade-out — sin source (pérdida de identidad)
                                     fade_blend = self._faded_hold_blend(video_basename, 0.88)
-                                    if fade_blend < 0.10:
+                                    if fade_blend <= 0.0:
                                         continue
                                     prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                                     return self._hold_previous_face_region(
@@ -1528,16 +1529,12 @@ class ProcessMgr:
         setattr(self, f'_ghost_hold_count_{video_basename}', 0)
 
     def _faded_hold_blend(self, video_basename: str, base_blend: float = 0.88) -> float:
-        """v5.1074c: ANTIFARTEFACTO — holds ahora se desvanecen en ~4 frames en
-        vez de ~6. Fade más agresivo para evitar "ponia caras cuando no habian".
-        """
+        """Desvanece un hold trasladado durante la ventana configurada."""
         attr = f'_hold_fade_count_{video_basename}'
         count = getattr(self, attr, 0) + 1
         setattr(self, attr, count)
-        # v5.1074c: Fade más rápido — de 6 pasos a 4 (frame 1=100%, 2=60%, 3=30%, 4=10%)
-        factors = (1.0, 0.60, 0.30, 0.10)
-        f = factors[min(count - 1, len(factors) - 1)]
-        return base_blend * f
+        frames = max(1, int(get_faceswap_config()['video_hold_fade_frames']))
+        return base_blend * max(0.0, 1.0 - (count - 1) / frames)
 
     def _update_closeup_state(self, valid_faces, frame_shape, video_basename: str):
         active = False
@@ -1623,6 +1620,7 @@ class ProcessMgr:
         prefix = f"{video_key}_p"
         for attr in (
             '_mouth_blend_ema_by_person',
+            '_mouth_closed_expression_by_person',
             '_mouth_force_paste_by_person',
             '_mouth_paste_ema_by_person',
             '_mouth_state_history',
@@ -1657,6 +1655,15 @@ class ProcessMgr:
             previous_masks = getattr(self, '_prev_final_mask', None)
             if isinstance(previous_masks, dict):
                 previous_masks.pop(video_key, None)
+            # A new shot must not reuse aligned pixels or their matrix even
+            # when its first face happens to have the same transform.
+            for history_attr in ('_enhancer_ema', '_color_ema', '_brightness_ema'):
+                history = getattr(self, history_attr, None)
+                if isinstance(history, dict):
+                    history.pop(video_key, None)
+            for matrix_attr in (f'_m_ema_{video_basename}', f'_m_diff_{video_basename}'):
+                if hasattr(self, matrix_attr):
+                    delattr(self, matrix_attr)
             boost_key = f'_mask_boost_ema_{video_basename}'
             if hasattr(self, boost_key):
                 delattr(self, boost_key)
@@ -1846,12 +1853,14 @@ class ProcessMgr:
             return None
         blend = self._faded_hold_blend(
             video_basename, float(settings['swap_continuity_hold_blend']))
-        if blend < 0.10:
+        if blend <= 0.0:
             return None
         print(f"[CONTINUITY_HOLD] Frame {call_num}: {reason} — "
               f"sim={sim:.2f}, dist={dist:.0f}px, fade={blend:.2f}", flush=True)
         return self._hold_previous_face_region(
-            original_frame, prev_full, last_bbox, blend=blend, prev_mask=prev_mask)
+            original_frame, prev_full, last_bbox, blend=blend, prev_mask=prev_mask,
+            target_bbox=bbox,
+        )
 
     def _smooth_mask_shape(self, mask, video_key, face_w, face_h):
         """Suaviza la forma medida contra el frame anterior sin inventar soporte."""
@@ -4074,9 +4083,11 @@ class ProcessMgr:
                                             bb = best_match.bbox if (hasattr(best_match, 'bbox') and best_match.bbox is not None) else None
                                             if bb is not None:
                                                 pfr = getattr(self, '_prev_frame_result', {}).get(getattr(self, '_current_video_key', ''))
+                                                last_bb = getattr(self, '_last_swap_bbox', {}).get(video_basename) or bb
+                                                prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                                                 return self._hold_previous_face_region(
-                                                    current_frame, pfr, bb,
-                                                    blend=0.90, prev_mask=None,
+                                                    current_frame, pfr, last_bb,
+                                                    blend=0.90, prev_mask=prev_mask, target_bbox=bb,
                                                 )
                                         else:
                                             setattr(self, confirm_attr, 0)
@@ -4111,9 +4122,11 @@ class ProcessMgr:
                                                 setattr(self, tracking_lost_attr, lost_count)
                                                 pfr = getattr(self, '_prev_frame_result', {}).get(getattr(self, '_current_video_key', ''))
                                                 bb = best_match.bbox
+                                                last_bb = getattr(self, '_last_swap_bbox', {}).get(video_basename) or bb
+                                                prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                                                 return self._hold_previous_face_region(
-                                                    current_frame, pfr, bb,
-                                                    blend=0.90, prev_mask=None,
+                                                    current_frame, pfr, last_bb,
+                                                    blend=0.90, prev_mask=prev_mask, target_bbox=bb,
                                                 )
                                 return self._apply_reacquired_face(
                                     best_match, assigned_attr, tracking_lost_attr,
@@ -4556,7 +4569,70 @@ class ProcessMgr:
             return candidate_faces[0] if candidate_faces else None
 
     @staticmethod
-    def _limit_photo_flat_noise(candidate, baseline, region=None, min_std_override=None):
+    def _flat_detail_metric(image, flat, detail_sigma, chroma_weight):
+        """High-frequency detail on flat pixels: luma plus chroma terms.
+
+        v5.1510: el grano visible en piel lisa es en gran parte cromático;
+        medir solo luma dejaba pasar ese grano. Con imagen gris los términos
+        de croma son cero y la métrica coincide con la anterior.
+        """
+        def hp_std(values):
+            arr = np.asarray(values, dtype=np.float32)
+            high = arr - cv2.GaussianBlur(arr, (0, 0), detail_sigma)
+            return float(high[flat].std())
+
+        gray = (cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+                if image.ndim == 3 else image)
+        luma = hp_std(gray)
+        if image.ndim != 3 or chroma_weight <= 0:
+            return luma
+        blue, green, red = (np.asarray(image[:, :, i], dtype=np.float32)
+                            for i in range(3))
+        chroma_rg = hp_std(red - green)
+        chroma_bg = hp_std(blue - green)
+        chroma = float(np.sqrt(
+            chroma_weight * (chroma_rg ** 2 + chroma_bg ** 2)
+        ))
+        # max, no suma: en fotos naturales el croma no debe estrangular la
+        # nitidez legitima (medido: suma cuadratica con peso 0,1 ya bajaba
+        # U1 de 70% a 49%); el croma solo manda cuando supera a la luma.
+        return max(luma, chroma)
+
+    @staticmethod
+    def _photo_flat_texture_std(image):
+        """Flat-detail std of an image on its own smooth support (or None)."""
+        if image is None or getattr(image, "size", 0) == 0:
+            return None
+        settings = get_faceswap_config()
+        try:
+            quantile = float(settings.get("photo_flat_noise_gradient_quantile", 0.6))
+            structure_sigma = float(settings.get("photo_flat_noise_structure_sigma", 2.0))
+            detail_sigma = float(settings.get("photo_flat_noise_detail_sigma", 1.0))
+            chroma_weight = float(settings.get("photo_flat_noise_chroma_weight", 0.1))
+        except (TypeError, ValueError):
+            return None
+        if (not np.isfinite((quantile, structure_sigma, detail_sigma,
+                             chroma_weight)).all()
+                or not 0 < quantile < 1 or structure_sigma <= 0
+                or detail_sigma <= 0 or chroma_weight < 0):
+            return None
+        gray = (cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+                if image.ndim == 3 else image).astype(np.float32)
+        structure = cv2.GaussianBlur(gray, (0, 0), structure_sigma)
+        gx = cv2.Sobel(structure, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(structure, cv2.CV_32F, 0, 1, ksize=3)
+        gradient = cv2.magnitude(gx, gy)
+        low = np.quantile(gradient, quantile)
+        flat = gradient <= low
+        if int(flat.sum()) < 64:
+            return None
+        return ProcessMgr._flat_detail_metric(
+            image, flat, detail_sigma, chroma_weight,
+        )
+
+    @staticmethod
+    def _limit_photo_flat_noise(candidate, baseline, region=None, min_std_override=None,
+                                reference_std=None, max_gain_override=None):
         """Keep sharpening from chasing high-frequency noise on smooth skin.
 
         Flat support is measured from the pre-sharpen image, so the proposed
@@ -4573,11 +4649,16 @@ class ProcessMgr:
         detail_sigma = float(settings.get("photo_flat_noise_detail_sigma", 1.0))
         min_std = float(settings.get("photo_flat_noise_min_std", 1.0)
                         if min_std_override is None else min_std_override)
+        chroma_weight = float(settings.get("photo_flat_noise_chroma_weight", 0.1))
+        gain = max_gain if max_gain_override is None else float(max_gain_override)
         if (not np.isfinite((max_gain, quantile, edge_quantile, measure_tolerance,
-                             structure_sigma, detail_sigma, min_std)).all()
-                or max_gain < 1 or not 0 < quantile < edge_quantile < 1
+                             structure_sigma, detail_sigma, min_std,
+                             chroma_weight, gain)).all()
+                or max_gain < 1 or gain < 1 or not 0 < quantile < edge_quantile < 1
                 or not 0 <= measure_tolerance < 1 or structure_sigma <= 0
-                or detail_sigma <= 0 or min_std < 0):
+                or detail_sigma <= 0 or min_std < 0 or chroma_weight < 0
+                or (reference_std is not None
+                    and (not np.isfinite(reference_std) or reference_std < 0))):
             raise ValueError("Invalid photo flat-noise settings")
         if candidate.shape != baseline.shape:
             raise ValueError("Photo sharpness candidate and baseline differ in shape")
@@ -4604,14 +4685,17 @@ class ProcessMgr:
             return candidate, "sin zona lisa suficiente"
 
         def flat_detail(image):
-            value = (cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-                     if image.ndim == 3 else image).astype(np.float32)
-            high = value - cv2.GaussianBlur(value, (0, 0), detail_sigma)
-            return float(high[flat].std())
+            return ProcessMgr._flat_detail_metric(
+                image, flat, detail_sigma, chroma_weight,
+            )
 
         before = flat_detail(base_roi)
         after = flat_detail(cand_roi)
-        ceiling = max(before, min_std) * max_gain
+        # v5.1510: techo único contra la línea base del swap crudo. Sin esta
+        # referencia cada etapa permitía 1,3x sobre su propia base y la
+        # ganancia de grano se componía en silencio hasta ~2,2x.
+        reference = before if reference_std is None else float(reference_std)
+        ceiling = max(reference, min_std) * gain
         if after <= ceiling * (1.0 + measure_tolerance):
             return candidate, f"grano plano {before:.2f}->{after:.2f}; intacto"
         flat_weight = float(np.clip((ceiling - before) / max(after - before, 1e-6), 0, 1))
@@ -4633,7 +4717,7 @@ class ProcessMgr:
         )
 
     @staticmethod
-    def _compensate_face_sharpness(patch, original_frame, M):
+    def _compensate_face_sharpness(patch, original_frame, M, flat_reference_std=None):
         """v5.1203 — H-FS-004: compensa el déficit de nitidez del parche de cara
         en FOTOS midiendo contra el original alineado por M.
 
@@ -4715,7 +4799,9 @@ class ProcessMgr:
                     arr = pre + (arr - pre) * _t
                     patch_sharp = _lap(np.clip(arr, 0, 255).astype(np.uint8))
         out = np.clip(arr, 0, 255).astype(np.uint8)
-        out, grain_note = ProcessMgr._limit_photo_flat_noise(out, patch)
+        out, grain_note = ProcessMgr._limit_photo_flat_noise(
+            out, patch, reference_std=flat_reference_std,
+        )
         patch_sharp = _lap(out)
         note = (
             f"parche {initial:.0f} -> {patch_sharp:.0f} (original {src_sharp:.0f}, "
@@ -4724,7 +4810,8 @@ class ProcessMgr:
         return out, note
 
     @staticmethod
-    def _compensate_pasted_sharpness(result_frame, original_frame, mask):
+    def _compensate_pasted_sharpness(result_frame, original_frame, mask,
+                                     flat_budget_consumed=False):
         """v5.1204 — H-FS-004: compensa la nitidez de la cara ya PEGADA, en
         marco, para fotos.
 
@@ -4809,7 +4896,13 @@ class ProcessMgr:
                     cur_sharp = _lvar(np.clip(cand, 0, 255).astype(np.uint8))
                 arr = cand
         out = np.clip(arr, 0, 255).astype(np.uint8)
-        out, grain_note = ProcessMgr._limit_photo_flat_noise(out, result_frame, region)
+        # v5.1510: si el presupuesto de grano ya se consumió en el espacio
+        # alineado (techo único sobre el swap crudo), esta etapa no puede
+        # subir el grano plano por encima de su línea base ya limitada.
+        out, grain_note = ProcessMgr._limit_photo_flat_noise(
+            out, result_frame, region,
+            max_gain_override=1.0 if flat_budget_consumed else None,
+        )
         cur_sharp = _lvar(out)
         note = (
             f"pegada {initial:.0f} -> {cur_sharp:.0f} (original {src_sharp:.0f}, "
@@ -4980,6 +5073,27 @@ class ProcessMgr:
                     return ratio
         return None
 
+    @staticmethod
+    def _closed_video_mouth_restore(target_crop, swapped_aligned, settings):
+        """Restore a closed target mouth only if the generated mouth opens it."""
+        from roop.mouth_detector import detect_mouth_open_advanced
+
+        minimum = float(settings['video_closed_mouth_output_min_ratio'])
+        target_maximum = float(settings['video_closed_mouth_target_max_ratio'])
+        gap = float(settings['video_closed_mouth_output_min_gap'])
+        blend = float(settings['video_closed_mouth_expression_blend'])
+        if not (0 <= minimum <= 1 and 0 <= target_maximum <= 1
+                and 0 < gap <= 1 and 0 < blend <= 0.92):
+            raise ValueError('Invalid video closed-mouth settings')
+        _, target_ratio, target_data = detect_mouth_open_advanced(target_crop)
+        _, output_ratio, output_data = detect_mouth_open_advanced(swapped_aligned)
+        if target_data is None or output_data is None:
+            return 0.0, target_ratio, output_ratio
+        if (target_ratio <= target_maximum and output_ratio >= minimum
+                and output_ratio - target_ratio >= gap):
+            return blend, target_ratio, output_ratio
+        return 0.0, target_ratio, output_ratio
+
     def _source_mouth_ratio_for_photo(self, source_face):
         """Measure source expression once from its image; never infer it from identity."""
         direct_ratio = self._mouth_ratio_106(source_face)
@@ -5114,7 +5228,7 @@ class ProcessMgr:
         return float(m_blend)
 
     @staticmethod
-    def _profile_occlusion_guides(M, kps, bbox, raw_shape, ref_shape):
+    def _profile_occlusion_guides(M, kps, bbox, raw_shape, ref_shape, video_mode=False):
         """Puntos y silueta en el crop de detección, antes del x2 de GFPGAN.
 
         M puede estar a la resolución de reference_region. La oclusión se mide
@@ -5139,12 +5253,21 @@ class ProcessMgr:
             fw, fh = x2 - x1, y2 - y1
             if fw < 2 or fh < 2:
                 return None, None
-            quad = np.array([
-                [x1 - 0.08 * fw, y1 - 0.12 * fh],
-                [x2 + 0.08 * fw, y1 - 0.12 * fh],
-                [x2 + 0.08 * fw, y2 + 0.12 * fh],
-                [x1 - 0.08 * fw, y2 + 0.12 * fh],
-            ], dtype=np.float32).reshape(-1, 1, 2)
+            if video_mode:
+                side, top, bottom = get_faceswap_config()['video_occlusion_bbox_expansion']
+                quad = np.array([
+                    [x1 - side * fw, y1 + top * fh],
+                    [x2 + side * fw, y1 + top * fh],
+                    [x2 + side * fw, y2 + bottom * fh],
+                    [x1 - side * fw, y2 + bottom * fh],
+                ], dtype=np.float32).reshape(-1, 1, 2)
+            else:
+                quad = np.array([
+                    [x1 - 0.08 * fw, y1 - 0.12 * fh],
+                    [x2 + 0.08 * fw, y1 - 0.12 * fh],
+                    [x2 + 0.08 * fw, y2 + 0.12 * fh],
+                    [x1 - 0.08 * fw, y2 + 0.12 * fh],
+                ], dtype=np.float32).reshape(-1, 1, 2)
             quad_m = cv2.transform(quad, m_occ).reshape(-1, 2)
             if cv2.contourArea(quad_m.astype(np.float32)) <= 1.0:
                 return None, None
@@ -5433,14 +5556,14 @@ class ProcessMgr:
             return False
 
     @staticmethod
-    def _hold_previous_face_region(current_frame, prev_frame, bbox, blend=0.88, prev_mask=None):
-        """Hold only pixels covered by the last real swap mask."""
+    def _hold_previous_face_region(current_frame, prev_frame, bbox, blend=0.88, prev_mask=None, target_bbox=None):
+        """Hold only pixels covered by the last real swap mask, translated to target_bbox if supplied."""
         if prev_frame is None or bbox is None or current_frame is None or prev_mask is None:
             return current_frame
         try:
             if prev_frame.shape != current_frame.shape:
                 return current_frame
-            x1, y1, x2, y2 = [int(v) for v in bbox]
+            x1, y1, x2, y2 = [float(v) for v in bbox]
             fw, fh = x2 - x1, y2 - y1
             if fw <= 0 or fh <= 0:
                 return current_frame
@@ -5450,13 +5573,35 @@ class ProcessMgr:
             if prev_mask.shape[:2] != (h_f, w_f):
                 return current_frame
             applied_mask = np.clip(prev_mask.astype(np.float32), 0, 1)
-            blur_sz = max(21, min(fw, fh) // 5) | 1
+            prev_src = prev_frame
+            if target_bbox is not None:
+                tx1, ty1, tx2, ty2 = [float(v) for v in target_bbox]
+                if not np.isfinite((tx1, ty1, tx2, ty2)).all() or tx2 <= tx1 or ty2 <= ty1:
+                    return current_frame
+                if tx2 > tx1 and ty2 > ty1:
+                    dx = (tx1 + tx2) * 0.5 - (x1 + x2) * 0.5
+                    dy = (ty1 + ty2) * 0.5 - (y1 + y2) * 0.5
+                    max_shift = max(fw, fh) * 1.5
+                    if dx * dx + dy * dy > max_shift * max_shift:
+                        return current_frame
+                    if abs(dx) >= 0.5 or abs(dy) >= 0.5:
+                        shift_m = np.array([[1.0, 0.0, dx], [0.0, 1.0, dy]], dtype=np.float32)
+                        applied_mask = cv2.warpAffine(
+                            applied_mask, shift_m, (w_f, h_f),
+                            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0,
+                        )
+                        prev_src = cv2.warpAffine(
+                            prev_frame, shift_m, (w_f, h_f),
+                            flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE,
+                        )
+                        fw, fh = tx2 - tx1, ty2 - ty1
+            blur_sz = max(21, int(min(fw, fh)) // 5) | 1
             soft_mask = cv2.GaussianBlur(applied_mask, (blur_sz, blur_sz), 0)
-            soft_mask = np.clip(soft_mask * applied_mask * mix, 0, 1)
+            soft_mask = np.clip(soft_mask * applied_mask, 0, 1)
             soft_3ch = cv2.merge([soft_mask, soft_mask, soft_mask])
 
             curr = current_frame.astype(np.float32)
-            prev_matched = match_color_histogram(prev_frame, current_frame, blend_factor=0.35).astype(np.float32)
+            prev_matched = match_color_histogram(prev_src, current_frame, blend_factor=0.35).astype(np.float32)
             blended = curr * (1.0 - mix) + prev_matched * mix
             return (curr * (1.0 - soft_3ch) + blended * soft_3ch).astype(np.uint8)
         except Exception:
@@ -5909,23 +6054,39 @@ class ProcessMgr:
 
             # 1) Último kps sano de esta persona en este vídeo (misma pose).
             history = getattr(self, "_last_good_face_geom", None) or {}
-            stored = history.get(
-                f"{getattr(self, '_current_video_key', 'default')}|{person_idx}",
-            )
+            video_key = getattr(self, '_current_video_key', 'default')
+            stored = history.get(f"{video_key}|{person_idx}")
             if stored is not None:
                 kps_h = np.asarray(stored[0], dtype=np.float64)
                 bbox_h = np.asarray(stored[1], dtype=np.float64).reshape(-1)
                 if kps_h.shape == (5, 2) and bbox_h.size == 4:
                     bw_h = float(bbox_h[2] - bbox_h[0])
-                    if bw_h > 0 and np.isfinite(kps_h).all():
+                    bh_h = float(bbox_h[3] - bbox_h[1])
+                    if bw_h > 0 and np.isfinite(kps_h).all() and np.isfinite(bbox_h).all():
+                        # Scale uniformly using the tighter axis ratio so a shrinking
+                        # vertical bbox never pushes historical landmarks out of bounds.
+                        scale_h = min(bw / bw_h, bh / bh_h) if bh_h > 0 else (bw / bw_h)
                         center_h = np.array(
                             [(bbox_h[0] + bbox_h[2]) * 0.5,
                              (bbox_h[1] + bbox_h[3]) * 0.5],
                         )
-                        moved = (kps_h - center_h) * (bw / bw_h) + center
+                        moved = (kps_h - center_h) * scale_h + center
+                        if not landmarks_fit_bbox(moved.astype(np.float32), bbox.astype(np.float32)):
+                            fitted = self._fit_kps_similarity_to_bbox(
+                                moved, bbox,
+                                min_scale=get_faceswap_config()['align_video_min_shape_scale'],
+                            )
+                            if fitted is not None:
+                                moved = fitted
                         ok = _healthy(moved)
                         if ok is not None:
                             return ok
+
+            # A prior measured pose takes precedence over frontal source geometry.
+            # If it cannot be adapted to this bbox, let the caller use the short
+            # continuity bridge instead of inventing a different pose.
+            if stored is not None and getattr(self.options, "current_video_path", None):
+                return None
 
             # 2) Proporciones del source elegido dentro del bbox trackeado.
             src_kps = np.asarray(
@@ -5938,12 +6099,14 @@ class ProcessMgr:
                     and np.isfinite(src_kps).all()
                     and np.isfinite(src_bbox).all()):
                 src_bw = float(src_bbox[2] - src_bbox[0])
+                src_bh = float(src_bbox[3] - src_bbox[1])
                 if src_bw > 0:
+                    src_scale = min(bw / src_bw, bh / src_bh) if src_bh > 0 else (bw / src_bw)
                     src_center = np.array(
                         [(src_bbox[0] + src_bbox[2]) * 0.5,
                          (src_bbox[1] + src_bbox[3]) * 0.5],
                     )
-                    synth = (src_kps - src_center) / src_bw * bw + center
+                    synth = (src_kps - src_center) * src_scale + center
                     ok = _healthy(synth)
                     if ok is not None:
                         return ok
@@ -5952,7 +6115,7 @@ class ProcessMgr:
             return None
 
     @staticmethod
-    def _fit_kps_similarity_to_bbox(kps, bbox):
+    def _fit_kps_similarity_to_bbox(kps, bbox, min_scale=None):
         """v5.1493 — encaja los kps en el bbox con una escala uniforme.
 
         En fotos grandes el margen relajado (5 % del lado mayor) permite que
@@ -5990,8 +6153,8 @@ class ProcessMgr:
                 return None
             # No encoger más de lo que un ajuste de borde razonable exige:
             # una escala diminuta indica kps rotos, no una cara real.
-            floor = float(get_faceswap_config().get(
-                "align_photo_min_shape_scale", 0.85))
+            floor = float(min_scale if min_scale is not None else
+                          get_faceswap_config()["align_photo_min_shape_scale"])
             if not np.isfinite(floor) or not 0 < floor <= 1:
                 raise ValueError("align_photo_min_shape_scale must be in (0, 1]")
             scale = min(1.0, scale * 0.999)
@@ -6064,9 +6227,13 @@ class ProcessMgr:
             if not landmarks_fit_bbox(kps, bbox):
                 det = float(getattr(target_face, "det_score", 0.0) or 0.0)
                 if det >= 0.50 and landmarks_fit_bbox(kps, bbox, relaxed=True):
-                    is_photo = not getattr(self.options, "current_video_path", None)
-                    fit = (self._fit_kps_similarity_to_bbox(kps, bbox)
-                           if is_photo else self._clamp_kps_to_bbox(kps, bbox))
+                    # Preserve facial geometry in both photo and video using uniform scaling
+                    # instead of per-point clamping, which distorts eyes/mouth on large faces.
+                    scale_key = ("align_video_min_shape_scale"
+                                 if getattr(self.options, "current_video_path", None)
+                                 else "align_photo_min_shape_scale")
+                    fit = self._fit_kps_similarity_to_bbox(
+                        kps, bbox, min_scale=get_faceswap_config()[scale_key])
                     if (fit is not None
                             and landmarks_fit_bbox(fit, bbox)
                             and self._coherent_face_geometry(fit, bbox)[0]):
@@ -6147,6 +6314,9 @@ class ProcessMgr:
         # mask on the instance. The next face must not reuse it.
         self._mouth_blend_mask = None
         self._mouth_blend_factor = 0.0
+        # v5.1510: línea base plana del swap crudo de ESTA cara; las etapas de
+        # nitidez comparten un único techo de grano sobre ella.
+        self._photo_flat_ref_std = None
 
         # LOGS DE DIAGNÓSTICO INICIAL (v5.40)
         if call_num % 100 == 1 or call_num <= 5:
@@ -6212,6 +6382,16 @@ class ProcessMgr:
                         target_face = self._face_with_kps(target_face, _fixed_kps)
                         _kps_chk = _fixed_kps
                     else:
+                        if getattr(self.options, 'current_video_path', None):
+                            _vkey_a = getattr(self, '_current_video_key', 'default')
+                            _vbase_a = _vkey_a[6:] if _vkey_a.startswith('video_') else _vkey_a
+                            _cont_a = self._swap_continuity_hold(
+                                original_frame, _vbase_a, target_face,
+                                getattr(target_face, 'bbox', None), call_num,
+                                'landmarks fuera del bbox',
+                            )
+                            if _cont_a is not None:
+                                return _cont_a
                         return self._swap_from_saved_reference(
                             source_face, target_face, result_frame,
                             original_frame, call_num, photo_path=photo_path,
@@ -6277,6 +6457,16 @@ class ProcessMgr:
                                 # Los kps ya no pasan por el return: el flujo
                                 # normal continúa con la geometría saneada.
                             else:
+                                if getattr(self.options, 'current_video_path', None):
+                                    _vkey_b = getattr(self, '_current_video_key', 'default')
+                                    _vbase_b = _vkey_b[6:] if _vkey_b.startswith('video_') else _vkey_b
+                                    _cont_b = self._swap_continuity_hold(
+                                        original_frame, _vbase_b, target_face,
+                                        getattr(target_face, 'bbox', None), call_num,
+                                        'geometría kps incoherente',
+                                    )
+                                    if _cont_b is not None:
+                                        return _cont_b
                                 return self._swap_from_saved_reference(
                                     source_face, target_face, result_frame,
                                     original_frame, call_num, photo_path=photo_path,
@@ -6704,36 +6894,27 @@ class ProcessMgr:
                 prev_frame_result = getattr(self, '_prev_frame_result', {}).get(video_key)
                 last_bbox = getattr(self, '_last_swap_bbox', {}).get(video_basename)
                 if prev_frame_result is not None and last_bbox is not None:
-                    # v5.1074c: Ghost hold máximo 3 frames con fade agresivo.
-                    # Antes: hold_blend 0.96/0.90 + fade en 6 frames → hasta 8 frames
-                    # de swap congelado en posición vieja ("ponia caras cuando no habian").
-                    # Ahora: hold_blend 0.80/0.70 + fade en 4 frames → máximo 4 frames
-                    # visibles, luego fade a 0.10 → original.
                     _gh_count = getattr(self, f'_ghost_hold_count_{video_basename}', 0)
-                    if _gh_count >= 3:
-                        hold_blend = 0.10
-                    else:
-                        hold_blend = 0.80 if closeup_active else 0.70
+                    hold_blend = 0.80 if closeup_active else 0.70
                     setattr(self, f'_ghost_hold_count_{video_basename}', _gh_count + 1)
                     if call_num % 25 == 1:
                         print(
                             f"[TRACK] Frame {call_num}: ghost lost={lost_count} "
-                            f"→ hold swap {_gh_count+1}/3 (closeup={closeup_active})"
+                            f"→ hold swap {_gh_count+1}/{get_faceswap_config()['video_hold_fade_frames']} (closeup={closeup_active})"
                         )
                     # Fade-out del hold: se reduce gradualmente la región medida anterior.
                     hold_blend = self._faded_hold_blend(video_basename, hold_blend)
-                    if hold_blend < 0.10:
+                    if hold_blend <= 0.0:
                         if call_num % 25 == 1:
                             print(f"[TRACK] Frame {call_num}: ghost fade completo → original")
                         return composite_base
-                    # v5.1001: usar bbox predicha de ghost_face (desplazada con dx,dy) en vez de last_bbox
-                    if not hasattr(self, '_last_swap_bbox'):
-                        self._last_swap_bbox = {}
-                    self._last_swap_bbox[video_basename] = (x1, y1, x2, y2)
-                    # Sin máscara trasladada válida, el hold conserva el fotograma original.
+                    prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
+                    # Keep last_bbox/prev_mask synchronized: translate from the last
+                    # verified swap position without erasing its reference box.
                     return self._hold_previous_face_region(
-                        original_frame, prev_frame_result, (x1, y1, x2, y2),
-                        blend=hold_blend, prev_mask=None,
+                        original_frame, prev_frame_result, last_bbox,
+                        blend=hold_blend, prev_mask=prev_mask,
+                        target_bbox=(x1, y1, x2, y2),
                     )
                 fade_attr = f'_ghost_fade_alpha_{video_basename}'
                 fade_alpha = getattr(self, fade_attr, None)
@@ -6748,9 +6929,11 @@ class ProcessMgr:
                         setattr(self, fade_attr, fade_alpha)
                         if call_num % 10 == 1:
                             print(f"[TRACK] Frame {call_num}: ghost fading α={fade_alpha:.2f}")
+                        prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                         return self._hold_previous_face_region(
                             original_frame, prev_frame_result, last_bbox,
-                            blend=fade_alpha, prev_mask=None,
+                            blend=fade_alpha, prev_mask=prev_mask,
+                            target_bbox=(x1, y1, x2, y2),
                         )
                     if call_num % 25 == 1:
                         print(f"[TRACK] Frame {call_num}: ghost post-corte → original")
@@ -6775,9 +6958,11 @@ class ProcessMgr:
                         if not hasattr(self, '_last_swap_bbox'):
                             self._last_swap_bbox = {}
                         self._last_swap_bbox[video_basename] = last_bbox  # Reusar bbox anterior (NO actualizar)
-                        # Sin máscara actual válida, el hold conserva el fotograma original.
+                        prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
+                        hold_blend = self._faded_hold_blend(video_basename, 0.82)
                         return self._hold_previous_face_region(
-                            original_frame, prev_frame_result, last_bbox, blend=0.82, prev_mask=None,
+                            original_frame, prev_frame_result, last_bbox, blend=hold_blend,
+                            prev_mask=prev_mask, target_bbox=(x1, y1, x2, y2),
                         )
                     if call_num % 10 == 1:
                         print(f"[SKIP] Frame {call_num}: swap saltado (det_score={det_score:.2f}, vel={velocity:.0f}px)")
@@ -6816,11 +7001,15 @@ class ProcessMgr:
             # The alignment matrix belongs to this frame's landmarks. Mixing
             # it with the previous frame shifts the pasted face during turns
             # and after tracking recovery; smooth colors, never geometry.
+            aligned_ema_compatible = False
             if M is not None and enable_temporal_smoothing:
                 m_attr = f'_m_ema_{video_basename}'
                 prev_m = getattr(self, m_attr, None)
                 if prev_m is not None:
                     m_diff = np.max(np.abs(M - prev_m))
+                    aligned_ema_compatible = m_diff <= float(
+                        get_faceswap_config()['video_aligned_ema_max_matrix_delta']
+                    )
                 else:
                     m_diff = 0.0
                 # Guardar m_diff para EMA condicional en otros subsistemas
@@ -6898,13 +7087,17 @@ class ProcessMgr:
                                     min_std_override=get_faceswap_config()["photo_enhancer_flat_noise_min_std"],
                                 )
                                 print(f"[QUALITY] grano enhancer foto: {_enh_grain_note}", flush=True)
+                                self._photo_flat_ref_std = self._photo_flat_texture_std(
+                                    raw_for_blend,
+                                )
                             
                             # Estabilización temporal EMA del enhancer
                             if enable_temporal_smoothing and video_key:
                                 if not hasattr(self, '_enhancer_ema'):
                                     self._enhancer_ema = {}
                                 prev_enh = self._enhancer_ema.get(video_key)
-                                if prev_enh is not None and prev_enh.shape == swapped_face_aligned.shape:
+                                if (aligned_ema_compatible and prev_enh is not None
+                                        and prev_enh.shape == swapped_face_aligned.shape):
                                     enh_ema_alpha = 0.50 if is_profile else 0.55
                                     # v5.1024: EMA condicional — movimiento rápido reduce inercia
                                     cur_m_diff = getattr(self, f'_m_diff_{video_basename}', 0)
@@ -6934,6 +7127,9 @@ class ProcessMgr:
                                 try:
                                     _comp_patch, _sharp_note = self._compensate_face_sharpness(
                                         swapped_face_aligned, original_frame, M,
+                                        flat_reference_std=getattr(
+                                            self, '_photo_flat_ref_std', None,
+                                        ),
                                     )
                                     swapped_face_aligned = _comp_patch
                                     _photo_compensated = True
@@ -7001,7 +7197,8 @@ class ProcessMgr:
                 if not hasattr(self, '_color_ema'):
                     self._color_ema = {}
                 prev_color = self._color_ema.get(video_key)
-                if prev_color is not None and prev_color.shape == swapped_face_aligned.shape:
+                if (aligned_ema_compatible and prev_color is not None
+                        and prev_color.shape == swapped_face_aligned.shape):
                     # v5.95: Color EMA más responsivo — 42% nuevo (antes 28%) para reducir efecto congelado
                     ui_identity = float(getattr(roop.globals, 'enhancer_blend_factor', 0.70))
                     color_ema_alpha = 0.72 if is_profile else (0.58 if ui_identity >= 0.85 else 0.65)
@@ -7042,11 +7239,13 @@ class ProcessMgr:
                 warp_face_support = self._limit_face_paste(
                     warp_face_support, is_profile, (x1, y1, x2, y2), (h_f, w_f),
                 )
-                # v5.1073: INTER_LANCZOS4 para upscaling de mayor calidad (evita bilinear borroso)
+                # v5.1073: INTER_LANCZOS4 para upscaling de mayor calidad (evita bilinear borroso).
+                # BORDER_REPLICATE avoids Lanczos ringing against synthetic black (0) at
+                # crop edges; warp_face_support still masks everything outside the crop.
                 warp_interp = cv2.INTER_LANCZOS4 if swapped_face_aligned.shape[0] >= 400 else cv2.INTER_LINEAR
                 warped_face = cv2.warpAffine(
                     swapped_face_aligned, M_inv, (w_f, h_f),
-                    flags=warp_interp, borderMode=warp_border, borderValue=0,
+                    flags=warp_interp, borderMode=cv2.BORDER_REPLICATE,
                 )
 
                 # Safety fill: rellenar áreas negras del warp con el frame original para evitar "máscara negra"
@@ -7103,9 +7302,14 @@ class ProcessMgr:
 
                 if final_mask is None:
                     # H-FS-004: sin forma medida no se inventa contorno. En vídeo,
-                    # si hay historial de swap y no acaba de haber un corte de
-                    # escena, se reutiliza el mismo hold que la pérdida de
-                    # detección; sin historial se conserva el fotograma sin swap.
+                    # primero intenta el puente verificado (1-2 frames) trasladado al
+                    # bbox actual; luego el hold clásico de tracking mientras dure la
+                    # ventana sin corte de escena.
+                    continuity = self._swap_continuity_hold(
+                        original_frame, video_basename, target_face,
+                        (x1, y1, x2, y2), call_num, 'sin segmentación medida')
+                    if continuity is not None:
+                        return continuity
                     prev_full = getattr(self, '_prev_frame_result', {}).get(video_key)
                     last_bbox = getattr(self, '_last_swap_bbox', {}).get(video_basename)
                     if (
@@ -7115,19 +7319,15 @@ class ProcessMgr:
                         and self._should_hold_previous_swap(video_basename)
                     ):
                         fade_blend = self._faded_hold_blend(video_basename, 0.88)
-                        if fade_blend >= 0.10:
+                        if fade_blend > 0.0:
                             prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                             if call_num % 20 == 1:
                                 print("[MASK_HOLD] Sin segmentación medida; hold del frame anterior", flush=True)
                             return self._hold_previous_face_region(
                                 original_frame, prev_full, last_bbox,
                                 blend=fade_blend, prev_mask=prev_mask,
+                                target_bbox=(x1, y1, x2, y2),
                             )
-                    continuity = self._swap_continuity_hold(
-                        original_frame, video_basename, target_face,
-                        (x1, y1, x2, y2), call_num, 'sin segmentación medida')
-                    if continuity is not None:
-                        return continuity
                     print("[MASK_SKIP] Sin segmentación medida; se conserva el fotograma", flush=True)
                     self._register_mask_skip()
                     return result_frame
@@ -7147,10 +7347,12 @@ class ProcessMgr:
                     _occ_pts, _occ_interior = self._profile_occlusion_guides(
                         M, getattr(target_face, 'kps', None), (x1, y1, x2, y2),
                         raw_swapped_aligned.shape, _ref_for_occ.shape,
+                        video_mode=bool(getattr(self.options, 'current_video_path', None)),
                     )
                 occ_mask_aligned = detect_foreground_occlusion(
                     raw_swapped_aligned, reference_region,
                     feature_points=_occ_pts, interior_mask=_occ_interior,
+                    video_mode=bool(getattr(self.options, 'current_video_path', None)),
                 )
                 occ_settings = get_faceswap_config()
                 occ_support = float(occ_settings["occlusion_support_threshold"])
@@ -7232,23 +7434,43 @@ class ProcessMgr:
                     # cubrir) y en closeup deja swap visible a través del objeto.
                     _occ_blur = int(max(11, min(41, (min(face_w, face_h) // 6) | 1))) | 1
                     occ_mask_frame = cv2.GaussianBlur(occ_mask_frame, (_occ_blur, _occ_blur), 0)
+                    occ_eff_strength = occ_strength
                     if enable_temporal_smoothing and video_key:
+                        # Taper strength smoothly near occ_max to prevent binary 80%↔0%
+                        # flicker when bangs/shadows fluctuate around the 0.40 cutoff.
+                        taper_start = occ_max * float(occ_settings['video_occlusion_taper_start_fraction'])
+                        if occ_frac > taper_start and occ_max > taper_start:
+                            occ_eff_strength *= max(0.0, (occ_max - occ_frac) / (occ_max - taper_start))
                         prev_occ_frame = getattr(self, '_occ_frame_ema', {}).get(video_key)
                         if prev_occ_frame is not None and prev_occ_frame.shape == occ_mask_frame.shape:
-                            occ_mask_frame = cv2.addWeighted(occ_mask_frame, 0.80, prev_occ_frame, 0.20, 0)
+                            current_weight = float(occ_settings['video_occlusion_mask_current_weight'])
+                            occ_mask_frame = cv2.addWeighted(
+                                occ_mask_frame, current_weight,
+                                prev_occ_frame, 1.0 - current_weight, 0,
+                            )
                         self._occ_frame_ema[video_key] = occ_mask_frame.copy()
                     # v5.1130: cap 0.75→0.88 — con cap 0.75 un objeto real dejaba ≥25%
                     # del swap visible a través ("la mano no tapa la cara"). El gate
                     # anti-falso-positivo (0.01-0.40 + SKIP en baja calidad) protege
                     # contra sombras/pelo, así que el cap puede ser más alto.
-                    reduction = occ_mask_frame * occ_strength
+                    reduction = occ_mask_frame * occ_eff_strength
                     reduction = np.minimum(reduction, 0.88)
                     final_mask = np.clip(final_mask - reduction, 0, 1.0)
-                    occ_applied = True
+                    occ_applied = occ_eff_strength > float(occ_settings['video_occlusion_min_effective_strength'])
                     if call_num % 100 == 1:
-                        print(f"[QUALITY] Oclusión aplicada (fuerza={occ_strength:.2f}, cap=0.88, frac={occ_frac*100:.0f}%)")
-                elif call_num % 100 == 1 and occ_frac > occ_max:
-                    print(f"[QUALITY] Oclusión SKIP (frac={occ_frac*100:.0f}% > 40% — máscara no localizada)")
+                        print(f"[QUALITY] Oclusión aplicada (fuerza={occ_eff_strength:.2f}, cap=0.88, frac={occ_frac*100:.0f}%)")
+                else:
+                    if enable_temporal_smoothing and video_key:
+                        prev_occ_frame = getattr(self, '_occ_frame_ema', {}).get(video_key)
+                        if prev_occ_frame is not None and prev_occ_frame.shape == final_mask.shape:
+                            decayed_occ = prev_occ_frame * float(occ_settings['video_occlusion_decay_weight'])
+                            if float(decayed_occ.max()) >= float(occ_settings['video_occlusion_min_effective_strength']):
+                                self._occ_frame_ema[video_key] = decayed_occ
+                                final_mask = np.clip(final_mask - np.minimum(decayed_occ * occ_strength, 0.88), 0, 1.0)
+                            else:
+                                self._occ_frame_ema.pop(video_key, None)
+                    if call_num % 100 == 1 and occ_frac > occ_max:
+                        print(f"[QUALITY] Oclusión SKIP (frac={occ_frac*100:.0f}% > 40% — máscara no localizada)")
 
                 # La misma máscara se consulta después para decidir si se pegan
                 # píxeles originales sobre la boca. Una máscara global rechazada
@@ -7303,6 +7525,9 @@ class ProcessMgr:
             mouth_paste_strength = 0.0
             mouth_source_ratio = None
             mouth_target_106_ratio = None
+            mouth_target_probe_ratio = None
+            mouth_output_ratio = None
+            closed_expression_preserve = False
 
             # ============================================
             # 5c. Preservación oral: expresión actual y oclusión medida.
@@ -7331,7 +7556,7 @@ class ProcessMgr:
             # marquen apertura. El blend normal será 0 y solo quedará el objeto.
             # Además permite que el blend oral se desvanezca de forma temporal
             # en vez de encenderse/apagarse de golpe entre frames.
-            if (mouth_open or is_single_photo or enable_temporal_smoothing) and mouth_region is not None and mask_before_mouth is not None:
+            if mouth_region is not None and mask_before_mouth is not None:
                 mouth_occ_score = 0.0
                 mouth_occ_rel = 0.0
                 mouth_occ_ring = 0.0
@@ -7371,11 +7596,30 @@ class ProcessMgr:
                     m_blend = 0.38
                 else:
                     m_blend = 0.32
-                # En vídeo una boca cerrada no tiene expresión que preservar.
-                # Debe ser swap puro; el objeto oral, si se detecta abajo,
-                # vuelve a elevar el blend de forma explícita.
+                # En vídeo una boca cerrada puede entrar en conflicto con una
+                # sonrisa abierta de la fuente. Solo se conserva la expresión
+                # del destino si ambas bocas medidas prueban ese conflicto.
                 if not mouth_open and not is_single_photo:
                     m_blend = 0.0
+                    if not mouth_low_quality:
+                        video_mouth_settings = get_faceswap_config()
+                        margin_ratio = float(video_mouth_settings['video_closed_mouth_probe_bbox_margin'])
+                        if not 0 <= margin_ratio <= 0.5:
+                            raise ValueError('Invalid video closed-mouth crop margin')
+                        mouth_pad = int(max(bx2 - bx1, by2 - by1) * margin_ratio)
+                        tx1 = max(0, int(bx1) - mouth_pad)
+                        ty1 = max(0, int(by1) - mouth_pad)
+                        tx2 = min(original_frame.shape[1], int(bx2) + mouth_pad)
+                        ty2 = min(original_frame.shape[0], int(by2) + mouth_pad)
+                        if tx2 > tx1 and ty2 > ty1:
+                            restore, mouth_target_probe_ratio, mouth_output_ratio = (
+                                self._closed_video_mouth_restore(
+                                    original_frame[ty1:ty2, tx1:tx2],
+                                    swapped_face_aligned, video_mouth_settings,
+                                )
+                            )
+                            m_blend = restore
+                            closed_expression_preserve = restore > 0
                 if mouth_open_ratio > 0.22:
                     oral_strength = min(1.0, (mouth_open_ratio - 0.22) / 0.35)
                     m_blend = min(0.65, m_blend * (1.0 + oral_strength * 0.80))
@@ -7587,10 +7831,17 @@ class ProcessMgr:
                         self._mouth_blend_ema_by_person = {}
                     if not hasattr(self, '_mouth_force_paste_by_person'):
                         self._mouth_force_paste_by_person = {}
+                    if not hasattr(self, '_mouth_closed_expression_by_person'):
+                        self._mouth_closed_expression_by_person = {}
                     _prev_m_blend = self._mouth_blend_ema_by_person.get(_mouth_ema_key, m_blend)
                     # Cuando el objeto sale de la boca, no arrastrar durante
                     # varios frames el 90% de restauración del frame anterior.
                     if self._mouth_force_paste_by_person.get(_mouth_ema_key, False) and not mouth_force_paste:
+                        _prev_m_blend = m_blend
+                    # A closed-mouth correction must not close the next frame
+                    # when the target starts speaking or the conflict ends.
+                    if (self._mouth_closed_expression_by_person.get(_mouth_ema_key, False)
+                            and not closed_expression_preserve):
                         _prev_m_blend = m_blend
                     _blend_current = 0.72 if mouth_force_paste else 0.60
                     m_blend = float(np.clip(
@@ -7598,6 +7849,7 @@ class ProcessMgr:
                         0.0, 0.92,
                     ))
                     self._mouth_blend_ema_by_person[_mouth_ema_key] = m_blend
+                    self._mouth_closed_expression_by_person[_mouth_ema_key] = closed_expression_preserve
                     self._mouth_force_paste_by_person[_mouth_ema_key] = mouth_force_paste
                 apply_mouth_preserve = m_blend >= 0.10
                 # Always define the diagnostic measurement.  It is reported on
@@ -7612,7 +7864,7 @@ class ProcessMgr:
                     mouth_reason = (
                         "object" if mouth_paste_strength > 0.0 else
                         "geometry" if mouth_geometry_preserve else
-                        "expression" if mouth_open else "seam"
+                        "expression" if mouth_open or closed_expression_preserve else "seam"
                     )
                     print(
                         f"[MOUTH_DECISION] file={os.path.basename(photo_path or video_basename)!r} "
@@ -7620,6 +7872,8 @@ class ProcessMgr:
                         f"ratio={mouth_open_ratio:.3f} smooth={mouth_open_ratio_smooth:.3f} "
                         f"target_106_ratio={mouth_target_106_ratio if mouth_target_106_ratio is not None else 'unavailable'} "
                         f"source_ratio={mouth_source_ratio if mouth_source_ratio is not None else 'unavailable'} "
+                        f"target_probe_ratio={mouth_target_probe_ratio if mouth_target_probe_ratio is not None else 'unavailable'} "
+                        f"output_ratio={mouth_output_ratio if mouth_output_ratio is not None else 'unavailable'} "
                         f"open={mouth_open} occ={mouth_occ_score:.5f} rel={mouth_occ_rel:.3f} "
                         f"ring={mouth_occ_ring:.3f} occ_frac={occ_frac:.3f} occ_applied={occ_applied} "
                         f"geometry={mouth_geometry_preserve} axis={mouth_grounding_axis_corrected} "
@@ -7716,9 +7970,13 @@ class ProcessMgr:
                     )
                 if self._mask_needs_safety_recovery(recovered_mask, face_w, face_h):
                     # v5.1319: mismo hold temporal que el gate 1 (línea ~6090).
-                    # Los 227 "Contorno medido insuficiente" del lote 2026-11-07
-                    # (219 en el vídeo 9, sobre todo perfil/primer plano) salían
-                    # sin swap sin llegar a probar el reuso del frame anterior.
+                    # Primero puente de continuidad verificado (1-2 frames) y luego
+                    # hold con máscara trasladada mientras dure la ventana sin corte.
+                    continuity = self._swap_continuity_hold(
+                        original_frame, video_basename, target_face,
+                        (x1, y1, x2, y2), call_num, 'contorno insuficiente')
+                    if continuity is not None:
+                        return continuity
                     prev_full = getattr(self, '_prev_frame_result', {}).get(video_key)
                     last_bbox = getattr(self, '_last_swap_bbox', {}).get(video_basename)
                     if (
@@ -7728,7 +7986,7 @@ class ProcessMgr:
                         and self._should_hold_previous_swap(video_basename)
                     ):
                         fade_blend = self._faded_hold_blend(video_basename, 0.88)
-                        if fade_blend >= 0.10:
+                        if fade_blend > 0.0:
                             prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
                             # Sin throttling: son como mucho ~3 por episodio y
                             # esta etiqueta es la evidencia del rescate (fix B).
@@ -7736,12 +7994,8 @@ class ProcessMgr:
                             return self._hold_previous_face_region(
                                 original_frame, prev_full, last_bbox,
                                 blend=fade_blend, prev_mask=prev_mask,
+                                target_bbox=(x1, y1, x2, y2),
                             )
-                    continuity = self._swap_continuity_hold(
-                        original_frame, video_basename, target_face,
-                        (x1, y1, x2, y2), call_num, 'contorno insuficiente')
-                    if continuity is not None:
-                        return continuity
                     print("[MASK_SKIP] Contorno medido insuficiente; se conserva el fotograma", flush=True)
                     self._register_mask_skip()
                     return result_frame
@@ -7815,13 +8069,10 @@ class ProcessMgr:
 
             mask_3ch = mask_3ch * swap_weight
 
-            if blend_mask is not None:
-                warped_face = self._prime_warp_edges(
-                    warped_face, original_frame, blend_mask, face_w, face_h,
-                )
-
             # RAW belongs to this face and this frame; project using its
             # alignment rather than stretching an aligned crop across the image.
+            # Apply before _prime_warp_edges so high-frequency raw boundary edges
+            # are not added on top of primed hair/bangs pixels (causes 1-2px bright halo).
             if raw_swapped_aligned is not None and M is not None:
                 try:
                     detail_strength = float(get_faceswap_config()["raw_detail_strength"])
@@ -7834,6 +8085,11 @@ class ProcessMgr:
                         print(f"[REINJECT_DETAIL] Detail strength={detail_strength:.2f} projected with alignment", flush=True)
                 except Exception as reinject_err:
                     print(f"[REINJECT_DETAIL] Omitido: {reinject_err}", flush=True)
+
+            if blend_mask is not None:
+                warped_face = self._prime_warp_edges(
+                    warped_face, original_frame, blend_mask, face_w, face_h,
+                )
 
             # v5.1027: Merge mouth blend into main composite mask (single pass)
             # para eliminar la transición visible del two-pass. La máscara 3CH
@@ -7932,6 +8188,9 @@ class ProcessMgr:
                 try:
                     result_frame, _paste_sharp_note = self._compensate_pasted_sharpness(
                         result_frame, original_frame, blend_mask,
+                        flat_budget_consumed=(
+                            getattr(self, '_photo_flat_ref_std', None) is not None
+                        ),
                     )
                     print(f"[QUALITY] nitidez pegada: {_paste_sharp_note}", flush=True)
                 except Exception as paste_sharp_err:
