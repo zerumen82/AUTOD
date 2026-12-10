@@ -10000,11 +10000,17 @@ class ImgEditorManager:
         # El router global reinterpretaba el marco entero (log 00:48:
         # mask=global, identidad 0/2, edit_1792709573.png). Una sola pasada
         # escribe el prompt en la persona medida y deja el resto de la foto.
+        _simple_structural_remove = bool(
+            prompt
+            and not self._split_compound_instruction(prompt)
+            and self._prompt_authority_facts(prompt_raw, prompt).get("structural_remove")
+        )
         if (prompt and mask_image is None and _compound_depth == 0
                 and not quality_only and quality_style != "solo_mejora"
                 and not (quality_hybrid and quality_use_generative is True)
                 and (engine == "kontext" or auto_requested)
-                and not explicit_viewpoint_request):
+                and not explicit_viewpoint_request
+                and not _simple_structural_remove):
             from roop.img_editor.selected_region_edit import edit_described_subject
             described = edit_described_subject(
                 self, img, prompt_raw, prompt, detected_faces,
@@ -11653,7 +11659,17 @@ class ImgEditorManager:
                                     "[ImgEditor] Región integrada sobre la foto original",
                                     flush=True,
                                 )
-                                if native_local_edit and not native_refine_enabled:
+                                if authority_facts.get("structural_remove"):
+                                    # No regenerar otra vez la zona ya rellenada
+                                    # con el mismo prompt de eliminación: ese pase
+                                    # puede reintroducir lo que acaba de quitarse.
+                                    print(
+                                        "[ImgEditor] Refino focal omitido en "
+                                        "eliminación; se conserva el resultado "
+                                        "del pase de reconstrucción",
+                                        flush=True,
+                                    )
+                                elif native_local_edit and not native_refine_enabled:
                                     print(
                                         "[ImgEditor] Refino focal omitido: la edición "
                                         "local nativa conserva su primer pase",
