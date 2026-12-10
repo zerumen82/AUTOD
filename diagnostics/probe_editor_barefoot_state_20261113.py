@@ -85,6 +85,56 @@ class FakeMaskerWholePhrase:
         return mask
 
 
+class _JacketOnlyMasker:
+    """Jacket exact query measures a torso block; barefoot queries nothing."""
+
+    def generate_mask(self, image, query, threshold=0.4):
+        q = (query or "").strip().lower()
+        mask = Image.new("L", (W, H), 0)
+        draw = ImageDraw.Draw(mask)
+        if q in {"jacket", "chaqueta"}:
+            draw.rectangle((100, 120, 300, 260), fill=255)
+        elif "woman" in q or "mujer" in q or "subject" in q:
+            draw.rectangle(BLOCK_PERSON, fill=255)
+        else:
+            return None
+        return mask
+
+
+class _JacketContainsMasker:
+    """State clause measures the jacket; barefoot queries measure nothing."""
+
+    def generate_mask(self, image, query, threshold=0.4):
+        q = (query or "").lower()
+        mask = Image.new("L", (W, H), 0)
+        draw = ImageDraw.Draw(mask)
+        if "jacket" in q or "chaqueta" in q:
+            draw.rectangle((100, 120, 300, 260), fill=255)
+        elif "woman" in q or "mujer" in q or "subject" in q:
+            draw.rectangle(BLOCK_PERSON, fill=255)
+        else:
+            return None
+        return mask
+
+
+class _ShoesStockingsMasker:
+    """Shoes/stockings measure; barefoot/woman semantics do not leak band."""
+
+    def generate_mask(self, image, query, threshold=0.4):
+        q = (query or "").lower()
+        mask = Image.new("L", (W, H), 0)
+        draw = ImageDraw.Draw(mask)
+        if "stocking" in q or "medias" in q:
+            draw.rectangle(BLOCK_STOCKINGS, fill=255)
+        elif "shoes" in q or "zapatos" in q:
+            draw.rectangle(BLOCK_SHOES, fill=255)
+        elif "woman" in q or "mujer" in q or "subject" in q:
+            draw.rectangle(BLOCK_PERSON, fill=255)
+        else:
+            return None
+        return mask
+
+
 class FakeClient:
     def __init__(self, result_image=None, solid_color=None):
         self.result_image = result_image
@@ -110,7 +160,8 @@ def noop(*args, **kwargs):
 
 
 def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
-                  translated="The woman must go barefoot", masker=None):
+                  translated="The woman must go barefoot", masker=None,
+                  pass_note="ok", pass_budget=None):
     image = build_image()
     client = FakeClient()
     clothing = _rect((H, W), BLOCK_TORSO)
@@ -118,7 +169,8 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
     def fake_pass(mgr, cli, img, zone, support, prompt, *args, **kwargs):
         captured["zone"] = np.asarray(zone, dtype=bool).copy()
         captured["kwargs"] = kwargs
-        return img.copy(), "ok"
+        captured["calls"] = captured.get("calls", 0) + 1
+        return img.copy(), pass_note
 
     with patch.object(manager, "_get_clipseg_masker", return_value=masker or FakeMasker()), \
             patch.object(manager, "_release_local_gpu_before_comfy", noop), \
@@ -136,7 +188,7 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
         result, message, mask = sre.edit_described_subject(
             manager, image, raw_prompt, translated,
             [SimpleNamespace(bbox=np.array([170, 50, 230, 110], dtype=float))],
-            engine="longcat", automatic=True,
+            engine="longcat", automatic=True, pass_budget=pass_budget,
         )
     return captured, result, message
 
@@ -382,6 +434,138 @@ def main():
         _c is not None and sre.TARGET_RESIDUAL_FAIL in (_n or ""),
         (_n or "")[:130],
     )
+
+    # v5.1517 (delta): objetivo bajo medido + estado de pies sin medir →
+    # la zona une la banda inferior de la persona (geometría).
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="la mujer debe ir sin chaqueta, debe ir descalza",
+        translated="the woman must go without a jacket, she must go barefoot",
+        masker=_JacketOnlyMasker(),
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        jacket_block = _rect((H, W), (100, 120, 300, 260))
+        jacket_share = float((zone & jacket_block).sum()) / max(
+            1, int(jacket_block.sum()))
+        check(
+            "banda inferior: objetivo bajo + estado sin medir une la banda",
+            jacket_share >= 0.60 and bool(zone[300, 100]),
+            f"chaqueta={jacket_share:.0%} banda(300,100)={bool(zone[300, 100])}",
+        )
+    else:
+        check("banda inferior: la ruta llega al motor", False, _m)
+
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="la mujer debe ir sin chaqueta, debe ir descalza",
+        translated="the woman must go without a jacket, she must go barefoot",
+        masker=_JacketContainsMasker(),
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        jacket_block = _rect((H, W), (100, 120, 300, 260))
+        jacket_share = float((zone & jacket_block).sum()) / max(
+            1, int(jacket_block.sum()))
+        check(
+            "banda inferior (estado parcial): también une la banda",
+            jacket_share >= 0.60 and bool(zone[300, 100]),
+            f"chaqueta={jacket_share:.0%} banda(300,100)={bool(zone[300, 100])}",
+        )
+    else:
+        check("banda inferior (estado parcial): la ruta llega al motor", False, _m)
+
+    # v5.1517 (delta revisor): sin cláusula de estado real no hay banda,
+    # aunque el objetivo sea bajo y la cobertura de banda sea parcial.
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="la mujer debe ir sin zapatos",
+        translated="the woman must go without shoes",
+        masker=_ShoesStockingsMasker(),
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        shoes = _rect((H, W), BLOCK_SHOES)
+        shoes_share = float((zone & shoes).sum()) / max(1, int(shoes.sum()))
+        check(
+            "sin banda: «sin zapatos» solo no gana la banda inferior",
+            shoes_share >= 0.60 and not bool(zone[300, 100]),
+            f"zapatos={shoes_share:.0%} banda(300,100)={bool(zone[300, 100])}",
+        )
+    else:
+        check("sin banda: «sin zapatos» llega al motor", False, _m)
+
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="la mujer debe ir sin zapatos, debe ir sin medias",
+        translated="the woman must go without shoes, she must go without stockings",
+        masker=_ShoesStockingsMasker(),
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        shoes = _rect((H, W), BLOCK_SHOES)
+        stockings = _rect((H, W), BLOCK_STOCKINGS)
+        shoes_share = float((zone & shoes).sum()) / max(1, int(shoes.sum()))
+        stockings_share = float((zone & stockings).sum()) / max(
+            1, int(stockings.sum()))
+        check(
+            "sin banda: objetivos sin estado no ganan la banda inferior",
+            shoes_share >= 0.60 and stockings_share >= 0.60
+            and not bool(zone[300, 100]),
+            f"zapatos={shoes_share:.0%} medias={stockings_share:.0%} "
+            f"banda(300,100)={bool(zone[300, 100])}",
+        )
+    else:
+        check("sin banda: objetivos sin estado llegan al motor", False, _m)
+
+    # v5.1517: presupuesto de pasadas sin fugas + early-stop por empeoramiento.
+    captured, _r, _m = run_described(
+        manager, {},
+        pass_note="el área medida no muestra piel descubierta: el motor no lo quitó",
+    )
+    check(
+        "early-stop: piel insuficiente sin objetivo menor no reintenta",
+        captured.get("calls") == 1,
+        f"llamadas={captured.get('calls')}",
+    )
+    _budget = {"used": 0, "max": 1}
+    captured, _r, _m = run_described(
+        manager, {},
+        pass_note=f"objetivo sigue medido: {sre.TARGET_RESIDUAL_FAIL}",
+        pass_budget=_budget,
+    )
+    check(
+        "presupuesto: la pasada principal descuenta y bloquea el reintento",
+        captured.get("calls") == 1 and _budget["used"] == 1,
+        f"llamadas={captured.get('calls')} used={_budget.get('used')}",
+    )
+
+    class _FakeGenClient:
+        def __init__(self):
+            self.calls = []
+
+        def generate(self, **kwargs):
+            self.calls.append(kwargs)
+            return SimpleNamespace(image=Image.new("RGB", (100, 100))), "OK"
+
+    manager._active_pass_budget = {"used": 3, "max": 3}
+    _gen_client = _FakeGenClient()
+    _edited = Image.new("RGB", (400, 400), (200, 30, 30))
+    _orig = Image.new("RGB", (400, 400), (120, 120, 120))
+    _zone_arr = np.zeros((400, 400), np.uint8)
+    _zone_arr[100:300, 100:300] = 255
+    _zone_img = Image.fromarray(_zone_arr, "L")
+    _refined = manager._second_focused_pass(
+        _gen_client, _edited, _orig, _zone_img, (100, 100, 300, 300), (100, 100),
+        "prompt", "", 1, True, True, None, "", 0.0, {},
+        None, lambda: False,
+    )
+    check(
+        "refino focal: presupuesto agotado omite sin generar",
+        _refined is None and _gen_client.calls == [],
+        f"calls={len(_gen_client.calls)}",
+    )
+    manager._active_pass_budget = None
 
     passed = sum(ok)
     print(f"\n{passed}/{len(ok)} comprobaciones")

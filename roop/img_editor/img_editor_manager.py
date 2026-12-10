@@ -4494,6 +4494,22 @@ class ImgEditorManager:
                     flush=True,
                 )
                 return None
+            # v5.1517: el refino también descuenta del presupuesto global
+            # de la petición (antes nunca contaba: era la pasada invisible).
+            _budget = getattr(self, "_active_pass_budget", None)
+            if isinstance(_budget, dict):
+                try:
+                    _used = int(_budget.get("used", 0))
+                    _limit = int(_budget.get("max", 0))
+                except (TypeError, ValueError):
+                    _used, _limit = 0, 0
+                if _limit and _used >= _limit:
+                    print(
+                        f"[ImgEditor] Refino focal omitido: presupuesto "
+                        f"de pasadas agotado ({_used}/{_limit})",
+                        flush=True,
+                    )
+                    return None
             print(
                 f"[ImgEditor] Refino focal: ventana {zoom_box[2]-zoom_box[0]}x"
                 f"{zoom_box[3]-zoom_box[1]} sobre zona de "
@@ -4522,6 +4538,11 @@ class ImgEditorManager:
                     flush=True,
                 )
                 return None
+            if isinstance(_budget, dict):
+                try:
+                    _budget["used"] = int(_budget.get("used", 0)) + 1
+                except (TypeError, ValueError):
+                    _budget["used"] = 1
             # El refino ya regeneró la ventana a resolución nativa: se pega la
             # zona medida ENTERA (la que midió el pase 1), no solo la
             # diferencia que el segundo pase deja contra el primero. Filtrar
@@ -7259,6 +7280,14 @@ class ImgEditorManager:
                     f"{sample['num_inference_steps']} pasos, fuerza {sample['denoise']:.2f}",
                     flush=True,
                 )
+            if not self._active_budget_left():
+                messages.append("presupuesto de pasadas agotado")
+                print(
+                    "[ImgEditor] Pase de sujeto omitido: presupuesto de "
+                    "pasadas agotado",
+                    flush=True,
+                )
+                continue
             try:
                 result, msg = client.generate(
                     image=work_image, prompt=job_prompt,
@@ -7281,6 +7310,7 @@ class ImgEditorManager:
             if result is None:
                 continue
             produced = True
+            self._spend_active_pass()
             updated = result.image.convert("RGB")
             # Appearance already sampled the measured surface. The surrounding
             # fill does not apply the instruction and leaves the previous
@@ -7330,6 +7360,7 @@ class ImgEditorManager:
             scope_missing = body_pass and body_zone is None
             if ((self._edit_is_nearly_unchanged(before, updated) or scope_missing
                  or added_face is not None)
+                    and self._active_budget_left()
                     and not (cancel_check and cancel_check())):
                 print(
                     "[ImgEditor] Cara añadida por el modelo; segundo intento con las mismas personas"
@@ -7366,6 +7397,7 @@ class ImgEditorManager:
                 except Exception as error:
                     retry, retry_msg = None, str(error)
                 if retry is not None:
+                    self._spend_active_pass()
                     updated = retry.image.convert("RGB")
                     if body_pass and pass_mask is not None:
                         zone_box = (
@@ -8131,6 +8163,13 @@ class ImgEditorManager:
             "[ImgEditor] La zona medida contenía otra cara; se rehace desde la superficie de alrededor",
             flush=True,
         )
+        if not self._active_budget_left():
+            print(
+                "[ImgEditor] Reparación omitida: presupuesto de pasadas "
+                "agotado",
+                flush=True,
+            )
+            return result_image, None
         from roop.img_editor.flux_edit_comfy_client import SURFACE_CONTINUATION_DENOISE
         filled = self._continue_measured_surface(work_image, work_mask)
         try:
@@ -8150,6 +8189,7 @@ class ImgEditorManager:
             return result_image, None
         if repaired is None or getattr(repaired, "image", None) is None:
             return result_image, None
+        self._spend_active_pass()
         repaired_image = repaired.image.convert("RGB")
         if repaired_image.size != work_image.size:
             repaired_image = repaired_image.resize(work_image.size, Image.Resampling.LANCZOS)
@@ -8839,10 +8879,29 @@ class ImgEditorManager:
         try:
             from roop.img_editor.element_selection import load_settings
 
-            value = int(load_settings()["edit"].get("max_passes", 2))
+            value = int(load_settings()["edit"].get("max_passes", 3))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            return 2
+            return 3
         return max(1, value)
+
+    def _active_budget_left(self) -> bool:
+        """True if the shared per-request pass budget still has room."""
+        budget = getattr(self, "_active_pass_budget", None)
+        if not isinstance(budget, dict):
+            return True
+        try:
+            return int(budget.get("used", 0)) < int(budget.get("max", 0))
+        except (TypeError, ValueError):
+            return True
+
+    def _spend_active_pass(self) -> None:
+        """Count one generation against the shared per-request budget."""
+        budget = getattr(self, "_active_pass_budget", None)
+        if isinstance(budget, dict):
+            try:
+                budget["used"] = int(budget.get("used", 0)) + 1
+            except (TypeError, ValueError):
+                budget["used"] = 1
 
     @staticmethod
     def _local_appearance_quality() -> Tuple[int, int]:
@@ -8875,9 +8934,14 @@ class ImgEditorManager:
         logged_token = _SCOPE_HINT_LOGGED.set(set())
         measured_token = _SCOPE_HINT_MEASURED.set({})
         applied_token = _SCOPE_HINT_APPLIED.set(None)
+        # v5.1517 (delta F3 revisor): nested calls (camera follow-up,
+        # per-clause loop) SHARE the outer request budget instead of
+        # resetting it; restore the previous one on exit.
+        _prev_budget = getattr(self, "_active_pass_budget", None)
         try:
             return self._generate_intelligent(*args, **kwargs)
         finally:
+            self._active_pass_budget = _prev_budget
             _SCOPE_HINT_APPLIED.reset(applied_token)
             _SCOPE_HINT_MEASURED.reset(measured_token)
             _SCOPE_HINT_LOGGED.reset(logged_token)
@@ -8928,7 +8992,18 @@ class ImgEditorManager:
         # no se verificó, en vez de alargar la espera sin garantía.
         passes_used = 0
         max_passes = self._max_generation_passes()
-        pass_budget = {"used": 0, "max": max_passes}
+        # v5.1517 (delta F3 revisor): nested calls reuse the outer request's
+        # budget dict (shared cap per user request, not per invocation).
+        _outer_budget = getattr(self, "_active_pass_budget", None)
+        pass_budget = (
+            _outer_budget if isinstance(_outer_budget, dict)
+            else {"used": 0, "max": max_passes}
+        )
+        if isinstance(_outer_budget, dict):
+            passes_used = int(pass_budget.get("used", 0))
+        # v5.1517: presupuesto activo del manager para el refino focal
+        # (sin pasar el dict por las 4 llamadas).
+        self._active_pass_budget = pass_budget
         # Auto usa la misma configuración de ruta documentada en spec/00.
         # _auto_route_engine también alimenta el respaldo de cámara.
         _auto_route_engine = None
@@ -9280,11 +9355,26 @@ class ImgEditorManager:
                     if full_instruction_in_camera_pass
                     else f"{pose}. {camera_instruction(prompt_raw, prompt)}"
                 )
-                camera_result, camera_message = QwenCameraComfyClient().generate(
-                    img, camera_prompt, seed=seed, progress_callback=progress_callback,
-                    cancel_check=cancel_check,
-                )
+                if not self._active_budget_left():
+                    camera_result, camera_message = (
+                        None, "Presupuesto de pasadas agotado",
+                    )
+                    print(
+                        "[ImgEditor] Cámara omitida: presupuesto de "
+                        "pasadas agotado",
+                        flush=True,
+                    )
+                else:
+                    camera_result, camera_message = QwenCameraComfyClient().generate(
+                        img, camera_prompt, seed=seed, progress_callback=progress_callback,
+                        cancel_check=cancel_check,
+                    )
                 if camera_result is not None:
+                    # v5.1517: la pasada de cámara también descuenta.
+                    try:
+                        pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
+                    except (TypeError, ValueError):
+                        pass_budget["used"] = 1
                     output = camera_result.image.convert("RGB")
                     from roop.img_editor.edit_execution import record_execution_scope
                     record_execution_scope("fotograma completo (cambio de cámara)")
@@ -9739,6 +9829,18 @@ class ImgEditorManager:
                     )
                     if negative_prompt:
                         fast_prompt += f" Avoid: {negative_prompt}."
+                    if int(pass_budget.get("used", 0)) >= max_passes:
+                        # v5.1517 (delta F2 revisor): el pase compuesto
+                        # tampoco genera sin presupuesto.
+                        print(
+                            "[ImgEditor] Pase compuesto omitido: "
+                            "presupuesto de pasadas agotado",
+                            flush=True,
+                        )
+                        return img, (
+                            f"Presupuesto de pasadas agotado ({max_passes}); "
+                            "foto conservada | cumplimiento visual no verificado"
+                        ), None
                     print(
                         "[ImgEditor] Un pase, 12 pasos, fuerza 1.00, "
                         f"{len(clauses)} cambios juntos"
@@ -9763,6 +9865,11 @@ class ImgEditorManager:
                         no_kontext=compound_unanchored,
                     )
                 if fast_result is not None:
+                    # v5.1517: el pase compuesto también descuenta.
+                    try:
+                        pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
+                    except (TypeError, ValueError):
+                        pass_budget["used"] = 1
                     generated = fast_result.image.convert("RGB")
                     if union is not None and not compound_unanchored:
                         dropped_face = self._degenerate_faces_mask(
@@ -9829,9 +9936,11 @@ class ImgEditorManager:
                         )
                     if output.size != img.size:
                         output = output.resize(img.size, Image.Resampling.LANCZOS)
+                    passes_used = int(pass_budget.get("used", passes_used))
                     if (compound_face_guard and union is not None
                             and (not unmeasured or partial_missing)
                             and not compound_unanchored
+                            and passes_used < max_passes
                             and (detected_faces or source_faces)):
                         reference_faces = detected_faces or source_faces
                         added_face = self._added_face_mask(img, output, reference_faces)
@@ -9863,6 +9972,14 @@ class ImgEditorManager:
                             if cancel_check and cancel_check():
                                 return None, "Cancelado", None
                             if retry is not None:
+                                # v5.1517: el reintento por cara añadida
+                                # también descuenta del presupuesto.
+                                try:
+                                    pass_budget["used"] = (
+                                        int(pass_budget.get("used", 0)) + 1
+                                    )
+                                except (TypeError, ValueError):
+                                    pass_budget["used"] = 1
                                 output = self._integrate_local_generation(
                                     img, retry.image.convert("RGB"), union,
                                     local_box or (0, 0, img.width, img.height),
@@ -10700,7 +10817,17 @@ class ImgEditorManager:
                                 generation_mask = generation_mask.resize(
                                     bounded, Image.Resampling.BILINEAR,
                                 )
-                        if (region_edit and authority_facts.get("structural_remove")
+                        if passes_used >= max_passes:
+                            # v5.1517: presupuesto agotado en rutas previas —
+                            # la ruta directa ya no genera otra pasada.
+                            fast_result, fast_msg = None, (
+                                f"presupuesto de pasadas agotado ({max_passes})"
+                            )
+                            print(
+                                f"[ImgEditor] Ruta directa omitida: {fast_msg}",
+                                flush=True,
+                            )
+                        elif (region_edit and authority_facts.get("structural_remove")
                                 and generation_mask is not None):
                             try:
                                 from roop.img_editor.lama_inpaint import is_available, lama_inpaint
@@ -10774,8 +10901,8 @@ class ImgEditorManager:
                             **appearance_sample,
                         )
                         if fast_result is not None:
-                            passes_used += 1
-                            pass_budget["used"] = passes_used
+                            pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
+                            passes_used = int(pass_budget["used"])
                     if multi_output is not None or fast_result is not None:
                         if multi_output is not None:
                             output = multi_output
@@ -10847,8 +10974,8 @@ class ImgEditorManager:
                                         "personas",
                                         flush=True,
                                     )
-                                    passes_used += 1
-                                    pass_budget["used"] = passes_used
+                                    pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
+                                    passes_used = int(pass_budget["used"])
                                     retry_prompt = (
                                         "The previous edit painted a new person "
                                         "that is not in the input photo. "
@@ -10963,6 +11090,7 @@ class ImgEditorManager:
                                         appearance_sample, progress_callback,
                                         cancel_check,
                                     )
+                                    passes_used = int(pass_budget.get("used", passes_used))
                                     if refined is not None:
                                         output = refined
                                         fast_msg = (
@@ -11016,6 +11144,7 @@ class ImgEditorManager:
                                         lora_name, lora_strength, appearance_sample,
                                         progress_callback, cancel_check,
                                     )
+                                    passes_used = int(pass_budget.get("used", passes_used))
                                     if refined is not None:
                                         output = refined
                                         fast_msg = f"{fast_msg}; refino focal de la zona medida"
@@ -11198,6 +11327,12 @@ class ImgEditorManager:
                                     fast_msg = f"{fast_msg}; segundo intento falló: {retry_msg}"
                                     print(f"[ImgEditor] Segundo intento falló: {retry_msg}", flush=True)
                                 if retry_result is not None:
+                                    # v5.1517 (delta F1 revisor): el gasto se
+                                    # descuenta YA, antes del pegado/refino de
+                                    # este reintento (no al final: el dict es
+                                    # la única fuente y el refino lee el dict).
+                                    pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
+                                    passes_used = int(pass_budget["used"])
                                     output = retry_result.image.convert("RGB")
                                     if body_edit and subject_mask is not None:
                                         zone_box = (
@@ -11269,6 +11404,7 @@ class ImgEditorManager:
                                             lora_strength, appearance_sample,
                                             progress_callback, cancel_check,
                                         )
+                                        passes_used = int(pass_budget.get("used", passes_used))
                                         if refined is not None:
                                             output = refined
                                             fast_msg = (
@@ -11313,8 +11449,6 @@ class ImgEditorManager:
                                     fast_msg = f"{fast_msg}; segundo intento: {retry_msg}"
                                     print(f"[ImgEditor] Segundo intento aplicado: {retry_msg}", flush=True)
                                     no_op = self._edit_is_nearly_unchanged(img, output)
-                                    passes_used += 1
-                                    pass_budget["used"] = passes_used
                             elif (multi_output is None
                                     and (no_op or ghost or added_face)):
                                 # v5.1357 (P3): el tope de pasadas se alcanzó;
@@ -13141,6 +13275,8 @@ class ImgEditorManager:
                         except Exception:
                             pass
 
+                        if not self._active_budget_left():
+                            return None, "Presupuesto de pasadas agotado", final_mask
                         _image_strength = 1.0 if body_transform else (0.9 if analysis.get("mag", 0) >= 0.62 else 0.7)
                         result_obj, msg = client.generate(
                             prompt=hart_prompt,
@@ -13149,6 +13285,8 @@ class ImgEditorManager:
                             source_image=img,
                             image_strength=_image_strength,
                         )
+                        if result_obj:
+                            self._spend_active_pass()
                     elif engine == "qwen_edit":
                         self._release_local_gpu_before_comfy()
                         # v5.1451 — la versión del modelo (nsfw/2511/q2/q3) sale de
@@ -13159,6 +13297,8 @@ class ImgEditorManager:
                         success, msg = client.load(qwen_version=qwen_version)
                         if not success:
                             return None, msg or "Qwen-Image-Edit no disponible", final_mask
+                        if not self._active_budget_left():
+                            return None, "Presupuesto de pasadas agotado", final_mask
                         qwen_prompt = prompt_enhanced or prompt
                         # v5.1451: construir gen_params con los parámetros esperados por el cliente
                         gen_params = {
@@ -13170,6 +13310,8 @@ class ImgEditorManager:
                             "denoise": params.get("denoise", 0.80),
                         }
                         result_obj, msg = client.generate(**gen_params)
+                        if result_obj:
+                            self._spend_active_pass()
                     else:
                         self._release_local_gpu_before_comfy()
                         # v5.1232 — el cambio corporal medido («quitar») se
@@ -13514,10 +13656,19 @@ class ImgEditorManager:
                         if cancel_check and cancel_check():
                             return None, "Cancelado", final_mask
                         gen_params["cancel_check"] = cancel_check
-                        result_obj, msg = client.generate(**gen_params)
+                        if not self._active_budget_left():
+                            result_obj, msg = None, "Presupuesto de pasadas agotado"
+                            print(
+                                "[ImgEditor] Generación omitida: "
+                                "presupuesto de pasadas agotado",
+                                flush=True,
+                            )
+                        else:
+                            result_obj, msg = client.generate(**gen_params)
                         if cancel_check and cancel_check():
                             return None, "Cancelado", final_mask
                     if result_obj:
+                        self._spend_active_pass()
                         result = result_obj.image
                         if _vision_body and result.size != img.size:
                             # El motor con visión entrega a 1 MP (832×1248 para
@@ -13541,6 +13692,7 @@ class ImgEditorManager:
                         if (
                             _local_focal_crop is None
                             and self._instruction_preserves_face_layout(prompt)
+                            and self._active_budget_left()
                             and not (cancel_check and cancel_check())
                             and self._added_face_mask(
                                 img, result, detected_faces or source_faces,
@@ -13563,6 +13715,7 @@ class ImgEditorManager:
                             if cancel_check and cancel_check():
                                 return None, "Cancelado", final_mask
                             if retry_obj is not None:
+                                self._spend_active_pass()
                                 retry_image = retry_obj.image.convert("RGB")
                                 if _vision_body and retry_image.size != img.size:
                                     retry_image = retry_image.resize(

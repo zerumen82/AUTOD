@@ -2801,6 +2801,71 @@ def edit_described_subject(
                         f"«{_state_query}» → zona unida ({int(zone.sum())} px)",
                         flush=True,
                     )
+            # v5.1517 (delta revisor): banda inferior SOLO con cláusula de
+            # estado real sin medir/parcial. Una cláusula es de estado si
+            # mide cuerpo (sin el hint del selector, para no contaminar)
+            # y no pide quitar un objeto nombrado: «descalza» sí; «sin
+            # zapatos» no (su objetivo ES el zapato). Sin esa señal, un
+            # objetivo bajo medido jamás gana la banda por la cara.
+            _state_requested = False
+            if lower_body_target:
+                try:
+                    from roop.img_editor.img_editor_manager import (
+                        _SCOPE_HINT_EVALUATING,
+                    )
+                    _tok = _SCOPE_HINT_EVALUATING.set(True)
+                    try:
+                        # Ambas lenguas: el analizador mide el estado en
+                        # inglés ('go barefoot' body 0,71) y en español la
+                        # cláusula de pies a veces no mide body sola; los
+                        # objetivos ('sin zapatos'→'zapatos') discriminan.
+                        for _text in (raw_prompt, instruction):
+                            if _state_requested:
+                                break
+                            for _clause in (
+                                    manager._split_compound_instruction(_text)
+                                    or [_text]):
+                                if manager._prompt_authority_facts(
+                                        _clause, _clause).get("body") and not (
+                                        manager._requested_removal_target(
+                                            _clause, _clause)):
+                                    _state_requested = True
+                                    break
+                    finally:
+                        _SCOPE_HINT_EVALUATING.reset(_tok)
+                except Exception:
+                    _state_requested = False
+            if lower_body_target and _state_requested:
+                # v5.1517 (delta): el estado puede medir PARCIAL (la
+                # cláusula de chaqueta sí, la de pies no: medido 2026-12-10
+                # 'go barefoot' vacío con 'without a jacket' medido). Si la
+                # zona resultante apenas cubre la banda inferior, se le une
+                # la banda medida por geometría y queda avisado.
+                _band2 = np.asarray(subject, dtype=bool).copy()
+                _band2_ys = np.nonzero(_band2)[0]
+                if _band2_ys.size:
+                    _band2_top = int(
+                        float(_band2_ys.min())
+                        + 0.65 * float(_band2_ys.max() - _band2_ys.min())
+                    )
+                    _band2[:_band2_top, :] = False
+                    _base_zone = np.asarray(
+                        zone if zone is not None else target_zone, dtype=bool)
+                    _band_px = max(1, int(_band2.sum()))
+                    _in_band = float((_base_zone & _band2).sum()) / _band_px
+                    if _in_band < 0.5:
+                        zone = _base_zone | _band2
+                        zone_label = (
+                            "objetivo + banda inferior "
+                            "(estado sin medir o parcial)"
+                        )
+                        print(
+                            "[ImgEditor] Sin selección: la zona del "
+                            "objetivo apenas cubre la banda inferior "
+                            f"({_in_band:.0%}); se une la banda medida "
+                            f"({int(_band2.sum())} px) por geometría",
+                            flush=True,
+                        )
 
     if full_body and manager.measured_full_body_exposure(instruction):
         clothing = _measured_clothing_zone(manager, image, subject, None)
@@ -3050,13 +3115,35 @@ def edit_described_subject(
         _spend_pass()
         if result is None:
             return kept(note)
+        # v5.1517: early-stop — si la piel medida no cumple y no hay zona de
+        # objetivo más pequeña sobre la que reintentar, ampliar la zona
+        # solo diluye (log 2026-12-10: 60%→53%→47% en 3 pasadas). Se para.
+        _objective_switch = bool(
+            _check_state_skin
+            and initial_target_zone is not None
+            and int(np.asarray(initial_target_zone, dtype=bool).sum())
+            < int(np.asarray(zone, dtype=bool).sum())
+        )
+        _early_stop_worse = bool(
+            _check_state_skin
+            and not _objective_switch
+            and "no muestra piel" in (note or "")
+        )
+        if _early_stop_worse:
+            print(
+                "[ImgEditor] Primera pasada sin piel suficiente y sin "
+                "zona de objetivo menor: no se reintenta la "
+                "misma ruta",
+                flush=True,
+            )
         # v5.1311 — residual alto: un reintento con la zona crecida dentro
         # del soporte ya medido (sin listas de prendas). Si sigue fallando,
         # el marcador TARGET_RESIDUAL_FAIL impide «Validación visual OK».
         # v5.1345c — el reintento también cubre la exposición completa medida
         # (antes solo con target_query, así que «sin ropa» no reintentaba).
         if (
-            (target_query or _check_clothing or _check_state_skin)
+            not _early_stop_worse
+            and (target_query or _check_clothing or _check_state_skin)
             and _note_reports_residual_failure(note)
             and not (cancel_check and cancel_check())
             and _budget_left()
@@ -3120,7 +3207,8 @@ def edit_described_subject(
         # iteración en vez de repetirla). Con zonas grandes el segundo
         # reintento sí aporta (factor `residual_retry_growth_fraction_2`).
         if (
-            target_query
+            not _early_stop_worse
+            and target_query
             and _note_reports_residual_failure(note)
             and not (cancel_check and cancel_check())
             and _budget_left()
@@ -3179,6 +3267,8 @@ def edit_described_subject(
             denoise=_zone_denoise, label="Kontext img2img puro (crop)",
             write_mask=target_zone, no_hole=target_zone is not None,
         )
+        if result is not None:
+            _spend_pass()
         if result is None:
             return kept(note)
     if cancel_check and cancel_check():
