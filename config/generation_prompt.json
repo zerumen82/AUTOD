@@ -1,7 +1,7 @@
 {
   "comfy_progress": {
-    "heartbeat_interval_seconds": 15.0,
-    "status_timeout_seconds": 10.0,
+    "heartbeat_interval_seconds": 8.0,
+    "status_timeout_seconds": 5.0,
     "callback_interval_seconds": 0.8
   },
   "thresholds": {

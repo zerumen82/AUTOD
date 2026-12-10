@@ -9534,6 +9534,9 @@ class ImgEditorManager:
                 unmeasured = []
                 unmeasured_local = []
                 unmeasured_non_global = []
+                # v5.1515: cláusulas con zona medida (para prompt parcial).
+                measured_clauses = []
+                partial_missing = []
                 # The full-prompt score dilutes one clause ("bald and naked"
                 # reads as weak body). The wrapper flags come from the
                 # strongest clause, the same way the single-clause path
@@ -9588,6 +9591,7 @@ class ImgEditorManager:
                     )
                     if zone is not None:
                         zones.append(zone)
+                        measured_clauses.append(clause)
                     else:
                         unmeasured.append(clause)
                         if local_clause:
@@ -9620,17 +9624,35 @@ class ImgEditorManager:
                 ))
                 if missing_clauses:
                     missing = ", ".join(missing_clauses)
-                    print(
-                        "[ImgEditor] Zona local no medida; se conserva la foto "
-                        f"en vez de regenerar globalmente: {missing}",
-                        flush=True,
-                    )
-                    return (
-                        img,
-                        f"Zona solicitada no medida: {missing}; foto conservada | "
-                        "cumplimiento visual no verificado",
-                        None,
-                    )
+                    if zones and not (compound_pose or compound_scenario):
+                        # v5.1515: compuesto parcial. Antes una cláusula
+                        # sin zona abortaba TODO el compuesto aunque el
+                        # resto midiera (log 2026-12-10: «descalza, sin
+                        # medias, sin blusa, sujetador dorado y mini» no
+                        # hacía nada). Se aplican las zonas medidas —el
+                        # pegado sigue limitado a ellas— y lo no medido se
+                        # avisa en log y en la nota de resultado. Con
+                        # pose/escenario el aborto se mantiene: son
+                        # semántica global, no parches locales.
+                        partial_missing = list(missing_clauses)
+                        print(
+                            "[ImgEditor] Compuesto parcial: se aplican "
+                            f"{len(zones)} zona(s) medida(s); sin zona "
+                            f"(no aplicado): {missing}",
+                            flush=True,
+                        )
+                    else:
+                        print(
+                            "[ImgEditor] Zona local no medida; se conserva la foto "
+                            f"en vez de regenerar globalmente: {missing}",
+                            flush=True,
+                        )
+                        return (
+                            img,
+                            f"Zona solicitada no medida: {missing}; foto conservada | "
+                            "cumplimiento visual no verificado",
+                            None,
+                        )
                 print(
                     "[ImgEditor] Compuesto: un solo pase Turbo con los "
                     f"{len(clauses)} cambios; zonas medidas={len(zones)}"
@@ -9692,8 +9714,23 @@ class ImgEditorManager:
                     # and the nude suffix was dropped). The change list
                     # keeps every clause, but each one is scored alone,
                     # the same as the single-clause path.
+                    # v5.1515: en parcial, el prompt solo pide lo medido;
+                    # pedir también lo sin zona haría que el motor lo
+                    # borrara dentro de un recorte que luego no se pega.
+                    # Delta F1 (revisor): NO redividir las cláusulas ya
+                    # medidas — _compound_change_list exige 2-6 cláusulas
+                    # y con 1 sola devuelve '' (prompt vacío en silencio).
+                    if partial_missing:
+                        _prompt_source = ", ".join(
+                            part.strip(" .,!?;") for part in measured_clauses
+                            if part and part.strip(" .,!?;")
+                        )
+                        _change_list = _prompt_source
+                    else:
+                        _prompt_source = prompt
+                        _change_list = self._compound_change_list(prompt)
                     fast_prompt = self._compose_generation_prompt(
-                        self._compound_change_list(prompt),
+                        _change_list,
                         engine="longcat", magnitude=0.85,
                         pose_change=compound_unanchored,
                         body_transform=compound_body,
@@ -9785,10 +9822,16 @@ class ImgEditorManager:
                             f"un solo pase Turbo ({len(clauses)} cambios); "
                             "sin zona medida, la foto entera sale del modelo"
                         )
+                    if partial_missing:
+                        note += (
+                            "; no aplicado por falta de zona: "
+                            + ", ".join(partial_missing)
+                        )
                     if output.size != img.size:
                         output = output.resize(img.size, Image.Resampling.LANCZOS)
                     if (compound_face_guard and union is not None
-                            and not unmeasured and not compound_unanchored
+                            and (not unmeasured or partial_missing)
+                            and not compound_unanchored
                             and (detected_faces or source_faces)):
                         reference_faces = detected_faces or source_faces
                         added_face = self._added_face_mask(img, output, reference_faces)
@@ -9796,10 +9839,10 @@ class ImgEditorManager:
                             if cancel_check and cancel_check():
                                 return None, "Cancelado", None
                             print("[ImgEditor] Cara añadida por el modelo; segundo intento compuesto con las mismas personas", flush=True)
-                            retry_prompt = self._same_people_retry_prompt(self._compound_change_list(prompt))
+                            retry_prompt = self._same_people_retry_prompt(_change_list)
                             if negative_prompt:
                                 retry_prompt += f" Avoid: {negative_prompt}."
-                            retry_prompt += self._bald_recipe_tail(prompt)
+                            retry_prompt += self._bald_recipe_tail(_prompt_source)
                             try:
                                 retry, retry_msg = fast_client.generate(
                                     image=generation_image, prompt=retry_prompt,
@@ -9831,7 +9874,7 @@ class ImgEditorManager:
                                 output = Image.composite(img, output, added_face)
                                 fast_msg += "; cara añadida restaurada de la foto original"
                                 print("[ImgEditor] Cara añadida persistente; esa región se restaura de la foto original", flush=True)
-                    if unmeasured:
+                    if unmeasured and not partial_missing:
                         note += " | sin zona medida: " + ", ".join(unmeasured)
                     if quality_hybrid:
                         from roop.img_editor.top_tier_finish import run_quality_enhance_after_edit
@@ -9853,7 +9896,7 @@ class ImgEditorManager:
                             flush=True,
                         )
                     note += " | cumplimiento visual no verificado"
-                    ok, reason = self._validate_visual_edit(img, output, prompt)
+                    ok, reason = self._validate_visual_edit(img, output, _prompt_source)
                     if not ok:
                         print(f"[ImgEditor] Validación visual falló en LongCat compuesto: {reason}", flush=True)
                         if "sin cambio real" in reason:

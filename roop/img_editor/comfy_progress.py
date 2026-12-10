@@ -641,7 +641,12 @@ def wait_for_comfy_image(
                 result = finish()
             else:
                 http_start = time.monotonic()
-                status = check_comfy_progress(base_url, prompt_id, timeout=status_timeout) or {}
+                # v5.1515: el timeout de sondeo vive en config (5 s); con el
+                # servidor ocupado cargando modelos, timeouts largos dejaban
+                # la UI muda (percepción de atasco, log 2026-12-10).
+                status = check_comfy_progress(
+                    base_url, prompt_id, timeout=status_timeout,
+                ) or {}
                 # Historical Generate ETA is a fallback only. A real WS phase
                 # avoids repeatedly downloading unrelated FastEdit/Gen history.
                 if not ws["phase"] and not status.get("queued") and not status.get("done"):

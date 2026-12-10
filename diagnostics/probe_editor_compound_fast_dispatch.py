@@ -942,6 +942,49 @@ def main():
         query.casefold() == "the woman has the black hair" for query in chain_masker.queries
     ), chain_masker.queries
     print("OK: medias y pelo negro comparten un pase; la mujer medida es la única zona pegada")
+
+    # v5.1515 (delta F1): compuesto parcial — una cláusula sin zona ya no
+    # aborta todo ni deja el prompt vacío. El prompt al motor solo pide lo
+    # medido y la nota avisa lo no aplicado.
+    class _PartialHairMasker:
+        """_WomanMasker but hair queries measure nothing (clause unmeasured)."""
+
+        def __init__(self):
+            self.queries = []
+            self._inner = _WomanMasker()
+
+        def generate_mask(self, image, prompt, threshold=0.4):
+            self.queries.append(prompt)
+            text = (prompt or "").lower()
+            if "hair" in text or "pelo" in text:
+                return None
+            return self._inner.generate_mask(image, prompt, threshold)
+
+    partial_client = FakeClient()
+    with (patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True),
+          patch("roop.face_util.get_face_analyser", return_value=object()),
+          patch("roop.face_util.detect_faces_robust", return_value=[man, woman]),
+          patch("roop.img_editor.img_editor_manager.get_vram_gb", return_value=8.0),
+          patch.object(manager, "_release_local_gpu_before_comfy"),
+          patch.object(manager, "_get_clipseg_masker", return_value=_PartialHairMasker()),
+          patch("roop.img_editor.prompt_translator.translate_prompt",
+                return_value="The woman must go without stockings, the woman has the black hair"),
+          patch("roop.img_editor.flux_edit_comfy_client.get_flux_edit_comfy_client",
+                return_value=partial_client)):
+        partial_output, partial_message, _ = manager.generate_intelligent(
+            image=photo,
+            prompt="la mujer debe ir sin medias, la mujer tiene el pelo negro",
+            engine="qwen_camera",
+        )
+    assert partial_output is not None, partial_message
+    assert "no aplicado por falta de zona" in partial_message, partial_message
+    partial_generations = [a for n, a in partial_client.calls if n == "generate"]
+    assert len(partial_generations) == 1, partial_generations
+    partial_prompt = partial_generations[0]["prompt"].lower()
+    assert "stocking" in partial_prompt, partial_prompt
+    assert "hair" not in partial_prompt and "pelo" not in partial_prompt, partial_prompt
+    print("OK: parcial con 1 cláusula medida manda prompt no vacío y avisa lo no aplicado")
+
     compound_client = FakeClient()
     woman_mask = Image.new("L", photo.size, 0)
     woman_mask.paste(255, (8, 8, 115, 135))
