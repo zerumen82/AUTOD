@@ -435,6 +435,16 @@ class WsProgress:
             return ""
 
 
+# v5.1514: presupuesto para leer /history al terminar el prompt. Medido
+# 2026-12-10 (log ui_start_20261210_133337): con un único intento de 15 s, un
+# servidor ocupado guardando/descargando VAE perdía una generación YA
+# terminada («Prompt executed» en servidor, «el motor no produjo una imagen»
+# en cliente).
+_HISTORY_FETCH_TIMEOUT = 30.0
+_HISTORY_FETCH_BUDGET = 120.0
+_HISTORY_FETCH_INTERVAL = 2.0
+
+
 def wait_for_comfy_image(
     base_url: str,
     prompt_id: str,
@@ -534,19 +544,46 @@ def wait_for_comfy_image(
         return prog
 
     def finish():
-        http_start = time.monotonic()
-        try:
-            response = requests.get(f"{base_url}/history/{prompt_id}", timeout=15)
-            if response.status_code != 200:
-                return None, f"Error consultando historial: HTTP {response.status_code}"
-            hist = response.json().get(prompt_id)
-        except Exception as exc:
-            return None, str(exc)
-        finally:
-            timing["http_max_seconds"] = max(timing["http_max_seconds"],
-                                              time.monotonic() - http_start)
+        # v5.1514: reintentar la lectura del historial dentro de un
+        # presupuesto. Antes era UN intento de 15 s: si el servidor tardaba
+        # en responder al terminar (guardando imagen/descargando VAE), el
+        # timeout se devolvía como fallo permanente y se perdía una
+        # generación ya completada en servidor.
+        hist = None
+        last_error = None
+        deadline = time.monotonic() + _HISTORY_FETCH_BUDGET
+        while True:
+            http_start = time.monotonic()
+            try:
+                # v5.1514 (delta revisor): el intento nunca excede el
+                # presupuesto total ni queda ciego a la cancelación.
+                _remaining = deadline - http_start
+                response = requests.get(
+                    f"{base_url}/history/{prompt_id}",
+                    timeout=min(
+                        _HISTORY_FETCH_TIMEOUT, max(_remaining, 1.0)),
+                )
+                if response.status_code == 200:
+                    hist = response.json().get(prompt_id)
+                    if hist is not None:
+                        break
+                    last_error = None
+                else:
+                    last_error = f"Error consultando historial: HTTP {response.status_code}"
+            except Exception as exc:
+                last_error = str(exc)
+            finally:
+                timing["http_max_seconds"] = max(
+                    timing["http_max_seconds"],
+                    time.monotonic() - http_start)
+            if time.monotonic() >= deadline:
+                break
+            if cancel_check and cancel_check():
+                last_error = last_error or "Cancelado"
+                break
+            time.sleep(_HISTORY_FETCH_INTERVAL)
         if hist is None:
-            return None
+            return None, last_error or "ComfyUI terminó sin registrar historial"
         status = hist.get("status") or {}
         messages = status.get("messages") or []
         stamps = {kind: (data or {}).get("timestamp") for kind, data in messages}

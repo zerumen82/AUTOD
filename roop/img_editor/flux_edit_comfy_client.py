@@ -1260,7 +1260,24 @@ class FluxEditComfyClient:
         if img_meta is None:
             return None, wait_msg
 
-        res = requests.get(f"{comfy_url}/view?filename={img_meta['filename']}", timeout=30)
+        # v5.1514: la descarga tampoco es de un solo intento — el servidor
+        # puede seguir ocupado tras el prompt (mismo masked-timeout que en
+        # el historial, medido 2026-12-10).
+        res = None
+        _dl_error = None
+        for _dl_attempt in range(3):
+            try:
+                res = requests.get(
+                    f"{comfy_url}/view?filename={img_meta['filename']}",
+                    timeout=60,
+                )
+                break
+            except Exception as _dl_exc:  # noqa: BLE001
+                _dl_error = _dl_exc
+                if _dl_attempt < 2:
+                    time.sleep(2)
+        if res is None:
+            return None, f"Error descargando imagen: {_dl_error}"
         if res.status_code != 200:
             return None, f"Error descargando imagen: {res.status_code}"
 
