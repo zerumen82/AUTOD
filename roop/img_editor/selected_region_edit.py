@@ -648,10 +648,13 @@ def _expand_zone_within_support(zone, support, grow_frac=None):
         return z
     span = max(int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1))
     radius = max(minimum_radius, int(round(span * growth)))
-    kernel = cv2.getStructuringElement(
-        cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1),
-    )
-    grown = cv2.dilate(z.astype(np.uint8), kernel) > 0
+    # v5.1518: dilación por transformada de distancia, no por kernel. Con
+    # span ~3000 px el radio era ~1050 px y un kernel elíptico de 2101x2101
+    # sobre 12 Mpx dejaba la petición quemando CPU minutos sin escribir
+    # nada tras la verificación (log 2026-12-10 15:53, foto 2814x4263). La
+    # transformada euclídea da el mismo disco con coste lineal.
+    distance = cv2.distanceTransform((~z).astype(np.uint8), cv2.DIST_L2, 5)
+    grown = distance <= float(radius)
     return grown & s
 
 

@@ -567,6 +567,25 @@ def main():
     )
     manager._active_pass_budget = None
 
+    # v5.1518: la expansión de zona no puede tardar minutos en foto grande
+    # (kernel gigante); la transformada de distancia es lineal y conserva
+    # el radio medido.
+    import time as _time_mod
+
+    _big_zone = np.zeros((1600, 1200), dtype=bool)
+    _big_zone[600:1400, 300:900] = True
+    _t0 = _time_mod.monotonic()
+    _grown = sre._expand_zone_within_support(
+        _big_zone, np.ones_like(_big_zone))
+    _elapsed = _time_mod.monotonic() - _t0
+    check(
+        "expand zona grande: rápido (<2 s en 800 px de span)",
+        _elapsed < 2.0 and bool(_grown[600 - 200, 600])
+        and not bool(_grown[600 - 350, 600]),
+        f"{_elapsed:.2f}s radio~280 dentro@200={bool(_grown[600 - 200, 600])} "
+        f"fuera@350={bool(_grown[600 - 350, 600])}",
+    )
+
     passed = sum(ok)
     print(f"\n{passed}/{len(ok)} comprobaciones")
     return 0 if passed == len(ok) else 1
