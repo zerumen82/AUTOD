@@ -585,6 +585,18 @@ def main():
         f"{_elapsed:.2f}s radio~280 dentro@200={bool(_grown[600 - 200, 600])} "
         f"fuera@350={bool(_grown[600 - 350, 600])}",
     )
+    _single = np.zeros((1600, 1200), dtype=bool)
+    _single[800, 600] = True
+    _t0 = _time_mod.monotonic()
+    _dilated = sre._dilate(_single, 400)
+    _elapsed = _time_mod.monotonic() - _t0
+    check(
+        "dilate radio grande: rápido y con el radio correcto",
+        _elapsed < 2.0 and bool(_dilated[800, 600 + 300])
+        and not bool(_dilated[800, 600 + 500]),
+        f"{_elapsed:.2f}s dentro@300={bool(_dilated[800, 600 + 300])} "
+        f"fuera@500={bool(_dilated[800, 600 + 500])}",
+    )
 
     passed = sum(ok)
     print(f"\n{passed}/{len(ok)} comprobaciones")

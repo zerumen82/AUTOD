@@ -82,6 +82,14 @@ def _dilate(mask, radius):
     if radius <= 0:
         return mask
     import cv2
+    if radius > 48:
+        # v5.1519: kernel elíptico gigante = atasco medido (v5.1518); la
+        # transformada de distancia da el mismo disco en tiempo lineal.
+        dist = cv2.distanceTransform(
+            (~np.asarray(mask, dtype=bool)).astype(np.uint8),
+            cv2.DIST_L2, 5,
+        )
+        return dist <= float(radius)
     kernel = cv2.getStructuringElement(
         cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1))
     return cv2.dilate(mask.astype(np.uint8), kernel).astype(bool)

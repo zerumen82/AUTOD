@@ -3018,9 +3018,11 @@ class ImgEditorManager:
         ys, xs = np.where(seed)
         span = max(int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1))
         # v5.1266: menos erosión (0.03 vs 0.06) para conservar el contorno
-        erode_r = max(2, int(round(span * 0.03)))
-        erode_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (erode_r * 2 + 1, erode_r * 2 + 1))
-        core = cv2.erode(seed.astype(np.uint8), erode_k) > 0
+        erode_r = max(2, int(round(0.03 * span)))
+        # v5.1519: erosión por distancia (dist. al fondo > r), sin kernel.
+        core = cv2.distanceTransform(
+            seed.astype(np.uint8), cv2.DIST_L2, 5,
+        ) > float(erode_r)
         if int(core.sum()) < 48:
             core = seed
         median_color = np.median(photo[core], axis=0)
@@ -4958,12 +4960,12 @@ class ImgEditorManager:
         holes = holes_src.astype(bool) & ~np.isin(labels, exterior)
         # Only the band within reach of a person: the bounce-light halo.
         ring_px = max(16, int(round(0.03 * max(image.height, image.width))))
-        ring = cv2.dilate(
-            people.astype(np.uint8),
-            cv2.getStructuringElement(
-                cv2.MORPH_ELLIPSE, (ring_px * 2 + 1, ring_px * 2 + 1),
-            ),
-        ) > 0
+        # v5.1519: distancia euclídea, no kernel proporcional gigante.
+        ring = (
+            cv2.distanceTransform(
+                (~people).astype(np.uint8), cv2.DIST_L2, 5,
+            ) <= float(ring_px)
+        )
         filled = holes & ring & ~people
         added = int(filled.sum())
         if added < 48:
@@ -6256,10 +6258,10 @@ class ImgEditorManager:
         erode_r = max(2, int(round(
             span * float(load_settings()["edit"]["recolor_seed_erosion_fraction"])
         )))
-        erode_k = cv2.getStructuringElement(
-            cv2.MORPH_ELLIPSE, (erode_r * 2 + 1, erode_r * 2 + 1),
-        )
-        core = cv2.erode(seed.astype(np.uint8), erode_k) > 0
+        # v5.1519: erosión por distancia (dist. al fondo > r), sin kernel.
+        core = cv2.distanceTransform(
+            seed.astype(np.uint8), cv2.DIST_L2, 5,
+        ) > float(erode_r)
         if int(core.sum()) < 48:
             core = seed
         median_color = np.median(photo[core], axis=0)
@@ -7671,8 +7673,12 @@ class ImgEditorManager:
         if len(candidates) != 1:
             return None
         radius = max(8, int(round(min(image.size) * 0.03)))
-        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1))
-        editable = cv2.dilate(candidates[0].astype(np.uint8), kernel)
+        # v5.1519: distancia euclídea, no kernel proporcional gigante.
+        editable = (
+            cv2.distanceTransform(
+                (~candidates[0]).astype(np.uint8), cv2.DIST_L2, 5,
+            ) <= float(radius)
+        ).astype(np.uint8)
         near_subject = cv2.dilate(
             subject.astype(np.uint8),
             cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)),
@@ -7880,10 +7886,11 @@ class ImgEditorManager:
         if len(ys):
             span = max(int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1), 1)
         radius = max(3, int(round(span * 0.12)))
-        kernel = cv2.getStructuringElement(
-            cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1),
+        # v5.1519: distancia euclídea, no kernel proporcional gigante.
+        _zone_dist = cv2.distanceTransform(
+            (~zone).astype(np.uint8), cv2.DIST_L2, 5,
         )
-        ring = (cv2.dilate(zone.astype(np.uint8), kernel) > 0) & ~zone & subject
+        ring = (_zone_dist <= float(radius)) & ~zone & subject
         surface = np.median(photo[zone], axis=0)
         distance = np.linalg.norm(photo - surface, axis=2)
         usable = ring & (distance > 18.0)
@@ -8354,8 +8361,10 @@ class ImgEditorManager:
             # still decide which pixels may actually change.
             color_median = np.median(src_lab[core], axis=0)
             radius = max(8, int(round(min(size) * 0.22)))
-            kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1))
-            nearby = cv2.dilate((mask >= 100).astype(np.uint8), kernel) > 0
+            # v5.1519: distancia euclídea, no kernel gigante (ver v5.1518).
+            nearby = cv2.distanceTransform(
+                (~(mask >= 100)).astype(np.uint8), cv2.DIST_L2, 5,
+            ) <= float(radius)
             color_match = (
                 (src_lab[:, :, 0] >= color_median[0] - 70)
                 & (np.abs(src_lab[:, :, 1] - color_median[1]) < 10)
