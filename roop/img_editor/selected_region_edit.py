@@ -627,6 +627,133 @@ def _body_destruction_reason(original, edited, zone) -> str:
     return ""
 
 
+_FACE_DET_MODEL = None
+
+
+def _face_boxes_cpu(image):
+    """Face boxes (x1, y1, x2, y2) on CPU with the buffalo_l detector.
+
+    Same detector and threshold the head-exclusion fallback above already
+    uses inline; cached here because the scale guard runs it on the crop
+    and on the motor patch for every zone pass. Raises on failure: the
+    caller treats "could not measure" as "no verdict", never as a pass or
+    a rejection invented from nothing.
+    """
+    global _FACE_DET_MODEL
+    import cv2
+
+    if _FACE_DET_MODEL is None:
+        from insightface.model_zoo import get_model
+
+        model = get_model(
+            str(Path(__file__).resolve().parents[3]
+                / "models" / "buffalo_l" / "det_10g.onnx"),
+            providers=["CPUExecutionProvider"],
+        )
+        model.prepare(ctx_id=-1, input_size=(1024, 1024), det_thresh=0.5)
+        _FACE_DET_MODEL = model
+    bgr = cv2.cvtColor(np.asarray(image.convert("RGB")), cv2.COLOR_RGB2BGR)
+    boxes, _scores = _FACE_DET_MODEL.detect(bgr)
+    if boxes is None:
+        return []
+    return [
+        (float(box[0]), float(box[1]), float(box[2]), float(box[3]))
+        for box in boxes
+    ]
+
+
+def _regenerated_scale_reason(crop, raw_patch, write_crop, settings):
+    """Empty when the motor kept the subject's scale inside the crop.
+
+    v5.1525 — measured on logs/ui_start_20261210_185627.log: two described
+    passes were saved as «Validación visual OK» (edit_1796925914 «ropa
+    interior» and edit_1796926441 «desnuda») while the delivered zone held
+    a miniature regenerated person. Skin share and clothing residual both
+    pass on a miniature (it is skin, wearing little), and the crop paste
+    contract only writes the measured zone, so nothing downstream saw the
+    shrink. The signature is geometric: a face written inside the zone
+    that matches no face of the photo, or the matched face regenerated at
+    a fraction of its photographed area. Faces outside the written zone
+    are context the paste discards, so they never reject.
+    """
+    try:
+        min_area_ratio = _residual_fraction(
+            settings["regenerated_face_min_area_ratio"],
+            "regenerated_face_min_area_ratio", positive=True,
+        )
+        match_fraction = settings["regenerated_face_match_fraction"]
+        if (isinstance(match_fraction, bool)
+                or not isinstance(match_fraction, (int, float))
+                or not math.isfinite(match_fraction)
+                or not 0 < match_fraction <= 4):
+            raise ValueError(
+                "edit.regenerated_face_match_fraction debe ser una fracción "
+                "finita válida"
+            )
+        min_side = settings["regenerated_face_min_side_px"]
+        if isinstance(min_side, bool) or not isinstance(min_side, int) or min_side < 0:
+            raise ValueError(
+                "edit.regenerated_face_min_side_px debe ser un entero no negativo"
+            )
+    except KeyError as error:
+        raise ValueError(
+            f"Falta edit.{error.args[0]} en editor_selection.json"
+        ) from error
+
+    def _usable(boxes):
+        kept = []
+        for x1, y1, x2, y2 in boxes:
+            width, height = x2 - x1, y2 - y1
+            if width <= 0 or height <= 0:
+                continue
+            if min(width, height) < min_side:
+                continue
+            kept.append((x1, y1, x2, y2))
+        return kept
+
+    def _inside(box, mask):
+        cy = int(round((box[1] + box[3]) * 0.5))
+        cx = int(round((box[0] + box[2]) * 0.5))
+        cy = min(max(cy, 0), mask.shape[0] - 1)
+        cx = min(max(cx, 0), mask.shape[1] - 1)
+        return bool(mask[cy, cx])
+
+    mask = np.asarray(write_crop, dtype=bool)
+    if mask.shape != (crop.height, crop.width) or not mask.any():
+        return ""
+    original_faces = _usable(_face_boxes_cpu(crop))
+    generated_faces = _usable(_face_boxes_cpu(raw_patch))
+    for gen in generated_faces:
+        gc_x = (gen[0] + gen[2]) * 0.5
+        gc_y = (gen[1] + gen[3]) * 0.5
+        gen_area = (gen[2] - gen[0]) * (gen[3] - gen[1])
+        matched = None
+        matched_distance = None
+        for orig in original_faces:
+            oc_x = (orig[0] + orig[2]) * 0.5
+            oc_y = (orig[1] + orig[3]) * 0.5
+            side = max(orig[2] - orig[0], orig[3] - orig[1])
+            distance = math.hypot(gc_x - oc_x, gc_y - oc_y)
+            if distance <= float(match_fraction) * side and (
+                    matched_distance is None or distance < matched_distance):
+                matched = orig
+                matched_distance = distance
+        if matched is not None:
+            orig_area = (matched[2] - matched[0]) * (matched[3] - matched[1])
+            in_zone = _inside(gen, mask) or _inside(matched, mask)
+            if in_zone and gen_area < min_area_ratio * orig_area:
+                return (
+                    f"la cara de la zona se regeneró a otra escala "
+                    f"({gen_area:.0f} px frente a {orig_area:.0f} px de la foto)"
+                )
+        elif _inside(gen, mask):
+            return (
+                "aparece una cara nueva dentro de la zona medida "
+                "(sujeto regenerado a otra escala)"
+            )
+    return ""
+
+
 def _expand_zone_within_support(zone, support, grow_frac=None):
     """Grow a measured target inside its support without naming garments.
 
@@ -992,6 +1119,21 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
         return None, f"resultado rechazado: {destroyed}"
+    # v5.1525 — escala del sujeto regenerado: una miniatura dentro de la
+    # zona pasa piel y residual (también es piel) y salía como
+    # «Validación visual OK» (edit_1796925914, edit_1796926441). Se mide
+    # sobre el parche del motor sin armonizar, igual que la piel; sin
+    # detección no hay veredicto y el resto de comprobaciones manda.
+    try:
+        _scale_reason = _regenerated_scale_reason(
+            crop, raw_patch, write_crop, settings,
+        )
+    except Exception:
+        _scale_reason = ""
+    if _scale_reason:
+        message = f"{_scale_reason}: {TARGET_RESIDUAL_FAIL}"
+        print(f"[ImgEditor] Verificación de escala: {message}", flush=True)
+        note = f"{note} | {message}" if note else message
     # v5.1516: shares de piel calculadas una sola vez y compartidas por las
     # verificaciones de objetivo/ropa/estado. Log 2026-12-10: el residual
     # segmentado («blouse» 12 %) declaraba fallo con la piel entregada al
@@ -1243,6 +1385,9 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
         write_crop = write_zone[box[1]:box[3], box[0]:box[2]]
         if not write_crop.any():
             write_crop = zone_crop
+    # v5.1525: copia sin armonizar para la guarda de escala, como en la
+    # pasada con visión.
+    raw_patch = patch.copy()
     # Harmonize tone and paste back (same as vision pass)
     patch = _harmonize_patch(patch, image, box, write_crop, skin, person_mask=support)
     soft_zone = Image.fromarray(write_crop.astype(np.uint8) * 255, "L")
@@ -1292,6 +1437,19 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
         return None, f"resultado rechazado: {destroyed}"
+    # v5.1525 — misma guarda de escala que la pasada con visión: esta ruta
+    # no verificaba residual ni piel, así que una miniatura regenerada
+    # salía sin ningún «no» medido.
+    try:
+        _scale_reason = _regenerated_scale_reason(
+            crop, raw_patch, write_crop, settings,
+        )
+    except Exception:
+        _scale_reason = ""
+    if _scale_reason:
+        message = f"{_scale_reason}: {TARGET_RESIDUAL_FAIL}"
+        print(f"[ImgEditor] Verificación de escala: {message}", flush=True)
+        note = f"{note} | {message}" if note else message
     return composed, note
 
 
