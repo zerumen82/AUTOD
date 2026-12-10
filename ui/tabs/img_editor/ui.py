@@ -156,10 +156,6 @@ def build_img_editor_ui():
                 # v5.1527: avisos en vivo (mismos hechos medidos que
                 # enruta el editor) + guía de estructura desde config.
                 prompt_hints = gr.HTML("", elem_id="prompt-hints")
-                with gr.Accordion("📝 Cómo escribir el prompt", open=False):
-                    gr.Markdown(
-                        _selection.load_settings()["prompt_help"]["guide"]
-                    )
                 category_help = gr.Markdown("")
 
                 # Oculto por decisión del usuario (2026-11-03): la zona se delimita
@@ -273,6 +269,10 @@ def build_img_editor_ui():
                         denoise = gr.Slider(minimum=0.0, maximum=1.0, step=0.05, value=0.0,
                                             label="Fuerza de Edición (0 = Auto)",
                                             info="0.2: Sutil, 0.6: Medio, 0.9: Radical")
+                    # v5.1528: la guía de prompts vive en Opciones, no bajo la caja.
+                    gr.Markdown(
+                        _selection.load_settings()["prompt_help"]["guide"]
+                    )
 
                 with gr.Accordion("🔄 Generación Autoregresiva", open=False):
                     gr.Markdown("""

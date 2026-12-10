@@ -42,11 +42,6 @@ def build_animate_ui():
 
                 # v5.1527: avisos en vivo + guía (contexto animate).
                 prompt_hints = gr.HTML("", elem_id="animate-prompt-hints")
-                with gr.Accordion("📝 Cómo escribir el prompt", open=False):
-                    gr.Markdown(
-                        _selection.load_settings()["prompt_help"]["contexts"]
-                        ["animate"]["guide"]
-                    )
 
                 with gr.Row():
                     btn_animate = gr.Button(
@@ -58,6 +53,11 @@ def build_animate_ui():
                     btn_cancel = gr.Button("⏹ CANCELAR", variant="stop", interactive=False, scale=1)
 
                 with gr.Accordion("⚙️ Configuración y Autoregresión", open=False):
+                    # v5.1528: la guía de prompts vive en Configuración.
+                    gr.Markdown(
+                        _selection.load_settings()["prompt_help"]["contexts"]
+                        ["animate"]["guide"]
+                    )
                     from animate_photo import AnimatePhoto
                     animator = AnimatePhoto()
                     lora_list = ["None"] + animator.get_available_loras()

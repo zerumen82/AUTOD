@@ -94,11 +94,6 @@ def build_gen_ui():
 
         # v5.1527: avisos en vivo + guía (contexto generate, sin foto).
         prompt_hints = gr.HTML("", elem_id="gen-prompt-hints")
-        with gr.Accordion("📝 Cómo escribir el prompt", open=False):
-            gr.Markdown(
-                _selection.load_settings()["prompt_help"]["contexts"]
-                ["generate"]["guide"]
-            )
 
         with gr.Accordion(
             "🖼️ Imagen de referencia (opcional — img2img)",
@@ -227,6 +222,11 @@ def build_gen_ui():
             )
 
         with gr.Accordion("⚙️ Avanzado (vacío/0 = automático)", open=False):
+            # v5.1528: la guía de prompts vive en Avanzado, no bajo la caja.
+            gr.Markdown(
+                _selection.load_settings()["prompt_help"]["contexts"]
+                ["generate"]["guide"]
+            )
             _cfg_info, _negative_info, _ = _generation_control_info(_default)
             with gr.Row():
                 seed = gr.Number(
