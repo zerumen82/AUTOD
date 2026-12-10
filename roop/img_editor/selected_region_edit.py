@@ -3553,6 +3553,17 @@ def edit_described_subject(
                 # genera sobre la zona del objetivo medido, a su resolución.
                 expanded = np.asarray(initial_target_zone, dtype=bool).copy()
                 grew = True
+            elif target_query:
+                # v5.1536 — con objetivo nombrado, ampliar la zona de
+                # generación es contraproducente (medido en
+                # logs/ui_start_20261210_234822.log: pasada 1 con cubierta
+                # aplicada y residual 6 %; el reintento amplió a 81177 px,
+                # la cubierta se descartó por tamaño y el modelo repintó
+                # los zapatos, residual 21 %). El reintento varía la
+                # semilla sobre la misma zona medida; el recorte ya lleva
+                # contexto por `crop_context_fraction`.
+                expanded = np.asarray(zone, dtype=bool).copy()
+                grew = True
             if grew:
                 print(
                     "[ImgEditor] Objetivo residual: reintento con zona de "
@@ -3609,14 +3620,16 @@ def edit_described_subject(
             # reintento (`expanded`, objetivo si hubo switch), no de la
             # original: si no, la 3ª pasada regeneraba la zona grande que
             # el switch acababa de evitar.
-            expanded2 = _expand_zone_within_support(
-                expanded, compose_support, grow_frac=_growth_2,
-            )
-            grew2 = int(expanded2.sum()) > int(np.asarray(expanded, dtype=bool).sum())
+            # v5.1536: con objetivo nombrado tampoco se amplia aquí
+            # (misma causa que el primer reintento); tercera semilla
+            # sobre la misma zona medida.
+            _base_zone = expanded if "expanded" in locals() else zone
+            expanded2 = np.asarray(_base_zone, dtype=bool).copy()
+            grew2 = True
             if grew2:
                 print(
-                    "[ImgEditor] Objetivo residual: segundo reintento con zona ampliada "
-                    f"dentro del soporte ({int(expanded.sum())} → {int(expanded2.sum())} px)",
+                    "[ImgEditor] Objetivo residual: segundo reintento sobre "
+                    f"la zona medida ({int(expanded.sum())} → {int(expanded2.sum())} px)",
                     flush=True,
                 )
                 retry_seed2 = (int(seed) + 2) if seed is not None else None
