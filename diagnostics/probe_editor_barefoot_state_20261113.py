@@ -723,6 +723,32 @@ def main():
         f"ropa={_cloth_flag} piel={_skin_flag}",
     )
 
+    # v5.1524: cláusula de estado sin zona medida en compuesto («ropa
+    # interior» vacía a cuerpo entero lejano) une la ropa medida y avisa.
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="la mujer debe ir en ropa interior, debe ir descalza",
+        translated="The woman must go in her underwear, she must go barefoot",
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        torso = _rect((H, W), BLOCK_TORSO)
+        shoes = _rect((H, W), BLOCK_SHOES)
+        torso_share = float((zone & torso).sum()) / max(1, int(torso.sum()))
+        shoes_share = float((zone & shoes).sum()) / max(1, int(shoes.sum()))
+        check(
+            "ropa interior sin zona: la ropa medida entra en la zona",
+            torso_share >= 0.60 and shoes_share >= 0.60,
+            f"torso={torso_share:.0%} zapatos={shoes_share:.0%}",
+        )
+        check(
+            "ropa interior sin zona: la nota final avisa",
+            "sin zona medida para" in (_m or ""),
+            (_m or "")[:160],
+        )
+    else:
+        check("ropa interior sin zona: la ruta llega al motor", False, _m)
+
     passed = sum(ok)
     print(f"\n{passed}/{len(ok)} comprobaciones")
     return 0 if passed == len(ok) else 1

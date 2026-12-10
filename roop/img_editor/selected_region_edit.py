@@ -2730,6 +2730,8 @@ def edit_described_subject(
                 flush=True,
             )
     target_zone = None
+    _unmeasured_state_clauses = []
+    _state_union_applied = False
     target_query = ""
     lower_body_target = False
     initial_target_zone = None
@@ -2959,6 +2961,57 @@ def edit_described_subject(
                 "cabeza",
                 flush=True,
             )
+    # v5.1524: cláusulas de estado sin zona en compuestos no se pierden en
+    # silencio (medido 2026-12-10: «ropa interior» con máscaras vacías a
+    # cuerpo entero lejano mientras «descalza» sí medía; el pegado se
+    # limitó a los pies y el resultado se declaró OK). Si alguna cláusula
+    # mide cuerpo sin objetivo y su request por cláusula no midió, la ropa
+    # medida entra en la zona y queda avisado en la nota final.
+    if (zone is not None and clothing is not None and len(clauses) > 1
+            and str(regime.get("direction", "")).lower() == "uncover"):
+        try:
+            from roop.img_editor.img_editor_manager import (
+                _SCOPE_HINT_EVALUATING,
+            )
+            _tok = _SCOPE_HINT_EVALUATING.set(True)
+            try:
+                _subject_pil3 = Image.fromarray(
+                    (np.asarray(subject, dtype=bool).astype(np.uint8) * 255),
+                    "L",
+                )
+                for _clause in clauses:
+                    if not manager._prompt_authority_facts(
+                            _clause, _clause).get("body"):
+                        continue
+                    if manager._requested_removal_target(_clause, _clause):
+                        continue
+                    _cz = manager._request_region_on_subject(
+                        image, _subject_pil3, [_clause])
+                    _cz_px = (
+                        int((np.asarray(_cz.convert("L")) >= 96).sum())
+                        if _cz is not None else 0
+                    )
+                    if _cz_px < 400:
+                        _unmeasured_state_clauses.append(_clause)
+            finally:
+                _SCOPE_HINT_EVALUATING.reset(_tok)
+        except Exception:
+            _unmeasured_state_clauses = []
+        if _unmeasured_state_clauses:
+            _cloth_zone = (
+                np.asarray(clothing, dtype=bool)
+                & np.asarray(subject, dtype=bool)
+            )
+            _zone_bool = np.asarray(zone, dtype=bool)
+            if int((_cloth_zone & ~_zone_bool).sum()) >= 400:
+                zone = _zone_bool | _cloth_zone
+                _state_union_applied = True
+                print(
+                    "[ImgEditor] Sin selección: cláusula(s) de estado "
+                    f"sin zona medida ({', '.join(_unmeasured_state_clauses)}); "
+                    "se une la ropa medida a la zona",
+                    flush=True,
+                )
     if zone is None:
         # v5.1251 — sin decisión previa (no se midió exposición completa) la
         # zona es la ropa medida. Antes esta rama se ejecutaba SIEMPRE y
@@ -3385,7 +3438,13 @@ def edit_described_subject(
         "compliant": None, "source": "described_subject",
         "note": f"{zone_label}; el resto de la foto se conserva",
     }
+    _state_note = (
+        f" | aviso: sin zona medida para «{', '.join(_unmeasured_state_clauses)}» "
+        + ("(ropa medida unida a la zona)" if _state_union_applied
+           else "(sin unión de ropa medida)")
+        if _unmeasured_state_clauses else ""
+    )
     return result, (
         f"Sin selección: «{query}» | prompt escrito en la {zone_label}; "
-        f"el resto de la foto se conserva | {note}"
+        f"el resto de la foto se conserva | {note}{_state_note}"
     ), effective
