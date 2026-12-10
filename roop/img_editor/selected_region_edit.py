@@ -136,6 +136,7 @@ def _uncover_verification_flags(direction, zone_label, target_on_body=False):
     check_state_skin = (
         zone_label in (
             "zona medida del estado (piel del sujeto)",
+            "zona de ropa medida (estado)",
             "zona medida de la instrucción (segmentador)",
         )
         or bool(target_on_body)
@@ -2796,6 +2797,26 @@ def edit_described_subject(
                         f"{_state_part:.0%} de la persona)",
                         flush=True,
                     )
+                    # v5.1520: si la zona de frase supera el 35 % de la
+                    # persona y la ropa medida es menor, manda la ropa
+                    # (acota el estado a la prenda real; log 2026-12-10
+                    # «solo en tanga»: zona de frase 38 % de la persona).
+                    if _state_part > 0.35 and clothing is not None:
+                        _cloth_zone = (
+                            np.asarray(clothing, dtype=bool)
+                            & np.asarray(subject, dtype=bool)
+                        )
+                        if 400 <= int(_cloth_zone.sum()) < int(zone.sum()) \
+                                and int(_cloth_zone.sum()) >= 0.5 * int(_state_zone.sum()):
+                            zone = _cloth_zone
+                            zone_label = "zona de ropa medida (estado)"
+                            print(
+                                "[ImgEditor] Sin selección: la ropa "
+                                f"medida ({int(zone.sum())} px) acota "
+                                "mejor el estado que la zona de frase "
+                                f"({int(_state_zone.sum())} px); manda la ropa",
+                                flush=True,
+                            )
         elif target_zone is not None:
             # v5.1353 — «descalza y sin medias» mide objetivo Y estado: la zona
             # es la unión medida (pies + medias), no solo la prenda nombrada.
@@ -2933,6 +2954,7 @@ def edit_described_subject(
         _person_px = int(np.asarray(subject, dtype=bool).sum())
         if (clothing is not None and not full_body
                 and str(regime.get("direction", "")).lower() == "uncover"
+                and not target_query
                 and int(clothing.sum()) >= 0.5 * max(1, _person_px)):
             print(
                 "[ImgEditor] Sin selección: estado local sin zona medida "
@@ -2945,6 +2967,25 @@ def edit_described_subject(
                 "se conserva la foto")
         zone = clothing
         zone_label = "zona de ropa medida"
+        if target_query and clothing is not None and (
+                int(clothing.sum()) >= 0.5 * max(1, _person_px)):
+            # v5.1520: la prenda nombrada ES el objetivo y abarca a la
+            # persona («vestido de flores» medido 2026-12-10): no es un
+            # estado local a ciegas, es la zona pedida.
+            print(
+                f"[ImgEditor] Sin selección: la prenda nombrada "
+                f"(«{target_query}») abarca la persona; "
+                "zona = ropa medida del objetivo",
+                flush=True,
+            )
+            # v5.1521 (delta F1 revisor): la ropa medida no excluye la
+            # cabeza (se midió sin análisis); se resta la cabeza con pelo
+            # de cada cara dentro, como en la rama de cuerpo entero.
+            zone = np.asarray(zone, dtype=bool)
+            for face in inside:
+                head = _head_ellipse(face, zone.shape)
+                if head is not None:
+                    zone &= ~_head_with_hair(head, subject)
     if zone is None:
         # v5.1257 (2026-10-30): si el usuario pidió explícitamente quitar algo
         # (target_query) pero ni CLIPSeg ni la ropa midieron zona, NO se
@@ -3000,7 +3041,7 @@ def edit_described_subject(
     # For explicit full-body ("persona medida completa (con cabeza)"),
     # Kontext img2img puro works better than vision engine on large zone.
     vision_zone = (
-        (zone_label in ("zona de ropa medida", "persona medida menos la cabeza", "banda inferior (fallback 'uncover')")
+        (zone_label in ("zona de ropa medida", "zona de ropa medida (estado)", "persona medida menos la cabeza", "banda inferior (fallback 'uncover')")
          or target_zone is not None
          or automatic_longcat)
         and bool(regime.get("body"))

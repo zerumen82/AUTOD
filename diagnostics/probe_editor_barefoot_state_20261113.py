@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import cv2
 import numpy as np
+from contextlib import ExitStack
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -62,26 +63,48 @@ class FakeMaskerWholePhrase:
     """Real CLIPSeg shape from the 2026-12-10 log: the full sentence segments
     the woman (~39% of the person), the state scope segments the shoes."""
 
+    def __init__(self):
+        self.queries = []
+
     def generate_mask(self, image, query):
+        self.queries.append(query)
         q = (query or "").lower()
         mask = Image.new("L", (W, H), 0)
         draw = ImageDraw.Draw(mask)
+        # Subject-location queries ("a photo of ...") segment the person.
+        if "a photo of" in q:
+            draw.rectangle(BLOCK_PERSON, fill=255)
         # Scope queries first (no subject words): the state objective.
-        if "barefoot" in q and "woman" not in q:
+        elif "barefoot" in q and "woman" not in q:
             draw.rectangle(BLOCK_SHOES, fill=255)
         elif "descalza" in q and "mujer" not in q:
             draw.rectangle(BLOCK_SHOES, fill=255)
         # Full sentences segment the woman (~39% of the person).
         elif ("debe" in q or "must" in q) and (
-                "descalza" in q or "barefoot" in q):
+                "descalza" in q or "barefoot" in q
+                or "tanga" in q or "thong" in q):
             draw.rectangle((90, 100, 310, 245), fill=255)
-        # Subject-location queries segment the whole person.
-        elif "mujer" in q or "woman" in q or "subject" in q:
+        elif ("mujer" in q or "woman" in q or "chica" in q
+              or "girl" in q or "subject" in q):
             draw.rectangle(BLOCK_PERSON, fill=255)
+        elif "dress" in q or "vestido" in q:
+            draw.rectangle((90, 100, 310, 245), fill=255)
         elif "stocking" in q or "medias" in q:
             draw.rectangle(BLOCK_STOCKINGS, fill=255)
         else:
             return None
+        return mask
+
+
+class _FloresMasker:
+    """Subject queries segment the person; everything else is patched out."""
+
+    def generate_mask(self, image, query, threshold=0.4):
+        if not (query or "").strip():
+            return None
+        mask = Image.new("L", (W, H), 0)
+        draw = ImageDraw.Draw(mask)
+        draw.rectangle(BLOCK_PERSON, fill=255)
         return mask
 
 
@@ -161,10 +184,11 @@ def noop(*args, **kwargs):
 
 def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
                   translated="The woman must go barefoot", masker=None,
-                  pass_note="ok", pass_budget=None):
+                  pass_note="ok", pass_budget=None, clothing_rect=None,
+                  null_target_state=False):
     image = build_image()
     client = FakeClient()
-    clothing = _rect((H, W), BLOCK_TORSO)
+    clothing = _rect((H, W), clothing_rect or BLOCK_TORSO)
 
     def fake_pass(mgr, cli, img, zone, support, prompt, *args, **kwargs):
         captured["zone"] = np.asarray(zone, dtype=bool).copy()
@@ -172,19 +196,33 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
         captured["calls"] = captured.get("calls", 0) + 1
         return img.copy(), pass_note
 
-    with patch.object(manager, "_get_clipseg_masker", return_value=masker or FakeMasker()), \
-            patch.object(manager, "_release_local_gpu_before_comfy", noop), \
-            patch.object(manager, "_request_region_on_subject", return_value=None), \
-            patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True), \
-            patch("roop.img_editor.selected_region_edit.allow_model",
-                  return_value=(True, "")), \
-            patch("roop.img_editor.selected_region_edit.permit_automatic_model", noop), \
-            patch("roop.img_editor.selected_region_edit._measured_clothing_zone",
-                  return_value=clothing), \
-            patch("roop.img_editor.selected_region_edit._vision_zone_pass",
-                  fake_pass), \
-            patch("roop.img_editor.flux_edit_comfy_client.get_flux_edit_comfy_client",
-                  return_value=client):
+    _patches = [
+        patch.object(manager, "_get_clipseg_masker", return_value=masker or FakeMasker()),
+        patch.object(manager, "_release_local_gpu_before_comfy", noop),
+        patch.object(manager, "_request_region_on_subject", return_value=None),
+        patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True),
+        patch("roop.img_editor.selected_region_edit.allow_model",
+              return_value=(True, "")),
+        patch("roop.img_editor.selected_region_edit.permit_automatic_model", noop),
+        patch("roop.img_editor.selected_region_edit._measured_clothing_zone",
+              return_value=clothing),
+        patch("roop.img_editor.selected_region_edit._vision_zone_pass",
+              fake_pass),
+        patch("roop.img_editor.flux_edit_comfy_client.get_flux_edit_comfy_client",
+              return_value=client),
+    ]
+    if null_target_state:
+        _patches += [
+            patch("roop.img_editor.selected_region_edit._measured_target_zone",
+                  return_value=None),
+            patch("roop.img_editor.selected_region_edit._measured_state_zone",
+                  return_value=(None, "", 0.0)),
+            patch.object(manager, "measured_uncover_is_whole_person",
+                         return_value=False),
+        ]
+    with ExitStack() as stack:
+        for _p in _patches:
+            stack.enter_context(_p)
         result, message, mask = sre.edit_described_subject(
             manager, image, raw_prompt, translated,
             [SimpleNamespace(bbox=np.array([170, 50, 230, 110], dtype=float))],
@@ -517,6 +555,65 @@ def main():
         )
     else:
         check("sin banda: objetivos sin estado llegan al motor", False, _m)
+
+    # v5.1520: la prenda nombrada que abarca a la persona ES el objetivo
+    # («elimina vestido de flores»): la guarda de estado no debe conservar
+    # la foto; manda la ropa medida.
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="elimina vestido de flores",
+        translated="removes flower dress",
+        masker=_FloresMasker(),
+        null_target_state=True,
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        torso = _rect((H, W), BLOCK_TORSO)
+        torso_share = float((zone & torso).sum()) / max(1, int(torso.sum()))
+        check(
+            "vestido entero: objetivo nombrado usa la ropa medida",
+            torso_share >= 0.80,
+            f"torso={torso_share:.0%}",
+        )
+        check(
+            "vestido entero: la cabeza queda fuera de la zona",
+            not bool(zone[105, 200]),
+            f"cabeza(105,200)={bool(zone[105, 200])}",
+        )
+    else:
+        check("vestido entero: la ruta llega al motor", False, _m)
+
+    # v5.1520: estado con zona de frase >35% de la persona: la ropa
+    # medida (menor) acota mejor («solo en tanga», log 2026-12-10).
+    _tanga_masker = FakeMaskerWholePhrase()
+    captured, _r, _m = run_described(
+        manager, {},
+        raw_prompt="las chicas del vestido deben ir solo en tanga",
+        translated="the girls in the dress must go only in a thong",
+        masker=_tanga_masker,
+        clothing_rect=(120, 150, 290, 260),
+    )
+    zone = captured.get("zone")
+    if zone is not None:
+        _cloth = _rect((H, W), (120, 150, 290, 260)) & _rect(
+            (H, W), BLOCK_PERSON)
+        cloth_share = float((zone & _cloth).sum()) / max(1, int(_cloth.sum()))
+        check(
+            "estado grande: la ropa medida acota la zona de frase",
+            cloth_share >= 0.90 and int(zone.sum()) <= int(_cloth.sum()) * 1.05,
+            f"ropa={cloth_share:.0%} zona={int(zone.sum())} "
+            f"ropa_px={int(_cloth.sum())}",
+        )
+        check(
+            "estado grande: la verificación por piel sigue activa",
+            captured.get("kwargs", {}).get("check_state_skin") is True,
+            f"kwargs={captured.get('kwargs', {})}",
+        )
+    else:
+        check(
+            "estado grande: la ruta llega al motor", False,
+            f"{_m} | queries={_tanga_masker.queries[:14]}",
+        )
 
     # v5.1517: presupuesto de pasadas sin fugas + early-stop por empeoramiento.
     captured, _r, _m = run_described(
