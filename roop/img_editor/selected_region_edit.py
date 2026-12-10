@@ -301,28 +301,69 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
     _harmonization = _harmonization_settings()
     _shift_limit = float(_harmonization.get("max_shift_l", 80.0))
     try:
-        _delivered_lab = cv2.cvtColor(
-            np.asarray(harmonized.convert("RGB")), cv2.COLOR_RGB2LAB,
-        ).astype(np.float32)
-        _delivered_skin = _skin_pixels(np.asarray(harmonized.convert("RGB"))) & write_crop
-        if _delivered_skin.any():
+        _max_residual = float(_harmonization.get("max_skin_l_residual", 12.0))
+        # v5.1513: el desplazamiento único dejaba residuales de +41 L en
+        # zonas grandes (log 2026-12-10): el tope recorta el shift y la
+        # puerta de piel no lo aplica entero. Se re-mide lo entregado y se
+        # corrige con el mismo peso suavizado de piel hasta entrar en el
+        # tope o agotar 3 pasadas; el aviso se mantiene si aun así no entra.
+        for _tone_iter in range(3):
+            _delivered_lab = cv2.cvtColor(
+                np.asarray(harmonized.convert("RGB")), cv2.COLOR_RGB2LAB,
+            ).astype(np.float32)
+            _delivered_skin = _skin_pixels(
+                np.asarray(harmonized.convert("RGB"))) & write_crop
+            if not _delivered_skin.any():
+                break
             _delivered_mean = _delivered_lab[_delivered_skin].mean(axis=0)
             _residual = ring_mean - _delivered_mean
-            print(
-                f"[ImgEditor] Tono entregado: L={_delivered_mean[0]:.1f} "
-                f"(referencia L={ring_mean[0]:.1f}, "
-                f"residual={_residual[0]:+.1f})",
-                flush=True,
-            )
-            _max_residual = float(
-                _harmonization.get("max_skin_l_residual", 12.0))
-            if abs(float(_residual[0])) > _max_residual:
+            if _tone_iter == 0:
+                print(
+                    f"[ImgEditor] Tono entregado: L={_delivered_mean[0]:.1f} "
+                    f"(referencia L={ring_mean[0]:.1f}, "
+                    f"residual={_residual[0]:+.1f})",
+                    flush=True,
+                )
+            if abs(float(_residual[0])) <= _max_residual:
+                break
+            if _tone_iter == 2:
                 print(
                     f"[ImgEditor] Aviso: el tono entregado se aleja "
                     f"{abs(float(_residual[0])):.1f} L del esperado "
                     f"(tope {_max_residual:.0f} L)",
                     flush=True,
                 )
+                break
+            _corr = np.clip(_residual, -_shift_limit, _shift_limit)
+            _corr_w = cv2.GaussianBlur(
+                (_delivered_skin & write_crop).astype(np.float32), (0, 0), 2.0)
+            _corr_w = np.clip(_corr_w, 0.0, 1.0) * write_crop.astype(np.float32)
+            # v5.1513: la corrección respeta la puerta direccional del shift
+            # inicial (L243-251): oscurecer solo por encima de la referencia
+            # y aclarar solo por debajo, para no arrastrar el material mal
+            # clasificado como piel en la dirección equivocada.
+            _l_now = _delivered_lab[:, :, 0]
+            if _corr[0] < 0:
+                _corr_gate = np.clip(
+                    (_l_now - float(ring_mean[0])) / 20.0, 0.0, 1.0)
+            elif _corr[0] > 0:
+                _corr_gate = np.clip(
+                    (float(ring_mean[0]) - _l_now) / 20.0, 0.0, 1.0)
+            else:
+                _corr_gate = 1.0
+            _corr_w = _corr_w * _corr_gate
+            print(
+                f"[ImgEditor] Armonización iterativa de tono "
+                f"(pasada {_tone_iter + 1}): shift={_corr.round(1).tolist()} "
+                f"residual L={float(_residual[0]):+.1f}",
+                flush=True,
+            )
+            _delivered_lab = np.clip(
+                _delivered_lab + _corr_w[..., None] * _corr.reshape(1, 1, 3),
+                0, 255,
+            )
+            harmonized = Image.fromarray(
+                cv2.cvtColor(_delivered_lab.astype(np.uint8), cv2.COLOR_LAB2RGB))
     except Exception as _tone_error:
         print(f"[ImgEditor] Tono entregado no medido: {_tone_error}", flush=True)
     # Smooth the boundary transition to avoid visible seam
@@ -1518,22 +1559,34 @@ def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
         if found is not None:
             parts.append((found[0], query, found[1]))
     if parts:
+        # v5.1513: una parte que segmenta a la persona entera (la frase
+        # completa como query; medido 2026-12-10: 39 % del sujeto para
+        # «descalza») no es la zona del estado si hay partes menores
+        # medidas. Se descartan las partes >0,35 cuando existen menores;
+        # sin menores se conserva el comportamiento anterior.
+        small_parts = [item for item in parts if item[2] <= 0.35]
+        kept_parts = small_parts if small_parts else parts
         union = np.zeros(subj.shape, dtype=bool)
-        for part_mask, _query, _part in parts:
+        for part_mask, _query, _part in kept_parts:
             union |= part_mask
         union_part = float(union.sum()) / subject_area
         if 0.01 <= union_part <= 0.60:
-            return union, " + ".join(item[1] for item in parts[:3]), union_part
-        best = max(parts, key=lambda item: item[2])
+            return union, " + ".join(item[1] for item in kept_parts[:3]), union_part
+        best = max(kept_parts, key=lambda item: item[2])
         return best[0], best[1], best[2]
-    best, best_part, best_query = None, 0.0, ""
+    # v5.1513: sin partes de cláusula, mandar la parte MENOR plausible, no
+    # la mayor: la mayor solía ser la frase entera segmentando a la persona
+    # (829653 px, 39 % del sujeto, log 2026-12-10) y diluía el estado.
+    found_parts = []
     for query in queries:
         found = _measure(query)
-        if found is not None and found[1] > best_part:
-            best, best_part, best_query = found[0], found[1], query
-    if best is None:
+        if found is not None:
+            found_parts.append((found[0], query, found[1]))
+    if not found_parts:
         return None, "", 0.0
-    return best, best_query, best_part
+    eligible = [item for item in found_parts if item[2] >= 0.03] or found_parts
+    best_mask, best_query, best_part = min(eligible, key=lambda item: item[2])
+    return best_mask, best_query, best_part
 
 
 def _measured_target_zone(manager, image, support, query, faces=(),
@@ -1588,8 +1641,8 @@ def _measured_target_zone(manager, image, support, query, faces=(),
     if pixels < 400 or pixels > max_ratio * max(1, person):
         return None
     print(
-        f"[ImgEditor] Objetivo local «{query}» medido en la personne: "
-        f"{pixels} px ({100.0 * pixels / max(1, person):.1f} % de elle)",
+        f"[ImgEditor] Objetivo local «{query}» medido en la persona: "
+        f"{pixels} px ({100.0 * pixels / max(1, person):.1f} % de ella)",
         flush=True,
     )
     return zone
@@ -2962,10 +3015,23 @@ def edit_described_subject(
         ):
             expanded = _expand_zone_within_support(zone, compose_support)
             grew = int(expanded.sum()) > int(np.asarray(zone, dtype=bool).sum())
+            if (
+                _check_state_skin
+                and initial_target_zone is not None
+                and int(np.asarray(initial_target_zone, dtype=bool).sum())
+                < int(np.asarray(zone, dtype=bool).sum())
+            ):
+                # v5.1513: con estado de piel, ampliar diluye el objetivo
+                # (medido 2026-12-10: zona de estado 39 % de la persona y
+                # el motor no quitaba el calzado en 2 pasadas). El reintento
+                # genera sobre la zona del objetivo medido, a su resolución.
+                expanded = np.asarray(initial_target_zone, dtype=bool).copy()
+                grew = True
             if grew:
                 print(
-                    "[ImgEditor] Objetivo residual: reintento con zona ampliada "
-                    f"dentro del soporte ({int(zone.sum())} → {int(expanded.sum())} px)",
+                    "[ImgEditor] Objetivo residual: reintento con zona de "
+                    f"generación ajustada dentro del soporte "
+                    f"({int(zone.sum())} → {int(expanded.sum())} px)",
                     flush=True,
                 )
                 retry_seed = (int(seed) + 1) if seed is not None else None
@@ -3012,8 +3078,12 @@ def edit_described_subject(
             and _budget_left()
         ):
             _growth_2 = _residual_policy()[2]
+            # v5.1513: el crecimiento parte de la zona YA usada en el primer
+            # reintento (`expanded`, objetivo si hubo switch), no de la
+            # original: si no, la 3ª pasada regeneraba la zona grande que
+            # el switch acababa de evitar.
             expanded2 = _expand_zone_within_support(
-                zone, compose_support, grow_frac=_growth_2,
+                expanded, compose_support, grow_frac=_growth_2,
             )
             grew2 = int(expanded2.sum()) > int(np.asarray(expanded, dtype=bool).sum())
             if grew2:

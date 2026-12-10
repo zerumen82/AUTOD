@@ -58,6 +58,33 @@ class FakeMasker:
         return mask
 
 
+class FakeMaskerWholePhrase:
+    """Real CLIPSeg shape from the 2026-12-10 log: the full sentence segments
+    the woman (~39% of the person), the state scope segments the shoes."""
+
+    def generate_mask(self, image, query):
+        q = (query or "").lower()
+        mask = Image.new("L", (W, H), 0)
+        draw = ImageDraw.Draw(mask)
+        # Scope queries first (no subject words): the state objective.
+        if "barefoot" in q and "woman" not in q:
+            draw.rectangle(BLOCK_SHOES, fill=255)
+        elif "descalza" in q and "mujer" not in q:
+            draw.rectangle(BLOCK_SHOES, fill=255)
+        # Full sentences segment the woman (~39% of the person).
+        elif ("debe" in q or "must" in q) and (
+                "descalza" in q or "barefoot" in q):
+            draw.rectangle((90, 100, 310, 245), fill=255)
+        # Subject-location queries segment the whole person.
+        elif "mujer" in q or "woman" in q or "subject" in q:
+            draw.rectangle(BLOCK_PERSON, fill=255)
+        elif "stocking" in q or "medias" in q:
+            draw.rectangle(BLOCK_STOCKINGS, fill=255)
+        else:
+            return None
+        return mask
+
+
 class FakeClient:
     def __init__(self, result_image=None, solid_color=None):
         self.result_image = result_image
@@ -83,7 +110,7 @@ def noop(*args, **kwargs):
 
 
 def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
-                  translated="The woman must go barefoot"):
+                  translated="The woman must go barefoot", masker=None):
     image = build_image()
     client = FakeClient()
     clothing = _rect((H, W), BLOCK_TORSO)
@@ -93,7 +120,7 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
         captured["kwargs"] = kwargs
         return img.copy(), "ok"
 
-    with patch.object(manager, "_get_clipseg_masker", return_value=FakeMasker()), \
+    with patch.object(manager, "_get_clipseg_masker", return_value=masker or FakeMasker()), \
             patch.object(manager, "_release_local_gpu_before_comfy", noop), \
             patch.object(manager, "_request_region_on_subject", return_value=None), \
             patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True), \
@@ -207,6 +234,46 @@ def main():
             shoes_share >= 0.60,
             f"calzado={shoes_share:.0%}",
         )
+
+    captured, result, message = run_described(
+        manager, {}, masker=FakeMaskerWholePhrase(),
+    )
+    zone = captured.get("zone")
+    check(
+        "frase entera: la ruta llega al motor (no conserva la foto)",
+        zone is not None,
+        message,
+    )
+    if zone is not None:
+        shoes = _rect((H, W), BLOCK_SHOES)
+        person = _rect((H, W), BLOCK_PERSON)
+        shoes_share = float((zone & shoes).sum()) / max(1, int(shoes.sum()))
+        person_share = float(zone.sum()) / max(1, int(person.sum()))
+        check(
+            "frase entera no manda: zona del calzado, no el 39% de la persona",
+            shoes_share >= 0.60 and person_share <= 0.35,
+            f"calzado={shoes_share:.0%} persona={person_share:.0%}",
+        )
+
+    # v5.1513: tono iterativo — un shift único recortado a ±80 deja residual
+    # >12 L cuando el parche llega mucho más claro que la piel original.
+    skin_img = Image.new("RGB", (200, 200), (110, 82, 64))
+    skin_patch = Image.new("RGB", (100, 100), (235, 195, 175))
+    _full = np.ones((200, 200), dtype=bool)
+    _write = np.ones((100, 100), dtype=bool)
+    harmonized = sre._harmonize_patch(
+        skin_patch, skin_img, (50, 50, 150, 150), _write, _full,
+        person_mask=_full,
+    )
+    _ref_lab = cv2.cvtColor(np.asarray(skin_img), cv2.COLOR_RGB2LAB).astype(float)
+    _out_lab = cv2.cvtColor(
+        np.asarray(harmonized.convert("RGB")), cv2.COLOR_RGB2LAB).astype(float)
+    _residual_l = abs(float(_out_lab[:, :, 0].mean()) - float(_ref_lab[:, :, 0].mean()))
+    check(
+        "tono iterativo: el residual entregado entra en el tope de 12 L",
+        _residual_l <= 12.0,
+        f"residual L={_residual_l:.1f}",
+    )
 
     composed, note = check_state_skin_verification(manager, (20, 20, 120))
     check(
