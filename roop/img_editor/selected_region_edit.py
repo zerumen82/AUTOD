@@ -123,7 +123,8 @@ def _clothing_residual_threshold() -> float:
         return 0.25
 
 
-def _uncover_verification_flags(direction, zone_label, target_on_body=False):
+def _uncover_verification_flags(direction, zone_label, target_on_body=False,
+                                has_named_target=False):
     """Return the residual guards for a measured uncover operation."""
     uncover = str(direction or "").lower() == "uncover"
     if not uncover:
@@ -133,6 +134,16 @@ def _uncover_verification_flags(direction, zone_label, target_on_body=False):
         "persona medida menos la cabeza",
         "zona medida de la instrucción (segmentador)",
     )
+    if has_named_target and zone_label == "zona de ropa medida":
+        # v5.1532 — con objetivo nombrado («sin zapatos») la zona de
+        # ropa entera es solo el soporte de reserva: el residual de
+        # TODA la ropa en esa zona es ~85 % aunque el objetivo haya
+        # salido (medido 2026-12-10 23:02: «shoes» a 0 px en las 6
+        # pasadas y ninguna aprobada, con reintentos que ampliaban la
+        # zona hasta la persona entera). El residual del objetivo ya
+        # se mide aparte contra su consulta; el de toda la ropa solo
+        # aplica a peticiones sin objetivo nombrado.
+        check_clothing = False
     check_state_skin = (
         zone_label in (
             "zona medida del estado (piel del sujeto)",
@@ -3385,6 +3396,7 @@ def edit_described_subject(
             regime.get("direction"),
             zone_label,
             target_on_body=_target_on_body,
+            has_named_target=bool(target_query),
         )
         result, note = _vision_zone_pass(
             manager, client, image, zone, compose_support, body_prompt,
