@@ -116,7 +116,15 @@ def camera_pose(raw_prompt: str, translated_prompt: str = ""):
         else:
             # Genérico sin medida: variar azimut determinísticamente por prompt
             # para que "cambia el ángulo" produzca poses distintas.
-            azimuth_options = list(CAMERA_AZIMUTHS)
+            # v5.1531: «front view» queda fuera del pool genérico. Medido
+            # dos veces (2026-12-10): el hash cayó en frontal con la foto
+            # ya frontal y el resultado no rotó el viewpoint
+            # (edit_1796930475 sin cambio; edit_1796938740 solo frontalizar
+            # la cabeza). Quien quiere frontal lo nombra y la medición de
+            # arriba manda; lo genérico garantiza un lado distinto.
+            azimuth_options = [
+                a for a in CAMERA_AZIMUTHS if a != "front view"
+            ]
             # Hash determinístico del prompt crudo para elegir azimut
             prompt_hash = hashlib.md5(raw_prompt.encode("utf-8")).hexdigest()
             idx = int(prompt_hash, 16) % len(azimuth_options)

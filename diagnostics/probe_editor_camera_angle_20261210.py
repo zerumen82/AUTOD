@@ -15,7 +15,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image  # noqa: E402
 
 from roop.img_editor.measured_verification import framing_change  # noqa: E402
-from roop.img_editor.qwen_camera_comfy_client import rotate_camera_pose  # noqa: E402
+from roop.img_editor.qwen_camera_comfy_client import (  # noqa: E402
+    camera_pose,
+    rotate_camera_pose,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 results = []
@@ -59,6 +62,17 @@ if os.path.isfile(before_path) and os.path.isfile(after_path):
     check("imagen idéntica sin cambio", same.get("changed") is False)
 else:
     check("par real presente (omisión marcada como fallo)", False)
+
+# --- Pool genérico sin frontal (v5.1531); el frontal nombrado manda.
+generic = camera_pose("cambia el angulo", "changes the angle")
+check("genérico nunca elige front view",
+      not generic.startswith("<sks> front view "))
+check("frontal nombrado sigue siendo frontal",
+      camera_pose("vista frontal", "front view").startswith(
+          "<sks> front view "))
+check("solo altura mantiene el frente",
+      camera_pose("desde arriba", "from above").startswith(
+          "<sks> front view "))
 
 passed = sum(1 for _name, ok in results if ok)
 print(f"\n{passed}/{len(results)}")
