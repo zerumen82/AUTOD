@@ -191,6 +191,14 @@ check(
     "la entrega compuesta también avisa si el objetivo sigue medido",
     "_compound_left = self._measured_removal_left(" in manager_source,
 )
+check(
+    "la aceptación de la ruta descrita re-mide antes del OK",
+    "_acc_left = self._measured_removal_left(" in manager_source,
+)
+check(
+    "la selección manual también avisa si el objetivo sigue medido",
+    "_selected_left = manager._measured_removal_left(" in _sre_source,
+)
 
 passed = sum(1 for _name, ok in results if ok)
 print(f"\n{passed}/{len(results)} comprobaciones", flush=True)

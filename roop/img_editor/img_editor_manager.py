@@ -10216,7 +10216,28 @@ class ImgEditorManager:
                     )
                     described = None
                 else:
-                    ok, reason = self._validate_visual_edit(img, out_img, prompt)
+                    # v5.1547 — aceptación de la ruta descrita: algunas
+                    # pasadas internas no dejan marcador de residual (la
+                    # pasada Kontext sin verificación de objetivo y la
+                    # reconciliación por piel de la pasada con visión).
+                    # La misma pregunta medida se contesta aquí antes de
+                    # decir «Validación visual OK»; si el objetivo sigue,
+                    # cae a la ruta directa como cualquier residual.
+                    _acc_left = self._measured_removal_left(
+                        img, out_img, prompt_raw, prompt, out_mask,
+                    )
+                    if _acc_left:
+                        print(
+                            "[ImgEditor] Objetivo residual tras ruta "
+                            "descrita (aceptación): se reintenta con la "
+                            "ruta directa",
+                            flush=True,
+                        )
+                        described = None
+                        ok = False
+                        reason = f"el objetivo «{_acc_left}» sigue medido en la foto"
+                    else:
+                        ok, reason = self._validate_visual_edit(img, out_img, prompt)
                     if not ok:
                         print(f"[ImgEditor] Validación visual falló en ruta descrita: {reason}", flush=True)
                         # Si no hay cambio real, dejar que continúe a la ruta

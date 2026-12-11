@@ -2946,6 +2946,24 @@ def edit_selected_region(
                        f"exterior protegido{blind_note}{unmeasured_note}")
         if finish_note:
             message += f" | {finish_note} (tamaño de entrada conservado para proteger el exterior)"
+        # v5.1547 — la selección manual tampoco declaraba el objetivo
+        # medido: si una eliminación sigue medida con la misma consulta,
+        # la nota lo avisa (se entrega la imagen, sin OK falso).
+        _selected_left = manager._measured_removal_left(
+            image, result, prompt, instruction, effective,
+        )
+        if _selected_left:
+            manager._last_instruction_compliance = {
+                "compliant": False,
+                "source": "measured_removal",
+                "detail": (
+                    f"el objetivo «{_selected_left}» sigue medido en la foto"
+                ),
+            }
+            message += (
+                f" | Aviso: el objetivo «{_selected_left}» sigue medido "
+                "en la foto (cumplimiento visual no verificado)"
+            )
         return result, message, effective
     except Exception as error:
         return omitted(f"no se pudo editar la región ({error})")
