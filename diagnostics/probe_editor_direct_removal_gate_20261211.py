@@ -91,6 +91,28 @@ else:
         not left_clean, left_clean,
     )
 
+# --- Objetivo fuera de la silueta de persona (v5.1545, caso real 19:15) -----
+# En `img_editor/edit_1797013109.png` (guardada por la UI con «sin zapatos»)
+# la máscara «The woman» no incluye los pies en primer plano: «shoes» mide
+# 109.265 px a foto completa con SOLAPE 0 px sobre la persona. Con zona =
+# solo la persona, el gate antiguo medía 0 px y aprobaba. La región debe
+# incluir la máscara del objetivo medida antes sobre la foto completa.
+saved_shoes = os.path.join(REPO, "img_editor", "edit_1797013109.png")
+if os.path.isfile(saved_shoes):
+    saved_img = Image.open(saved_shoes).convert("RGB")
+    saved_woman = masker.generate_mask(saved_img, "The woman")
+    saved_support = np.asarray(
+        saved_woman.convert("L").resize(
+            saved_img.size, Image.Resampling.NEAREST),
+    ) > 127
+    left_shoes_outside_person = manager._measured_removal_left(
+        saved_img, saved_img, "sin zapatos", "without shoes", saved_support,
+    )
+    check(
+        "objetivo fuera de la silueta de persona sigue detectado",
+        bool(left_shoes_outside_person), left_shoes_outside_person,
+    )
+
 # --- Petición que no pide quitar nada no añade gate --------------------------
 left_non_removal = manager._measured_removal_left(
     original, original, "la mujer debe estar de pie", "The woman must stand",
@@ -153,6 +175,15 @@ check(
 check(
     "sin hardcoding nuevo: objetivo por medida, no por lista de palabras",
     "_requested_removal_target(raw_prompt, translated_prompt)" in manager_source,
+)
+check(
+    "la región global incluye el objetivo medido antes (ambas rutas)",
+    "region = region | _target_arr" in manager_source
+    and "_global_region = (" in open(
+        os.path.join(
+            REPO, "roop", "img_editor", "selected_region_edit.py"),
+        encoding="utf-8",
+    ).read(),
 )
 
 passed = sum(1 for _name, ok in results if ok)

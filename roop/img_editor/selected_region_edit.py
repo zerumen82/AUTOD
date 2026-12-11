@@ -1340,6 +1340,32 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     # no la veía.
                     _global_region = np.asarray(zone, dtype=bool) | np.asarray(
                         support, dtype=bool)
+                    # v5.1545 — la región global incluye también la máscara
+                    # del objetivo medida ANTES sobre la foto completa. La
+                    # silueta de persona puede excluir justo el miembro que
+                    # lleva el objetivo (medido 2026-12-11 19:15: máscara
+                    # «The woman» y96–870 y «shoes» y670–1279 con SOLAPE 0 px
+                    # en la foto de 850×1280; «sin zapatos» guardó las
+                    # sandalias con residual de zona 0 px). Sin esa unión la
+                    # comprobación global mide donde el objetivo no está.
+                    try:
+                        _masker = manager._get_clipseg_masker()
+                        _target_mask = (
+                            _masker.generate_mask(image, target_query)
+                            if _masker is not None else None
+                        )
+                        if _target_mask is not None:
+                            _target_before = np.asarray(
+                                _target_mask.convert("L").resize(
+                                    image.size, Image.Resampling.NEAREST,
+                                )
+                            ) > 127
+                            if _target_before.shape == _global_region.shape:
+                                _global_region = (
+                                    _global_region | _target_before
+                                )
+                    except Exception:
+                        pass
                     if _target_globally_remains(
                             manager, image, composed, _global_region,
                             target_query, settings):

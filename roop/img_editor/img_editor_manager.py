@@ -589,6 +589,7 @@ class ImgEditorManager:
             if edited.size != original.size:
                 edited = edited.resize(original.size, Image.Resampling.LANCZOS)
             zone_arr = None
+            _target_arr = None
             if zone is not None:
                 try:
                     if hasattr(zone, "convert"):
@@ -616,6 +617,7 @@ class ImgEditorManager:
                         original.size, Image.Resampling.NEAREST,
                     )
                 ) >= 128
+                _target_arr = zone_arr
             if not zone_arr.any():
                 return ""
             support = None
@@ -632,6 +634,27 @@ class ImgEditorManager:
             except Exception:
                 support = None
             region = zone_arr | support if support is not None else zone_arr
+            # v5.1545 — la región incluye la máscara del objetivo medida
+            # ANTES sobre la foto completa, igual que en la ruta descrita:
+            # la silueta de persona puede excluir el miembro con el
+            # objetivo (medido: «shoes» solapa 0 px con «The woman»).
+            if _target_arr is None:
+                try:
+                    _masker = self._get_clipseg_masker()
+                    _measured_target = (
+                        _masker.generate_mask(original, target)
+                        if _masker is not None else None
+                    )
+                    if _measured_target is not None:
+                        _target_arr = np.asarray(
+                            _measured_target.convert("L").resize(
+                                original.size, Image.Resampling.NEAREST,
+                            )
+                        ) >= 128
+                except Exception:
+                    _target_arr = None
+            if _target_arr is not None and _target_arr.shape == region.shape:
+                region = region | _target_arr
             settings = selection.load_settings()["edit"]
             if _target_globally_remains(
                 self, original, edited, region, target, settings,
