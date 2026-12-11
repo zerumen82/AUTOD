@@ -1974,6 +1974,19 @@ def _measured_target_zone(manager, image, support, query, faces=(),
             wb = wb > 127
             if wb.any():
                 grow = max(8, int(round(0.03 * (int(ys.max()) - int(ys.min()) + 1))))
+                # v5.1540 — la silueta medida puede excluir un miembro
+                # extendido (pierna fuera del bbox de CLIPSeg, medida
+                # el 2026-12-11: pie sobre otra persona a >100 px del
+                # borde). El margen de unión escala también con la
+                # semilla: el componente que cuelga del objetivo entra
+                # entero aunque la silueta no lo dibuje.
+                _seed_ys, _seed_xs = np.nonzero(zone)
+                if _seed_ys.size:
+                    _seed_span = max(
+                        int(_seed_ys.max()) - int(_seed_ys.min()) + 1,
+                        int(_seed_xs.max()) - int(_seed_xs.min()) + 1,
+                    )
+                    grow = max(grow, int(round(0.5 * _seed_span)))
                 near_person = _dilate(support, grow)
                 count, labels = _cv2.connectedComponents(
                     wb.astype(np.uint8), connectivity=8,
@@ -1981,7 +1994,17 @@ def _measured_target_zone(manager, image, support, query, faces=(),
                 keep = np.zeros(wb.shape, dtype=bool)
                 for label in range(1, count):
                     component = labels == label
-                    if int((component & zone).sum()) >= 1:
+                    # v5.1540 — un componente que toca la semilla entra
+                    # entero (v5.1533); otro que no la toca pero yace
+                    # sobre la silueta extendida con tamaño medible
+                    # también: es el mismo objetivo en otra parte del
+                    # cuerpo (la otra pierna, el otro pie). Medido el
+                    # 2026-12-11: la comprobación global rechazaba por
+                    # la media del pie/otra pierna fuera de la semilla
+                    # con la zona ya limpia al 3 %.
+                    if int((component & zone).sum()) >= 1 or int(
+                        (component & near_person).sum()
+                    ) >= 400:
                         keep |= component
                 united = zone | (keep & near_person)
                 if int(united.sum()) > int(zone.sum()):
