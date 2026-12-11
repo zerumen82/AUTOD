@@ -964,17 +964,44 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         # con cubierta (PASS, umbral 40 %) vs 74 % sin ella. Sin cubierta
         # el motor devolvía el zapato pintado; ver también write_zone.
         try:
-            covered_full = manager._covered_surface_view(
-                image,
-                Image.fromarray(np.asarray(zone, dtype=np.uint8) * 255, "L"),
-                Image.fromarray(
-                    np.asarray(support, dtype=bool).astype(np.uint8) * 255, "L"),
-            )
+            # v5.1538 — primero relleno LaMa real (textura del entorno,
+            # sin la forma del objeto); la cubierta plana por mediana
+            # deja un parche con la silueta del objetivo y el modelo lo
+            # repinta (medido 2026-12-11: residual 73 %→86 %→33 % con
+            # cubierta plana aplicada en las 3 pasadas). Sin LaMa
+            # disponible se conserva la cubierta por mediana.
+            covered_full = None
+            _used_lama = False
+            try:
+                from roop.img_editor.lama_inpaint import (
+                    is_available as _lama_available,
+                    lama_inpaint as _lama_inpaint,
+                )
+
+                if _lama_available():
+                    covered_full = _lama_inpaint(
+                        image,
+                        Image.fromarray(
+                            np.asarray(zone, dtype=np.uint8) * 255, "L"),
+                    )
+                    _used_lama = covered_full is not None
+            except Exception:
+                covered_full = None
+                _used_lama = False
+            if covered_full is None:
+                covered_full = manager._covered_surface_view(
+                    image,
+                    Image.fromarray(np.asarray(zone, dtype=np.uint8) * 255, "L"),
+                    Image.fromarray(
+                        np.asarray(support, dtype=bool).astype(np.uint8) * 255, "L"),
+                )
             if covered_full is not None:
                 reference_image = covered_full.crop(box)
                 print(
-                    "[ImgEditor] Superficie cubierta para Qwen: el objeto "
-                    f"medido «{target_query}» no se le enseña",
+                    "[ImgEditor] Superficie "
+                    + ("rellenada con LaMa" if _used_lama else "cubierta")
+                    + f" para Qwen: el objeto medido «{target_query}» no "
+                    "se le enseña",
                     flush=True,
                 )
         except Exception:
