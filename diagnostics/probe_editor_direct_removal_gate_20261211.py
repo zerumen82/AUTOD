@@ -176,14 +176,20 @@ check(
     "sin hardcoding nuevo: objetivo por medida, no por lista de palabras",
     "_requested_removal_target(raw_prompt, translated_prompt)" in manager_source,
 )
+_sre_source = open(
+    os.path.join(REPO, "roop", "img_editor", "selected_region_edit.py"),
+    encoding="utf-8",
+).read()
 check(
-    "la región global incluye el objetivo medido antes (ambas rutas)",
+    "la región global incluye el objetivo medido antes y después (ambas rutas)",
     "region = region | _target_arr" in manager_source
-    and "_global_region = (" in open(
-        os.path.join(
-            REPO, "roop", "img_editor", "selected_region_edit.py"),
-        encoding="utf-8",
-    ).read(),
+    and "region = region | _after_arr" in manager_source
+    and "_global_region = (" in _sre_source
+    and "| _target_after" in _sre_source,
+)
+check(
+    "la entrega compuesta también avisa si el objetivo sigue medido",
+    "_compound_left = self._measured_removal_left(" in manager_source,
 )
 
 passed = sum(1 for _name, ok in results if ok)

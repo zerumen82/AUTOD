@@ -1,0 +1,15 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara OK para 'The woman': cobertura=18.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+REGION_NEW_PX= 305037
+SHOES_IN_REGION_NEW= 109265
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+REMAINS_NEW_IDENTICAL= True
+SHOES_IN_PERSON_ONLY= 0

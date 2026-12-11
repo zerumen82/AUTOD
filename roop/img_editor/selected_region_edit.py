@@ -1366,6 +1366,28 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                                 )
                     except Exception:
                         pass
+                    # v5.1546 — también la máscara medida DESPUÉS: si el
+                    # modelo mueve el objetivo fuera de la máscara de
+                    # antes (y fuera de persona/zona), la unión solo-con-
+                    # antes no lo ve y el residual bajaría en falso.
+                    try:
+                        _masker = manager._get_clipseg_masker()
+                        _target_after_mask = (
+                            _masker.generate_mask(composed, target_query)
+                            if _masker is not None else None
+                        )
+                        if _target_after_mask is not None:
+                            _target_after = np.asarray(
+                                _target_after_mask.convert("L").resize(
+                                    image.size, Image.Resampling.NEAREST,
+                                )
+                            ) > 127
+                            if _target_after.shape == _global_region.shape:
+                                _global_region = (
+                                    _global_region | _target_after
+                                )
+                    except Exception:
+                        pass
                     if _target_globally_remains(
                             manager, image, composed, _global_region,
                             target_query, settings):

@@ -655,6 +655,24 @@ class ImgEditorManager:
                     _target_arr = None
             if _target_arr is not None and _target_arr.shape == region.shape:
                 region = region | _target_arr
+            # v5.1546 — también la máscara DESPUÉS (objetivo movido fuera
+            # de la máscara de antes), igual que en la ruta descrita.
+            try:
+                _masker = self._get_clipseg_masker()
+                _measured_after = (
+                    _masker.generate_mask(edited, target)
+                    if _masker is not None else None
+                )
+                if _measured_after is not None:
+                    _after_arr = np.asarray(
+                        _measured_after.convert("L").resize(
+                            original.size, Image.Resampling.NEAREST,
+                        )
+                    ) >= 128
+                    if _after_arr.shape == region.shape:
+                        region = region | _after_arr
+            except Exception:
+                pass
             settings = selection.load_settings()["edit"]
             if _target_globally_remains(
                 self, original, edited, region, target, settings,
@@ -10661,6 +10679,26 @@ class ImgEditorManager:
                             flush=True,
                         )
                     note += " | cumplimiento visual no verificado"
+                    # v5.1546 — la entrega compuesta tampoco declaraba el
+                    # objetivo medido: si una cláusula de quitar sigue
+                    # medida, la nota lo dice y no se añade «aprobada».
+                    _compound_left = self._measured_removal_left(
+                        img, output, score_raw, prompt, locals().get("union"),
+                    )
+                    if _compound_left:
+                        self._last_instruction_compliance = {
+                            "compliant": False,
+                            "source": "measured_removal",
+                            "detail": (
+                                f"el objetivo «{_compound_left}» sigue "
+                                "medido en la foto"
+                            ),
+                        }
+                        note += (
+                            f" | Aviso: el objetivo «{_compound_left}» "
+                            "sigue medido en la foto "
+                            "(cumplimiento visual no verificado)"
+                        )
                     ok, reason = self._validate_visual_edit(img, output, _prompt_source)
                     if not ok:
                         print(f"[ImgEditor] Validación visual falló en LongCat compuesto: {reason}", flush=True)
@@ -10672,7 +10710,8 @@ class ImgEditorManager:
                             note += f" | ADVERTENCIA: {reason}"
                     else:
                         print("[ImgEditor] Validación visual OK en LongCat compuesto", flush=True)
-                        note += " | validación visual aprobada"
+                        if not _compound_left:
+                            note += " | validación visual aprobada"
                     print(f"[ImgEditor] {note}", flush=True)
                     return output, f"{fast_msg}; {note}", None
                 if cancel_check and cancel_check():
