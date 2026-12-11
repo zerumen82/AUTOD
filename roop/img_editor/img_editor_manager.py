@@ -10202,6 +10202,12 @@ class ImgEditorManager:
                 from roop.img_editor.selected_region_edit import (
                     _note_reports_residual_failure,
                 )
+                # v5.1548 — sin presupuesto para la ruta directa, el
+                # candidato descrito se entrega con aviso (medido
+                # 2026-12-11 21:05: 3 pasadas con residual creciente,
+                # directa omitida por presupuesto y la UI repitiendo el
+                # ciclo entero hasta no entregar nada).
+                _budget_spent = passes_used >= max_passes
                 if _note_reports_residual_failure(out_note):
                     # v5.1334 — el resultado mide residual del objetivo: NO se
                     # entrega como hecho (log 2026-11-11: «sin camiseta, sin
@@ -10214,6 +10220,22 @@ class ImgEditorManager:
                         "se reintenta con la ruta directa",
                         flush=True,
                     )
+                    if _budget_spent:
+                        self._last_instruction_compliance = {
+                            "compliant": False,
+                            "source": "measured_removal",
+                            "detail": (
+                                "el objetivo pedido sigue medido tras la "
+                                "ruta descrita; sin presupuesto para la "
+                                "ruta directa"
+                            ),
+                        }
+                        return (
+                            out_img,
+                            f"{out_note} | cumplimiento visual no "
+                            "verificado (sin presupuesto para la ruta directa)",
+                            out_mask,
+                        )
                     described = None
                 else:
                     # v5.1547 — aceptación de la ruta descrita: algunas
@@ -10233,6 +10255,24 @@ class ImgEditorManager:
                             "ruta directa",
                             flush=True,
                         )
+                        if _budget_spent:
+                            self._last_instruction_compliance = {
+                                "compliant": False,
+                                "source": "measured_removal",
+                                "detail": (
+                                    f"el objetivo «{_acc_left}» sigue "
+                                    "medido tras la ruta descrita; sin "
+                                    "presupuesto para la ruta directa"
+                                ),
+                            }
+                            return (
+                                out_img,
+                                f"{out_note} | Aviso: el objetivo "
+                                f"«{_acc_left}» sigue medido en la foto "
+                                "(cumplimiento visual no verificado; sin "
+                                "presupuesto para la ruta directa)",
+                                out_mask,
+                            )
                         described = None
                         ok = False
                         reason = f"el objetivo «{_acc_left}» sigue medido en la foto"

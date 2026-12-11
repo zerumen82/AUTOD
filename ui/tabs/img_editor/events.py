@@ -406,6 +406,12 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                     break
                 if "no se reintenta" in str(msg).lower() and best_hair_candidate is None:
                     return None, msg, final_mask
+                # v5.1548 — con el presupuesto agotado, repetir la misma
+                # petición solo repite el ciclo entero sin pasadas nuevas
+                # (log 2026-12-11 21:05: dos ciclos completos y nada).
+                if ("presupuesto de pasadas agotado" in str(msg).lower()
+                        and best_hair_candidate is None):
+                    return None, msg, final_mask
                 if attempt == 0:
                     print(f"[ImgEditor] Reintentando iteracion {i+1}...")
 

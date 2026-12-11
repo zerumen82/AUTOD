@@ -199,6 +199,19 @@ check(
     "la selección manual también avisa si el objetivo sigue medido",
     "_selected_left = manager._measured_removal_left(" in _sre_source,
 )
+check(
+    "sin presupuesto, el candidato descrito se entrega con aviso (no None)",
+    "_budget_spent = passes_used >= max_passes" in manager_source
+    and manager_source.count("sin presupuesto para la ruta directa") >= 2,
+)
+_events_source = open(
+    os.path.join(REPO, "ui", "tabs", "img_editor", "events.py"),
+    encoding="utf-8",
+).read()
+check(
+    "la UI no repite la petición con el presupuesto agotado",
+    "presupuesto de pasadas agotado" in _events_source,
+)
 
 passed = sum(1 for _name, ok in results if ok)
 print(f"\n{passed}/{len(results)} comprobaciones", flush=True)
