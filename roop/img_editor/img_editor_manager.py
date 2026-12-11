@@ -15297,12 +15297,24 @@ class ImgEditorManager:
             rem_score = float(concept_scores.get("structural_remove", 0.0))
             body_score = float(concept_scores.get("attribute_body", 0.0))
 
-            if rem_score < 0.08 and body_score < 0.08:
-                return ""
-
             local_body = float(concept_scores.get("body_exposure_local", 0.0))
             full_body = float(concept_scores.get("body_exposure_full", 0.0))
             is_local = local_body > 0.1 or (local_body > 0 and full_body < 0.5)
+
+            # v5.1539 — sin puerta por puntuación de concepto: «sin
+            # medias» puntúa 0,000 en body/local (el concepto no está
+            # en el vocabulario medido) y abortaba antes de extraer,
+            # aunque la gramática sí nombra el objeto y la dirección
+            # medida es uncover. Evidencia sin vocabulario nuevo: la
+            # extracción gramatical existente + dirección uncover del
+            # analizador. Sin complemento gramatical sigue sin haber
+            # objetivo (guarda v5.1323 de abajo, intacta).
+            try:
+                direction_uncover = (
+                    str(scorer.get_body_direction(text_to_check)) == "uncover"
+                )
+            except Exception:
+                direction_uncover = False
 
             target_type = scorer.detect_target(text_to_check)
 
@@ -15317,6 +15329,8 @@ class ImgEditorManager:
                     if rem_score > 0.08 and is_local:
                         return target
                     if body_score > 0.08 and is_local:
+                        return target
+                    if direction_uncover:
                         return target
 
             # v5.1323 — sin complemento gramatical NO hay objetivo local.
