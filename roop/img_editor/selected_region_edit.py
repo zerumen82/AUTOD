@@ -475,6 +475,16 @@ def _target_globally_remains(manager, before, after, support, query, settings):
     query is re-measured over the whole measured person before/after.
     Only consulted when the zone-local residual already passes; a zone
     failure keeps its existing verdict.
+
+    v5.1541 — medido en la sesión real del 2026-12-11 01:41 («sin
+    medias»): con `support` = máscara de la mujer, la media de la
+    pierna extendida quedaba FUERA de la región y el recuento previo
+    caía por debajo de `target_global_min_pixels` (398 < 400), así que
+    la comprobación se desactivaba justo cuando hacía falta. La región
+    es ahora el soporte unido a la zona medida del objetivo, y una
+    eliminación no puede aumentar la medida del objetivo cuando antes
+    estaba por debajo del suelo de ruido: si aparece o crece, el
+    objetivo sigue.
     """
     if support is None or not query:
         return False
@@ -492,9 +502,18 @@ def _target_globally_remains(manager, before, after, support, query, settings):
         return False
     before_px = _measured_residual(manager, before, zone, query)
     after_px = _measured_residual(manager, after, zone, query)
-    if not before_px or before_px < min_pixels or after_px is None:
+    if after_px is None:
         return False
-    return float(after_px) > fraction * float(before_px)
+    if before_px is None:
+        return False
+    if float(after_px) <= fraction * float(before_px):
+        return False
+    if before_px >= min_pixels:
+        return True
+    # Antes el objetivo no llegaba al suelo de ruido: la proporción no
+    # significa nada. Un QUITAR que lo hace medible sobre esa misma
+    # región lo dejó (o lo pintó), así que el objetivo sigue.
+    return int(after_px) >= min_pixels
 
 
 def _residual_fraction(value, name, *, positive=False):
@@ -873,7 +892,15 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         measured_support = np.asarray(support, dtype=bool)
         if measured_support.shape != zone.shape:
             return None, "el soporte medido no corresponde a la zona"
-        zone &= measured_support
+        # v5.1541 — un objetivo con nombre ya está medido sobre la
+        # foto (máscara del objeto + componentes completos). Recortarlo
+        # con la silueta de la persona vuelve a perder el miembro
+        # extendido que el segmentador de persona no dibuja (medido el
+        # 2026-12-11: media de la pierna fuera del soporte, 4 % de
+        # residual falso). El recorte por silueta se mantiene para
+        # zonas de estado/cuerpo, donde el soporte sí es el contrato.
+        if not target_query:
+            zone &= measured_support
     region = support if support is not None else zone
     # Save original clothing zone for crop positioning and mask
     original_zone = np.asarray(zone, dtype=bool).copy()
@@ -1306,8 +1333,15 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                 # cuando la zona ya aprobó: un fallo de zona conserva
                 # su veredicto y la reconciliación por piel manda igual.
                 try:
+                    # v5.1541 — la región global es la persona MÁS la
+                    # zona medida del objetivo: la pierna extendida
+                    # puede quedar fuera de la máscara de persona
+                    # (medido 2026-12-11) y entonces la comprobación
+                    # no la veía.
+                    _global_region = np.asarray(zone, dtype=bool) | np.asarray(
+                        support, dtype=bool)
                     if _target_globally_remains(
-                            manager, image, composed, support,
+                            manager, image, composed, _global_region,
                             target_query, settings):
                         message = (
                             f"el objetivo «{target_query}» sigue medido "
@@ -1994,19 +2028,24 @@ def _measured_target_zone(manager, image, support, query, faces=(),
                 keep = np.zeros(wb.shape, dtype=bool)
                 for label in range(1, count):
                     component = labels == label
-                    # v5.1540 — un componente que toca la semilla entra
-                    # entero (v5.1533); otro que no la toca pero yace
-                    # sobre la silueta extendida con tamaño medible
-                    # también: es el mismo objetivo en otra parte del
-                    # cuerpo (la otra pierna, el otro pie). Medido el
-                    # 2026-12-11: la comprobación global rechazaba por
-                    # la media del pie/otra pierna fuera de la semilla
-                    # con la zona ya limpia al 3 %.
-                    if int((component & zone).sum()) >= 1 or int(
-                        (component & near_person).sum()
-                    ) >= 400:
+                    # v5.1540 — un componente que toca la semilla es el
+                    # mismo objetivo y entra ENTERO, sin recortarlo con
+                    # la silueta: medido el 2026-12-11 (sesión real
+                    # 01:41, «sin medias»), la pierna extendida de la
+                    # mujer cae fuera de la máscara de persona de
+                    # CLIPSeg y el recorte por silueta dejaba fuera la
+                    # media de esa pierna: el motor solo editaba el
+                    # muslo, la media seguía puesta y la verificación
+                    # daba 4 % (medía solo el trozo editado).
+                    # v5.1541 — el recorte por silueta se queda solo
+                    # para componentes que NO tocan la semilla: esos
+                    # son protección contra otros objetos de la escena,
+                    # no parte del objetivo medido.
+                    if int((component & zone).sum()) >= 1:
                         keep |= component
-                united = zone | (keep & near_person)
+                    elif int((component & near_person).sum()) >= 400:
+                        keep |= component & near_person
+                united = zone | keep
                 if int(united.sum()) > int(zone.sum()):
                     print(
                         f"[ImgEditor] Objetivo «{query}»: la medida global "
