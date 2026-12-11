@@ -639,7 +639,7 @@ class ImgEditorManager:
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target}» sigue "
                     "medido en la foto (persona unida a la zona medida); "
-                    "la edición no se entrega",
+                    "cumplimiento visual no verificado",
                     flush=True,
                 )
                 return target
@@ -12204,20 +12204,23 @@ class ImgEditorManager:
                                     img, output, score_raw, edit_text, _removal_zone,
                                 )
                                 if _removal_left:
+                                    # v5.1543: se entrega la imagen generada
+                                    # con aviso explícito, nunca como OK. El
+                                    # bloqueo devolviendo la original dejaba
+                                    # el editor sin editar (logs 2026-12-10:
+                                    # ciclos repetidos hasta agotar presupuesto).
                                     self._last_instruction_compliance = {
                                         "compliant": False,
                                         "source": "measured_removal",
                                         "detail": (
                                             f"el objetivo «{_removal_left}» sigue "
-                                            "medido en la foto; la edición no se aplica"
+                                            "medido en la foto"
                                         ),
                                     }
-                                    return (
-                                        img,
-                                        f"{frame_note} | el objetivo «{_removal_left}» "
-                                        "sigue medido en la foto; la edición no se "
-                                        "aplica | foto original conservada",
-                                        None,
+                                    no_op_warning = (
+                                        f" | Aviso: el objetivo «{_removal_left}» "
+                                        "sigue medido en la foto "
+                                        "(cumplimiento visual no verificado)"
                                     )
                                 return output, f"{fast_msg} | Turbo + {finish_note}{authority_note}{no_op_warning}{pov_warning}", None
                         if prompt_authority:
@@ -12273,20 +12276,21 @@ class ImgEditorManager:
                                 img, output, score_raw, edit_text, _removal_zone,
                             )
                             if _removal_left:
+                                # v5.1543: aviso medido en la nota y entrega
+                                # de la imagen generada (sin OK falso); ver
+                                # la ruta de calidad arriba.
                                 self._last_instruction_compliance = {
                                     "compliant": False,
                                     "source": "measured_removal",
                                     "detail": (
                                         f"el objetivo «{_removal_left}» sigue "
-                                        "medido en la foto; la edición no se aplica"
+                                        "medido en la foto"
                                     ),
                                 }
-                                return (
-                                    img,
-                                    f"{frame_note} | el objetivo «{_removal_left}» "
-                                    "sigue medido en la foto; la edición no se "
-                                    "aplica | foto original conservada",
-                                    None,
+                                no_op_warning = (
+                                    f" | Aviso: el objetivo «{_removal_left}» "
+                                    "sigue medido en la foto "
+                                    "(cumplimiento visual no verificado)"
                                 )
                             print(
                                 f"[ImgEditor] {frame_note}{no_op_warning}{warning}",
@@ -15400,12 +15404,13 @@ class ImgEditorManager:
                     print(f"[ImgEditor] Verificación visual omitida: {_verify_exc}", flush=True)
 
             if result is not None:
-                # v5.1542: gate de entrega final. La generación Kontext
-                # explícita no pasa por el bloque directo de arriba y llega
-                # aquí (trazado 2026-12-11: return final con la media puesta
-                # y nota OK). La misma medida del objetivo se contesta una
-                # última vez sobre el resultado ya acabado/verificado; si el
-                # objetivo sigue medido, se conserva la foto original.
+                # v5.1542/v5.1543: gate de entrega final. La generación
+                # Kontext explícita no pasa por el bloque directo de arriba
+                # y llega aquí (trazado 2026-12-11: return final con la
+                # media puesta y nota OK). La misma medida del objetivo se
+                # contesta una última vez sobre el resultado ya
+                # acabado/verificado; si sigue medido, la imagen se entrega
+                # con aviso explícito (sin OK falso), no la foto original.
                 _tail_original = locals().get("img") or locals().get("image")
                 _tail_zone = final_mask
                 if _tail_zone is None:
@@ -15419,16 +15424,14 @@ class ImgEditorManager:
                         "source": "measured_removal",
                         "detail": (
                             f"el objetivo «{_tail_left}» sigue medido en la "
-                            "foto; la edición no se aplica"
+                            "foto"
                         ),
                     }
-                    return (
-                        _tail_original,
-                        "el objetivo "
-                        f"«{_tail_left}» sigue medido en la foto; la edición "
-                        "no se aplica | foto original conservada",
-                        final_mask,
+                    _tail_note = (
+                        f"el objetivo «{_tail_left}» sigue medido en la "
+                        "foto (cumplimiento visual no verificado)"
                     )
+                    msg = f"{msg} | {_tail_note}" if msg else _tail_note
                 from roop.img_editor.edit_execution import record_execution_scope
                 scope_mask = final_mask
                 if scope_mask is None:

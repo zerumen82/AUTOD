@@ -127,7 +127,8 @@ manager_source = open(
 check(
     "ruta directa normal pasa el gate antes de entregar",
     "_removal_left = self._measured_removal_left(" in manager_source
-    and "sigue medido en la foto; la edición no se" in manager_source,
+    and "sigue medido en la foto " in manager_source
+    and "(cumplimiento visual no verificado)" in manager_source,
 )
 check(
     "ruta directa + calidad pasa el gate antes de entregar",
@@ -140,10 +141,14 @@ check(
     < manager_source.index("return result, msg, final_mask"),
 )
 check(
-    "el rechazo conserva la foto original y no la mala",
-    manager_source.count("foto original conservada") >= 1
-    and "return (\n                                    img,\n                                    f\"{frame_note} | el objetivo" in manager_source
-    or "img,\n                                        f\"{frame_note} | el objetivo" in manager_source,
+    "el gate avisa en las tres entregas sin declarar cumplimiento",
+    manager_source.count('"source": "measured_removal"') >= 3
+    and manager_source.count("cumplimiento visual no verificado") >= 3,
+)
+check(
+    "ninguna entrega devuelve la original por el gate (v5.1543)",
+    "la edición no se aplica | foto original conservada" not in manager_source
+    and "la edición no se aplica" not in manager_source,
 )
 check(
     "sin hardcoding nuevo: objetivo por medida, no por lista de palabras",
