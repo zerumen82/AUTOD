@@ -24,7 +24,9 @@ from roop.img_editor.selected_region_edit import (  # noqa: E402
 W = H = 400
 PERSON = (150, 20, 250, 380)
 SHOE_A = (160, 340, 190, 375)
-SHOE_B = (210, 340, 240, 375)
+# v5.1540: B no toca la semilla de mitades (bloque 40–60 % del recorte);
+# debe entrar por componente sobre la silueta con tamaño medible.
+SHOE_B = (222, 340, 248, 375)
 
 
 def blocks_image(blocks, size=(W, H)):
