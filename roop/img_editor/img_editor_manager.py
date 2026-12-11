@@ -550,6 +550,107 @@ class ImgEditorManager:
             "detail": detail,
         }
 
+    def _measured_removal_left(
+        self, original, edited, raw_prompt, translated_prompt, zone=None,
+    ) -> str:
+        """Return the removal target that still measures on the final photo.
+
+        v5.1542 — medido 2026-12-11 («la mujer debe ir sin medias»): la ruta
+        descrita rechazó sus tres pasadas por residual y cayó a la ruta
+        directa (Kontext, foto completa). Esa ruta no volvía a medir el
+        objetivo y entregó la media de la pierna extendida como OK. El
+        residual de la ruta descrita no cubre las entregas hechas por otra
+        ruta: la misma pregunta medida se contesta aquí antes de dar la
+        edición por hecha.
+
+        La región es la persona medida unida a la zona medida del objetivo
+        (la pierna extendida puede quedar fuera de la máscara de persona,
+        medido 2026-12-11). Sin segmentador, sin objetivo o sin zona no hay
+        veredicto: devuelve "" y el caller conserva su ruta.
+        """
+        try:
+            from roop.img_editor import element_selection as selection
+            from roop.img_editor.selected_region_edit import (
+                _target_globally_remains,
+            )
+
+            facts = self._prompt_authority_facts(raw_prompt, translated_prompt)
+            # «sin medias» mide body+uncover, no siempre `structural_remove`
+            # (medido 2026-12-11); el objetivo se extrae con la misma
+            # medición local que usa la ruta descrita, sin vocabulario nuevo.
+            target = self._requested_removal_target(raw_prompt, translated_prompt)
+            if not target and facts.get("structural_remove"):
+                target = (
+                    self._extract_removal_target(translated_prompt)
+                    or self._extract_removal_target(raw_prompt)
+                )
+            if not target:
+                return ""
+            if edited.size != original.size:
+                edited = edited.resize(original.size, Image.Resampling.LANCZOS)
+            zone_arr = None
+            if zone is not None:
+                try:
+                    if hasattr(zone, "convert"):
+                        zone_arr = np.asarray(
+                            zone.convert("L").resize(
+                                original.size, Image.Resampling.NEAREST,
+                            )
+                        ) >= 128
+                    else:
+                        candidate = np.asarray(zone, dtype=bool)
+                        if candidate.shape[:2] == (original.height, original.width):
+                            zone_arr = candidate
+                except Exception:
+                    zone_arr = None
+            if zone_arr is None:
+                masker = self._get_clipseg_masker()
+                measured = (
+                    masker.generate_mask(original, target)
+                    if masker is not None else None
+                )
+                if measured is None:
+                    return ""
+                zone_arr = np.asarray(
+                    measured.convert("L").resize(
+                        original.size, Image.Resampling.NEAREST,
+                    )
+                ) >= 128
+            if not zone_arr.any():
+                return ""
+            support = None
+            try:
+                person_mask = self._build_clipseg_person_mask(original)
+                if person_mask is not None:
+                    support = np.asarray(
+                        person_mask.convert("L").resize(
+                            original.size, Image.Resampling.NEAREST,
+                        )
+                    ) >= 128
+                    if support.shape[:2] != zone_arr.shape:
+                        support = None
+            except Exception:
+                support = None
+            region = zone_arr | support if support is not None else zone_arr
+            settings = selection.load_settings()["edit"]
+            if _target_globally_remains(
+                self, original, edited, region, target, settings,
+            ):
+                print(
+                    f"[ImgEditor] Verificación del objetivo: «{target}» sigue "
+                    "medido en la foto (persona unida a la zona medida); "
+                    "la edición no se entrega",
+                    flush=True,
+                )
+                return target
+        except Exception as error:
+            print(
+                f"[ImgEditor] Verificación del objetivo omitida: {error}",
+                flush=True,
+            )
+            return ""
+        return ""
+
     @staticmethod
     def _preserves_face_layout(facts: dict) -> bool:
         """Only measured appearance/recolor edits imply the same face layout."""
@@ -12096,6 +12197,28 @@ class ImgEditorManager:
                                         "cambio solicitado apenas visible"
                                         if no_op else " | validación visual aprobada"
                                     )
+                                _removal_zone = locals().get("subject_mask")
+                                if _removal_zone is None:
+                                    _removal_zone = locals().get("final_mask")
+                                _removal_left = self._measured_removal_left(
+                                    img, output, score_raw, edit_text, _removal_zone,
+                                )
+                                if _removal_left:
+                                    self._last_instruction_compliance = {
+                                        "compliant": False,
+                                        "source": "measured_removal",
+                                        "detail": (
+                                            f"el objetivo «{_removal_left}» sigue "
+                                            "medido en la foto; la edición no se aplica"
+                                        ),
+                                    }
+                                    return (
+                                        img,
+                                        f"{frame_note} | el objetivo «{_removal_left}» "
+                                        "sigue medido en la foto; la edición no se "
+                                        "aplica | foto original conservada",
+                                        None,
+                                    )
                                 return output, f"{fast_msg} | Turbo + {finish_note}{authority_note}{no_op_warning}{pov_warning}", None
                         if prompt_authority:
                             no_op = self._edit_is_nearly_unchanged(img, output)
@@ -12142,6 +12265,28 @@ class ImgEditorManager:
                                 print(
                                     "[ImgEditor] Verificación medida omitida: "
                                     f"{_mv_exc}", flush=True,
+                                )
+                            _removal_zone = locals().get("subject_mask")
+                            if _removal_zone is None:
+                                _removal_zone = locals().get("final_mask")
+                            _removal_left = self._measured_removal_left(
+                                img, output, score_raw, edit_text, _removal_zone,
+                            )
+                            if _removal_left:
+                                self._last_instruction_compliance = {
+                                    "compliant": False,
+                                    "source": "measured_removal",
+                                    "detail": (
+                                        f"el objetivo «{_removal_left}» sigue "
+                                        "medido en la foto; la edición no se aplica"
+                                    ),
+                                }
+                                return (
+                                    img,
+                                    f"{frame_note} | el objetivo «{_removal_left}» "
+                                    "sigue medido en la foto; la edición no se "
+                                    "aplica | foto original conservada",
+                                    None,
                                 )
                             print(
                                 f"[ImgEditor] {frame_note}{no_op_warning}{warning}",
@@ -15255,6 +15400,35 @@ class ImgEditorManager:
                     print(f"[ImgEditor] Verificación visual omitida: {_verify_exc}", flush=True)
 
             if result is not None:
+                # v5.1542: gate de entrega final. La generación Kontext
+                # explícita no pasa por el bloque directo de arriba y llega
+                # aquí (trazado 2026-12-11: return final con la media puesta
+                # y nota OK). La misma medida del objetivo se contesta una
+                # última vez sobre el resultado ya acabado/verificado; si el
+                # objetivo sigue medido, se conserva la foto original.
+                _tail_original = locals().get("img") or locals().get("image")
+                _tail_zone = final_mask
+                if _tail_zone is None:
+                    _tail_zone = locals().get("subject_mask")
+                _tail_left = self._measured_removal_left(
+                    _tail_original, result, prompt_raw, prompt, _tail_zone,
+                )
+                if _tail_left and _tail_original is not None:
+                    self._last_instruction_compliance = {
+                        "compliant": False,
+                        "source": "measured_removal",
+                        "detail": (
+                            f"el objetivo «{_tail_left}» sigue medido en la "
+                            "foto; la edición no se aplica"
+                        ),
+                    }
+                    return (
+                        _tail_original,
+                        "el objetivo "
+                        f"«{_tail_left}» sigue medido en la foto; la edición "
+                        "no se aplica | foto original conservada",
+                        final_mask,
+                    )
                 from roop.img_editor.edit_execution import record_execution_scope
                 scope_mask = final_mask
                 if scope_mask is None:

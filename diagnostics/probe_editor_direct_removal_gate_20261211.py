@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Probe v5.1542 — toda entrega de eliminación medida pasa el objetivo global.
+
+Raíz medida 2026-12-11 («la mujer debe ir sin medias», Kontext,
+`diagnostics/out/kontext5_result.png`): la ruta descrita agotó sus pasadas
+por residual y cayó a la ruta DIRECTA (foto completa), que no volvía a medir
+el objetivo. La media de la pierna extendida salió intacta con nota OK; la
+misma medida sobre la foto guardada daba `_target_globally_remains=True`
+(antes 8 641 px / después 8 501 px sobre persona ∪ zona).
+
+Controles sintéticos de no-falsificación + caso real, sin hardcode nuevo:
+el objetivo sale de `_requested_removal_target`, la región de la persona
+medida unida a la zona medida, el umbral de `config/editor_selection.json`.
+"""
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from roop.img_editor import selected_region_edit as sre  # noqa: E402
+from roop.img_editor.img_editor_manager import (  # noqa: E402
+    _skin_pixels, get_img_editor_manager,
+)
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOURCE = os.path.join(REPO, "img_editor", "edit_1796949074.png")
+RAW = "la mujer debe ir sin medias"
+TRANSLATED = "The woman must go without stockings"
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok)))
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f" - {detail}" if detail else ""), flush=True)
+
+
+manager = get_img_editor_manager()
+original = Image.open(SOURCE).convert("RGB")
+
+# --- Caso real (no necesita render): qué pasa con el modelo real -----------
+left_real_false_pass = manager._measured_removal_left(
+    original, original, RAW, TRANSLATED,
+)
+check(
+    "el objetivo medido intacto hace fallar la entrega",
+    bool(left_real_false_pass),
+    left_real_false_pass,
+)
+
+# Si existe el resultado real ya producido por la ruta directa, verifícalo.
+saved_false_pass = os.path.join(REPO, "diagnostics", "out", "kontext5_result.png")
+if os.path.isfile(saved_false_pass):
+    left_saved = manager._measured_removal_left(
+        original, Image.open(saved_false_pass).convert("RGB"), RAW, TRANSLATED,
+    )
+    check(
+        "la imagen mala REAL guardada por la ruta directa habría sido rechazada",
+        bool(left_saved), left_saved,
+    )
+
+# --- Control sintético de no-rechazo falso -----------------------------------
+masker = manager._get_clipseg_masker()
+woman = masker.generate_mask(original, "The woman")
+support = np.asarray(
+    woman.convert("L").resize(original.size, Image.Resampling.NEAREST),
+) > 127
+zone = sre._measured_target_zone(manager, original, support, "stockings")
+if zone is None:
+    check("zona del objetivo medible", False)
+else:
+    check("zona del objetivo medible", True, f"{int(zone.sum())} px")
+    photo = np.asarray(original.convert("RGB")).copy()
+    dilated = np.asarray(
+        Image.fromarray((zone.astype(np.uint8) * 255), "L").filter(ImageFilter.MaxFilter(9)),
+    ).astype(bool)
+    ring = dilated & support & ~zone
+    skin_ring = ring & _skin_pixels(photo)
+    if int(skin_ring.sum()) >= 48:
+        photo[zone] = np.median(photo[skin_ring], axis=0)
+    clean = Image.fromarray(photo, "RGB")
+    left_clean = manager._measured_removal_left(
+        original, clean, "sin medias", "without stockings", zone,
+    )
+    check(
+        "zona medida limpia no se rechaza por falso residual",
+        not left_clean, left_clean,
+    )
+
+# --- Petición que no pide quitar nada no añade gate --------------------------
+left_non_removal = manager._measured_removal_left(
+    original, original, "la mujer debe estar de pie", "The woman must stand",
+)
+check("sin objetivo de eliminación no hay veredicto", not left_non_removal, left_non_removal)
+
+# Genérico: otros objetivos medidos no son listas de prendas; la misma
+# pregunta se contesta para lo que la instrucción nombre (zapatos, sombrero…).
+other_target = manager._requested_removal_target("sin zapatos", "without shoes")
+check(
+    "otro objetivo se extrae igual, sin lista de prendas",
+    bool(other_target), other_target,
+)
+
+# --- Sin zona + sin segmentador no se inventa veredicto -----------------------
+original_get_masker = manager._get_clipseg_masker
+try:
+    manager._get_clipseg_masker = lambda: None
+    left_no_masker = manager._measured_removal_left(
+        original, original, "sin medias", "without stockings",
+    )
+finally:
+    manager._get_clipseg_masker = original_get_masker
+check(
+    "sin segmentador y sin zona no se inventa veredicto",
+    not left_no_masker, left_no_masker,
+)
+
+# --- Cableado: TODA entrega de la ruta directa pasa el gate -------------------
+manager_source = open(
+    os.path.join(REPO, "roop", "img_editor", "img_editor_manager.py"),
+    encoding="utf-8",
+).read()
+check(
+    "ruta directa normal pasa el gate antes de entregar",
+    "_removal_left = self._measured_removal_left(" in manager_source
+    and "sigue medido en la foto; la edición no se" in manager_source,
+)
+check(
+    "ruta directa + calidad pasa el gate antes de entregar",
+    manager_source.count("_removal_left = self._measured_removal_left(") >= 2,
+)
+check(
+    "entrega final legacy pasa el gate antes del return final",
+    "_tail_left = self._measured_removal_left(" in manager_source
+    and manager_source.index("_tail_left = self._measured_removal_left(")
+    < manager_source.index("return result, msg, final_mask"),
+)
+check(
+    "el rechazo conserva la foto original y no la mala",
+    manager_source.count("foto original conservada") >= 1
+    and "return (\n                                    img,\n                                    f\"{frame_note} | el objetivo" in manager_source
+    or "img,\n                                        f\"{frame_note} | el objetivo" in manager_source,
+)
+check(
+    "sin hardcoding nuevo: objetivo por medida, no por lista de palabras",
+    "_requested_removal_target(raw_prompt, translated_prompt)" in manager_source,
+)
+
+passed = sum(1 for _name, ok in results if ok)
+print(f"\n{passed}/{len(results)} comprobaciones", flush=True)
+raise SystemExit(0 if passed == len(results) else 1)
