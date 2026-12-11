@@ -1,0 +1,27 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+calvo / sin pelo | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+pelo | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+postura | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+angulo | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+pov | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ropa | target= 'stockings' | structural_remove= False body= True dir= uncover
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ropa2 | target= '' | structural_remove= False body= True dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+quitar persona | target= 'person in the background' | structural_remove= True body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+entorno | target= '' | structural_remove= False body= False dir= change
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+eliminar objeto | target= 'car in the background' | structural_remove= False body= False dir= change
