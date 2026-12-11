@@ -1041,6 +1041,20 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         flush=True,
     )
     manager._release_local_gpu_before_comfy()
+    # v5.1537 — con vista cubierta, la imagen de generación ES la
+    # cubierta, no la foto original. Medido el 2026-12-11 («sin
+    # zapatos», v5.1536): la cubierta tapaba latente y referencia pero
+    # image1 seguía siendo el recorte con los zapatos, y el modelo los
+    # repintaba (residual 34 %→46 %→47 % con cubierta aplicada en las
+    # tres pasadas). Sin referencia duplicada: el latente sale de la
+    # misma imagen cubierta.
+    if reference_image is not None:
+        generation_image = reference_image.resize(
+            size, Image.Resampling.LANCZOS,
+        )
+        reference_image = None
+    else:
+        generation_image = crop_big
     generate_options = {
         "prompt": prompt,
         "negative_prompt": negative_prompt,
@@ -1051,7 +1065,7 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         "progress_callback": progress_callback,
         "prompt_authority": True,
         "no_kontext": bool(recipe.get("no_kontext", True)),
-        "image": crop_big,
+        "image": generation_image,
         "mask_image": Image.fromarray(zone_big.astype(np.uint8) * 255, "L"),
         # v5.1318 — superficie cubierta opcional: Qwen repite lo que ve en
         # image1, así que para QUITAR un objeto la vista cubierta (la zona
