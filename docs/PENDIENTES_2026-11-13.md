@@ -1,5 +1,31 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
+## Cierre 2026-12-15 - v5.1583 (estado vigente)
+
+Bloque 13:41–15:50 **cerrado en código y documentación**: v5.1579
+(composición por cláusulas), v5.1580 (contrato de cámara), v5.1581
+(guarda de costura), v5.1582 (cabeza focal entre caras detectadas) y
+v5.1583 (composición general sin hardcode) están implementados,
+verificados con probes + gate 14/14 y pusheados (`experiment/klein-9b`,
+último `bb51106`). Valoración del usuario (2026-12-15): «por ahora va
+todo bien». Torch se queda en cu128 por decisión expresa (el aviso
+cu130 de ComfyUI no es un error; cero errores CUDA medidos).
+
+**Abiertos (sin cambio desde el detalle de abajo):**
+
+1. Veredictos visuales por muestra en v5.1583: prompt de las 15:50
+   («calvo + sin ropa en las piernas»), «el hombre debe ser calvo» y
+   compuestos de la sesión 13:41. Ninguna categoría se declara
+   resuelta sin PASS visual por muestra.
+2. Residual sin evidencia de piel (pie con media/tight; «pants» sobre
+   la sombra entre piernas): pendiente una medida por color de la
+   prenda retirada, no por piel.
+3. La UI no guarda la imagen de entrada (limita auditorías entrega vs
+   original); el contador «shoes» sobre pies descalzos gasta un
+   reintento de ~50 s.
+4. Siguiente frente abierto por el usuario: mejorar la pestaña
+   Mejorar fotos (Enhance) — investigación en curso tras este cierre.
+
 ## Estado vigente 2026-12-15 - v5.1583
 
 v5.1583: composición por cláusulas para cualquier tipo de edición sin

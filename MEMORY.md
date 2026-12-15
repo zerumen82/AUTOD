@@ -37,7 +37,10 @@ Probe de composición PASS (11 compuestos: cuerpo, apariencia, añadido,
 eliminación, color, pose, escena; 5 no-composiciones), gate **14/14
 exit 0** (logs/regressions_v51583_20261215.txt); Ruff/py_compile PASS.
 Sin PASS visual: pendiente reiniciar en v5.1583 y repetir el prompt de
-las 15:50 con veredicto del usuario.
+las 15:50 con veredicto del usuario. Cierre del bloque (2026-12-15): el
+usuario declara «por ahora va todo bien» (sin PASS por categoría);
+pendientes abiertos y siguiente frente (Mejorar fotos) en
+docs/PENDIENTES_2026-11-13.md.
 
 ## 2026-12-15 — v5.1582: la cabeza focal compite entre caras detectadas (no solo creíbles)
 
