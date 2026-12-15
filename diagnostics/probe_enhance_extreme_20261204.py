@@ -76,9 +76,16 @@ def main() -> None:
     if stripe_photo.is_file() and plain_photo.is_file():
         with Image.open(stripe_photo) as raw:
             image = ImageOps.exif_transpose(raw).convert("RGB")
-        real_before, _ = measure_extreme_artifacts(image)
+        real_before, bias_before = measure_extreme_artifacts(image)
         processed = apply_deband_cv2(image, extreme["sliders"]["deband_strength"], 42)
-        real_after, _ = measure_extreme_artifacts(processed)
+        real_after, bias_after = measure_extreme_artifacts(processed)
+        # v5.1584: el sesgo por columna residual (p75) debe bajar tras la
+        # corrección; con una sola pasada quedaba en 6,07 (>5,29 inicial
+        # por la interpolación del medidor) y la segunda lo deja en 3,53.
+        assert float(np.percentile(np.abs(bias_after), 75)) < float(
+            np.percentile(np.abs(bias_before), 75)), (
+            float(np.percentile(np.abs(bias_before), 75)),
+            float(np.percentile(np.abs(bias_after), 75)))
         with Image.open(plain_photo) as raw:
             plain, _ = measure_extreme_artifacts(ImageOps.exif_transpose(raw))
         assert real_before["stripes"] >= reco["extreme_stripes_min"]

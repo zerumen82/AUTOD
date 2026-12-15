@@ -112,6 +112,8 @@
     "stripe_edge_guard_radius": 20,
     "stripe_field_flat_share_min": 0.55,
     "stripe_correction_limit": 16.0,
+    "stripe_max_correction_passes": 2,
+    "_doc_stripe_max_correction_passes": "v5.1584: pasadas maximas de supresion de franjas en apply_deband_cv2. Medido 2026-12-15 en la foto real con franjas (grok_image_1771263061991): sesgo por columna p75 5,29 -> 6,07 tras la primera pasada (la metrica de compuerta cae a 0,000 pero el sesgo interpolado persiste) -> 3,53 tras la segunda, con cambio medio de 0,74 niveles. La segunda pasada solo entra si el sesgo residual p75 sigue >=stripe_min_amplitude; el tope evita sobre-sustraccion.",
     "smooth_gradient_max": 6.0,
     "posterization_step_min": 3.0,
     "posterization_step_max": 18.0,

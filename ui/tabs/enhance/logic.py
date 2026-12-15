@@ -446,7 +446,30 @@ def apply_deband_cv2(image: Image.Image, strength: float, seed: Optional[int] = 
     if strength >= float(repair["activation_deband_strength"]):
         metrics, _ = measure_extreme_artifacts(image)
         if metrics["stripes"] >= float(load_enhance_config()["preset_recommendation"]["extreme_stripes_min"]):
-            luma = suppress_vertical_stripes_cv2(luma, repair)
+            # v5.1584 — segunda pasada medida: la métrica de compuerta
+            # cae a ~0 tras la primera corrección pero el sesgo por
+            # columna residual persiste (foto real 2026-12-15: p75
+            # 5,29→6,07 niveles tras la 1ª, →3,53 tras la 2ª, con cambio
+            # medio de 0,74 niveles). Se repite solo si el sesgo p75
+            # sigue ≥ stripe_min_amplitude y baja entre pasadas, con el
+            # tope de config (anti sobre-sustracción).
+            _max_passes = int(repair["stripe_max_correction_passes"])
+            _prev_bias = None
+            for _pass in range(max(1, _max_passes)):
+                luma = suppress_vertical_stripes_cv2(luma, repair)
+                if _pass + 1 >= _max_passes:
+                    break
+                _preview = Image.fromarray(cv2.cvtColor(
+                    cv2.merge([luma, a, b]), cv2.COLOR_LAB2RGB))
+                _, _bias = measure_extreme_artifacts(_preview)
+                if _bias.size == 0:
+                    break
+                _residual = float(np.percentile(np.abs(_bias), 75))
+                if _residual < float(repair["stripe_min_amplitude"]):
+                    break
+                if _prev_bias is not None and _residual >= _prev_bias:
+                    break
+                _prev_bias = _residual
         if metrics["posterization"] >= float(load_enhance_config()["preset_recommendation"]["extreme_posterization_min"]):
             base = luma.astype(np.float32)
             diameter = int(repair["luma_filter_diameter"])

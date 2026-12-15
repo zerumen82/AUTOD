@@ -1,4 +1,26 @@
-# AutoAuto — estado vigente v5.1583 (2026-12-15)
+# AutoAuto — estado vigente v5.1584 (2026-12-15)
+
+## 2026-12-15 — v5.1584: Mejorar fotos — segunda pasada medida de supresión de franjas
+
+Investigación Enhance tras el cierre v5.1583: batería verde (audit
+20261202, extreme 20261204, autopilot, per-image state PASS; medidor de
+franjas 0,000 en foto limpia y sintéticas, 0,845 en la real con bandas).
+El residual abierto era el sesgo por columna tras corregir: en la foto
+real con franjas (grok_image_1771263061991) la métrica de compuerta cae
+a 0,000 en una pasada pero el sesgo p75 interpolado persiste (5,29→6,07
+niveles; una segunda supresión manual lo dejaba en 3,53 con cambio
+medio de 0,74 niveles, y el recorte comparativo ya se veía limpio).
+
+Corrección: `apply_deband_cv2` repite la supresión solo si el sesgo
+residual p75 sigue ≥ `stripe_min_amplitude` y baja entre pasadas, con
+tope en config (`extreme_repair.stripe_max_correction_passes`=2, sin
+fallback literal). Medido en la salida real: sesgo 6,07→4,17 niveles,
+stripes 0,098 (< umbral 0,12 de recomendación), foto limpia intacta
+(0,000, nunca entra en la rama). `probe_enhance_extreme_20261204` PASS
+con aserción nueva de sesgo residual; audit PASS; gate editor 14/14
+(logs/regressions_v51584_20261215.txt); Ruff/py_compile/JSON PASS. Sin
+PASS visual del usuario en Restauración extrema (H-ENHANCE-EXTREMO sigue
+abierto por veredicto, no por métrica).
 
 ## 2026-12-15 — v5.1583: composición por cláusulas para cualquier tipo de edición, sin listas ni literales
 
