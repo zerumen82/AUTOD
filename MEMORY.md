@@ -1,4 +1,40 @@
-# AutoAuto — estado vigente v5.1584 (2026-12-15)
+# AutoAuto — estado vigente v5.1585 (2026-12-15)
+
+## 2026-12-15 — v5.1585: normas de Enhance en config (sin literales) + preset Hiperrealismo
+
+Revisión a fondo de presets y Autopilot (pedida: analizar CADA imagen,
+sin hardcode): el lote ya analizaba por imagen (recomendación y ajustes
+aislados por foto, fallo corrupto reportado sin contaminar), pero las
+**normas** vivían como literales en el código.
+
+- `autopilot_propose`: todas sus constantes (denoise/sharpen altos y
+  bajos, tiers de recuperación por cobertura facial, umbrales de
+  brillo, exposiciones, deband, vibrance, temperatura, grano, modelo)
+  pasan a `config/enhance/enhance.json` (`autopilot`), mismos valores
+  medidos, leídas y validadas al inicio (clave ausente = error visible,
+  sin fallback silencioso).
+- `recommend_preset`: exclusiones por nombres literales eliminadas;
+  ahora config (`small_face_*`, `dominant_single_face_*`,
+  portrait/landscape sin fallback literal).
+- `quality_gate_check`: límites de recorte, pasos con guardia y ratios
+  a la nueva sección `quality_gate`; factor de nitidez al escalar
+  (0,6) también a config. Exportación (calidad JPEG/compresión PNG)
+  a config `export`.
+- **Preset nuevo «Hiperrealismo»** (hiperrealismo.json + icono + orden
+  17º): receta anti piel de cera — denoise 10 (conserva poro/textura),
+  sharpen 20 (umbral anti-halo existente), caras GFPGAN 0,2, luz
+  neutra, grano fino 12/1, deband 12, vibrance 102, sin upscale.
+  Manual-only a propósito: el Autopilot no cambia de comportamiento
+  para fotos existentes hasta veredicto del usuario.
+
+Probe nuevo `diagnostics/probe_enhance_autopilot_norms_20261215.py`
+PASS (config completa, 17 presets en límites/caps, propuesta por
+imagen aislada verificada en lote real de 3 fotos + 1 corrupta,
+fail-loud sin clave, gate gobernado por config); probes extreme/
+audit/autopilot/per-image PASS; gate editor 14/14
+(logs/regressions_v51585_20261215.txt); Ruff/py_compile/JSON PASS.
+Sin PASS visual: pendiente probar Hiperrealismo sobre fotos reales
+(una limpia con caras y una ruidosa) con veredicto del usuario.
 
 ## 2026-12-15 — v5.1584: Mejorar fotos — segunda pasada medida de supresión de franjas
 

@@ -23,11 +23,12 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
 3. La UI no guarda la imagen de entrada (limita auditorías entrega vs
    original); el contador «shoes» sobre pies descalzos gasta un
    reintento de ~50 s.
-4. Mejorar fotos: batería en verde y segunda pasada medida de
-   supresión de franjas implementada (v5.1584: sesgo residual
-   6,07→4,17 niveles en la foto real con bandas; limpia intacta).
-   Abierto solo el PASS visual del usuario en «Restauración extrema»
-   (H-ENHANCE-EXTREMO-20261204).
+4. Mejorar fotos: batería en verde; segunda pasada de franjas medida
+   (v5.1584) y normas de Autopilot/gate/recomendación movidas a config
+   con el preset nuevo «Hiperrealismo» anti cera (v5.1585, manual-only,
+   lote por imagen verificado). Abierto el PASS visual del usuario en
+   «Restauración extrema» (H-ENHANCE-EXTREMO-20261204) y en
+   «Hiperrealismo» sobre fotos reales.
 
 ## Estado vigente 2026-12-15 - v5.1583
 

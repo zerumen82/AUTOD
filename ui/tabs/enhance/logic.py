@@ -75,6 +75,14 @@ def load_enhance_config() -> Dict[str, Any]:
     return _ENHANCE_CONFIG
 
 
+def _cfg_number(section: Dict[str, Any], key: str) -> float:
+    """Lee un número de config con validación (sin fallback silencioso)."""
+    value = section[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"config enhance: {key} debe ser numérico")
+    return float(value)
+
+
 # ---------------------------------------------------------------------------
 # Exportación: perfil de color y resolución desde configuración (no hardcode)
 # ---------------------------------------------------------------------------
@@ -88,10 +96,10 @@ def _srgb_icc_profile() -> bytes:
 
 def _export_save_kwargs(fmt: str) -> Dict[str, Any]:
     """Opciones de guardado del lote: sRGB + PPP y compresión por formato."""
-    cfg = load_enhance_config().get("export", {})
-    dpi = int(cfg.get("dpi", 254) or 254)
+    cfg = load_enhance_config()["export"]
+    dpi = int(cfg["dpi"])
     kwargs: Dict[str, Any] = {"dpi": (dpi, dpi)}
-    profile = str(cfg.get("color_profile", "sRGB") or "").strip().casefold()
+    profile = str(cfg["color_profile"]).strip().casefold()
     if profile == "srgb":
         try:
             icc = _srgb_icc_profile()
@@ -101,10 +109,10 @@ def _export_save_kwargs(fmt: str) -> Dict[str, Any]:
         if icc:
             kwargs["icc_profile"] = icc
     if fmt in ("jpg", "jpeg"):
-        kwargs["quality"] = 95
-        kwargs["subsampling"] = 0
+        kwargs["quality"] = int(cfg["jpeg_quality"])
+        kwargs["subsampling"] = int(cfg["jpeg_subsampling"])
     elif fmt == "png":
-        kwargs["compress_level"] = 3
+        kwargs["compress_level"] = int(cfg["png_compress_level"])
     return kwargs
 
 
@@ -797,28 +805,27 @@ def _create_face_mask(crop_bgr: np.ndarray, blend: float) -> Optional[np.ndarray
 
 
 # ---------------------------------------------------------------------------
-# Gate de calidad
+# Gate de calidad. Normas en config `quality_gate` (v5.1585; antes
+# literales y conjuntos de pasos escritos en este módulo).
 # ---------------------------------------------------------------------------
-# Pasos con guardia de nitidez (caída >25% = desastre, p. ej. marco negro).
-_SHARP_GUARD_STEPS = {"sharpen", "recover_faces", "lighting_color"}
-# Pasos con guardia de ruido: solo se revierte si el ruido AUMENTA.
-_NOISE_GUARD_STEPS = {"denoise"}
-
-
 def quality_gate_check(before: Image.Image, after: Image.Image, name: str) -> Tuple[Image.Image, str]:
     """Gate de calidad por paso. Revierte solo daño real, no mejoras legítimas.
 
-    - Recorte de tonos: se revierte si empeora >0.8 pp (2.5 pp en lighting_color,
-      que sube contraste a propósito y no debe descartarse por un recorte menor).
-    - Nitidez: solo en pasos que no cambian escala ni suavizan por diseño;
-      se revierte si cae >25% (desastre). La comparación es a la misma escala.
-    - Ruido: en denoise, se revierte si el ruido aumenta >15%.
+    - Recorte de tonos: se revierte si empeora más que el límite del paso
+      en config (lighting_color sube contraste a propósito).
+    - Nitidez: solo en los pasos de config; se revierte si cae más que
+      la razón configurada. La comparación es a la misma escala.
+    - Ruido: en los pasos de config, se revierte si el ruido aumenta más
+      que la razón configurada.
     - upscale / grain: solo guardia de recorte (cambian escala / añaden ruido
       por diseño, respectivamente).
     """
+    gate_cfg = load_enhance_config()["quality_gate"]
+
     def clip(img):
         g = _to_gray_u8(img)
-        return float((g <= 4).mean() + (g >= 251).mean())
+        return float((g <= _cfg_number(gate_cfg, "clip_black_max")).mean()
+                     + (g >= _cfg_number(gate_cfg, "clip_white_min")).mean())
 
     if after.size != before.size:
         after_cmp = after.resize(before.size, Image.LANCZOS)
@@ -829,23 +836,24 @@ def quality_gate_check(before: Image.Image, after: Image.Image, name: str) -> Tu
     # v5.1438 — el upscale no puede caer por el recorte del propio modelo: en
     # fotos con fondo claro (cielo, pared blanca) ESRGAN sube ~1.5 pp de
     # blancos y el paso se revertía EN SILENCIO, así que «up2x» no escalaba.
-    if name == "upscale":
-        clip_limit = 0.04
-    elif name == "lighting_color":
-        clip_limit = 0.025
-    else:
-        clip_limit = 0.008
+    clip_limits = gate_cfg["clip_limits"]
+    clip_limit = _cfg_number(
+        clip_limits, name if name in clip_limits else "default")
     if c_after - c_before > clip_limit:
         return before, f"{name} revertido (recorte de tonos +{c_after - c_before:.1%})"
 
-    if name in _SHARP_GUARD_STEPS:
+    if name in set(gate_cfg["sharp_guard_steps"]):
         s_before, s_after = measure_sharpness_laplacian(before), measure_sharpness_laplacian(after_cmp)
-        if s_before > 25.0 and (1.0 - s_after / s_before) > 0.25:
+        if (s_before > _cfg_number(gate_cfg, "sharpness_min_before")
+                and (1.0 - s_after / s_before)
+                > _cfg_number(gate_cfg, "sharpness_max_loss_ratio")):
             return before, f"{name} revertido (nitidez -{1.0 - s_after / s_before:.0%})"
 
-    if name in _NOISE_GUARD_STEPS:
+    if name in set(gate_cfg["noise_guard_steps"]):
         n_before, n_after = measure_noise_laplacian(before), measure_noise_laplacian(after_cmp)
-        if n_before > 0.01 and (n_after / n_before - 1.0) > 0.15:
+        if (n_before > _cfg_number(gate_cfg, "noise_min_before")
+                and (n_after / n_before - 1.0)
+                > _cfg_number(gate_cfg, "noise_max_gain_ratio")):
             return before, f"{name} revertido (ruido +{n_after / n_before - 1.0:.0%})"
 
     return after, ""
@@ -867,40 +875,72 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
     w, h = image.size
     global_brightness = float(gray.mean() / 255.0)
 
-    cfg = load_enhance_config().get("autopilot", {})
-    noise_th = float(cfg.get("noise_threshold", 0.15))
-    sharp_th = float(cfg.get("sharpness_threshold", 0.10))
-    min_size = int(cfg.get("min_image_size", 640))
-    recommended_grain = float(cfg["recommended_grain_strength"])
+    # v5.1585 — todas las normas viven en config `autopilot` (mismos
+    # valores medidos; antes literales en esta función). Clave ausente
+    # o inválida = error visible, sin fallback silencioso.
+    cfg = load_enhance_config()["autopilot"]
+    noise_th = _cfg_number(cfg, "noise_threshold")
+    sharp_th = _cfg_number(cfg, "sharpness_threshold")
+    min_size = int(_cfg_number(cfg, "min_image_size"))
+    recommended_grain = _cfg_number(cfg, "recommended_grain_strength")
     face_brightness = face_metrics.get("face_brightness")
-    face_weight = float(cfg["face_brightness_weight"])
+    face_weight = _cfg_number(cfg, "face_brightness_weight")
     if not 0.0 <= face_weight <= 1.0:
         raise ValueError("El peso de iluminación facial debe estar entre 0 y 1")
+    # v5.1585 — todas las normas se leen y validan al inicio: una clave
+    # ausente falla siempre, no solo cuando la rama tomada la necesita.
+    denoise_high = _cfg_number(cfg, "denoise_high")
+    denoise_low = _cfg_number(cfg, "denoise_low")
+    sharpen_high = _cfg_number(cfg, "sharpen_high")
+    sharpen_low = _cfg_number(cfg, "sharpen_low")
+    recover_no_faces = _cfg_number(cfg, "recover_no_faces")
+    recover_tiers = cfg["recover_tiers"]
+    if not isinstance(recover_tiers, list) or not recover_tiers:
+        raise ValueError("autopilot.recover_tiers debe ser una lista no vacía")
+    for _tier in recover_tiers:
+        _cfg_number(_tier, "min_face_ratio")
+        _cfg_number(_tier, "strength")
+    dark_max = _cfg_number(cfg, "dark_brightness_max")
+    bright_min = _cfg_number(cfg, "bright_brightness_min")
+    exposure_dark = _cfg_number(cfg, "exposure_dark")
+    exposure_bright = _cfg_number(cfg, "exposure_bright")
+    exposure_neutral = _cfg_number(cfg, "exposure_neutral")
+    shadow_dark = _cfg_number(cfg, "shadow_dark")
+    shadow_neutral = _cfg_number(cfg, "shadow_neutral")
+    highlight_bright = _cfg_number(cfg, "highlight_bright")
+    highlight_neutral = _cfg_number(cfg, "highlight_neutral")
+    deband_high = _cfg_number(cfg, "deband_high")
+    deband_low = _cfg_number(cfg, "deband_low")
+    vibrance_mid = _cfg_number(cfg, "vibrance_mid")
+    vibrance_edge = _cfg_number(cfg, "vibrance_edge")
+    temperature_now = int(_cfg_number(cfg, "temperature"))
+    grain_size_now = int(_cfg_number(cfg, "grain_size"))
     brightness = (global_brightness if face_brightness is None else
                   (1.0 - face_weight) * global_brightness + face_weight * float(face_brightness))
 
     # v5.1437 — menos denoise/sharpen y recuperación de caras más suave: la
-    # receta anterior (65/55/80) era la que dejaba la piel de cera.
-    denoise = 45 if noise > noise_th else 15
-    sharpen = 35 if sharp < sharp_th * 100 else 18
+    # receta anterior era la que dejaba la piel de cera. Valores en config.
+    denoise = denoise_high if noise > noise_th else denoise_low
+    sharpen = sharpen_high if sharp < sharp_th * 100 else sharpen_low
     if faces <= 0:
-        recover = 0
-    elif face_ratio >= 0.08:
-        recover = 55
-    elif face_ratio >= 0.025:
-        recover = 40
+        recover = recover_no_faces
     else:
-        recover = 25
+        recover = _cfg_number(recover_tiers[-1], "strength")
+        for tier in recover_tiers:
+            if face_ratio >= _cfg_number(tier, "min_face_ratio"):
+                recover = _cfg_number(tier, "strength")
+                break
     upscale = 2 if max(w, h) < min_size * 2 else 1
-    exposure = 1.3 if brightness < 0.35 else (0.9 if brightness > 0.75 else 1.0)
-    shadow = 1.3 if brightness < 0.35 else 1.0
-    highlight = 0.7 if brightness > 0.75 else 1.0
-    # v5.1511: deband propuesto 20/55 (antes 12/30). Medido en 6 fotos reales:
-    # la extrema (deband 90) igualaba/superaba a la recomendada en
-    # posterizacion/franjas en 5/5 sin dispararse, con -2..9% de nitidez.
-    deband = 55 if noise > noise_th else 20
-    vibrance = 103 if 0.35 <= brightness <= 0.75 else 100
-    face_model = "GFPGAN"
+    exposure = (exposure_dark if brightness < dark_max
+                else exposure_bright if brightness > bright_min
+                else exposure_neutral)
+    shadow = shadow_dark if brightness < dark_max else shadow_neutral
+    highlight = highlight_bright if brightness > bright_min else highlight_neutral
+    # v5.1511: deband propuesto alto/bajo medido en 6 fotos reales (valores
+    # en config, ver deband_high/deband_low).
+    deband = deband_high if noise > noise_th else deband_low
+    vibrance = vibrance_mid if dark_max <= brightness <= bright_min else vibrance_edge
+    face_model = str(cfg["face_model"])
 
     reasons = []
     if face_brightness is not None:
@@ -923,9 +963,9 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
         )
     if upscale > 1:
         reasons.append(f"tamaño {w}×{h} → upscale {upscale}x")
-    if brightness < 0.35:
+    if brightness < dark_max:
         reasons.append(f"oscura (L={brightness:.2f}) → exposición {exposure}")
-    elif brightness > 0.75:
+    elif brightness > bright_min:
         reasons.append(f"quemada (L={brightness:.2f}) → exposición {exposure}")
     if not reasons:
         reasons.append("foto dentro de rangos normales → ajustes suaves")
@@ -938,9 +978,9 @@ def autopilot_propose(image: Image.Image) -> Dict[str, Any]:
         "exposure": exposure,
         "shadow": shadow,
         "highlight": highlight,
-        "temperature": 50,
+        "temperature": temperature_now,
         "grain_strength": recommended_grain,
-        "grain_size": 2,
+        "grain_size": grain_size_now,
         "deband_strength": deband,
         "vibrance": vibrance,
         "face_model": face_model,
@@ -969,14 +1009,15 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
     recommendation_config = config.get("preset_recommendation", {})
     weights = recommendation_config.get("weights", {})
     limits = config.get("control_limits", {})
-    portrait_presets = set(recommendation_config.get(
-        "portrait_presets",
-        ["Retrato", "Selfie", "Ultra realista", "Realista"],
-    ))
-    landscape_presets = set(recommendation_config.get(
-        "landscape_presets",
-        ["Paisaje", "HDR", "Producto"],
-    ))
+    portrait_presets = set(recommendation_config["portrait_presets"])
+    landscape_presets = set(recommendation_config["landscape_presets"])
+    # v5.1585 — exclusiones por cobertura facial desde config (antes
+    # nombres y ratios literales en esta función).
+    small_face_excluded = set(recommendation_config["small_face_excluded_presets"])
+    small_face_ratio_max = _cfg_number(recommendation_config, "small_face_ratio_max")
+    dominant_preset = recommendation_config["dominant_single_face_excluded_preset"]
+    dominant_min_ratio = _cfg_number(
+        recommendation_config, "dominant_single_face_min_ratio")
     manual_only_presets = set(recommendation_config["manual_only_presets"])
     max_technical_applied_ratio = recommendation_config["max_technical_applied_ratio"]
     if any(not np.isfinite(float(ratio)) or float(ratio) <= 0.0
@@ -1023,11 +1064,9 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
             continue
         if faces > 0 and name in landscape_presets:
             continue
-        if faces <= 0 and name in ("Retrato", "Selfie") and face_ratio <= 0.0:
+        if faces > 0 and face_ratio < small_face_ratio_max and name in small_face_excluded:
             continue
-        if faces > 0 and face_ratio < 0.025 and name in ("Retrato", "Selfie", "Ultra realista"):
-            continue
-        if faces == 1 and face_ratio >= 0.08 and name == "Realista":
+        if faces == 1 and face_ratio >= dominant_min_ratio and name == dominant_preset:
             continue
         sliders = dict(preset["sliders"], grain_strength=recommended_grain,
                        upscale_factor=recommended_scale)
@@ -1163,7 +1202,9 @@ def process_single_image(
     # afinar antes duplica el borde (medido: banda 2.0× frente a un escalado
     # limpio) y saca halo. Se afina al 60% para compensarlo.
     uf = int(settings.get("upscale_factor", 1) or 1)
-    ss = float(settings.get("sharpen_strength", 0) or 0) * (0.6 if uf > 1 else 1.0)
+    ss = float(settings.get("sharpen_strength", 0) or 0) * (
+        _cfg_number(load_enhance_config()["quality_gate"],
+                    "upscale_sharpen_factor") if uf > 1 else 1.0)
     if ss > 0:
         if progress_cb:
             progress_cb({"phase": "sharpen", "progress": 0.2, "detail": f"strength={ss}"})
@@ -1174,7 +1215,8 @@ def process_single_image(
 
     # 3. Recover Faces
     rfs = float(settings.get("recover_faces_strength", 0) or 0)
-    model_name = str(settings.get("face_model", "GFPGAN") or "GFPGAN")
+    model_name = str(settings.get("face_model")
+                     or load_enhance_config()["autopilot"]["face_model"])
     if rfs > 0:
         if progress_cb:
             progress_cb({"phase": "recover_faces", "progress": 0.3, "detail": f"{model_name} blend={rfs}"})

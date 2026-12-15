@@ -38,7 +38,7 @@
     "face_model": {"choices": ["GFPGAN", "CodeFormer", "RestoreFormer++", "GPEN"]}
   },
   "preset_order": [
-    "realista", "ultrarealista", "sin_ruido", "sin_bandas", "restauracion_extrema", "color_vivo",
+    "realista", "ultrarealista", "hiperrealismo", "sin_ruido", "sin_bandas", "restauracion_extrema", "color_vivo",
     "retrato", "paisaje", "nocturna", "producto", "archivo",
     "blanco_y_negro", "hdr", "selfie", "vintage", "noche_clara"
   ],
@@ -49,7 +49,10 @@
     "color_profile": "sRGB",
     "preserve_original": true,
     "add_applied_filters_to_filename": true,
-    "allow_overwrite": true
+    "allow_overwrite": true,
+    "jpeg_quality": 95,
+    "jpeg_subsampling": 0,
+    "png_compress_level": 3
   },
   "large_batch": {
     "auto_preview_max_files": 60,
@@ -63,16 +66,47 @@
     "face_brightness_min_area_ratio": 0.005,
     "face_brightness_weight": 0.5,
     "min_image_size": 640,
-    "recommended_grain_strength": 0
+    "recommended_grain_strength": 0,
+    "denoise_high": 45,
+    "denoise_low": 15,
+    "sharpen_high": 35,
+    "sharpen_low": 18,
+    "recover_no_faces": 0,
+    "recover_tiers": [
+      {"min_face_ratio": 0.08, "strength": 55},
+      {"min_face_ratio": 0.025, "strength": 40},
+      {"min_face_ratio": 0.0, "strength": 25}
+    ],
+    "dark_brightness_max": 0.35,
+    "bright_brightness_min": 0.75,
+    "exposure_dark": 1.3,
+    "exposure_bright": 0.9,
+    "exposure_neutral": 1.0,
+    "shadow_dark": 1.3,
+    "shadow_neutral": 1.0,
+    "highlight_bright": 0.7,
+    "highlight_neutral": 1.0,
+    "deband_high": 55,
+    "deband_low": 20,
+    "vibrance_mid": 103,
+    "vibrance_edge": 100,
+    "temperature": 50,
+    "grain_size": 2,
+    "face_model": "GFPGAN",
+    "_doc_autopilot_norms": "v5.1585: todas las normas de autopilot_propose viven aqui (antes literales en el codigo, mismos valores medidos el 2026-12-15). Clave ausente o invalida = error visible, sin fallback silencioso."
   },
   "preset_recommendation": {
     "portrait_presets": ["Retrato", "Selfie", "Ultra realista", "Realista"],
     "landscape_presets": ["Paisaje", "HDR", "Producto"],
-    "manual_only_presets": ["Vintage", "Blanco y negro", "Color vivo", "HDR", "Producto"],
+    "manual_only_presets": ["Vintage", "Blanco y negro", "Color vivo", "HDR", "Producto", "Hiperrealismo"],
     "max_technical_applied_ratio": {
       "denoise_strength": 1.0,
       "deband_strength": 1.5
     },
+    "small_face_excluded_presets": ["Retrato", "Selfie", "Ultra realista"],
+    "small_face_ratio_max": 0.025,
+    "dominant_single_face_excluded_preset": "Realista",
+    "dominant_single_face_min_ratio": 0.08,
     "extreme_preset": "Restauración extrema",
     "extreme_posterization_min": 0.2,
     "extreme_stripes_min": 0.12,
@@ -102,6 +136,19 @@
   "noise_measurement": {
     "blur_sigma": 1.4,
     "normalization": 18.0
+  },
+  "quality_gate": {
+    "clip_black_max": 4,
+    "clip_white_min": 251,
+    "clip_limits": {"default": 0.008, "lighting_color": 0.025, "upscale": 0.04},
+    "sharp_guard_steps": ["sharpen", "recover_faces", "lighting_color"],
+    "noise_guard_steps": ["denoise"],
+    "sharpness_min_before": 25.0,
+    "sharpness_max_loss_ratio": 0.25,
+    "noise_min_before": 0.01,
+    "noise_max_gain_ratio": 0.15,
+    "upscale_sharpen_factor": 0.6,
+    "_doc_quality_gate": "v5.1585: normas del gate de calidad por paso y factor de compensacion de nitidez al escalar (antes literales en logic.py, mismos valores medidos)."
   },
   "extreme_repair": {
     "activation_deband_strength": 80,

@@ -1,0 +1,20 @@
+{
+  "name": "Hiperrealismo",
+  "description": "Hiperrealismo (v5.1585) — como foto real sin piel de cera: denoise mínimo que conserva poro y textura, nitidez moderada con umbral, caras apenas repintadas (0,2), grano fino 12/1 que rompe el plastificado, luz neutra y sin upscale",
+  "sliders": {
+    "denoise_strength": 10,
+    "sharpen_strength": 20,
+    "recover_faces_strength": 0.2,
+    "upscale_factor": 1,
+    "exposure": 1.0,
+    "shadow": 1.0,
+    "highlight": 1.0,
+    "temperature": 50,
+    "grain_strength": 12,
+    "grain_size": 1,
+    "deband_strength": 12,
+    "vibrance": 102,
+    "face_model": "GFPGAN"
+  },
+  "models": {}
+}
