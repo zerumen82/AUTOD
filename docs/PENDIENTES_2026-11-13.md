@@ -1,6 +1,13 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Estado vigente 2026-12-15 - v5.1579
+## Estado vigente 2026-12-15 - v5.1580
+
+v5.1580: probe de cámara fuera del gate actualizado al contrato v5.1531
+(sin señal → azimut hash no frontal determinista); estaba en rojo desde
+el 2026-12-10 por expectativas obsoletas, no por bug. PASS completo
+(10 direcciones, 15 genéricos, 96 combinaciones entrenadas, suelo de
+medición). Sin cambio de comportamiento. Pendiente: medida de costura
+de pegado local (la aceptación por piel no la ve; ver v5.1579).
 
 v5.1579: compuesto corporal por cláusulas (opción C). Sesión 13:41
 revisada: juntas fallaban (ropa interior perdida en 9052, bikini de la

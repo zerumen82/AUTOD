@@ -1,4 +1,28 @@
-# AutoAuto — estado vigente v5.1579 (2026-12-15)
+# AutoAuto — estado vigente v5.1580 (2026-12-15)
+
+## 2026-12-15 — v5.1580: contrato del probe de cámara actualizado al diseño v5.1531 (sin cambio de comportamiento)
+
+Revisión tras el push de v5.1579 (a6ac2cb): el probe fuera del gate
+`probe_editor_camera_pose_regressions_20261018.py` seguía en rojo desde
+v5.1531 (2026-12-10). No era un bug del código: sus expectativas para
+«camera angle»/«view»/«shot» eran el default anterior (front-right
+elevado), sustituido por diseño medido — sin señal, azimut por hash
+determinista del prompt sobre el pool no frontal, para garantizar que
+«cambia el ángulo» rote (el default cayó en frontal con foto ya frontal:
+edit_1796930475 sin cambio, edit_1796938740 solo frontalizar).
+
+Probe actualizado al contrato vigente y **PASS exit 0**: 10 direcciones
+medidas intactas, 15 genéricos (pool no frontal, deterministas por
+prompt, elevación emparejada front-right→elevated/resto→eye-level,
+distancia media, 6 azimut distintos en la muestra), 96 combinaciones
+entrenadas del LoRA exactas, y suelo de medición aplicado (con
+threshold=1.0 manda la ruta genérica, no la dirección). Sin cambio de
+comportamiento en producción. Log de la sesión 13:41 revisado: cero
+errores CUDA (solo el aviso conocido de triton y un `forrtl` del runtime
+al cerrar la consola). Pendiente medido sin atacar: la costura de pegado
+local no se verifica (aceptación por piel en 9778); la C elimina la
+causa compuesta, pero una medida de discontinuidad de borde en pases de
+una cláusula sigue pendiente (la UI no guarda la imagen de entrada).
 
 ## 2026-12-15 — v5.1579: compuesto corporal por cláusulas (una pasada por cláusula medida)
 
