@@ -1,6 +1,14 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Estado vigente 2026-12-15 - v5.1580
+## Estado vigente 2026-12-15 - v5.1581
+
+v5.1581: guarda de costura de pegado en pasadas de zona — el paso a
+través del contorno de la zona medida se compara entrega vs original
+sobre el mismo contorno; si los ratios mediano/medio ≥2,0 y el delta
+mediano ≥8 (config `seam_verification`), el candidato se rechaza como
+la destrucción de cuerpo. Medido: costura real 1797339778 ratio 3,50/
++15,0; pegado limpio real 1797341149 ratios ≤0,40. Probe nuevo PASS,
+gate 14/14. Pendiente: reiniciar la UI y repetir con veredicto visual.
 
 v5.1580: probe de cámara fuera del gate actualizado al contrato v5.1531
 (sin señal → azimut hash no frontal determinista); estaba en rojo desde

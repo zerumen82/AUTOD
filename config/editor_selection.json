@@ -217,6 +217,14 @@
     "residual_skin_accept_fraction": 0.55,
     "residual_skin_improvement_fraction": 0.25,
     "_doc_residual_skin": "v5.1576: un residual que sigue segmentado se acepta si la mascara residual dentro de la zona/región cae >=residual_skin_accept_fraction sobre piel entregada Y mejora >=residual_skin_improvement_fraction sobre la misma mascara antes. Medido 2026-12-15 (diagnostics/probe_residual_skin_share_20261215.py y probe_residual_intersection_20261215.py): «shoes» sobre pies desnudos 68-78 % de piel de producción (75,1 % ∩ «bare feet») frente a 6,4 % de una falda presente de control. Limitación medida: «pants» sobre piernas desnudas dispara sobre la sombra entre piernas (1,6 % de piel en ∩«legs»), así que el combinado «sin pantalones» conserva su veredicto actual.",
+    "seam_verification": {
+      "median_ratio_min": 2.0,
+      "mean_ratio_min": 2.0,
+      "median_delta_min": 8.0,
+      "min_pairs": 100,
+      "step_floor": 2.0,
+      "_doc_seam_verification": "v5.1581: un candidato de zona se rechaza si el paso a través del contorno de la zona medida (pares interior/exterior, max canal) crece en la entrega frente al original sobre el MISMO contorno: ratio mediano >=median_ratio_min Y ratio medio >=mean_ratio_min Y delta mediano >=median_delta_min niveles, con al menos min_pairs pares y suelo step_floor en el denominador. Medido 2026-12-15 (probe_editor_paste_seam_20261215): costura real 1797339778 ratio mediano 3,50/delta +15,0 (media 3,93); sintética desplazamiento duro 10 px 4,33/+20,0; pegado limpio real 1797341149 sobre su entrada 0840 ratios 0,12-0,40 con deltas negativas; identidad y feather sintéticos <=1,0."
+    },
     "target_global_max_remaining_fraction": 0.5,
     "target_global_min_pixels": 400,
     "covered_surface_max_person_share": 0.35,

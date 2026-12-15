@@ -1,4 +1,29 @@
-# AutoAuto — estado vigente v5.1580 (2026-12-15)
+# AutoAuto — estado vigente v5.1581 (2026-12-15)
+
+## 2026-12-15 — v5.1581: guarda de costura de pegado en pasadas de zona
+
+La entrega 1797339778 (sesión 13:41) pegó un parche con costura recta
+visible y se aceptó por piel (30 %→90 %): ninguna verificación miraba
+el borde. Medida nueva (`_paste_seam_metrics/_paste_seam_reason` en
+selected_region_edit.py): paso interior/exterior a través del MISMO
+contorno de la zona medida en original y entrega (pares 4-vecinos,
+máx. canal, ≤1024 px como el guardián de destrucción). Rechazo duro
+del candidato —mismo camino que `_body_destruction_reason`— en
+`_vision_zone_pass` y `_kontext_zone_pass` cuando ratio mediano ≥2,0 Y
+ratio medio ≥2,0 Y delta mediano ≥8,0 niveles (config
+`edit.seam_verification`, ≥100 pares o sin veredicto).
+
+Medido 2026-12-15 (`diagnostics/probe_editor_paste_seam_20261215.py`
+PASS): costura real 1797339778 ratio mediano 3,50/delta +15,0 (media
+3,93) contra su original aproximado 0439 (misma foto); sintética de
+desplazamiento duro 10 px 4,33/+20,0; pegado limpio real 1797341149
+sobre su entrada real 0840 ratios 0,12–0,40 con deltas negativas en
+todas las máscaras probadas; identidad y feather sintéticos ≤1,0.
+Gate **14/14 exit 0** (logs/regressions_v51581_20261215.txt); Ruff/
+py_compile PASS. Sin PASS visual: pendiente reiniciar la UI (sigue en
+v5.1578 en memoria) y repetir con veredicto del usuario. Ojo al
+interactuar con v5.1579: un candidato rechazado por costura cuenta
+como pasada fallida dentro del presupuesto por cláusula.
 
 ## 2026-12-15 — v5.1580: contrato del probe de cámara actualizado al diseño v5.1531 (sin cambio de comportamiento)
 

@@ -1273,6 +1273,131 @@ def _body_destruction_reason(original, edited, zone, write_support=None) -> str:
     return ""
 
 
+def _seam_policy(settings=None):
+    """Umbrales de costura de pegado (config validada, `seam_verification`)."""
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    raw = settings.get("seam_verification") if isinstance(settings, dict) else None
+    if not isinstance(raw, dict):
+        raise ValueError("Falta edit.seam_verification en editor_selection.json")
+
+    def _level(name):
+        value = raw[name]
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or value < 0):
+            raise ValueError(f"edit.seam_verification.{name} debe ser un nivel finito no negativo")
+        return float(value)
+
+    min_pairs = raw["min_pairs"]
+    if isinstance(min_pairs, bool) or not isinstance(min_pairs, int) or min_pairs <= 0:
+        raise ValueError("edit.seam_verification.min_pairs debe ser un entero positivo")
+    return {
+        "median_ratio_min": _level("median_ratio_min"),
+        "mean_ratio_min": _level("mean_ratio_min"),
+        "median_delta_min": _level("median_delta_min"),
+        "min_pairs": min_pairs,
+        "step_floor": _level("step_floor"),
+    }
+
+
+def _paste_seam_metrics(original, delivered, zone, settings=None):
+    """Paso a través del contorno de la zona: original frente a entrega.
+
+    v5.1581 — medido 2026-12-15 sobre la sesión 13:41: la entrega
+    1797339778 pegó un parche con costura recta visible (bikini de la
+    mujer recortado por la silueta de la niña) y se aceptó por piel
+    (30 %→90 %) porque ninguna verificación mira el borde. La medida:
+    pares de píxeles interior/exterior a través del MISMO contorno en
+    ambas fotos; una costura de pegado multiplica el paso donde el
+    contorno original era suave, mientras el contenido regenerado
+    alineado conserva el paso natural del contorno. Devuelve None sin
+    pares suficientes: sin medida no hay veredicto.
+    """
+    if original is None or delivered is None or zone is None:
+        return None
+    policy = _seam_policy(settings)
+    import cv2
+
+    before = np.asarray(original.convert("RGB"))
+    after_img = delivered.convert("RGB")
+    if after_img.size != original.size:
+        after_img = after_img.resize(original.size, Image.Resampling.LANCZOS)
+    after = np.asarray(after_img)
+    mask = np.asarray(zone, dtype=bool)
+    if mask.shape != before.shape[:2]:
+        mask = np.asarray(
+            Image.fromarray(mask.astype(np.uint8) * 255, "L").resize(
+                original.size, Image.Resampling.NEAREST)
+        ) > 127
+    longest = max(before.shape[:2])
+    scale = min(1.0, 1024.0 / float(longest))
+    if scale < 1.0:
+        size = (max(1, int(round(before.shape[1] * scale))),
+                max(1, int(round(before.shape[0] * scale))))
+        before = cv2.resize(before, size, interpolation=cv2.INTER_AREA)
+        after = cv2.resize(after, size, interpolation=cv2.INTER_AREA)
+        mask = cv2.resize(mask.astype(np.uint8), size,
+                          interpolation=cv2.INTER_NEAREST) > 0
+    height, width = mask.shape
+    inside_parts = []
+    outside_parts = []
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        shifted = np.roll(np.roll(mask, dy, axis=0), dx, axis=1)
+        boundary = mask & ~shifted
+        ys, xs = np.nonzero(boundary)
+        oy, ox = ys - dy, xs - dx
+        valid = (oy >= 0) & (oy < height) & (ox >= 0) & (ox < width)
+        if not valid.any():
+            continue
+        inside_parts.append(np.stack([ys[valid], xs[valid]], axis=1))
+        outside_parts.append(np.stack([oy[valid], ox[valid]], axis=1))
+    if not inside_parts:
+        return None
+    inside_px = np.concatenate(inside_parts)
+    outside_px = np.concatenate(outside_parts)
+    if len(inside_px) < policy["min_pairs"]:
+        return None
+
+    def _steps(arr):
+        return np.abs(
+            arr[inside_px[:, 0], inside_px[:, 1]].astype(np.int16)
+            - arr[outside_px[:, 0], outside_px[:, 1]].astype(np.int16)
+        ).max(axis=1)
+
+    before_steps = _steps(before)
+    after_steps = _steps(after)
+    floor = policy["step_floor"]
+    metrics = {
+        "pairs": int(len(inside_px)),
+        "before_mean": float(before_steps.mean()),
+        "after_mean": float(after_steps.mean()),
+        "before_median": float(np.median(before_steps)),
+        "after_median": float(np.median(after_steps)),
+    }
+    metrics["mean_ratio"] = metrics["after_mean"] / max(metrics["before_mean"], floor)
+    metrics["median_ratio"] = metrics["after_median"] / max(metrics["before_median"], floor)
+    metrics["median_delta"] = metrics["after_median"] - metrics["before_median"]
+    return metrics
+
+
+def _paste_seam_reason(original, delivered, zone, settings=None) -> str:
+    """Razón de rechazo si el pegado deja costura medida; vacía si encaja."""
+    metrics = _paste_seam_metrics(original, delivered, zone, settings)
+    if not metrics:
+        return ""
+    policy = _seam_policy(settings)
+    if (metrics["median_ratio"] >= policy["median_ratio_min"]
+            and metrics["mean_ratio"] >= policy["mean_ratio_min"]
+            and metrics["median_delta"] >= policy["median_delta_min"]):
+        return (
+            f"costura de pegado en el contorno de la zona: paso mediano "
+            f"{metrics['before_median']:.1f}→{metrics['after_median']:.1f} "
+            f"(ratio {metrics['median_ratio']:.2f}, media "
+            f"{metrics['mean_ratio']:.2f}, {metrics['pairs']} pares): "
+            "el parche no encaja con la foto alrededor"
+        )
+    return ""
+
+
 _FACE_DET_MODEL = None
 
 
@@ -1965,6 +2090,18 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
         return None, f"resultado rechazado: {destroyed}"
+    # v5.1581 — costura de pegado: el parche puede pasar piel, residual y
+    # destrucción y aun así no encajar (1797339778: rectángulo pegado
+    # aceptado por piel 90 %). Se mide el paso a través del contorno de
+    # la zona exacta entregada, mismo rechazo duro que la destrucción.
+    try:
+        _seam_reason = _paste_seam_reason(
+            image, composed, write_limit & original_zone, settings)
+    except Exception:
+        _seam_reason = ""
+    if _seam_reason:
+        print(f"[ImgEditor] Resultado rechazado: {_seam_reason}", flush=True)
+        return None, f"resultado rechazado: {_seam_reason}"
     # v5.1525 — escala del sujeto regenerado: una miniatura dentro de la
     # zona pasa piel y residual (también es piel) y salía como
     # «Validación visual OK» (edit_1796925914, edit_1796926441). Se mide
@@ -2469,6 +2606,14 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
         return None, f"resultado rechazado: {destroyed}"
+    # v5.1581 — misma guarda de costura que la pasada con visión.
+    try:
+        _seam_reason = _paste_seam_reason(image, composed, written, settings)
+    except Exception:
+        _seam_reason = ""
+    if _seam_reason:
+        print(f"[ImgEditor] Resultado rechazado: {_seam_reason}", flush=True)
+        return None, f"resultado rechazado: {_seam_reason}"
     # v5.1525 — misma guarda de escala que la pasada con visión: esta ruta
     # no verificaba residual ni piel, así que una miniatura regenerada
     # salía sin ningún «no» medido.
