@@ -1,4 +1,43 @@
-# AutoAuto — estado vigente v5.1582 (2026-12-15)
+# AutoAuto — estado vigente v5.1583 (2026-12-15)
+
+## 2026-12-15 — v5.1583: composición por cláusulas para cualquier tipo de edición, sin listas ni literales
+
+Sesión 15:50 (v5.1582): «el hombre debe ser calvo, la mujer debe ir sin
+ropa en las piernas» no hizo NADA dos veces («el marco no se
+reinterpreta; se conserva la foto»). Causa medida: la cláusula calvo
+mide body=False/local_appearance=True y `_described_clause_plans`
+exigía body en todas → planes None → guarda del marco. El reintento
+previo con comas (zapatos/medias) sí compuso pero quedó parcial:
+bota fuera pero resto de zapato de tacón en un pie y medias en ambas
+piernas (edit_1797346786; VLM positivo pese a ello).
+
+Corrección (pedida: sin hardcode, para cualquier cosa — cambio,
+añadido, eliminación):
+- Elegibilidad genérica en `_described_clause_plans`: vale toda
+  cláusula con intención medida (cualquier flag booleano de las facts
+  salvo el meta `authority`), sin enumerar categorías; pose SOLA exige
+  la evidencia distintiva del propio analizador (basura «xyzzy plover»:
+  pose por keyword con score 0,000/evidencia 0; pose real ≥0,425/≥1).
+  Cámara sigue fuera (ruta combinada propia). Firma con objetivo de
+  retirada O de adición (gramáticas existentes).
+- Honestidad de la composición: cláusula que devuelve la foto intacta
+  no cuenta como aplicada («no aplicado: sin cambios medidos», con su
+  texto en la nota) y fuerza compliance=False aunque el verificador
+  del conjunto diga que sí.
+- Literales fuera del código: cortes 0,08/0,12 de
+  `_head_mask_from_region_plan` → config `focal_head_min_overlap` /
+  `focal_head_min_separation` (mismos valores); fracción de área sin
+  fallback literal (config obligatoria, veto si inválida).
+- Probe de versatilidad actualizado al contrato por cláusulas
+  conservando intenciones (sin soporte → sin generación de esa
+  cláusula, aviso y compliance=False; con soporte → ambas aplicadas
+  sin fugas fuera de la unión medida).
+
+Probe de composición PASS (11 compuestos: cuerpo, apariencia, añadido,
+eliminación, color, pose, escena; 5 no-composiciones), gate **14/14
+exit 0** (logs/regressions_v51583_20261215.txt); Ruff/py_compile PASS.
+Sin PASS visual: pendiente reiniciar en v5.1583 y repetir el prompt de
+las 15:50 con veredicto del usuario.
 
 ## 2026-12-15 — v5.1582: la cabeza focal compite entre caras detectadas (no solo creíbles)
 

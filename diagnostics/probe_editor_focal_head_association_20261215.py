@@ -51,6 +51,12 @@ def main():
 
     fraction = load_settings()["edit"].get("focal_head_min_area_fraction")
     check("config focal_head_min_area_fraction=0.1", fraction == 0.1, str(fraction))
+    cortes = load_settings()["edit"]
+    check("config cortes de cabeza (antes literales en código)",
+          cortes.get("focal_head_min_overlap") == 0.08
+          and cortes.get("focal_head_min_separation") == 0.12,
+          f"overlap={cortes.get('focal_head_min_overlap')} "
+          f"separation={cortes.get('focal_head_min_separation')}")
 
     manager = M()
 

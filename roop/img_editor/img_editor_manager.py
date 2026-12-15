@@ -2458,6 +2458,22 @@ class ImgEditorManager:
         try:
             if not faces or region_mask is None:
                 return no_selection
+            # v5.1583 — cortes en config (antes literales 0,08/0,12 en
+            # esta función); misma medición, sin valores nuevos.
+            from roop.img_editor.element_selection import load_settings
+
+            _edit_cfg = load_settings()["edit"]
+
+            def _fraction(key):
+                value = _edit_cfg[key]
+                if (isinstance(value, bool)
+                        or not isinstance(value, (int, float))
+                        or not 0 <= float(value) <= 1):
+                    raise ValueError(f"edit.{key} fuera de [0, 1]")
+                return float(value)
+
+            _min_overlap = _fraction("focal_head_min_overlap")
+            _min_separation = _fraction("focal_head_min_separation")
             region = np.asarray(region_mask.convert("L"))
             h, w = region.shape[:2]
             best_face, best_score, second_score = None, 0.0, 0.0
@@ -2477,13 +2493,13 @@ class ImgEditorManager:
                 elif score > second_score:
                     second_score = score
             print("[ImgEditor] Candidatos de cabeza: " + "; ".join(measured_candidates), flush=True)
-            if best_face is None or best_score < 0.08:
+            if best_face is None or best_score < _min_overlap:
                 print(f"[ImgEditor] Región focal sin cabeza asociable (score={best_score:.2f})", flush=True)
                 return no_selection
             # Con varias caras, seleccionar la mejor sin una separación medible
             # cambia personas al azar cuando la consulta no quedó bien grounded.
             # La decisión usa solo la diferencia de cobertura visual.
-            if len(faces) > 1 and (best_score - second_score) < 0.12:
+            if len(faces) > 1 and (best_score - second_score) < _min_separation:
                 print(
                     f"[ImgEditor] Región focal ambigua entre caras (mejor={best_score:.2f}, segunda={second_score:.2f})",
                     flush=True,
@@ -2493,8 +2509,8 @@ class ImgEditorManager:
                     self._same_face(best_face, face) for face in eligible_faces):
                 # v5.1582 — veto con salida medida: una cara detectada no
                 # creíble puede ser el referente si ganó por solape
-                # decisivo (los cortes de arriba ya exigen ≥0,08 y
-                # separación ≥0,12) Y su área es comparable a la mayor
+                # decisivo (los cortes de arriba, ya en config) Y su
+                # área es comparable a la mayor
                 # candidata. Medido 2026-12-15 (edit_1797344063): perfil
                 # en primer plano det 0,40 bajo el suelo 0,43, área 9,6×
                 # la creíble y solape 0,861 frente a 0,000 — con el veto
@@ -2508,10 +2524,8 @@ class ImgEditorManager:
                     return max(0.0, _x2 - _x1) * max(0.0, _y2 - _y1)
 
                 try:
-                    from roop.img_editor.element_selection import load_settings
-
-                    _min_area_fraction = load_settings()["edit"].get(
-                        "focal_head_min_area_fraction", 0.10)
+                    _min_area_fraction = _edit_cfg[
+                        "focal_head_min_area_fraction"]
                     if (isinstance(_min_area_fraction, bool)
                             or not isinstance(_min_area_fraction, (int, float))
                             or not 0 < float(_min_area_fraction) <= 1):
@@ -5649,21 +5663,25 @@ class ImgEditorManager:
         return aligned
 
     def _described_clause_plans(self, raw_prompt: str, instruction: str) -> list:
-        """v5.1579 — plan por cláusulas para la ruta descrita: una pasada
-        por cláusula cuando cada una mide cuerpo con firma propia.
+        """v5.1579 — plan por cláusulas: una pasada por cláusula cuando
+        cada una mide intención propia con firma distinta.
 
-        Medido 2026-12-15 13:41: los compuestos corporales ejecutados en
-        UNA zona con la instrucción completa perdían cláusulas (la ropa
-        interior de 1797339052 nunca entró en el prompt local de los
-        zapatos) o pegaban dos personas en un recorte (1797339778),
-        mientras cada cláusula sola sí seguía su ruta natural
-        (1797339293 global, 1797340618 global). La firma es la medición
-        por cláusula ya existente: sujeto visual (`_subject_queries`),
-        objetivo de retirada gramatical (`_requested_removal_target`) y
-        dirección corporal (`_prompt_authority_facts`). Sin listas: dos
-        cláusulas con la misma firma son la misma edición; una con pose,
-        escena o viewpoint no se compone aquí (su ruta global manda).
-        Devuelve None cuando no hay composición que ejecutar.
+        Medido 2026-12-15 13:41: los compuestos ejecutados en UNA zona
+        con la instrucción completa perdían cláusulas (la ropa interior
+        de 1797339052 nunca entró en el prompt local de los zapatos) o
+        pegaban dos personas en un recorte (1797339778), mientras cada
+        cláusula sola sí seguía su ruta natural (1797339293 global,
+        1797340618 global). v5.1583 — elegibilidad genérica sin lista
+        de categorías ni palabras del caso: vale cualquier cláusula con
+        intención medida por el analizador (cambio, añadido, retirada,
+        pose, escena…), igual que el router la enrutaría sola; solo
+        queda fuera la cámara (ruta combinada propia). La firma es la
+        medición por cláusula ya existente: sujeto visual
+        (`_subject_queries`), objetivo gramatical de retirada o
+        adición (`_requested_removal_target`, `_extract_addition_target`)
+        y dirección corporal (`_prompt_authority_facts`). Dos cláusulas
+        con la misma firma son la misma edición. Devuelve None cuando
+        no hay composición que ejecutar.
         """
         en_clauses = self._split_compound_instruction(instruction or "")
         es_clauses = self._split_compound_instruction(raw_prompt or "")
@@ -5676,14 +5694,36 @@ class ImgEditorManager:
                 facts = self._prompt_authority_facts(raw_clause, en_clause)
             except Exception:
                 return None
-            if (facts.get("pose") or facts.get("scenario")
-                    or not facts.get("body")
-                    or self._explicit_viewpoint_request(raw_clause, en_clause)):
+            # v5.1583 — elegibilidad genérica medida, sin enumerar
+            # categorías: la cláusula vale si las facts miden ALGUNA
+            # intención (cualquier flag booleano salvo el meta
+            # `authority`), sea cambio, añadido, retirada, pose o
+            # escena. Exigir cuerpo vetaba compuestos enteros cuya
+            # cláusula sola sí tenía ruta (calvo 15:03; sesión 15:50
+            # conservó la foto dos veces). Una pose SOLA por keyword
+            # sin score medido (basura «xyzzy plover»: pose=True con
+            # score 0,000) exige la evidencia distintiva del propio
+            # analizador — medido: real ≥0,425/evidencia ≥1, basura 0.
+            # Cámara fuera: tiene su ruta combinada propia.
+            _signals = {
+                key for key, value in facts.items()
+                if isinstance(value, bool) and value and key != "authority"
+            }
+            if not _signals or self._explicit_viewpoint_request(
+                    raw_clause, en_clause):
                 return None
+            if _signals == {"pose"}:
+                from roop.img_editor.nlp.semantic_analyzer import (
+                    distinctive_concept_token_evidence,
+                )
+                if not (distinctive_concept_token_evidence(raw_clause, "pose")
+                        or distinctive_concept_token_evidence(en_clause, "pose")):
+                    return None
             subjects = self._subject_queries(raw_clause, en_clause)
             subject = subjects[0].casefold() if subjects else ""
-            target = self._requested_removal_target(
-                raw_clause, en_clause).casefold()
+            target = (self._requested_removal_target(raw_clause, en_clause)
+                      or self._extract_addition_target(en_clause)
+                      or self._extract_addition_target(raw_clause)).casefold()
             direction = str(facts.get("body_direction") or "").strip().lower()
             signature = (subject, target, direction)
             if signature in seen:
@@ -10791,7 +10831,8 @@ class ImgEditorManager:
                                 "Cancelado", last_mask,
                             )
                         clause_warnings.append(
-                            f"cláusula {clause_index} no ejecutada: {clause_msg}")
+                            f"cláusula {clause_index} ({_plan['raw']}) "
+                            f"no aplicado: {clause_msg}")
                         print(
                             "[ImgEditor] Composición: cláusula "
                             f"{clause_index} sin resultado ({clause_msg}); "
@@ -10801,7 +10842,27 @@ class ImgEditorManager:
                         continue
                     if str(clause_msg).startswith("Omitida:"):
                         clause_warnings.append(
-                            f"cláusula {clause_index} omitida: {clause_msg}")
+                            f"cláusula {clause_index} ({_plan['raw']}) "
+                            f"no aplicado: {clause_msg}")
+                        continue
+                    # v5.1583 — una cláusula cuya pasada devuelve la
+                    # foto intacta (sin región medida) no se cuenta
+                    # como aplicada: sin píxeles cambiados no hubo
+                    # edición, y el aviso lo dice en la nota final.
+                    _changed_pixels = edited.size != current.size or bool(
+                        np.any(
+                            np.asarray(edited.convert("RGB"))
+                            != np.asarray(current.convert("RGB"))))
+                    if not _changed_pixels:
+                        clause_warnings.append(
+                            f"cláusula {clause_index} ({_plan['raw']}) "
+                            "no aplicado: sin cambios medidos")
+                        print(
+                            "[ImgEditor] Composición: cláusula "
+                            f"{clause_index} sin cambios medidos "
+                            f"(«{_plan['raw']}»); no se cuenta como aplicada",
+                            flush=True,
+                        )
                         continue
                     current, last_mask = edited, clause_mask
                     completed += 1
@@ -10841,6 +10902,15 @@ class ImgEditorManager:
                         self._last_instruction_compliance = verification
                         if verification.get("compliant") is False:
                             note += " | Verificación del conjunto: no confirmada"
+                        elif clause_warnings:
+                            # v5.1583 — una cláusula no aplicada no puede
+                            # quedar como cumplimiento confirmado aunque
+                            # el verificador del conjunto diga que sí.
+                            self._last_instruction_compliance = {
+                                "compliant": False,
+                                "source": "compound_clauses",
+                                "detail": "; ".join(clause_warnings),
+                            }
                     except Exception as verify_error:
                         print(
                             "[ImgEditor] Verificación del conjunto "

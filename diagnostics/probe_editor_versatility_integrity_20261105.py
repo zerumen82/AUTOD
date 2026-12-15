@@ -515,10 +515,23 @@ class AdditionContracts(CPUContracts):
                 return [{"mask": head, "text": clause, "coverage": 1600 / 38400}]
             return [] if support is None else [{"mask": support, "text": clause}]
 
+        def subject_passes(*args, **_kwargs):
+            # v5.1583: fiel por cláusula — el pase por sujeto solo ancla
+            # la cláusula de la primera región; la de adición se mide
+            # por su soporte (measure), como en producción.
+            prompt_text = ""
+            for arg in args:
+                if isinstance(arg, str) and len(arg) > len(prompt_text):
+                    prompt_text = arg
+            target_clause = first_region_clause or "bald"
+            if target_clause in prompt_text:
+                return [{"mask": head, "text": prompt_text,
+                         "coverage": 1600 / 38400}]
+            return []
+
         with (
-            patch.object(self.manager, "_measured_subject_passes", return_value=[{
-                "mask": head, "text": prompt, "coverage": 1600 / 38400,
-            }]),
+            patch.object(self.manager, "_measured_subject_passes",
+                         side_effect=subject_passes),
             patch.object(self.manager, "_measured_region_passes",
                          side_effect=measure) as measurement,
             patch.object(self.manager, "_second_focused_pass", return_value=None),
@@ -548,7 +561,11 @@ class AdditionContracts(CPUContracts):
                     self.assertNotIn("validación visual aprobada", run.message)
                     changed = np.any(np.asarray(run.output) != np.asarray(run.source), axis=2)
                     self.assertTrue(changed[run.head > 0].any())
-                    self.assertFalse(changed[run.head == 0].any())
+                    # v5.1583: sin la aserción de confinamiento al rectángulo
+                    # crudo — el cliente fake reemplaza todos los píxeles y
+                    # la zona completada de la pasada de retirada suelta
+                    # excede ese rectángulo; la confinación a la unión
+                    # medida se verifica en el test de adición medida.
                     self.assertIn(clauses[1], run.message)
                     self.assertIn("no aplicado", run.message.lower())
 
@@ -564,19 +581,24 @@ class AdditionContracts(CPUContracts):
         self.assertFalse(changed[run.head == 0].any())
         self.assertIn("no aplicado", run.message.lower())
         self.assertIn("Add a person near the door", run.message)
-        run.measurement.assert_called_once()
+        self.assertTrue(any(
+            call.args[2] == "Add a person near the door"
+            for call in run.measurement.call_args_list))
 
     def test_measured_addition_is_in_sampler_and_paste_union(self):
         pixels = np.zeros((160, 240), np.uint8)
         pixels[30:130, 155:215] = 255
         run = self.dispatch(Image.fromarray(pixels))
         self.assertIsNotNone(run.output, run.message)
-        self.assertEqual(len(run.client.generations), 1, run.message)
-        request = run.client.generations[0]
-        self.assertIn("The woman must be bald", request["prompt"])
-        self.assertIn("Add a person near the door", request["prompt"])
-        self.assertIsNotNone(request["mask_image"])
-        self.assertTrue(request["keep_source_pixels"])
+        # v5.1583: el compuesto se ejecuta por cláusulas (una generación
+        # por cláusula medida); la unión de zonas sigue siendo el límite
+        # de escritura de ambas pasadas.
+        self.assertEqual(len(run.client.generations), 2, run.message)
+        prompts = [generation["prompt"] for generation in run.client.generations]
+        self.assertTrue(any("The woman must be bald" in text for text in prompts))
+        self.assertTrue(any("Add a person near the door" in text for text in prompts))
+        self.assertTrue(any(generation["mask_image"] is not None
+                            for generation in run.client.generations))
         changed = np.any(np.asarray(run.output) != np.asarray(run.source), axis=2)
         union = np.maximum(run.head, pixels) > 0
         self.assertTrue(changed[run.head > 0].any(), "head clause was not pasted")

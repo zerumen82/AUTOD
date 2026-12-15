@@ -48,6 +48,27 @@ def main():
         ("0840 zapatos+medias",
          "la niña debe ir sin zapatos, la niña debe ir sin medias",
          "the girl must go without shoes, the girl must go without stockings", 2),
+        ("15:50 calvo+sin ropa en piernas (apariencia local + cuerpo)",
+         "el hombre debe ser calvo, la mujer debe ir sin ropa en las piernas",
+         "the man must be bald, the woman must go without clothes on her legs", 2),
+        ("calvo en dos personas (solo apariencia local)",
+         "el hombre debe ser calvo, la mujer debe ser calva",
+         "the man must be bald, the woman must be bald", 2),
+        ("añadido + retirada (v5.1583 general)",
+         "añade un hombre calvo detrás, la mujer debe ir sin zapatos",
+         "add a bald man behind, the woman must go without shoes", 2),
+        ("eliminación de objeto + cuerpo (v5.1583 general)",
+         "quita la mesa, la mujer debe ir sin zapatos",
+         "remove the table, the woman must go without shoes", 2),
+        ("color de región + cuerpo (v5.1583 general)",
+         "pinta las paredes de gris, la mujer debe ir descalza",
+         "paint the walls grey, the woman must go barefoot", 2),
+        ("pose + cuerpo (v5.1583 general)",
+         "la mujer esta a cuatro patas, la mujer debe ir sin zapatos",
+         "the woman is on all fours, the woman must go without shoes", 2),
+        ("escena añadida + cuerpo (v5.1583 general)",
+         "pon una playa detrás, la mujer debe ir sin zapatos",
+         "put a beach behind, the woman must go without shoes", 2),
     ]
     all_plans = []
     for label, es, en, expected in compounds:
@@ -87,9 +108,12 @@ def main():
          "the woman is barefoot and without stockings"),
         ("cláusula repetida idéntica", "sin zapatos, sin zapatos",
          "without shoes, without shoes"),
-        ("pose + cuerpo (pose manda a su ruta global)",
-         "la mujer esta a cuatro patas, la mujer debe ir sin zapatos",
-         "the woman is on all fours, the woman must go without shoes"),
+        ("basura sin señal medida + cuerpo (pose espuria sin evidencia)",
+         "xyzzy plover, la mujer debe ir sin zapatos",
+         "xyzzy plover, the woman must go without shoes"),
+        ("cámara + cuerpo (la cámara tiene ruta combinada propia)",
+         "cambia la vista desde atrás, la mujer debe ir sin zapatos",
+         "change the view from behind, the woman must go without shoes"),
     ]
     for label, es, en in no_compose:
         plans = manager._described_clause_plans(es, en)

@@ -1,6 +1,18 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Estado vigente 2026-12-15 - v5.1582
+## Estado vigente 2026-12-15 - v5.1583
+
+v5.1583: composición por cláusulas para cualquier tipo de edición sin
+hardcode. La sesión 15:50 no hizo nada dos veces («calvo + sin ropa en
+las piernas»): la elegibilidad exigía body en todas las cláusulas y
+«calvo» mide apariencia local. Ahora vale toda cláusula con intención
+medida (cualquier flag de las facts; pose sola exige evidencia
+distintiva del analizador), con firma de objetivo de retirada o de
+adición; la cámara mantiene su ruta combinada propia. Honestidad:
+cláusula sin cambios no cuenta como aplicada y fuerza compliance
+negativo. Cortes 0,08/0,12 de la cabeza focal a config. Probe de
+composición y versatilidad actualizados PASS, gate 14/14. Pendiente:
+repetir el prompt de las 15:50 en v5.1583 con veredicto visual.
 
 v5.1582: la cabeza focal compite entre todas las caras detectadas. La
 sesión 15:03 («el hombre debe ser calvo») editó la cabeza equivocada:
