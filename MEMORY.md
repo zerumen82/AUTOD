@@ -1,4 +1,29 @@
-# AutoAuto — estado vigente v5.1586 (2026-12-15)
+# AutoAuto — estado vigente v5.1587 (2026-12-15)
+
+## 2026-12-15 — v5.1587: Hiperrealista fijado por medición (rejilla de variantes)
+
+A petición («¿por qué no hacemos algo bueno?»), la receta de
+Hiperrealista dejó de ser valores copiados de lecciones viejas: rejilla
+medida sobre 3 fotos reales con el pipeline completo (criterio previo:
+textura conservada, nitidez no menor, recorte contenido). Diez variantes
+(denoise 0/10/16, recuperar 0/0,2/0,5, grano 12/1 vs 6/2, sharpen
+20/26/35, referencias Realista/Ultra) + textura facial específica:
+
+- Textura facial: actual 1,011/1,047; sin-denoise 1,031/1,068 pero
+  ruido ×1,41/×1,34; denoise16 1,003/1,037; recuperar es neutro a estos
+  tamaños (0/0,2/0,5 idénticos); Ultra 1,031/1,043 a tamaño original
+  pero nitidez nativa ×0,76/×0,93 (su 2x).
+- Rejilla global: la receta vigente es frontera (textura ≥1,0 en las 3
+  fotos, nitidez ×1,62/×1,50/×1,18, clip ≤+0,33 pp). **Sin cambio de
+  sliders**: los números confirman los valores actuales.
+- Recortes faciales comparativos revisados: Hiperrealista conserva
+  poro/arrugas frente a Ultra (ojos más marcados, piel más lisa).
+
+Probe permanente `diagnostics/probe_enhance_hyperrealism_grid_20261215.py`
+PASS bloqueando esas propiedades; gate editor 14/14
+(logs/regressions_v51587_20261215.txt); Ruff/py_compile PASS. Sigue
+manual-only y sin PASS visual hasta que el usuario lo pruebe en sus
+fotos y decida si entra en la recomendación automática.
 
 ## 2026-12-15 — v5.1586: el preset se llama «Hiperrealista»
 

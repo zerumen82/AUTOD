@@ -28,8 +28,9 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
    con el preset nuevo «Hiperrealismo» anti cera (v5.1585, manual-only,
    lote por imagen verificado). Abierto el PASS visual del usuario en
    «Restauración extrema» (H-ENHANCE-EXTREMO-20261204) y en
-   «Hiperrealista» (renombrado desde Hiperrealismo en v5.1586) sobre
-   fotos reales.
+   «Hiperrealista» (renombrado desde Hiperrealismo en v5.1586; receta
+   fijada por rejilla medida en v5.1587, sin cambio de valores) sobre
+   fotos reales, y decisión posterior sobre su entrada en Autopilot.
 
 ## Estado vigente 2026-12-15 - v5.1583
 
