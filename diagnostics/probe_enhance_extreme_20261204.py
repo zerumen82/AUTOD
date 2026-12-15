@@ -91,6 +91,20 @@ def main() -> None:
         assert real_before["stripes"] >= reco["extreme_stripes_min"]
         assert real_after["stripes"] < real_before["stripes"]
         assert plain["stripes"] < reco["extreme_stripes_min"]
+        # v5.1589: «Sin bandas» debe quitar bandas de verdad (su deband
+        # 65 activa la supresión con activation=60; antes, con 80, la
+        # foto real solo bajaba 0,898->0,638). La limpia no se toca.
+        sin_bandas = load_presets()["Sin bandas"]["sliders"]
+        bands_after = apply_deband_cv2(
+            image, sin_bandas["deband_strength"], 42)
+        bands_metrics, _ = measure_extreme_artifacts(bands_after)
+        assert bands_metrics["stripes"] < reco["extreme_stripes_min"], bands_metrics
+        with Image.open(plain_photo) as raw:
+            plain_img = ImageOps.exif_transpose(raw).convert("RGB")
+        plain_after = apply_deband_cv2(
+            plain_img, sin_bandas["deband_strength"], 42)
+        plain_after_metrics, _ = measure_extreme_artifacts(plain_after)
+        assert plain_after_metrics["stripes"] < reco["extreme_stripes_min"], plain_after_metrics
         assert recommend_preset(image)["preset"] == reco["extreme_preset"]
         with Image.open(plain_photo) as raw:
             assert recommend_preset(ImageOps.exif_transpose(raw))["preset"] != reco["extreme_preset"]

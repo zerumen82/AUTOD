@@ -151,7 +151,8 @@
     "_doc_quality_gate": "v5.1585: normas del gate de calidad por paso y factor de compensacion de nitidez al escalar (antes literales en logic.py, mismos valores medidos)."
   },
   "extreme_repair": {
-    "activation_deband_strength": 80,
+    "activation_deband_strength": 60,
+    "_doc_activation_deband_strength": "v5.1589: 80->60 medido. Con 80, el preset Sin bandas (deband 65) nunca activaba la supresion de franjas (foto real: stripes 0,898->0,638; con 60: ->0,031, igual que Restauracion extrema a 90). 60 coincide con stack_caps.deband_strength, asi la supresion tambien funciona apilada. Las compuertas de medicion (stripes>=0,12 / poster>=0,20) siguen protegiendo fotos limpias.",
     "analysis_max_side": 512,
     "stripe_field_window": 201,
     "stripe_field_gradient_max": 16.0,

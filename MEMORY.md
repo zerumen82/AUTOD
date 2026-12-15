@@ -1,4 +1,26 @@
-# AutoAuto — estado vigente v5.1588 (2026-12-15)
+# AutoAuto — estado vigente v5.1589 (2026-12-15)
+
+## 2026-12-15 — v5.1589: auditoría de los 17 presets; «Sin bandas» ya quita bandas
+
+Auditoría por propósito de los 17 presets sobre 4 fotos (retrato,
+escena con caras, foto antigua, astronauta) + la foto real con bandas.
+Veredictos medidos: piel/nitidez/ruido por preset en la rejilla; B/N
+satura 0,0 real; Hiperrealista el mejor en piel (0,996–0,999);
+Nocturna/Noche clara ya retuneadas en v5.1588. Defecto claro:
+**«Sin bandas» no quitaba bandas** en la foto real (stripes
+0,898→0,638) porque su deband 65 nunca alcanzaba la activación de la
+supresión (80) y apilada el tope era 60.
+
+Corrección: `extreme_repair.activation_deband_strength` 80→60 en config
+(medido en la foto real: Sin bandas pasa a stripes **0,031**, igual que
+Restauración extrema a 90 con 0,032; la foto limpia sigue en 0,000 sin
+entrar en la rama gracias a las compuertas de medición). Al coincidir
+60 con `stack_caps.deband_strength`, también funciona apilada sin tocar
+el merge. Probe extreme con aserción nueva (Sin bandas <0,12 en la foto
+con bandas y sin disparar en la limpia) PASS; audit PASS; gate editor
+14/14 (logs/regressions_v51589_20261215.txt). Reservas sin cambio:
+HDR/Vintage piel 0,78–0,85 (curvas/estilo), Ultra/Paisaje/Producto
+nitidez nativa baja por su upscale 2x (artefacto de escala).
 
 ## 2026-12-15 — v5.1588: las nocturnas ya no lavan la piel (retune medido)
 

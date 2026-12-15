@@ -30,7 +30,10 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
    0,50–0,68 → 0,82–0,93 con curva suave). Abierto el PASS visual del
    usuario en «Restauración extrema» (H-ENHANCE-EXTREMO-20261204), en
    «Hiperrealista» sobre fotos reales (y su entrada en Autopilot) y en
-   las nocturnas sobre fotos nocturnas reales.
+   las nocturnas sobre fotos nocturnas reales. Auditoría completa de
+   los 17 presets hecha en v5.1589 («Sin bandas» no quitaba bandas:
+   activación 80→60 en config, medido 0,898→0,031). Siguiente revisión
+   pedida: logs de las últimas ediciones y granulado de FaceSwap.
 
 ## Estado vigente 2026-12-15 - v5.1583
 
