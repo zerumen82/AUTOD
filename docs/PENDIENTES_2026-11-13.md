@@ -23,14 +23,14 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
 3. La UI no guarda la imagen de entrada (limita auditorías entrega vs
    original); el contador «shoes» sobre pies descalzos gasta un
    reintento de ~50 s.
-4. Mejorar fotos: batería en verde; segunda pasada de franjas medida
-   (v5.1584) y normas de Autopilot/gate/recomendación movidas a config
-   con el preset nuevo «Hiperrealismo» anti cera (v5.1585, manual-only,
-   lote por imagen verificado). Abierto el PASS visual del usuario en
-   «Restauración extrema» (H-ENHANCE-EXTREMO-20261204) y en
-   «Hiperrealista» (renombrado desde Hiperrealismo en v5.1586; receta
-   fijada por rejilla medida en v5.1587, sin cambio de valores) sobre
-   fotos reales, y decisión posterior sobre su entrada en Autopilot.
+4. Mejorar fotos: batería en verde; franjas con segunda pasada medida
+   (v5.1584), normas en config + «Hiperrealista» (v5.1585/v5.1586,
+   rejilla en v5.1587) y **nocturnas retuneadas por medición**
+   (v5.1588: la curva de luz dura lavaba la piel, retención
+   0,50–0,68 → 0,82–0,93 con curva suave). Abierto el PASS visual del
+   usuario en «Restauración extrema» (H-ENHANCE-EXTREMO-20261204), en
+   «Hiperrealista» sobre fotos reales (y su entrada en Autopilot) y en
+   las nocturnas sobre fotos nocturnas reales.
 
 ## Estado vigente 2026-12-15 - v5.1583
 

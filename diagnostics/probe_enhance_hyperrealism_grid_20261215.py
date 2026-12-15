@@ -69,6 +69,32 @@ def face_texture(img, boxes):
     return float(np.mean(vals)) if vals else float("nan")
 
 
+def skin_retention(before, after, boxes):
+    """Retención de microtextura solo en piel (std local 2–12 en la cara).
+
+    v5.1588 — la métrica que destapó a las nocturnas: la curva de luz
+    dura comprimía el contraste local de la piel (retención medida
+    0,50–0,68) aunque denoise/bajarlo apenas movía el número.
+    """
+    def local_std(img):
+        gray = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2GRAY).astype(np.float32)
+        mean = cv2.blur(gray, (9, 9))
+        sq = cv2.blur(gray * gray, (9, 9))
+        return np.sqrt(np.maximum(sq - mean * mean, 0.0))
+
+    sb = local_std(before)
+    sa = local_std(after.resize(before.size) if after.size != before.size else after)
+    mask = np.zeros_like(sb, dtype=bool)
+    for (x1, y1, x2, y2) in boxes:
+        ix1, iy1 = int(x1 + (x2 - x1) * 0.22), int(y1 + (y2 - y1) * 0.28)
+        ix2, iy2 = int(x2 - (x2 - x1) * 0.22), int(y2 - (y2 - y1) * 0.30)
+        mask[max(0, iy1):iy2, max(0, ix1):ix2] = True
+    skin = mask & (sb >= 2.0) & (sb <= 12.0)
+    if skin.sum() < 200:
+        return float("nan")
+    return float(sa[skin].mean() / max(sb[skin].mean(), 1e-6))
+
+
 def clip_frac(img):
     g = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2GRAY)
     return float((g <= 4).mean() + (g >= 251).mean())
@@ -116,6 +142,34 @@ def main():
                     measure_sharpness_laplacian(original), 1e-6)
                 check("Ultra realista rinde menos nitidez nativa que Hiperrealista",
                       sharp_ultra < sharp_r, f"ultra={sharp_ultra:.2f} hiper={sharp_r:.2f}")
+
+    # v5.1588 — las nocturnas, retuneadas por medición (curva suave),
+    # no deben volver a lavar la piel.
+    night_thresholds = {
+        "Nocturna": (0.85, 0.75),
+        "Noche clara": (0.88, 0.80),
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for label, photo in (
+            ("test_face", Path("testdata/test_face.webp")),
+            ("grok", Path(r"D:\PROJECTS\uee\tlk\IA\CARETU\grok_image_1770056838848.jpg")),
+        ):
+            if not photo.is_file():
+                continue
+            with Image.open(photo) as raw:
+                original = ImageOps.exif_transpose(raw).convert("RGB")
+            original.thumbnail((900, 900))
+            src = tmp / f"night_{label}.png"
+            original.save(src)
+            boxes = face_boxes(original)
+            for preset_name, thresholds in night_thresholds.items():
+                minimum = thresholds[0] if label == "test_face" else thresholds[1]
+                out, _, _ = process_single_image(
+                    src, dict(catalog[preset_name]["sliders"]))
+                ret = skin_retention(original, out, boxes)
+                check(f"{preset_name} en {label}: piel ≥{minimum}",
+                      ret >= minimum, f"{ret:.3f}")
 
     print(f"\nRESULTADO: {'PASS' if not FAILURES else 'FAIL'} ({len(FAILURES)} fallos)")
     return 0 if not FAILURES else 1

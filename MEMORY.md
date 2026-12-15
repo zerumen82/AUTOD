@@ -1,4 +1,28 @@
-# AutoAuto — estado vigente v5.1587 (2026-12-15)
+# AutoAuto — estado vigente v5.1588 (2026-12-15)
+
+## 2026-12-15 — v5.1588: las nocturnas ya no lavan la piel (retune medido)
+
+Rejilla de los 16 presets sobre 2 fotos con caras (microtextura de piel
+en banda std 2–12): las peores eran **Nocturna (0,682/0,504)** y **Noche
+clara (0,812/0,651)**; Hiperrealista el mejor (0,999/0,996). Segunda
+rejilla aislando factores en las nocturnas: bajar el denoise apenas
+movía la retención (0,504→0,524) y recuperar caras era neutro; el
+asesino era la **curva de luz dura** (exposición 1,3/sombras 1,32/altos
+0,72 comprimen el contraste local de la piel: suavizarla sola subía a
+0,884/0,729). Upscale 2x solo infla la nitidez nativa.
+
+Retune aplicado (valores del combo ganador, medidos):
+- Nocturna: denoise 48→28, sharpen 20→24, caras 0,4→0,15, upscale
+  2→1, exposición 1,3→1,15, sombras 1,32→1,15, altos 0,72→0,85 →
+  piel **0,907/0,817**, nitidez ×1,51/×1,42, ruido ×1,11/×0,80.
+- Noche clara: denoise 55→32, sharpen 18→24, caras 0,35→0,2, upscale
+  2→1, exposición 1,15→1,08, sombras 1,22→1,12, altos 0,82→0,9 →
+  piel **0,927/0,851**, nitidez ×1,42/×1,37, ruido ×1,07/×0,82.
+Tradeoff honesto: menos denoise = ruido algo mayor que antes (antes
+0,41–0,61); a cambio la piel deja de lavarse. Probe de rejilla con
+sección nocturna PASS; audit/extreme PASS; gate editor 14/14
+(logs/regressions_v51588_20261215.txt). Sin PASS visual: pendiente que
+el usuario pruebe ambas nocturnas en fotos nocturnas reales.
 
 ## 2026-12-15 — v5.1587: Hiperrealista fijado por medición (rejilla de variantes)
 
