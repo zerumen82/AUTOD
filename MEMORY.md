@@ -1,5 +1,30 @@
 # AutoAuto — estado vigente v5.1589 (2026-12-15)
 
+## 2026-12-15 — Revisión de la sesión 17:27 y granulado de FaceSwap (sin cambio de código)
+
+**Logs 17:27 (v5.1582, 7 peticiones revisadas contra las salidas):**
+- «calvo + sin ropa en las piernas» ×3: el 1º conservó candidato con
+  VLM negativo; el 2º vio la guarda de destrucción rechazar una pasada
+  (piel plana 25 %, bloque 7 %) — funcionó como diseño; el 3º ejecutó
+  AMBAS cláusulas (edit_1797355780: hombre afeitado salvo laterales,
+  piernas desnudas salvo un tacón que queda en un pie).
+- «cambia de angulo a la izquierda»: ejecutado (edit_1797352890).
+- «ropa interior + signo de cuernos»: FALLÓ en las dos pese a contar
+  2/2 (edit_1797356180: sigue el body negro; la mano hace «V» de paz,
+  no cuernos) — limitación de prompting/modelo, no de medición.
+- «sujetador y tanga» ×2 y «IR CON UN SUJETADO MINI»: el último
+  (edit_1797356665) aplica sujetador+tanga claramente pese a la errata.
+
+**Granulado FaceSwap (medido en debug_swap, etapas del pipeline):**
+grano plano global final ≈ original (f1 1,36 vs 1,31; f3 1,00 vs 1,03);
+el enhancer REDUCE el grano del swap crudo (1,83→0,65). Enmascarado a la
+cara: f1 final +26 % que el original (1,04 vs 0,83; dentro del
+presupuesto de ganancia 1,3 del limitador v5.1510) y f3 −35 % (más liso
+que el original). Sin render actual del usuario para medir: palanca
+candidata `photo_flat_noise_max_gain` 1,3→~1,15 en config de FaceSwap,
+a decidir con su frame delante (tradeoff con la nitidez recuperada).
+La sesión 17:27 no tuvo FaceSwap (solo editor).
+
 ## 2026-12-15 — v5.1589: auditoría de los 17 presets; «Sin bandas» ya quita bandas
 
 Auditoría por propósito de los 17 presets sobre 4 fotos (retrato,

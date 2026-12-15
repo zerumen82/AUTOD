@@ -13,17 +13,25 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
 
 **Abiertos (sin cambio desde el detalle de abajo):**
 
-1. Veredictos visuales por muestra en v5.1583: prompt de las 15:50
-   («calvo + sin ropa en las piernas»), «el hombre debe ser calvo» y
-   compuestos de la sesión 13:41. Ninguna categoría se declara
-   resuelta sin PASS visual por muestra.
+1. Veredictos visuales por muestra: la sesión 17:27 ya está revisada
+   contra las salidas (calvo+piernas ejecutado al 3er intento con un
+   tacón residual; cámara a la izquierda OK; «signo de cuernos» FALLÓ
+   —sale una «V» de paz— limitación de prompting/modelo; sujetador
+   mini OK pese a la errata «SUJETADO»). Ninguna categoría se declara
+   resuelta sin PASS visual por muestra; quedan por veredicto del
+   usuario las salidas concretas y el prompt de las 15:50 repetido.
 2. Residual sin evidencia de piel (pie con media/tight; «pants» sobre
    la sombra entre piernas): pendiente una medida por color de la
    prenda retirada, no por piel.
 3. La UI no guarda la imagen de entrada (limita auditorías entrega vs
    original); el contador «shoes» sobre pies descalzos gasta un
    reintento de ~50 s.
-4. Mejorar fotos: batería en verde; franjas con segunda pasada medida
+4. Granulado de FaceSwap: medido en frames debug (global ≈ original;
+   en cara f1 +26 % dentro del presupuesto 1,3 del limitador, f3 −35 %).
+   Pendiente un render actual del usuario para medir su caso y decidir
+   `photo_flat_noise_max_gain` (1,3→~1,15) con la medición delante.
+
+5. Mejorar fotos: batería en verde; franjas con segunda pasada medida
    (v5.1584), normas en config + «Hiperrealista» (v5.1585/v5.1586,
    rejilla en v5.1587) y **nocturnas retuneadas por medición**
    (v5.1588: la curva de luz dura lavaba la piel, retención
