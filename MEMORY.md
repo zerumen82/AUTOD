@@ -1,4 +1,32 @@
-# AutoAuto — estado vigente v5.1581 (2026-12-15)
+# AutoAuto — estado vigente v5.1582 (2026-12-15)
+
+## 2026-12-15 — v5.1582: la cabeza focal compite entre caras detectadas (no solo creíbles)
+
+Sesión 15:03 (v5.1581): «el hombre debe ser calvo» falló en dos muestras
+(edit_1797344063: pelo 7,3 %→6,5 % y 6,5 %→10,7 %; el hombre salió con
+todo el pelo). Causa medida en el log: la máscara «man» (51 %) no se
+asoció a ninguna candidata (solape 0,001) porque el plan solo competía
+entre caras creíbles y la del hombre (perfil en primer plano, det 0,402)
+quedaba bajo el suelo (0,433); el respaldo de «única cabeza creíble»
+ancló la edición en la cabeza de la mujer.
+
+Corrección general (sin palabras, para todo cambio focal de cabeza):
+en `_head_mask_from_region_plan` una ganadora no creíble se acepta si
+ganó por solape decisivo (cortes existentes) Y su área es ≥
+`focal_head_min_area_fraction` (0,1, config nueva) de la mayor
+candidata; una detección diminuta (dedos, H-EDIT-003) sigue vetada.
+El llamante no-kontext ahora pasa todas las caras detectadas con
+`eligible_faces=source_faces`, y el bloqueo del respaldo por referente
+en cara descartada se extiende a todos los motores (antes solo
+Kontext). Medido (`diagnostics/probe_editor_focal_head_association_20261215.py`
+PASS): foto real — anterior None, nuevo centroide x=0,66 (cabeza del
+hombre, solape 0,861 frente a 0,000; área 9,6× la creíble); sintéticas
+decisiva/diminuta/ambigua correctas. Gate **14/14 exit 0**
+(logs/regressions_v51582_20261215.txt); Ruff/py_compile PASS. Sin PASS
+visual: la sesión 15:03 quedó cerrada por el usuario (forrtl window-
+CLOSE tras guardar); pendiente reiniciar en v5.1582 y repetir «el
+hombre debe ser calvo» con veredicto. Decisión torch: se queda cu128
+(confirmado por el usuario; el aviso cu130 de ComfyUI no es error).
 
 ## 2026-12-15 — v5.1581: guarda de costura de pegado en pasadas de zona
 

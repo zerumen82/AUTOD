@@ -2491,8 +2491,52 @@ class ImgEditorManager:
                 return no_selection
             if eligible_faces is not None and not any(
                     self._same_face(best_face, face) for face in eligible_faces):
-                print("[ImgEditor] El referente medido es una detección descartada; no se sustituye por otra cara", flush=True)
-                return no_selection
+                # v5.1582 — veto con salida medida: una cara detectada no
+                # creíble puede ser el referente si ganó por solape
+                # decisivo (los cortes de arriba ya exigen ≥0,08 y
+                # separación ≥0,12) Y su área es comparable a la mayor
+                # candidata. Medido 2026-12-15 (edit_1797344063): perfil
+                # en primer plano det 0,40 bajo el suelo 0,43, área 9,6×
+                # la creíble y solape 0,861 frente a 0,000 — con el veto
+                # absoluto la edición cayó sobre la otra persona. Una
+                # detección diminuta (la «cara» de los dedos, H-EDIT-003)
+                # no alcanza la fracción de área: el veto se mantiene.
+                # Geometría medida, sin palabras: vale para todo cambio
+                # focal de cabeza.
+                def _face_area(face_obj):
+                    _x1, _y1, _x2, _y2 = [float(v) for v in face_obj.bbox]
+                    return max(0.0, _x2 - _x1) * max(0.0, _y2 - _y1)
+
+                try:
+                    from roop.img_editor.element_selection import load_settings
+
+                    _min_area_fraction = load_settings()["edit"].get(
+                        "focal_head_min_area_fraction", 0.10)
+                    if (isinstance(_min_area_fraction, bool)
+                            or not isinstance(_min_area_fraction, (int, float))
+                            or not 0 < float(_min_area_fraction) <= 1):
+                        raise ValueError(
+                            "focal_head_min_area_fraction fuera de (0, 1]")
+                    _min_area_fraction = float(_min_area_fraction)
+                except Exception as _config_error:
+                    print(
+                        "[ImgEditor] El referente medido es una detección "
+                        f"descartada; no se sustituye por otra cara ({_config_error})",
+                        flush=True,
+                    )
+                    return no_selection
+                _largest_area = max((_face_area(f) for f in faces), default=0.0)
+                _winner_area = _face_area(best_face)
+                if (_largest_area <= 0
+                        or _winner_area < _min_area_fraction * _largest_area):
+                    print("[ImgEditor] El referente medido es una detección descartada; no se sustituye por otra cara", flush=True)
+                    return no_selection
+                print(
+                    "[ImgEditor] Cara detectada aceptada por solape "
+                    f"decisivo (área {_winner_area / _largest_area:.0%} "
+                    "de la mayor candidata)",
+                    flush=True,
+                )
             print(f"[ImgEditor] Región focal por solape medido (score={best_score:.2f})", flush=True)
 
             focus = self._head_mask_from_faces(image, [best_face])
@@ -14202,12 +14246,21 @@ class ImgEditorManager:
                                     eligible_faces=source_faces,
                                 )
                             else:
+                                # v5.1582 — todas las caras detectadas
+                                # compiten por solape con la región medida
+                                # en todos los motores (antes solo las
+                                # creíbles: un perfil real quedaba fuera
+                                # por 0,03 de det_score y el respaldo
+                                # editaba a la otra persona). La guarda
+                                # de área del plan mantiene el veto a
+                                # detecciones diminutas.
                                 candidate_head = self._head_mask_from_region_plan(
-                                    img, source_faces, candidate,
+                                    img, detected_faces, candidate,
+                                    eligible_faces=source_faces,
                                 )
                                 candidate_protection = None
                             if candidate_head is None:
-                                if engine == "kontext" and len(source_faces) == 1:
+                                if len(source_faces) == 1 and not _focal_rejected_target:
                                     rejected = [
                                         face for face in detected_faces
                                         if not self._same_face(face, source_faces[0])

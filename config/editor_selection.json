@@ -225,6 +225,8 @@
       "step_floor": 2.0,
       "_doc_seam_verification": "v5.1581: un candidato de zona se rechaza si el paso a través del contorno de la zona medida (pares interior/exterior, max canal) crece en la entrega frente al original sobre el MISMO contorno: ratio mediano >=median_ratio_min Y ratio medio >=mean_ratio_min Y delta mediano >=median_delta_min niveles, con al menos min_pairs pares y suelo step_floor en el denominador. Medido 2026-12-15 (probe_editor_paste_seam_20261215): costura real 1797339778 ratio mediano 3,50/delta +15,0 (media 3,93); sintética desplazamiento duro 10 px 4,33/+20,0; pegado limpio real 1797341149 sobre su entrada 0840 ratios 0,12-0,40 con deltas negativas; identidad y feather sintéticos <=1,0."
     },
+    "focal_head_min_area_fraction": 0.1,
+    "_doc_focal_head_min_area_fraction": "v5.1582: en el plan de cabeza focal, una cara detectada no creible puede ser el referente medido si gana por solape decisivo (cortes existentes >=0,08 y separacion >=0,12) y su area es >=esta fraccion del area de la mayor candidata. Medido 2026-12-15 (edit_1797344063): perfil en primer plano det 0,402 bajo el suelo de credibilidad 0,433, area 9,6x la creible, solape con la mascara del sujeto 0,861 frente a 0,000; con el veto absoluto la edicion cayo sobre la otra persona. Una deteccion diminuta (la cara de los dedos, H-EDIT-003) no alcanza la fraccion y el veto se mantiene. Sin palabras: geometria de caras detectadas y solape medido.",
     "target_global_max_remaining_fraction": 0.5,
     "target_global_min_pixels": 400,
     "covered_surface_max_person_share": 0.35,

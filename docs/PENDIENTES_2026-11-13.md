@@ -1,6 +1,16 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Estado vigente 2026-12-15 - v5.1581
+## Estado vigente 2026-12-15 - v5.1582
+
+v5.1582: la cabeza focal compite entre todas las caras detectadas. La
+sesión 15:03 («el hombre debe ser calvo») editó la cabeza equivocada:
+el perfil del hombre (det 0,402) quedaba fuera del suelo de
+credibilidad y el respaldo ancló en la mujer creíble. Ahora una
+ganadora no creíble manda si su solape es decisivo y su área ≥10 % de
+la mayor candidata (config); el bloqueo del respaldo por referente
+descartado cubre todos los motores. Probe nuevo PASS, gate 14/14.
+Pendiente: repetir «el hombre debe ser calvo» en v5.1582 con veredicto
+visual. Torch se queda en cu128 por decisión del usuario.
 
 v5.1581: guarda de costura de pegado en pasadas de zona — el paso a
 través del contorno de la zona medida se compara entrega vs original
