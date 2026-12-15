@@ -354,7 +354,9 @@
       "min_generated_skin_retention": 0.8,
       "group_small_components": true,
       "wrong_person_component_fraction": 0.5,
-      "_doc_wrong_person": "v5.1578: un componente del objetivo local se descarta si >=wrong_person_component_fraction de sus pixeles caen sobre otra persona (persona generica menos la sujeto dilatada) y <5% toca a la sujeto. Medido 2026-12-15: «sleeves» 100% sobre el hombre / 0% sobre la mujer nombrada. Lo que cuelga fuera de la silueta sin ser otra persona (zapato bajo la silueta, v5.1549) se conserva."
+      "_doc_wrong_person": "v5.1578: un componente del objetivo local se descarta si >=wrong_person_component_fraction de sus pixeles caen sobre otra persona (persona generica menos la sujeto dilatada) y <5% toca a la sujeto. Medido 2026-12-15: «sleeves» 100% sobre el hombre / 0% sobre la mujer nombrada. Lo que cuelga fuera de la silueta sin ser otra persona (zapato bajo la silueta, v5.1549) se conserva.",
+      "local_fallback_min_subject_share": 0.05,
+      "_doc_local_fallback_min_subject_share": "v5.1590: la zona de ropa de respaldo para un objetivo nombrado perdido debe cubrir >=esta fraccion de la sujeto; por debajo se conserva la foto sin gastar pasadas. Medido 2026-12-15 21:43 (foto de grupo, mujer pequeña): zapatos de los hombres descartados por persona equivocada y respaldo de 492 px = 2,4% de la sujeto; tres pasadas regeneraron ese micro-recorte sin quitar el objeto. Control en foto normal: cuota de ropa 33%."
     }
   }
 }

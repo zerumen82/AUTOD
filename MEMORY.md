@@ -1,4 +1,32 @@
-# AutoAuto — estado vigente v5.1589 (2026-12-15)
+# AutoAuto — estado vigente v5.1590 (2026-12-15)
+
+## 2026-12-15 — v5.1590: sin pasadas sobre micro-respaldos (objetivo en otra persona)
+
+Sesión 21:38 (v5.1589): «LA MUJER SIN ZAPATOS, EL HOMRE SIN CASCO
+CALVO» en foto de grupo (mujer pequeña sentada, 800×533). Medido en el
+log y en las salidas:
+- Los «zapatos» medidos a foto completa eran de los hombres;
+  `_drop_wrong_person_components` los descartó enteros (correcto,
+  v5.1578) → zona 0. El respaldo de ropa midió 492 px (2,4 % de la
+  sujeto) y el editor quemó **tres pasadas** regenerando ese
+  micro-recorte (72×144) sin quitar los zapatos (piel en zona
+  39 %→32 %→27 %→1 %). Repetido en la petición siguiente idéntica.
+- «HOMRE» sin traducir (el aviso de typo del traductor funcionó) →
+  sujeto «the homre without helmet» inmensurable → cláusula omitida
+  con honestidad; el verificador Moondream no pudo cargar por VRAM.
+- La composición por cláusulas en sí funcionó (2/2 contadas).
+
+Corrección: `_fallback_clothing_viable` + guarda en el fallback de
+`edit_described_subject` — un objetivo nombrado cuyo respaldo de ropa
+cubre < `local_fallback_min_subject_share` (0,05, config) de la sujeto
+conserva la foto sin gastar pasadas. Medido: grupo 0,000–0,024 frente
+a 0,330 en foto normal. Probe
+`diagnostics/probe_editor_fallback_zone_guard_20261215.py` PASS
+(sintético + ambas fotos reales); gate 14/14
+(logs/regressions_v51590_20261215.txt); Ruff/py_compile PASS. Sin PASS
+visual: en grupos con la sujeto pequeña, «sin zapatos» de la mujer
+pequeña probablemente se omita con aviso en vez de editar mal — es el
+comportamiento honesto medido, no una regresión.
 
 ## 2026-12-15 — Revisión de la sesión 17:27 y granulado de FaceSwap (sin cambio de código)
 

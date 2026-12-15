@@ -133,6 +133,30 @@ def _wrong_person_fraction(local_settings):
         positive=True)
 
 
+def _fallback_clothing_viable(zone, subject, local_settings=None):
+    """¿La ropa de respaldo cubre una fracción plausible de la sujeto?
+
+    v5.1590 — medido 2026-12-15 21:43 (foto de grupo, mujer pequeña):
+    los zapatos medidos eran de los hombres y se descartaron enteros;
+    el respaldo de ropa medía 492 px (2,4 % de la sujeto de 20 818 px)
+    y se quemaron tres pasadas regenerando ese micro-recorte sin quitar
+    el objeto. En foto normal la cuota medida es 33 %. Sin cuota
+    plausible no hay zona para un objetivo nombrado: se conserva.
+    """
+    if zone is None or subject is None:
+        return False
+    if local_settings is None:
+        local_settings = selection.load_settings()["edit"].get(
+            "local_target_refinement", {})
+    min_share = _residual_fraction(
+        local_settings["local_fallback_min_subject_share"],
+        "local_target_refinement.local_fallback_min_subject_share",
+        positive=True)
+    subject_px = int(np.asarray(subject, dtype=bool).sum())
+    zone_px = int(np.asarray(zone, dtype=bool).sum())
+    return subject_px > 0 and zone_px / subject_px >= min_share
+
+
 def _drop_wrong_person_components(manager, image, zone, subject, local_settings):
     """Descarta componentes del objetivo medido que pertenecen a otra persona.
 
@@ -4704,6 +4728,23 @@ def edit_described_subject(
             )
             return kept(
                 "estado local sin zona medida (la ropa abarca la persona); "
+                "se conserva la foto")
+        # v5.1590 — objetivo nombrado perdido (descartado en otra
+        # persona o no localizado) con respaldo de ropa diminuto: no se
+        # fabrican pasadas sobre un micro-recorte del 2 % de la sujeto
+        # (medido 2026-12-15 21:43, tres pasadas sin quitar el objeto).
+        if target_query and clothing is not None and not _fallback_clothing_viable(
+                clothing, subject, local_target_settings):
+            _share = int(clothing.sum()) / max(1, _person_px)
+            print(
+                "[ImgEditor] Sin selección: el objetivo nombrado no se "
+                "localizó en la persona descrita y la ropa de respaldo "
+                f"solo cubre el {_share:.1%} de ella; se conserva la foto",
+                flush=True,
+            )
+            return kept(
+                f"objetivo «{target_query}» no localizado en la persona "
+                f"descrita (respaldo de ropa {_share:.1%} de la sujeto); "
                 "se conserva la foto")
         zone = clothing
         zone_label = "zona de ropa medida"

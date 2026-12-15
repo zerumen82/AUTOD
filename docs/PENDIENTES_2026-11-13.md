@@ -25,7 +25,8 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
    prenda retirada, no por piel.
 3. La UI no guarda la imagen de entrada (limita auditorías entrega vs
    original); el contador «shoes» sobre pies descalzos gasta un
-   reintento de ~50 s.
+   reintento de ~50 s. Respaldo diminuto tras descartar objetivo en
+   otra persona cerrado en v5.1590 (conserva sin gastar pasadas).
 4. Granulado de FaceSwap: medido en frames debug (global ≈ original;
    en cara f1 +26 % dentro del presupuesto 1,3 del limitador, f3 −35 %).
    Pendiente un render actual del usuario para medir su caso y decidir
