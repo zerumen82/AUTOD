@@ -1,0 +1,26 @@
+F401 [*] `numpy` imported but unused
+  --> diagnostics\probe_source_color_guard_audit_20261213.py:14:17
+   |
+12 | root = Path(__file__).resolve().parents[1]
+13 | sys.path.insert(0, str(root))
+14 | import numpy as np  # noqa: E402
+   |                 ^^
+15 | import torch  # noqa: E402
+16 | from sentence_transformers import SentenceTransformer  # noqa: E402
+   |
+help: Remove unused import: `numpy`
+
+F401 [*] `numpy` imported but unused
+  --> diagnostics\probe_source_color_guard_audit_v2_20261213.py:14:17
+   |
+12 | root = Path(__file__).resolve().parents[1]
+13 | sys.path.insert(0, str(root))
+14 | import numpy as np  # noqa: E402
+   |                 ^^
+15 | import torch  # noqa: E402
+16 | from sentence_transformers import SentenceTransformer  # noqa: E402
+   |
+help: Remove unused import: `numpy`
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

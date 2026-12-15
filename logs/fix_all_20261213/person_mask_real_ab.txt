@@ -1,0 +1,10 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] CLIPSeg persona: cov=48.1%
+[ImgEditor] CLIPSeg persona: cov=48.1% (una inferencia)
+PASS REAL PERSON MASK {'identical_pixels': True, 'source_size': (512, 512), 'legacy_seconds': 17.26600000000326, 'single_seconds': 2.7969999999986612}

@@ -1,0 +1,47 @@
+[
+  {
+    "probe": "probe_editor_local_target_20261214.py",
+    "exit_code": 0,
+    "seconds": 5.11
+  },
+  {
+    "probe": "probe_editor_zone_delivery_budget_20261214.py",
+    "exit_code": 0,
+    "seconds": 11.72
+  },
+  {
+    "probe": "probe_faceswap_preview_callbacks_20261213.py",
+    "exit_code": 0,
+    "seconds": 13.17
+  },
+  {
+    "probe": "probe_faceswap_grain_guard_20261204.py",
+    "exit_code": 0,
+    "seconds": 2.69
+  },
+  {
+    "probe": "probe_animate_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 7.34
+  },
+  {
+    "probe": "probe_ltx2_audio_contract_20261110.py",
+    "exit_code": 0,
+    "seconds": 0.26
+  },
+  {
+    "probe": "probe_enhance_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 8.88
+  },
+  {
+    "probe": "probe_gen_default_engine_20261018.py",
+    "exit_code": 0,
+    "seconds": 3.36
+  },
+  {
+    "probe": "probe_comfy_memory_config_20261213.py",
+    "exit_code": 0,
+    "seconds": 2.53
+  }
+]

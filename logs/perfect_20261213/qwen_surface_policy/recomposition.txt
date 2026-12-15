@@ -1,0 +1,44 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+CASE uniform {'changes': ['color'], 'uncertain': False}
+[INFO] Inicializando FaceAnalysis con CPU (fallback)...
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'a photo of uniform': cobertura=36.8%
+[ImgEditor] 'uniform' medido por máscara semántica (36.8%); se conserva la zona sin exigir solape facial
+[ImgEditor] Sujeto 1/1 medido, cobertura=36.9%: Change the uniform to burgundy
+You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights:  10%|█         | 32/309 [00:00<00:00, 317.62it/s]
+Loading weights:  21%|██        | 64/309 [00:00<00:01, 183.24it/s]
+Loading weights: 100%|██████████| 309/309 [00:00<00:00, 725.14it/s]
+[ImgEditor] Contorno local medido: 'uniform', 119522 px, score=0.979
+[ImgEditor] Color generado sobre textura original (dispersión=183.3, zona=119522 px); contorno y detalle fotográficos conservados
+{"name": "uniform", "prompt": "Change the uniform to burgundy", "source": "diagnostics/out/editor_repairs_20261213/perfect_final/uniform_source.png", "raw": "ui/tob/ComfyUI/output/FastEdit_01706_.png", "previous": "diagnostics/out/editor_repairs_20261213/perfect_final/uniform.png", "evidence_mode": "saved_raw_recomposition", "classifier_report": "D:\\PROJECTS\\AUTOAUTO\\logs\\perfect_20261213\\qwen_surface_policy\\report.json", "classifier_report_sha256": "868a03c67744d7e0c31b81be35234b281f92e95f2207a2165b2ccb8bae94ce1b", "classifier_result": {"changes": ["color"], "uncertain": false}, "pure_color": true, "outside_changed_pixels": 0, "protected_face_rois": [{"bbox": [179, 125, 347, 330], "changed_pixels": 0}], "applied": true, "output": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\perfect_20261213\\qwen_color_prototype\\uniform.png", "changed_pixels": 119112, "seconds": 74.422}
+CASE clothing {'changes': ['color'], 'uncertain': False}
+[CLIPSeg] Máscara OK para 'a photo of astronaut suit': cobertura=31.4%
+[ImgEditor] 'astronaut suit' medido por máscara semántica (31.4%); se conserva la zona sin exigir solape facial
+[ImgEditor] Sujeto 1/1 medido, cobertura=31.5%: Change the astronaut suit to blue
+[ImgEditor] Contorno local medido: 'astronaut suit', 87012 px, score=0.860
+[ImgEditor] Color generado sobre textura original (dispersión=206.0, zona=87012 px); contorno y detalle fotográficos conservados
+{"name": "clothing", "prompt": "Change the astronaut suit to blue", "source": "diagnostics/out/editor_repairs_20261213/perfect_final/clothing_source.png", "raw": "ui/tob/ComfyUI/output/FastEdit_01702_.png", "previous": "diagnostics/out/editor_repairs_20261213/perfect_final/clothing.png", "evidence_mode": "saved_raw_recomposition", "classifier_report": "D:\\PROJECTS\\AUTOAUTO\\logs\\perfect_20261213\\qwen_surface_policy\\report.json", "classifier_report_sha256": "868a03c67744d7e0c31b81be35234b281f92e95f2207a2165b2ccb8bae94ce1b", "classifier_result": {"changes": ["color"], "uncertain": false}, "pure_color": true, "outside_changed_pixels": 0, "protected_face_rois": [{"bbox": [180, 56, 269, 178], "changed_pixels": 0}], "applied": true, "output": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\perfect_20261213\\qwen_color_prototype\\clothing.png", "changed_pixels": 86692, "seconds": 4.437}
+CASE material {'changes': ['material'], 'uncertain': False}
+{"name": "material", "prompt": "Change the astronaut suit to blue velvet", "source": "diagnostics/out/editor_repairs_20261213/perfect_final/material_source.png", "raw": "ui/tob/ComfyUI/output/FastEdit_01703_.png", "previous": "diagnostics/out/editor_repairs_20261213/perfect_final/material.png", "evidence_mode": "saved_raw_recomposition", "classifier_report": "D:\\PROJECTS\\AUTOAUTO\\logs\\perfect_20261213\\qwen_surface_policy\\report.json", "classifier_report_sha256": "868a03c67744d7e0c31b81be35234b281f92e95f2207a2165b2ccb8bae94ce1b", "classifier_result": {"changes": ["material"], "uncertain": false}, "pure_color": false, "preserves_previous_rgb": true, "applied": true, "output": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\perfect_20261213\\qwen_color_prototype\\material.png", "changed_pixels": 89890, "seconds": 0.219}
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7086MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU

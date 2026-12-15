@@ -1,0 +1,11 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+astronaut suit {'pixels': 82420, 'bbox': [27, 154, 358, 509], 'seconds': 4.51600000000326}
+crop 0.5 (0, 0, 512, 512) 82420
+crop 1.0 (0, 0, 512, 512) 82420
+crop 2.0 (0, 0, 512, 512) 82420
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)

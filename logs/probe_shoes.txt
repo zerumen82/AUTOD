@@ -1,0 +1,11 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[PASS] objetivo nombrado en ropa entera: sin guard de ropa
+[PASS] sin objetivo: la guarda de ropa se conserva
+[PASS] zona de instrucci├│n con objetivo: guarda intacta
+[PASS] persona entera: guardas intactas
+
+4/4

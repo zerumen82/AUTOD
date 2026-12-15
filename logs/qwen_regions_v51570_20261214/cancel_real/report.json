@@ -1,0 +1,145 @@
+{
+  "scope": "real regional painted Qwen via manager; cancellation after enqueue",
+  "seconds": 17.233999999999924,
+  "prompt_id": "dbd96d1a-74e4-4c0c-922a-2483552e3942",
+  "delivered_new_image": false,
+  "note": "Cancelado",
+  "queue_before": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "queue_during": [
+    {
+      "queue_running": [
+        [
+          0,
+          "dbd96d1a-74e4-4c0c-922a-2483552e3942",
+          {
+            "1": {
+              "class_type": "LoadImage",
+              "inputs": {
+                "image": "qwen_input_autoauto-6e5a80986df84b4e.png",
+                "upload": "image"
+              }
+            },
+            "2": {
+              "class_type": "UnetLoaderGGUF",
+              "inputs": {
+                "unet_name": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+                "device": "default"
+              }
+            },
+            "3": {
+              "class_type": "CLIPLoader",
+              "inputs": {
+                "clip_name": "qwen3vl_8b_w4a8.safetensors",
+                "type": "qwen_image"
+              }
+            },
+            "4": {
+              "class_type": "VAELoader",
+              "inputs": {
+                "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+              }
+            },
+            "5": {
+              "class_type": "TextEncodeQwenImage21",
+              "inputs": {
+                "clip": [
+                  "3",
+                  0
+                ],
+                "prompt": "Change the astronaut's hair to black",
+                "negative_prompt": "",
+                "vae": [
+                  "4",
+                  0
+                ],
+                "resolution": 1024,
+                "images.image_1": [
+                  "1",
+                  0
+                ]
+              }
+            },
+            "6": {
+              "class_type": "KSampler",
+              "inputs": {
+                "model": [
+                  "2",
+                  0
+                ],
+                "positive": [
+                  "5",
+                  0
+                ],
+                "negative": [
+                  "5",
+                  1
+                ],
+                "latent_image": [
+                  "5",
+                  2
+                ],
+                "seed": 424242,
+                "steps": 8,
+                "cfg": 1.0,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "denoise": 1.0
+              }
+            },
+            "7": {
+              "class_type": "VAEDecode",
+              "inputs": {
+                "samples": [
+                  "6",
+                  0
+                ],
+                "vae": [
+                  "4",
+                  0
+                ]
+              }
+            },
+            "8": {
+              "class_type": "SaveImage",
+              "inputs": {
+                "images": [
+                  "7",
+                  0
+                ],
+                "filename_prefix": "QwenEdit_output"
+              }
+            }
+          },
+          {
+            "client_id": "autoauto-6e5a80986df84b4e",
+            "create_time": 1797276506279
+          },
+          [
+            "8"
+          ]
+        ]
+      ],
+      "queue_pending": []
+    }
+  ],
+  "queue_after": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "history_keys": [
+    "dbd96d1a-74e4-4c0c-922a-2483552e3942"
+  ],
+  "progress_events": [
+    "{'progress': 0, 'elapsed': 0.0, 'timing': {'http_max_seconds': 0.0, 'callback_max_seconds': 0.0}, 'ws_event_age_seconds': None, 'ws_connected': False, 'phase': 'En cola ComfyUI'}"
+  ],
+  "models": [],
+  "started_comfy_by_probe": true,
+  "code_snapshot": {
+    "roop/img_editor/selected_region_edit.py": "92eba20d82ef5f26afcb1b01d83d9e947ac79bf38fa1d5d981be1b474bc4d68a",
+    "roop/img_editor/img_editor_manager.py": "6be3c823540cd469be98fd10ff76016f96750fc57d15f1f6d116168cecdad5bd",
+    "roop/img_editor/qwen_edit_comfy_client.py": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f"
+  }
+}

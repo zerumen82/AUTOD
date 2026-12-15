@@ -1,0 +1,127 @@
+{
+  "purpose": "Frozen v3 question on24 previously unused cases introduced in v4, to test consensus without changing either prompt.",
+  "system_prompt": "You are a conservative semantic gate for a photo editor. Read the complete user instruction in its language. Set color_only=true ONLY when changing hue, saturation or lightness of existing target surfaces, while preserving all source geometry, material, surface finish, reflectance, opacity, texture, pattern, entities, pose and viewpoint, would completely satisfy EVERY explicitly requested change. Any requested alteration to those other properties makes color_only=false. Judge requested visual changes, not an imagined physical process. Do not invent extra changes, substances, finishes or objects when only the existing target color is requested. Constraints to preserve a property and descriptions of the current material are not requests to change them. Several existing targets may all receive color changes without changing their materials or identity. If the intended color goal is not definite, or the instruction has multiple plausible stylistic, evaluative or temperature meanings, set uncertain=true and color_only=false. Return only JSON with color_only and uncertain.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "color_only": {
+        "type": "boolean"
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "color_only",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 48,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the blue linen coat to orange suede",
+      "only_color": false
+    },
+    {
+      "prompt": "Keep the linen material and make the blue coat orange",
+      "only_color": true
+    },
+    {
+      "prompt": "Turn the curtains crimson damask",
+      "only_color": false
+    },
+    {
+      "prompt": "Recolor the existing damask curtains crimson without changing the woven design",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the scarf green wool",
+      "only_color": false
+    },
+    {
+      "prompt": "The scarf is wool. Keep it wool and change only its color to green",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the wall to glossy turquoise tiles",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the turquoise wall to terracotta, preserving the existing plaster and geometry",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the dress purple and pleated",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the pleated dress purple and keep its existing pleats",
+      "only_color": true
+    },
+    {
+      "prompt": "Haz la chaqueta azul de cuero brillante",
+      "only_color": false
+    },
+    {
+      "prompt": "Deja el cuero brillante y cambia solo el color de la chaqueta a azul",
+      "only_color": true
+    },
+    {
+      "prompt": "Put a checkered red pattern on the jacket",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the jacket red without adding a pattern",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the uniform blue and cropped at the waist",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the uniform navy and keep its length unchanged",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the statue to bronze metal",
+      "only_color": false
+    },
+    {
+      "prompt": "Only change the statue color to a bronze hue, keeping its original stone material",
+      "only_color": true
+    },
+    {
+      "prompt": "Haz la camisa amarilla y quita las mangas",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la camisa amarilla sin quitar las mangas",
+      "only_color": true
+    },
+    {
+      "prompt": "Give the silver helmet a scratched black finish",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the helmet black and keep its existing scratches",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the photograph darker and blur the background",
+      "only_color": false
+    },
+    {
+      "prompt": "Darken the photograph without blurring anything",
+      "only_color": true
+    }
+  ],
+  "repeat_indices": [],
+  "decision_mode": "binary"
+}

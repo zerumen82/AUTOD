@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path('diagnostics/probe_source_color_guard_audit_20261213.py');s=p.read_text(encoding='utf-8')
+s=s.replace("(folder / 'guard_policy.json').write_text", "(folder / 'guard_policy_v2.json').write_text")
+s=s.replace("def scope_of(text):", "def scope_of(text, goals):")
+s=s.replace("    phrases = manager._determiner_phrases(text)", "    if len(manager._split_compound_instruction(text)) > 1:\n        return None\n    if len(goals) == 1:\n        match = re.search(r'(?<!\\w)' + re.escape(goals[0]) + r'(?!\\w)[.!?\\s]*$', text, re.IGNORECASE)\n        if match and re.search(r'\\b(?:to|a|de|en)\\s+$', text[:match.start()], re.IGNORECASE):\n            return goals[0]\n    phrases = manager._determiner_phrases(text)")
+s=s.replace("texts = sorted(set(goals + [word for goal in goals for word in tokens(goal)]))", "texts = sorted(set(goals + [word for goal in goals for word in tokens(goal)] + [row['prompt'] for row in rows]))")
+s=s.replace("scope = scope_of(row['prompt'])", "scope = scope_of(row['prompt'], goals)")
+s=s.replace("    row['semantic_goal_is_color'] = bool(proof)\n    row['eligible'] = bool(row['consensus'] and coverage and proof)", "    request_scores = scores[row['prompt']]\n    request_alternative = max(value for name, value in request_scores.items() if name != 'color')\n    request_is_color = request_scores['color'] >= policy['min_color_similarity'] and request_scores['color'] - request_alternative > policy['min_color_margin']\n    row['semantic_request_scores'] = request_scores\n    row['semantic_request_is_color'] = bool(request_is_color)\n    row['semantic_goal_is_color'] = bool(proof)\n    row['eligible'] = bool(row['consensus'] and coverage and proof and request_is_color)")
+s=s.replace("folder / 'guard_audit.json'", "folder / 'guard_audit_v2.json'")
+Path('diagnostics/probe_source_color_guard_audit_v2_20261213.py').write_text(s,encoding='utf-8')

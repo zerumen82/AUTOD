@@ -1236,7 +1236,7 @@ def wire_events(ui_comp):
             return gr.update(), None
         entry = state.list_files_process[state.selected_preview_index]
         new_f = max(1, min(entry.endframe, int(current_f or 1) + delta))
-        from roop.capturer import get_video_frame
+        from roop.capturer import get_image_frame, get_video_frame
         frame = get_video_frame(entry.filename, new_f) if util.is_video(entry.filename) else get_image_frame(entry.filename)
         # v5.1470: misma escala que el resto de la vista previa.
         return gr.update(value=new_f), _preview_gradio_image(frame)
@@ -1252,7 +1252,7 @@ def wire_events(ui_comp):
         if not state.list_files_process:
             return None, gr.update()
         filename = state.list_files_process[state.selected_preview_index].filename
-        from roop.capturer import get_video_frame
+        from roop.capturer import get_image_frame, get_video_frame
         frame = get_video_frame(filename, int(frame_num or 1)) if util.is_video(filename) else get_image_frame(filename)
         # v5.1470: misma escala que el resto de la vista previa.
         return _preview_gradio_image(frame), gr.update(info=f"Frame {int(frame_num or 1)}")

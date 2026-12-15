@@ -1,0 +1,127 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+dog {'pixels': 12814, 'bbox': [260, 616, 380, 770], 'seconds': 4.139999999999418}
+crop 0.5 (183, 539, 457, 847) 25961
+crop 1.0 (106, 462, 534, 924) 29090
+crop 2.0 (0, 308, 688, 1078) 43394
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selector «remove»: eje structural_remove elevado
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 45 años (3 cara(s))
+[ImgEditor] Composición: fullbody (face_ratio=0.015, top=0.13)
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 258/258 [00:00<00:00, 22163.45it/s]
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] 'elimina al perro...' -> 'eliminates the dog...'
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'dog': cobertura=1.2%
+[ImgEditor] Objetivo de eliminación medido: 'dog', cobertura=1.2%
+[ImgEditor] Objetivo 'dog': medición multiescala 12818 → 37383 px; solo componentes unidos al objetivo
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Región medida, cobertura=3.6%
+[CLIPSeg] Máscara OK para 'person': cobertura=14.3%
+[CLIPSeg] Máscara VACÍA para 'human' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara OK para 'man': cobertura=4.8%
+[CLIPSeg] Máscara OK para 'woman': cobertura=20.3%
+[FACE] FaceAnalysis CUDA liberado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[ImgEditor] Región medida a 622x826 con la foto alrededor (7.3% de máscara); fuera de esa ventana no entra
+[ImgEditor] Prompt local del objetivo: Remove the dog completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Región: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Oclusiones de otras personas protegidas tras el margen de eliminación
+[ImgEditor] Eliminación con inpaint LaMa (relleno desde el entorno, sin invención)
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Pegado con borde suave: 1px de feather (8.7% del recorte); transición mínima en el contorno
+[ImgEditor] Región integrada sobre la foto original
+[ImgEditor] Refino focal omitido en eliminación; se conserva el resultado del pase de reconstrucción
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+Timeout (0:00:45)!
+Thread 0x00002b94 (most recent call first):
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 324 in wait
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 607 in wait
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\tqdm\_monitor.py", line 60 in run
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 1016 in _bootstrap_inner
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 973 in _bootstrap
+
+Thread 0x00004810 (most recent call first):
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\thread.py", line 81 in _worker
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 953 in run
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 1016 in _bootstrap_inner
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\threading.py", line 973 in _bootstrap
+
+Thread 0x000042e8 (most recent call first):
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\PIL\Image.py", line 2438 in resize
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torchvision\transforms\_functional_pil.py", line 253 in resize
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torchvision\transforms\functional.py", line 477 in resize
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torchvision\transforms\transforms.py", line 354 in forward
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torch\nn\modules\module.py", line 1784 in _call_impl
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torch\nn\modules\module.py", line 1773 in _wrapped_call_impl
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\torchvision\transforms\transforms.py", line 95 in __call__
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\clipseg_masker.py", line 121 in probability
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\clipseg_masker.py", line 157 in generate_mask
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\selected_region_edit.py", line 500 in _measured_residual
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 464 in _measure_requested_change
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 12428 in _generate_intelligent
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 9569 in generate_intelligent
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_removal_real_20261213.py", line 68 in main
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_removal_real_20261213.py", line 87 in <module>
+[CLIPSeg] Máscara VACÍA para 'dog' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[2026-12-13 00:29:38,876] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-13 00:29:41,869] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] CLIPSeg persona: cov=39.8%
+[CLIPSeg] Máscara OK para 'dog': cobertura=1.2%
+[CLIPSeg] Máscara VACÍA para 'dog' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara OK para 'dog': cobertura=1.2%
+[CLIPSeg] Máscara VACÍA para 'dog' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[ImgEditor] región medida, el resto de la foto se conserva | cumplimiento visual no verificado
+{'note': 'LaMa inpaint: zona rellenada desde el entorno | región medida, el resto de la foto se conserva | cumplimiento visual no verificado', 'seconds': 60.59399999999732, 'changed': 44783, 'bbox': [148, 604, 425, 883]}

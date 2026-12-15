@@ -1,0 +1,83 @@
+Timeout (0:00:35)!
+Thread 0x00003a54 (most recent call first):
+  File "<frozen importlib._bootstrap_external>", line 1074 in get_data
+  File "<frozen importlib._bootstrap_external>", line 975 in get_code
+  File "<frozen importlib._bootstrap_external>", line 879 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\generation\continuous_batching\cache.py", line 24 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\generation\continuous_batching\__init__.py", line 14 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\generation\utils.py", line 72 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1050 in _gcd_import
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py", line 126 in import_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2439 in _get_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2207 in __getattr__
+  File "<frozen importlib._bootstrap>", line 1075 in _handle_fromlist
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\auto\auto_factory.py", line 43 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\auto\modeling_auto.py", line 21 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1050 in _gcd_import
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py", line 126 in import_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2439 in _get_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2207 in __getattr__
+  File "<frozen importlib._bootstrap>", line 1075 in _handle_fromlist
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\modeling_layers.py", line 26 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\sam2\modeling_sam2.py", line 33 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1050 in _gcd_import
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\importlib\__init__.py", line 126 in import_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2439 in _get_module
+  File "D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\utils\import_utils.py", line 2207 in __getattr__
+  File "<frozen importlib._bootstrap>", line 1075 in _handle_fromlist
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_sam2_region_real.py", line 17 in <module>
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86 in _run_code
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 227 in run_module
+  File "<string>", line 1 in <module>
+You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights:  16%|#5        | 49/309 [00:00<00:00, 445.11it/s]
+Loading weights:  30%|###       | 94/309 [00:00<00:01, 110.61it/s]
+Loading weights:  38%|###7      | 117/309 [00:00<00:01, 108.13it/s]
+Loading weights:  44%|####3     | 135/309 [00:01<00:01, 114.21it/s]
+Loading weights:  53%|#####3    | 165/309 [00:01<00:01, 140.25it/s]
+Loading weights:  60%|#####9    | 184/309 [00:01<00:00, 134.08it/s]
+Loading weights:  66%|######5   | 203/309 [00:01<00:00, 138.99it/s]
+Loading weights:  71%|#######   | 219/309 [00:01<00:00, 116.28it/s]
+Loading weights:  75%|#######5  | 233/309 [00:01<00:00, 113.33it/s]
+Loading weights: 100%|##########| 309/309 [00:01<00:00, 165.53it/s]
+diagnostics\out\sam2_region_1797117163572473900_3b3cbcb5 {'model_directory': 'models\\sam2\\sam2.1-hiera-tiny', 'sha256': '48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7', 'photo': 'img_editor/edit_1797112390.png', 'seed': 'diagnostics/out/removal_20261213/baseline/mask_2.png', 'negative_mask': None, 'device': 'cpu', 'points': [[318, 686]], 'labels': [1], 'seconds': 12.848107400001027, 'masks': [{'index': 0, 'model_iou_score': 0.0855555608868599, 'coverage': 0.08243111768368618, 'seed_recall': 0.9388169189948494, 'exclusion_overlap': 0}, {'index': 1, 'model_iou_score': 0.6794564127922058, 'coverage': 0.005417185554171856, 'seed_recall': 0.43452473856719215, 'exclusion_overlap': 0}, {'index': 2, 'model_iou_score': 0.6889944672584534, 'coverage': 0.00937402708592777, 'seed_recall': 0.6783205868581239, 'exclusion_overlap': 0}], 'loading_info': {'missing_keys': [], 'unexpected_keys': [], 'mismatched_keys': [], 'error_msgs': []}}

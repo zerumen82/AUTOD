@@ -1,0 +1,46 @@
+{
+  "run.py": {
+    "sha256": "a85a56ba684eb18020d8a64f1893e40e79c04a61a3bdf1624df3b649fc3ecc2d",
+    "bytes": 20594
+  },
+  "roop/core.py": {
+    "sha256": "b2c99753698fc46c54144c8277479ac88bc5ddc778b426d326cae147e0f9da8e",
+    "bytes": 43948
+  },
+  "ui/tabs/comfy_launcher.py": {
+    "sha256": "303b116e0a25aebd0209e8774c88eb50ed6a74fc8f6555ad9f0c52f32fb606cf",
+    "bytes": 29182
+  },
+  "roop/img_editor/img_editor_manager.py": {
+    "sha256": "3336891dfabcb67f6ab07e3a41bdbf108ef11bba8454fbcc46356ab88e7021b1",
+    "bytes": 887412
+  },
+  "roop/img_editor/selected_region_edit.py": {
+    "sha256": "1e284937e3d41d9f4ff5566ea55a57a060d6fb6096524d7780439c8f66f15e3a",
+    "bytes": 241052
+  },
+  "roop/img_editor/qwen_edit_comfy_client.py": {
+    "sha256": "40cff5759eaa60a446ec99e884cff94fc523412d533fd101b70781e4f210642e",
+    "bytes": 17646
+  },
+  "roop/img_editor/object_grounding.py": {
+    "sha256": "b9919a7a6948a2e2f181ea4c74d1197ccb406735e9ea6c0537af5d3b3a923d2b",
+    "bytes": 15839
+  },
+  "config/editor_selection.json": {
+    "sha256": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+    "bytes": 20740
+  },
+  "config/editor_verification.json": {
+    "sha256": "919b8bdbea849c2c301749757b36e5972e881cd25476a25df7e83ff64ef436e5",
+    "bytes": 1205
+  },
+  "config/model_configs.json": {
+    "sha256": "2cdd9144d01d0d701ac1a506074f629caa9362fd8bc4319a28d51e385832bdb8",
+    "bytes": 18605
+  },
+  "config/generation_prompt.json": {
+    "sha256": "66cd070981c7c642a505d98b07d9bcb8b05f508403bec399dbdb5aa67abfdefc",
+    "bytes": 5847
+  }
+}

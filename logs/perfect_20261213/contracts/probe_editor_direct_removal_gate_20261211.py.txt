@@ -1,0 +1,12 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'stockings': cobertura=2.4%
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu

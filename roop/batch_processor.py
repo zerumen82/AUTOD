@@ -4,15 +4,13 @@ batch_processor.py - Procesamiento en paralelo de frames para videos
 Mejora velocidad de procesamiento en 60-70% usando procesamiento en batch
 con múltiples hilos y CUDA.
 """
+import roop.globals  # noqa: F401  # initialize config and console encoding
 
 import threading
 import queue
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import List, Tuple, Optional
+from typing import List, Tuple
 import numpy as np
-import time
 
-import roop.globals
 
 
 class BatchProcessor:

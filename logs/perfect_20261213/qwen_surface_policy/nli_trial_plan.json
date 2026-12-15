@@ -1,0 +1,49 @@
+{
+  "status": "measured_rejected_int8_artifact_2026-12-13",
+  "repo_id": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+  "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+  "files": [
+    {
+      "name": "config.json",
+      "size": 1016,
+      "sha256": null
+    },
+    {
+      "name": "onnx/model_int8.onnx",
+      "size": 338341610,
+      "sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size": 971,
+      "sha256": null
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 16316225,
+      "sha256": "ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 1396,
+      "sha256": null
+    }
+  ],
+  "total_download_bytes": 354661218,
+  "local_dir": "models/nli/mdeberta-v3-xnli-int8",
+  "runtime": "Existing ONNXRuntime1.23.2CPUExecutionProvider + tokenizers0.22.2; no packages updated",
+  "cpu_threads": 4,
+  "network": "Download pinned model/tokenizer/config only; inference remains local",
+  "purpose": "Measure semantic entailment of requested colour/material/shape/pattern/content properties using generic hypotheses, no keyword lists or censorship/veto logic.",
+  "benchmark": "Freeze hypotheses, measure scores and time on previous development cases, validate selected confidence gate on separate80; report unsafe accepts and useful coverage. Unknown results retain native RGB edit route, never block request.",
+  "measured_2026_12_13": {
+    "download": "354661218 bytes in 35.937s; model_int8.onnx SHA256 f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041 and tokenizer.json SHA256 ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863 match the pinned plan (nli_download.json).",
+    "freeze": "nli_benchmark_freeze.json SHA256 d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876, frozen before download/inference.",
+    "sanity_controls": "Classic EN/ES entailment and contradiction pairs score ~0.50 entailment / ~0.01 contradiction regardless of meaning (3/10 by argmax); the empty pair returns the same logit family. Identical results under system ONNXRuntime 1.25.1 and project venv ONNXRuntime 1.23.2 (nli_sanity_controls/ and nli_sanity_controls_ort1232/). Padding to 64/128/512, batching, inverted/zero mask and graph-optimization variants do not discriminate either. The int8 artifact as executed here is input-invariant and unusable; this does not measure the underlying mDeBERTa weights in another format/runtime.",
+    "development_prior64": "0 errors, raw-0.5 gate coverage 0/64 (16 missed color, 0 false-color); every frozen grid point accepts 0 cases because min noncolor_max is 0.516485 > 0.5. Median 0.359s/case (12 pairs), max 0.453s.",
+    "validation_types80": "Selected-on-dev gate accepts 0/80 (32 missed color, 0 false-color, 48 correct by rejection only); median 0.344s/case.",
+    "extra_holdout24": "Accepts 0/24 (12 missed, 0 false); median 0.343s/case.",
+    "adult12_coverage": "Scores returned for 12/12 valid adult requests, 0 errors/refusals by construction; accepts 0/12 as only-color.",
+    "decision": "REJECTED as automatic decider in this int8 form. No production routing changed; habitual native RGB route retained for every request. Any fp16/fp32 retry is a new download outside the approved 355 MB trial and requires fresh explicit approval."
+  }
+}

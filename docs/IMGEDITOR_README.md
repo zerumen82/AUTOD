@@ -1,155 +1,95 @@
-# ImgEditor - Editor de Imagenes con FLUX
+# Image Editor — guía vigente v5.1569
 
-> Documentación vigente del Image Editor (v5.1354):
-> - Selector «Tipo de edición»: `docs/IMG_EDITOR_SELECTOR_CATEGORIAS_2026-11-13.md`
-> - Pendientes abiertos: `docs/PENDIENTES_2026-11-13.md`
+El editor recibe una foto y una instrucción. Mide los conceptos de la petición
+y sus regiones antes de elegir una ruta; no usa catálogos de especies, prendas
+o géneros para decidir qué editar.
 
-## Descripcion
+## Entorno y arranque
 
-ImgEditor es un modulo para editar imagenes usando **FLUX Fill Pipeline** de Black Forest Labs. Permite:
+Backend instalado: ComfyUI 0.48.2 con Torch 2.8.0+cu128. En 8 GB el launcher
+actual omite `--normalvram`; las UIs abiertas con versiones anteriores pueden
+conservar el arranque antiguo. Verificar versión y actividad antes de reabrirlas.
 
-- **Inpainting**: Modificar areas especificas de una imagen
-- **Outpainting**: Anadir contenido nuevo alrededor de la imagen
-- **Img2Img**: Transformacion global de la imagen
-- **Preservacion de rostros**: Mantener identidad facial
+Usa el entorno virtual y los modelos ya instalados del proyecto. El escritorio,
+Generate y Animate comparten ComfyUI local en 8188. El equipo de referencia tiene
+una RTX 3060 Ti de 8 GB. Clonar el repositorio no instala modelos ni prepara el
+entorno; ninguna instalación o descarga se realiza sin autorización.
 
-## Requisitos
+Desde la raíz, el arranque existente es:
 
-### Hardware
-- **GPU**: 8GB VRAM (optimizado para fp16)
-- **RAM**: 16GB+
-- **Almacenamiento**: 30GB+ para el modelo
+    & .\venv\Scripts\python.exe run.py
 
-### Software
-```bash
-# Dependencias requeridas
-pip install diffusers transformers torch pillow
-pip install insightface  # Para deteccion de rostros
-```
+## Motores y regiones
 
-## Instalacion
+El escritorio muestra Auto por defecto. La ruta general y la apariencia
+automática usan LongCat, según config/generation_prompt.json. Una elección
+explícita de motor se conserva; los clientes y alias legacy tienen sus contratos
+propios. Android mantiene el contrato legacy documentado en su
+[guía](../android_app/README_APK.md), independiente del default del escritorio.
 
-El modulo ya esta integrado en AUTO-DEEP. Para usarlo:
+Qwen Image 2.1 Turbo está instalado como candidato `qwen21`, pero no sustituye
+Auto. La selección Qwen sigue en `edit.qwen_version=nsfw`; una prueba directa
+del cliente 2.1 no representa el enrutado general. v5.1569 repara geometría,
+cancelación/progreso, transporte y registro, con receta en model_configs.json.
+Su integración local completa y la aceptación visual siguen pendientes;
+selección visual regional admite Kontext/LongCat. Evidencia:
+[reparación Qwen](REPARACION_CLIENTE_QWEN_2026-12-14.md).
 
-1. Asegurate de que las dependencias esten instaladas
-2. Ejecuta la aplicacion principal
-3. Ve a la pestaña **[ImgEditor]**
+El selector «Tipo de edición» eleva el eje elegido; imagen y conceptos medidos
+determinan el soporte. La selección visual permite una o varias regiones, valida
+imagen/IDs/máscaras y conserva el exterior. Una máscara ausente no autoriza
+regenerar toda la foto. Postura y cámara tienen sus rutas estructurales.
 
-## Uso desde Codigo
+La eliminación procesa el original con soporte completo y oclusiones protegidas.
+edit.removal_fill_mode=lama permite elegir el relleno LaMa anterior.
+edit.measured_sampling conserva recetas configurables para superficies,
+eliminación y fondo. La composición corporal mide soporte antes/después, con
+límites de crecimiento y protección de caras ajenas. Las superficies conservan
+textura y admiten la luminosidad medida de la edición.
 
-### Ejemplo basico
+## Uso desde Python
 
-```python
-from roop.img_editor.img_editor_manager import get_img_editor_manager
-from PIL import Image
+La API vigente del manager devuelve imagen, mensaje y máscara opcional:
 
-# Obtener el manager
-manager = get_img_editor_manager()
+    from PIL import Image
+    from roop.img_editor.img_editor_manager import get_img_editor_manager
 
-# Cargar imagen
-image = Image.open("mi_imagen.jpg")
+    manager = get_img_editor_manager()
+    source = Image.open("mi_imagen.png").convert("RGB")
+    result, message, mask = manager.generate_intelligent(
+        source,
+        "Change the background to a forest",
+        engine="auto",
+        scope_hint="background",
+        use_rewriter=False,
+        enhance_faces=False,
+        auto_upscale=False,
+        quality_mode=False,
+    )
+    if result is not None:
+        result.save("resultado.png")
+    print(message)
 
-# Generar
-result, msg = manager.generate(
-    image=image,
-    prompt="quiero que este de rodillas y anade dos hombres alrededor",
-    negative_prompt="",
-    num_inference_steps=8,
-    guidance_scale=7.5,
-)
+Los ejemplos no equivalen a una garantía de cumplimiento. Consultar la firma
+de generate_intelligent y su implementación para opciones avanzadas.
+La selección visual usa análisis e IDs emitidos por el selector; no se fabrican
+máscaras ni identificadores para simular una selección válida.
 
-if result:
-    result.save("resultado.jpg")
-    print(msg)
-```
+## Configuración y validación
 
-### Inpainting con mascara
+- config/generation_prompt.json: defaults y políticas de rutas de la UI.
+- config/model_configs.json: pesos, pasos y recetas de cada motor instalado;
+  comfy_runtime.reserve_vram_gb=2.0 es la reserva compartida aprobada (0 la
+  desactiva). No se cambia ni se reinicia durante trabajos en cola.
+- config/editor_selection.json: segmentación, soporte, pasadas, oclusiones,
+  pegado y recetas de edición medida; segmenter.person_mask configura la
+  inferencia única de persona.
+- config/editor_verification.json: cámara, añadidos, localidad y armonización.
+- [Revisión actual](REVISION_GLOBAL_Y_MOTOR_2026-12-14.md),
+  [Arquitectura](../spec/01-ARQUITECTURA.md),
+  [pendientes visuales](PENDIENTES_2026-11-13.md) y
+  [reparaciones históricas v5.1554](REPARACIONES_2026-12-13.md).
 
-```python
-from roop.img_editor.img_editor_manager import get_img_editor_manager
-from PIL import Image
-
-manager = get_img_editor_manager()
-
-# Crear mascara (blanco = area a modificar)
-mask = Image.new("L", image.size, 0)
-
-# Dibujar area (ej: cara)
-from PIL import ImageDraw
-draw = ImageDraw.Draw(mask)
-draw.ellipse([100, 50, 300, 250], fill=255)
-
-# Generar inpainting
-result, msg = manager.generate_inpaint(
-    image=image,
-    mask=mask,
-    prompt="cara de persona sonriendo",
-    num_inference_steps=12,
-)
-```
-
-## Parametros
-
-### generate()
-
-| Parametro | Tipo | Default | Descripcion |
-|-----------|------|---------|-------------|
-| `image` | PIL.Image | Requerido | Imagen de entrada |
-| `prompt` | str | Requerido | Descripcion de cambios |
-| `negative_prompt` | str | "" | Lo que NO queremos |
-| `num_inference_steps` | int | 8 | Pasos de inferencia (4-20) |
-| `guidance_scale` | float | 7.5 | Adherencia al prompt (1-20) |
-| `strength` | float | 1.0 | Intensidad del cambio (0-1) |
-| `seed` | int | None | Semilla para reproducibilidad |
-
-## Arquitectura
-
-```
-roop/img_editor/
-├── __init__.py              # Inicializacion del modulo
-├── flux_client.py           # Cliente FLUX Fill Pipeline
-├── prompt_analyzer.py       # Analisis de prompts
-├── face_preserver.py        # Preservacion de rostros
-└── img_editor_manager.py    # Orchestrator principal
-
-ui/tabs/
-└── img_editor_tab.py        # Interfaz Gradio
-```
-
-## Optimizacion de VRAM
-
-El modulo usa las siguientes optimizaciones para funcionar con 8GB VRAM:
-
-1. **fp16 (half precision)**: Reduce VRAM a la mitad
-2. **Tiled VAE**: Procesa la imagen en tiles
-3. **Attention Slicing**: Reduce pico de VRAM
-4. **Sequential CPU Offload** (opcional): Mueve layers a CPU
-
-## Solucion de Problemas
-
-### "Diffusers no disponible"
-
-```bash
-pip install diffusers transformers torch pillow
-```
-
-### "Out of memory"
-
-- Reduce `num_inference_steps` a 4
-- Usa imagenes mas pequenas
-- Habilita CPU offload:
-  ```python
-  pipe.enable_sequential_cpu_offload()
-  ```
-
-### Slow generation
-
-- Reduce el tamano de la imagen de entrada
-- Usa menos pasos de inferencia
-- Asegurate de tener CUDA instalado correctamente
-
-## Links
-
-- [FLUX.1-fill-dev](https://huggingface.co/black-forest-labs/FLUX.1-fill-dev)
-- [Diffusers Documentation](https://huggingface.co/docs/diffusers)
-- [InsightFace](https://github.com/deepinsight/insightface)
+Lint, sintaxis, contratos CPU y build tienen alcances distintos. Una imagen
+guardada o una máscara posterior vacía no prueban cumplimiento visual.
+Las categorías siguen abiertas hasta sus muestras reales y PASS del usuario.

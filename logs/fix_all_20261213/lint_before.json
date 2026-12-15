@@ -1,0 +1,2521 @@
+[
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 14,
+      "row": 4
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\launcher.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `shutil`"
+    },
+    "location": {
+      "column": 8,
+      "row": 4
+    },
+    "message": "`shutil` imported but unused",
+    "noqa_row": 4,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 11,
+      "row": 3
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\__init__.py",
+    "fix": null,
+    "location": {
+      "column": 8,
+      "row": 3
+    },
+    "message": "`sys` imported but unused",
+    "noqa_row": 3,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 24,
+      "row": 25
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\__init__.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 25
+    },
+    "message": "`.types.Face` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+    "noqa_row": 25,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 31,
+      "row": 25
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\__init__.py",
+    "fix": null,
+    "location": {
+      "column": 26,
+      "row": 25
+    },
+    "message": "`.types.Frame` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+    "noqa_row": 25,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 20,
+      "row": 2
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Remove unused import: `roop.globals`"
+    },
+    "location": {
+      "column": 8,
+      "row": 2
+    },
+    "message": "`roop.globals` imported but unused",
+    "noqa_row": 2,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 12
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 23,
+            "row": 12
+          },
+          "location": {
+            "column": 9,
+            "row": 12
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `models_path`"
+    },
+    "location": {
+      "column": 9,
+      "row": 12
+    },
+    "message": "Local variable `models_path` is assigned to but never used",
+    "noqa_row": 12,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 74,
+      "row": 18
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[INFO] GPU detectada - Usando CUDA para FaceAnalysis\"",
+          "end_location": {
+            "column": 74,
+            "row": 18
+          },
+          "location": {
+            "column": 19,
+            "row": 18
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 18
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 18,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 67,
+      "row": 21
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[INFO] Sin GPU - Usando CPU para FaceAnalysis\"",
+          "end_location": {
+            "column": 67,
+            "row": 21
+          },
+          "location": {
+            "column": 19,
+            "row": 21
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 21
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 21,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 50,
+      "row": 38
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[INFO] Intentando con CPU...\"",
+          "end_location": {
+            "column": 50,
+            "row": 38
+          },
+          "location": {
+            "column": 19,
+            "row": 38
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 38
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 38,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 98,
+      "row": 46
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\analyser.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[INFO] FaceAnalysis usando CPU por fallback (det_size=1024x1024, thresh=0.5)\"",
+          "end_location": {
+            "column": 98,
+            "row": 46
+          },
+          "location": {
+            "column": 19,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 46
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 46,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 49,
+      "row": 11
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\animate\\mmaudio_client.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 11
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 11,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 52,
+      "row": 12
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\animate\\mmaudio_client.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 12
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 12,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 21,
+      "row": 213
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\animate\\mmaudio_client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 24,
+            "row": 213
+          },
+          "location": {
+            "column": 17,
+            "row": 213
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `msgs`"
+    },
+    "location": {
+      "column": 17,
+      "row": 213
+    },
+    "message": "Local variable `msgs` is assigned to but never used",
+    "noqa_row": 213,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 240
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\audio_generator.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 23,
+            "row": 240
+          },
+          "location": {
+            "column": 9,
+            "row": 240
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `sample_rate`"
+    },
+    "location": {
+      "column": 9,
+      "row": 240
+    },
+    "message": "Local variable `sample_rate` is assigned to but never used",
+    "noqa_row": 240,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 50,
+      "row": 10
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\batch_processor.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 32,
+      "row": 10
+    },
+    "message": "`concurrent.futures.ThreadPoolExecutor` imported but unused",
+    "noqa_row": 10,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 64,
+      "row": 10
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\batch_processor.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 52,
+      "row": 10
+    },
+    "message": "`concurrent.futures.as_completed` imported but unused",
+    "noqa_row": 10,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 41,
+      "row": 11
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\batch_processor.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from typing import List, Tuple",
+          "end_location": {
+            "column": 41,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 11
+          }
+        }
+      ],
+      "message": "Remove unused import: `typing.Optional`"
+    },
+    "location": {
+      "column": 33,
+      "row": 11
+    },
+    "message": "`typing.Optional` imported but unused",
+    "noqa_row": 11,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 12,
+      "row": 13
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\batch_processor.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 14
+          },
+          "location": {
+            "column": 1,
+            "row": 13
+          }
+        }
+      ],
+      "message": "Remove unused import: `time`"
+    },
+    "location": {
+      "column": 8,
+      "row": 13
+    },
+    "message": "`time` imported but unused",
+    "noqa_row": 13,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 20,
+      "row": 15
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\batch_processor.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Remove unused import: `roop.globals`"
+    },
+    "location": {
+      "column": 8,
+      "row": 15
+    },
+    "message": "`roop.globals` imported but unused",
+    "noqa_row": 15,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 129,
+      "row": 91
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[check_model_available] WanVideo VAE INCOMPATIBLE - estructura anidada (necesita actualizacion)\"",
+          "end_location": {
+            "column": 129,
+            "row": 91
+          },
+          "location": {
+            "column": 31,
+            "row": 91
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 31,
+      "row": 91
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 91,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 95,
+      "row": 100
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[check_model_available] WanVideo VAE compatible detectada\"",
+          "end_location": {
+            "column": 95,
+            "row": 100
+          },
+          "location": {
+            "column": 35,
+            "row": 100
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 35,
+      "row": 100
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 100,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 125,
+      "row": 105
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[check_model_available] WanVideo VAE detectada (estructura no verificada completamente)\"",
+          "end_location": {
+            "column": 125,
+            "row": 105
+          },
+          "location": {
+            "column": 35,
+            "row": 105
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 35,
+      "row": 105
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 105,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 102,
+      "row": 115
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[check_model_available] WanVideo detectado pero VAE incompatible - no disponible\"",
+          "end_location": {
+            "column": 102,
+            "row": 115
+          },
+          "location": {
+            "column": 19,
+            "row": 115
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 115
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 115,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 150
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 150
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 150,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 294
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 295
+          },
+          "location": {
+            "column": 1,
+            "row": 294
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `negative_prompt`"
+    },
+    "location": {
+      "column": 5,
+      "row": 294
+    },
+    "message": "Local variable `negative_prompt` is assigned to but never used",
+    "noqa_row": 294,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 21,
+      "row": 300
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 24,
+            "row": 300
+          },
+          "location": {
+            "column": 5,
+            "row": 300
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `checkpoints_path`"
+    },
+    "location": {
+      "column": 5,
+      "row": 300
+    },
+    "message": "Local variable `checkpoints_path` is assigned to but never used",
+    "noqa_row": 300,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 86,
+      "row": 391
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[SVD_TURBO] Copiado VAE de diffusion_models a models/vae\"",
+          "end_location": {
+            "column": 86,
+            "row": 391
+          },
+          "location": {
+            "column": 27,
+            "row": 391
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 27,
+      "row": 391
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 391,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 121,
+      "row": 623
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[LTX VIDEO] ADVERTENCIA: VAE de LTX no encontrado. Descarga con: python tools/download_ltx_video.py\"",
+          "end_location": {
+            "column": 121,
+            "row": 623
+          },
+          "location": {
+            "column": 19,
+            "row": 623
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 19,
+      "row": 623
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 623,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 675
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 675
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 675,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 96,
+      "row": 717
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[LTX VIDEO] ADVERTENCIA: Usando pixel_space - puede no funcionar correctamente\"",
+          "end_location": {
+            "column": 96,
+            "row": 717
+          },
+          "location": {
+            "column": 15,
+            "row": 717
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 15,
+      "row": 717
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 717,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 735
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 735
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 735,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 51,
+      "row": 898
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[LTX VIDEO] DEBUG Nodos del workflow:\"",
+          "end_location": {
+            "column": 51,
+            "row": 898
+          },
+          "location": {
+            "column": 11,
+            "row": 898
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 11,
+      "row": 898
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 898,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 943
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[ZEROSCOPE] Usando workflow con checkpoint SD\"",
+          "end_location": {
+            "column": 59,
+            "row": 943
+          },
+          "location": {
+            "column": 11,
+            "row": 943
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 11,
+      "row": 943
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 943,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 69,
+      "row": 973
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[ZEROSCOPE] Creando video con Zeroscope UNET + LTXV I2V\"",
+          "end_location": {
+            "column": 69,
+            "row": 973
+          },
+          "location": {
+            "column": 11,
+            "row": 973
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 11,
+      "row": 973
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 973,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 18,
+      "row": 1059
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 21,
+            "row": 1059
+          },
+          "location": {
+            "column": 5,
+            "row": 1059
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `latent_frames`"
+    },
+    "location": {
+      "column": 5,
+      "row": 1059
+    },
+    "message": "Local variable `latent_frames` is assigned to but never used",
+    "noqa_row": 1059,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 55
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\comfy_workflows_svd_fix.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 56
+          },
+          "location": {
+            "column": 1,
+            "row": 55
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `negative_prompt`"
+    },
+    "location": {
+      "column": 5,
+      "row": 55
+    },
+    "message": "Local variable `negative_prompt` is assigned to but never used",
+    "noqa_row": 55,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 30,
+      "row": 17
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 17
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 17,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 171
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 171
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 171,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 21,
+      "row": 207
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 24,
+            "row": 207
+          },
+          "location": {
+            "column": 13,
+            "row": 207
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `low_vram`"
+    },
+    "location": {
+      "column": 13,
+      "row": 207
+    },
+    "message": "Local variable `low_vram` is assigned to but never used",
+    "noqa_row": 207,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 24,
+      "row": 208
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 27,
+            "row": 208
+          },
+          "location": {
+            "column": 13,
+            "row": 208
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `enable_fp16`"
+    },
+    "location": {
+      "column": 13,
+      "row": 208
+    },
+    "message": "Local variable `enable_fp16` is assigned to but never used",
+    "noqa_row": 208,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 34,
+      "row": 209
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 37,
+            "row": 209
+          },
+          "location": {
+            "column": 13,
+            "row": 209
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `batch_processing_size`"
+    },
+    "location": {
+      "column": 13,
+      "row": 209
+    },
+    "message": "Local variable `batch_processing_size` is assigned to but never used",
+    "noqa_row": 209,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 30,
+      "row": 210
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 33,
+            "row": 210
+          },
+          "location": {
+            "column": 13,
+            "row": 210
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `max_batch_threads`"
+    },
+    "location": {
+      "column": 13,
+      "row": 210
+    },
+    "message": "Local variable `max_batch_threads` is assigned to but never used",
+    "noqa_row": 210,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 30,
+      "row": 211
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 33,
+            "row": 211
+          },
+          "location": {
+            "column": 13,
+            "row": 211
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `cuda_malloc_async`"
+    },
+    "location": {
+      "column": 13,
+      "row": 211
+    },
+    "message": "Local variable `cuda_malloc_async` is assigned to but never used",
+    "noqa_row": 211,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 21,
+      "row": 248
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 248
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 248,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 17,
+      "row": 249
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 249
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 249,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 20,
+      "row": 250
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 250
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 250,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "E402",
+    "end_location": {
+      "column": 21,
+      "row": 251
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 251
+    },
+    "message": "Module level import not at top of file",
+    "noqa_row": 251,
+    "url": "https://docs.astral.sh/ruff/rules/module-import-not-at-top-of-file"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 69,
+      "row": 54
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\ltx2_direct.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Gemma 3 no encontrado. Ejecutar:\"",
+          "end_location": {
+            "column": 69,
+            "row": 54
+          },
+          "location": {
+            "column": 34,
+            "row": 54
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 34,
+      "row": 54
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 54,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 77,
+      "row": 55
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\ltx2_direct.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"  cd ui/tob/ComfyUI/models/text_encoders\"",
+          "end_location": {
+            "column": 77,
+            "row": 55
+          },
+          "location": {
+            "column": 34,
+            "row": 55
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 34,
+      "row": 55
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 55,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 114,
+      "row": 56
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\ltx2_direct.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"  git clone https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized\"",
+          "end_location": {
+            "column": 114,
+            "row": 56
+          },
+          "location": {
+            "column": 34,
+            "row": 56
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 34,
+      "row": 56
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 56,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 23,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_CodeFormer.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 20,
+      "row": 1
+    },
+    "message": "`typing.Any` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 29,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_CodeFormer.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 25,
+      "row": 1
+    },
+    "message": "`typing.List` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 39,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_CodeFormer.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 31,
+      "row": 1
+    },
+    "message": "`typing.Callable` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 23,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 20,
+      "row": 1
+    },
+    "message": "`typing.Any` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 29,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 25,
+      "row": 1
+    },
+    "message": "`typing.List` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 39,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 31,
+      "row": 1
+    },
+    "message": "`typing.Callable` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 38,
+      "row": 9
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `torchvision.ops.roi_align`"
+    },
+    "location": {
+      "column": 29,
+      "row": 9
+    },
+    "message": "`torchvision.ops.roi_align` imported but unused",
+    "noqa_row": 9,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 20,
+      "row": 546
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 23,
+            "row": 546
+          },
+          "location": {
+            "column": 9,
+            "row": 546
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `no_location`"
+    },
+    "location": {
+      "column": 9,
+      "row": 546
+    },
+    "message": "Local variable `no_location` is assigned to but never used",
+    "noqa_row": 546,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 14,
+      "row": 718
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 17,
+            "row": 718
+          },
+          "location": {
+            "column": 9,
+            "row": 718
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `FS256`"
+    },
+    "location": {
+      "column": 9,
+      "row": 718
+    },
+    "message": "Local variable `FS256` is assigned to but never used",
+    "noqa_row": 718,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 14,
+      "row": 719
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 17,
+            "row": 719
+          },
+          "location": {
+            "column": 9,
+            "row": 719
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `FS128`"
+    },
+    "location": {
+      "column": 9,
+      "row": 719
+    },
+    "message": "Local variable `FS128` is assigned to but never used",
+    "noqa_row": 719,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 13,
+      "row": 720
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_DMDNet.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 16,
+            "row": 720
+          },
+          "location": {
+            "column": 9,
+            "row": 720
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `FS64`"
+    },
+    "location": {
+      "column": 9,
+      "row": 720
+    },
+    "message": "Local variable `FS64` is assigned to but never used",
+    "noqa_row": 720,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 20,
+      "row": 4
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_GFPGAN.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `roop.globals`"
+    },
+    "location": {
+      "column": 8,
+      "row": 4
+    },
+    "message": "`roop.globals` imported but unused",
+    "noqa_row": 4,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 23,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_GPEN.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 20,
+      "row": 1
+    },
+    "message": "`typing.Any` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 29,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_GPEN.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 25,
+      "row": 1
+    },
+    "message": "`typing.List` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 39,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_GPEN.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 31,
+      "row": 1
+    },
+    "message": "`typing.Callable` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 23,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_RestoreFormerPPlus.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 20,
+      "row": 1
+    },
+    "message": "`typing.Any` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 29,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_RestoreFormerPPlus.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 25,
+      "row": 1
+    },
+    "message": "`typing.List` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 39,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Enhance_RestoreFormerPPlus.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import"
+    },
+    "location": {
+      "column": 31,
+      "row": 1
+    },
+    "message": "`typing.Callable` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 11,
+      "row": 1
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Frame_Upscale.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove unused import: `cv2`"
+    },
+    "location": {
+      "column": 8,
+      "row": 1
+    },
+    "message": "`cv2` imported but unused",
+    "noqa_row": 1,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 19,
+      "row": 7
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Mask_Clip2Seg.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 7
+          }
+        }
+      ],
+      "message": "Remove definition: `np`"
+    },
+    "location": {
+      "column": 17,
+      "row": 7
+    },
+    "message": "Redefinition of unused `np` from line 2",
+    "noqa_row": 7,
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  },
+  {
+    "cell": null,
+    "code": "E703",
+    "end_location": {
+      "column": 36,
+      "row": 30
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Mask_Clip2Seg.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 36,
+            "row": 30
+          },
+          "location": {
+            "column": 35,
+            "row": 30
+          }
+        }
+      ],
+      "message": "Remove unnecessary semicolon"
+    },
+    "location": {
+      "column": 35,
+      "row": 30
+    },
+    "message": "Statement ends with an unnecessary semicolon",
+    "noqa_row": 30,
+    "url": "https://docs.astral.sh/ruff/rules/useless-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 10,
+      "row": 45
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\processors\\Mask_Clip2Seg.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 45
+    },
+    "message": "Ambiguous variable name: `l`",
+    "noqa_row": 45,
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 22,
+      "row": 2
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\swapper.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Remove unused import: `tqdm.tqdm`"
+    },
+    "location": {
+      "column": 18,
+      "row": 2
+    },
+    "message": "`tqdm.tqdm` imported but unused",
+    "noqa_row": 2,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 57,
+      "row": 8
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\swapper.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from roop.analyser import get_face_single",
+          "end_location": {
+            "column": 57,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Remove unused import: `roop.analyser.get_face_many`"
+    },
+    "location": {
+      "column": 44,
+      "row": 8
+    },
+    "message": "`roop.analyser.get_face_many` imported but unused",
+    "noqa_row": 8,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 66,
+      "row": 50
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\swapper.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[Swapper] Manual fallback successful\"",
+          "end_location": {
+            "column": 66,
+            "row": 50
+          },
+          "location": {
+            "column": 27,
+            "row": 50
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 27,
+      "row": 50
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 50,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 15,
+      "row": 25
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\util_ffmpeg.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 18,
+            "row": 25
+          },
+          "location": {
+            "column": 9,
+            "row": 25
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `result`"
+    },
+    "location": {
+      "column": 9,
+      "row": 25
+    },
+    "message": "Local variable `result` is assigned to but never used",
+    "noqa_row": 25,
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 57
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\utils.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 57
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 57,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 97,
+      "row": 81
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\utils.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"/swapped-\"",
+          "end_location": {
+            "column": 97,
+            "row": 81
+          },
+          "location": {
+            "column": 85,
+            "row": 81
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 85,
+      "row": 81
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 81,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 98
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\utils.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 98
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 98,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 50,
+      "row": 46
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\roop\\virtualcam.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "'Not streaming to virtual camera!'",
+          "end_location": {
+            "column": 50,
+            "row": 46
+          },
+          "location": {
+            "column": 15,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 15,
+      "row": 46
+    },
+    "message": "f-string without any placeholders",
+    "noqa_row": 46,
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 13
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\settings.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 13
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 13,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 22
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\settings.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 22
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 22,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 11,
+      "row": 3
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\ui\\globals.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 4
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Remove unused import: `sys`"
+    },
+    "location": {
+      "column": 8,
+      "row": 3
+    },
+    "message": "`sys` imported but unused",
+    "noqa_row": 3,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 45
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\ui\\globals.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 45
+    },
+    "message": "Do not use bare `except`",
+    "noqa_row": 45,
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 28,
+      "row": 8
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\ui\\job_cancel.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Remove unused import: `typing.Optional`"
+    },
+    "location": {
+      "column": 20,
+      "row": 8
+    },
+    "message": "`typing.Optional` imported but unused",
+    "noqa_row": 8,
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 109,
+      "row": 1240
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\ui\\tabs\\faceswap\\events.py",
+    "fix": null,
+    "location": {
+      "column": 94,
+      "row": 1240
+    },
+    "message": "Undefined name `get_image_frame`",
+    "noqa_row": 1240,
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 111,
+      "row": 1256
+    },
+    "filename": "D:\\PROJECTS\\AUTOAUTO\\ui\\tabs\\faceswap\\events.py",
+    "fix": null,
+    "location": {
+      "column": 96,
+      "row": 1256
+    },
+    "message": "Undefined name `get_image_frame`",
+    "noqa_row": 1256,
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  }
+]

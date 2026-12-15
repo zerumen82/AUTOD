@@ -1,7 +1,6 @@
 import os
 import sys
 import subprocess
-import shutil
 
 if getattr(sys, 'frozen', False):
     BASE = os.path.dirname(os.path.abspath(sys.executable))

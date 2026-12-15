@@ -1,0 +1,67 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Ô£à CLIPSeg cargado localmente en cpu
+[ImgEditor] CLIPSeg persona: cov=59.5%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[PASS] el objetivo medido intacto hace fallar la entrega - stockings
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[ImgEditor] CLIPSeg persona: cov=59.5%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.9%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.9%
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[PASS] la imagen mala REAL guardada por la ruta directa habr├¡a sido rechazada - stockings
+[CLIPSeg] M├íscara OK para 'The woman': cobertura=25.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[ImgEditor] Objetivo ┬½stockings┬╗: la medida global une componentes completos (11312 ÔåÆ 18587 px)
+[ImgEditor] Objetivo local ┬½stockings┬╗ medido en la persona: 18587 px (20.3 % de ella)
+[PASS] zona del objetivo medible - 18587 px
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=59.5%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara VAC├ìA para 'stockings' (cobertura=0.13%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara VAC├ìA para 'stockings' (cobertura=0.13%) ÔÇö devuelvo None (evita inpaint gris)
+[PASS] zona medida limpia no se rechaza por falso residual
+[CLIPSeg] M├íscara OK para 'The woman': cobertura=18.0%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=21.8%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[CLIPSeg] M├íscara OK para 'shoes': cobertura=10.0%
+[ImgEditor] Verificaci├│n del objetivo: ┬½shoes┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[PASS] objetivo fuera de la silueta de persona sigue detectado - shoes
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[PASS] sin objetivo de eliminaci├│n no hay veredicto
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[PASS] otro objetivo se extrae igual, sin lista de prendas - shoes
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[PASS] sin segmentador y sin zona no se inventa veredicto
+[PASS] ruta directa normal pasa el gate antes de entregar
+[PASS] ruta directa + calidad pasa el gate antes de entregar
+[PASS] entrega final legacy pasa el gate antes del return final
+[PASS] el gate avisa en las tres entregas sin declarar cumplimiento
+[PASS] ninguna entrega devuelve la original por el gate (v5.1543)
+[PASS] sin hardcoding nuevo: objetivo por medida, no por lista de palabras
+[PASS] la regi├│n global incluye el objetivo medido antes y despu├®s (ambas rutas)
+[PASS] la entrega compuesta tambi├®n avisa si el objetivo sigue medido
+[PASS] la aceptaci├│n de la ruta descrita re-mide antes del OK
+[PASS] la selecci├│n manual tambi├®n avisa si el objetivo sigue medido
+[PASS] sin presupuesto, el candidato descrito se entrega con aviso (no None)
+[PASS] la UI no repite la petici├│n con el presupuesto agotado
+
+20/20 comprobaciones

@@ -1,0 +1,541 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.8692, 'outside_ratio': 0.0126, 'zone_px': 32294, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[ImgEditor] Cambio medido: 31043 px (11.55%) | dentro=86.9% fuera=1.26%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL localized: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 242, in _localized
+    _assert_protected(_execute())
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Calidad cl├ísica: caches locales conservados (sin carga ComfyUI)
+[ImgEditor] Post-calidad: CPU destructive finish
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 1.68, variaci├│n regional preservada)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 1.0, 'outside_ratio': 0.0356, 'zone_px': 32294, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 40703 px (15.14%) | dentro=100.0% fuera=3.56%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL after_finish: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 246, in _after_finish
+    _assert_protected(_execute(finish=True), finish=True)
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=1.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal ambigua entre caras (mejor=1.00, segunda=1.00)
+[ImgEditor] Omitida: no se pudo localizar de forma inequ├¡voca la regi├│n solicitada; se conserva la imagen
+PASS ambiguous
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: fullbody (face_ratio=0.004, top=0.43)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment. This is a full-body photo. Maintain the same full-body framing.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(15,180,45,220) solape=0.227; bbox=(185,100,615,405) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Crop focal rechazado: el n├║cleo ocupa m├ís del 35% de la foto
+FAIL impossible_crop: focal crop became viable but no generation ran
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 262, in _impossible_crop
+    assert run.client.generations, "focal crop became viable but no generation ran"
+AssertionError: focal crop became viable but no generation ran
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] El referente medido es una detecci├│n descartada; no se sustituye por otra cara
+[ImgEditor] Candidatos de cabeza: bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] Omitida: no se pudo localizar de forma inequ├¡voca la regi├│n solicitada; se conserva la imagen
+PASS weak_target
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.33)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(300,145,370,225) solape=0.433; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 747x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Calidad cl├ísica: caches locales conservados (sin carga ComfyUI)
+[ImgEditor] Post-calidad: CPU destructive finish
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 1.85, variaci├│n regional preservada)
+[ImgEditor] Integridad visual OK (caras=1, identidad m├¡nima=1.00, detector 1ÔåÆ2 (extras no usados))
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.4013, 'outside_ratio': 0.0379, 'zone_px': 45773, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 26824 px (9.98%) | dentro=40.1% fuera=3.79%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL near_weak_other: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 315, in _near_weak_other
+    _assert_protected(run, finish=True)
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.33)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Grounding textual no concluyente ÔåÆ ├║nica cabeza candidata para edici├│n guiada por prompt
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 463x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=1, identidad m├¡nima=1.00, detector 1ÔåÆ2 (extras no usados))
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.4585, 'outside_ratio': 0.0088, 'zone_px': 22097, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 12293 px (4.57%) | dentro=45.8% fuera=0.88%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS spurious_detection_fallback
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(300,145,370,225) solape=0.433; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] El referente medido es una detecci├│n descartada; no se sustituye por otra cara
+[ImgEditor] Candidatos de cabeza: bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] Omitida: no se pudo localizar de forma inequ├¡voca la regi├│n solicitada; se conserva la imagen
+PASS near_weak_target
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: closeup (face_ratio=0.488, top=0.24)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment. This is a close-up photo. Maintain the same tight framing and composition.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(185,100,615,405) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 768x504; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.85, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=1, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.924, 'outside_ratio': 0.1167, 'zone_px': 260540, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 241690 px (89.91%) | dentro=92.4% fuera=11.67%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS single_portrait
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Edad detectada: 63 a├▒os (2 cara(s))
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto age-preservation (age=63)
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment. The person appears to be around 63 years old. Preserve all natural age characteristics: wrinkles, fine lines, skin texture, age spots, and mature appearance. Do not smooth or remove any aging features.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.8692, 'outside_ratio': 0.0126, 'zone_px': 32294, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 31043 px (11.55%) | dentro=86.9% fuera=1.26%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS focal_instruction
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+PASS composite_failure
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Calidad cl├ísica: caches locales conservados (sin carga ComfyUI)
+[ImgEditor] Post-calidad: CPU destructive finish
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 1.68, variaci├│n regional preservada)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Restauraci├│n exterior omitida: CPU injected composite failure
+PASS restoration_failure
+[ImgEditor] Rewriter: mag=0.58, target=hair, regions=['the person wearing the purple tie'], global=False, regen=False
+PASS rewriter_preserves_descriptor
+[ImgEditor] Grounding de sujeto: hair ÔåÆ person wearing purple tie
+[ImgEditor] Rewriter: mag=0.58, target=hair, regions=['the person wearing the purple tie'], global=False, regen=False
+PASS rewriter_enriches_anatomical
+[ImgEditor] Rewriter: mag=0.58, target=hair, regions=['the person wearing the purple tie'], global=False, regen=False
+[ImgEditor] Rewriter: mag=0.58, target=hair, regions=['the man on the left'], global=False, regen=False
+PASS rewriter_recovers_generic_both_fields
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.65, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.22
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the purple tie must have blue hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the purple tie must have blue hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the purple tie
+[ImgEditor] Intentando auto-m├íscara para: person wearing the purple tie
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the purple tie'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Cambio medido: 31043 px (11.55%) | dentro=86.9% fuera=1.26%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL described_subject_scope: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 391, in _described_subject_scope
+    _assert_protected(run)
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Semantic: Magnitude=0.73, Target=hair, Structural=0.20, Bias=neutral, BodyTransform=0.00, Appearance=0.17
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the purple tie must have blue hair. Leave the other person unchanged.. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the purple tie must have blue hair. Leave the other person unchanged.. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the purple tie
+[ImgEditor] Intentando auto-m├íscara para: person wearing the purple tie
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the purple tie'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.8692, 'outside_ratio': 0.0126, 'zone_px': 32294, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 31043 px (11.55%) | dentro=86.9% fuera=1.26%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL preservation_clause_survives_rewriter: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 407, in _preservation_clause_survives_rewriter
+    _assert_protected(run)
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 15793, in _generate_intelligent
+    and self._is_bald_request(prompt_pre_rewrite)):
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1104, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1108, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1163, in _execute_mock_call
+    raise effect
+AssertionError: Kontext called legacy word-specific helper _is_bald_request
+FAIL kontext_avoids_legacy_word_recipes: Kontext invoked _is_bald_request: [call('The person wearing the amber scarf must have silver hair')]
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 427, in _kontext_avoids_legacy_word_recipes
+    assert guard.call_count == 0, f"Kontext invoked {name}: {guard.call_args_list}"
+AssertionError: Kontext invoked _is_bald_request: [call('The person wearing the amber scarf must have silver hair')]
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Silueta medida: 28085 -> 23933 px; fondo de la regi├│n excluido
+[ImgEditor] Sujeto 1/1 medido, cobertura=8.9%: The person wearing the amber scarf must have silver hair
+[ImgEditor] El predicado no tiene zona; entra la regi├│n ya medida y se pega entera
+[ImgEditor] Cabeza del sujeto medida para la edici├│n de apariencia (m├íscara del sujeto (255.0 vs 0.0)); las dem├ís cabezas quedan fuera
+[ImgEditor] Cabeza + su pelo medido en la zona (+11349 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 21739 -> 21736 px; fondo de la regi├│n excluido
+[ImgEditor] Cabeza + su pelo medido en la zona (+11349 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 23337 -> 21737 px; fondo de la regi├│n excluido
+[ImgEditor] La parte pedida mide dentro de la cabeza (100%): el agujero es la cabeza y el pegado es el cambio medido en ella
+[ImgEditor] Regi├│n medida a 453x320 con la foto alrededor (16.5% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] M├íscara de generaci├│n con borde suave (26px): el modelo mezcla el cambio con lo que queda fuera
+[ImgEditor] Kontext Prompt: Edit this exact image region: The person wearing the amber scarf must have silver hair. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Apariencia: solo la zona medida, el resto queda fuera
+[ImgEditor] Apariencia local: edici├│n nativa LongCat sin m├íscara de ruido; el pegado conserva solo la regi├│n medida
+[ImgEditor] Apariencia: una pasada, 8 pasos, fuerza 1.00
+[ImgEditor] Apariencia de cabeza: soporte de pegado 21737 -> 29302 px (radio 12px); otras cabezas protegidas
+[ImgEditor] Apariencia de cabeza: transici├│n exterior 4px sobre el soporte medido
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido: la edici├│n local nativa conserva su primer pase
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] solo la zona medida, el resto de la foto se conserva | cumplimiento visual no verificado
+FAIL alias_longcat: [{'flux_version': 'LongCat-Image-Edit-Turbo-Q4_K_S.gguf'}]
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 457, in <lambda>
+    cases.extend((f"alias_{alias}", lambda alias=alias: _assert_protected(_execute(engine=alias)))
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 207, in _assert_protected
+    assert run.client.loads and all("kontext" in str(call.get("flux_version", "")).lower()
+AssertionError: [{'flux_version': 'LongCat-Image-Edit-Turbo-Q4_K_S.gguf'}]
+[ImgEditor] Alias legacy imagine ÔåÆ kontext
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.021, top=0.35)
+[ImgEditor] Semantic: Magnitude=0.58, Target=hair, Structural=0.00, Bias=neutral, BodyTransform=0.00, Appearance=0.40
+[ImgEditor] Texto del rewriter descartado: instrucci├│n traducida completa intacta
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: hair (Global: False)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: The person wearing the amber scarf must have silver hair. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto-m├íscara focal desde plan de regi├│n: person wearing the amber scarf
+[ImgEditor] Intentando auto-m├íscara para: person wearing the amber scarf
+[ImgEditor] Candidatos de cabeza: bbox=(105,145,175,225) solape=0.000; bbox=(365,140,435,220) solape=1.000
+[ImgEditor] Regi├│n focal por solape medido (score=1.00)
+[ImgEditor] M├íscara de cabeza focal GENERADA para 'person wearing the amber scarf'
+[ImgEditor] Regi├│n facial localizada; kontext usar├í referencia visual sin inpaint; integraci├│n limitada a la regi├│n medida
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Kontext focal: recorte medido, otras personas protegidas
+[ImgEditor] Focal crop: 527x768; el modelo no regenerar├í la foto completa
+[ImgEditor] Enviando a ComfyUI (kontext, version=flux1-kontext-dev-Q4_K_M.gguf)...
+[ImgEditor] Kontext focal: instrucci├│n completa en plantilla regional
+[ImgEditor] Kontext ref=offset
+[ImgEditor] Borde de cabeza focal armonizado con la foto
+[ImgEditor] Regi├│n localizada integrada; exterior de la foto intacto
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.96, color equilibrado)
+[ImgEditor] Integridad visual OK (caras=2, identidad m├¡nima=1.00)
+[ImgEditor] Exterior de la regi├│n restaurado tras el acabado
+[ImgEditor] Verificaci├│n medida: cumple (sin avisos) {'zone': {'available': True, 'inside_ratio': 0.8692, 'outside_ratio': 0.0126, 'zone_px': 32294, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': True}}
+[ImgEditor] Cambio medido: 31043 px (11.55%) | dentro=86.9% fuera=1.26%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+FAIL alias_imagine: far exterior changed
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 462, in main
+    check()
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 457, in <lambda>
+    cases.extend((f"alias_{alias}", lambda alias=alias: _assert_protected(_execute(engine=alias)))
+  File "diagnostics\probe_editor_kontext_people_protection_20261018.py", line 229, in _assert_protected
+    assert np.array_equal(output[:35], source[:35]), "far exterior changed"
+AssertionError: far exterior changed
+CPU protection contract: 11/20 PASS; failures=['localized', 'after_finish', 'impossible_crop', 'near_weak_other', 'described_subject_scope', 'preservation_clause_survives_rewriter', 'kontext_avoids_legacy_word_recipes', 'alias_longcat', 'alias_imagine']

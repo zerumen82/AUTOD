@@ -22,7 +22,7 @@ def run_ffmpeg(commands):
     cmd = [ffmpeg_binary] + commands
     print(f"Ejecutando comando FFmpeg: {' '.join(cmd)}")
     try:
-        result = sp.run(cmd, check=True, capture_output=True, text=True)
+        sp.run(cmd, check=True, capture_output=True, text=True)
         print("FFmpeg ejecutado exitosamente")
     except sp.CalledProcessError as e:
         print(f"Error ejecutando FFmpeg: {e}")

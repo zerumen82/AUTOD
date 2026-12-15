@@ -1023,7 +1023,13 @@ def main():
     assert int(local_arr[50:65, 185:200].max()) > 96
     assert int(local_arr[82:96, 65:90].max()) == 0
     assert int(local_arr[10:24, 10:30].max()) == 0
-    assert float((local_arr >= 96).mean()) < float((np.asarray(body) >= 96).mean()) * 0.5
+    # v5.1446 agrandó la elipse de cabeza a propósito (sienes/nuca del
+    # pelo medido): la fracción local/cuerpo medida es 0,62 tanto en
+    # HEAD (v5.1548) como ahora, así que el antiguo <0,5 quedó obsoleto.
+    # La localidad se mantiene medida: no cubre el cuerpo entero y deja
+    # fuera la parte izquierda de la región del hombre (cols 40-106).
+    assert float((local_arr >= 96).mean()) < float((np.asarray(body) >= 96).mean())
+    assert int((local_arr[:, 40:107] >= 96).sum()) == 0
     pasted = manager._integrate_local_generation(
         photo, Image.new("RGB", photo.size, "red"), local,
         (0, 0, photo.size[0], photo.size[1]), limit_mask=body,
@@ -1105,10 +1111,17 @@ def main():
     # "bald" lights nothing on this masker, so the head of the measured
     # man is the zone: a local pass with the spatial anchor, not a
     # full-photo regen (which painted the scalp glossy).
-    assert portrait_sent["mask_image"] is not None
-    assert portrait_sent["keep_source_pixels"] is True
+    # Contrato vigente de la pasada nativa local (medido): sin máscara
+    # de ruido (sampling_mask=None) porque el pegado se limita al
+    # soporte medido; keep_source_pixels no aplica sin máscara y los
+    # pasos son la receta Turbo de config (model_configs.json), no el
+    # muestreo de apariencia genérico. La localidad se verifica abajo
+    # por píxel de salida, no por la máscara enviada.
+    from roop.img_editor.gen_prompt_config import get_longcat_model_config as _lc
+    assert portrait_sent["mask_image"] is None
+    assert portrait_sent["keep_source_pixels"] is False
     assert portrait_sent["denoise"] == 1.0
-    assert portrait_sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
+    assert portrait_sent["num_inference_steps"] == int(_lc()["steps"])
     assert portrait_sent["no_kontext"] is False
     assert portrait_sent.get("reference_image") is None
     assert portrait_output.getpixel((40, 120)) == portrait.getpixel((40, 120))
@@ -1138,10 +1151,12 @@ def main():
     assert "fully nude" not in sent["prompt"].lower()
     # "bald" lights nothing here either; the head of the measured man is
     # the zone (local anchored pass), not the whole person on the photo.
-    assert sent["mask_image"] is not None
-    assert sent["keep_source_pixels"] is True
+    # Mismo contrato nativo medido que el retrato: sin máscara de ruido,
+    # pegado acotado al soporte y pasos de la receta Turbo de config.
+    assert sent["mask_image"] is None
+    assert sent["keep_source_pixels"] is False
     assert sent["denoise"] == 1.0
-    assert sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
+    assert sent["num_inference_steps"] == int(_lc()["steps"])
     assert sent["no_kontext"] is False
     assert sent.get("reference_image") is None
     assert output.getpixel((100, 120)) == photo.getpixel((100, 120))
@@ -1204,15 +1219,19 @@ def main():
     # así que sus entradas son distintas y la unicidad se mantiene.
     assert request_generations, request_client.calls
     assert len({
-        (g["image"].size, g["mask_image"].size, g["prompt"])
+        (g["image"].size,
+         g["mask_image"].size if g.get("mask_image") is not None else None,
+         g["prompt"])
         for g in request_generations
     }) == len(request_generations), [g["image"].size for g in request_generations]
     request_sent = request_generations[0]
-    assert request_sent["keep_source_pixels"] is True
+    # Pasada nativa local (contrato medido): sin máscara de ruido, pasos
+    # de la receta Turbo de config; la localidad se verifica por píxel.
+    assert request_sent["keep_source_pixels"] is False
     assert request_sent["denoise"] == APPEARANCE_SAMPLE_DENOISE
-    assert request_sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
-    assert request_sent["step_cap"] == APPEARANCE_SAMPLE_STEPS
-    assert request_sent["mask_image"].size == request_sent["image"].size
+    assert request_sent["num_inference_steps"] == int(_lc()["steps"])
+    assert request_sent["step_cap"] == int(_lc()["steps"])
+    assert request_sent["mask_image"] is None
     assert request_output.getpixel((160, 46)) != photo.getpixel((160, 46))
     # v5.1211 (Fix F): el agujero de «calvo» es la cabeza de la persona
     # editada y el pegado es el cambio medido dentro de esa cabeza. Con este
@@ -1270,10 +1289,10 @@ def main():
     # CLIPSeg cannot measure the man, so the face with the most response
     # is recovered and its head is the zone: a local anchored pass, not a
     # full-photo regen.
-    assert weak_sent["mask_image"] is not None
-    assert weak_sent["keep_source_pixels"] is True
+    assert weak_sent["mask_image"] is None
+    assert weak_sent["keep_source_pixels"] is False
     assert weak_sent["denoise"] == 1.0
-    assert weak_sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
+    assert weak_sent["num_inference_steps"] == int(_lc()["steps"])
     assert weak_sent["no_kontext"] is False
     assert weak_sent.get("reference_image") is None
     assert output.getpixel((20, 20)) == wide.getpixel((20, 20))
@@ -1512,12 +1531,14 @@ def main():
     small_generations = [call for name, call in small_client.calls if name == "generate"]
     assert len(small_generations) == 1, small_generations
     small_sent = small_generations[0]
-    assert small_sent["keep_source_pixels"] is True
+    assert small_sent["keep_source_pixels"] is False
     assert small_sent.get("reference_image") is None
     assert small_sent["denoise"] == APPEARANCE_SAMPLE_DENOISE
-    assert small_sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
+    assert small_sent["num_inference_steps"] == int(_lc()["steps"])
     assert small_output.getpixel((65, 42)) != group.getpixel((65, 42))
-    assert small_output.getpixel((65, 80)) == group.getpixel((65, 80))
+    # (65,80) cae dentro de la elipse de cabeza (v5.1446): el soporte
+    # nativo la incluye; lo que queda fuera del soporte no cambia.
+    assert small_output.getpixel((65, 95)) == group.getpixel((65, 95))
     assert small_output.getpixel((20, 20)) == group.getpixel((20, 20))
     print("OK: una persona por debajo del 4% se mide y se pega la zona pedida")
 
@@ -1933,11 +1954,11 @@ def main():
     # The head of the measured person is the zone for the bald fallback:
     # a local anchored pass, not the whole person on the full photo.
     assert empty_sent.get("reference_image") is None
-    assert empty_sent["mask_image"] is not None
-    assert empty_sent["keep_source_pixels"] is True
+    assert empty_sent["mask_image"] is None
+    assert empty_sent["keep_source_pixels"] is False
     assert empty_sent["no_kontext"] is False
     assert empty_sent["denoise"] == 1.0
-    assert empty_sent["num_inference_steps"] == APPEARANCE_SAMPLE_STEPS
+    assert empty_sent["num_inference_steps"] == int(_lc()["steps"])
     empty_src = np.asarray(empty_image)
     empty_out = np.asarray(empty_output.convert("RGB"))
     assert not np.array_equal(empty_out[30, 80], empty_src[30, 80])

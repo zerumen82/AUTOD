@@ -1,0 +1,6 @@
+{
+  "min_color_similarity": 0.2,
+  "min_color_margin": 0.0,
+  "token_other_minimum": 0.25,
+  "token_other_margin": 0.05
+}

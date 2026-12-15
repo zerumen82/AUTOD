@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+SKIP caso real roto: faltan los archivos del log
+[foto] (512, 512)
+[tono] metrics={'outside_px': 0, 'outside_fraction': 0.0, 'skin_px': 33017, 'rewritten_px': 0, 'rewritten_fraction': 0.0, 'rewritten_largest': 0, 'rewritten_largest_fraction': 0.0} reason=''
+OK   cambio de tono legítimo no se rechaza
+[plano] metrics={'outside_px': 0, 'outside_fraction': 0.0, 'skin_px': 33017, 'rewritten_px': 29595, 'rewritten_fraction': 0.8963564224490415, 'rewritten_largest': 25812, 'rewritten_largest_fraction': 0.7817790835024382} reason='la piel con textura quedó plana en 29595 px (90% de la piel de la zona, bloque contiguo de 78%): el cuerpo se tapó en vez de editarse'
+OK   relleno plano se rechaza por piel plana — la piel con textura quedó plana en 29595 px (90% de la piel de la zona, bloque contiguo de 78%): el cuerpo se tapó en vez de editarse
+[bloques] metrics={'outside_px': 0, 'outside_fraction': 0.0, 'skin_px': 33017, 'rewritten_px': 6593, 'rewritten_fraction': 0.19968501075203682, 'rewritten_largest': 2712, 'rewritten_largest_fraction': 0.08213950389193446} reason='la piel con textura quedó plana en 6593 px (20% de la piel de la zona, bloque contiguo de 8%): el cuerpo se tapó en vez de editarse'
+OK   bloques planos se rechazan por piel plana — la piel con textura quedó plana en 6593 px (20% de la piel de la zona, bloque contiguo de 8%): el cuerpo se tapó en vez de editarse
+[fuera] metrics={'outside_px': 1600, 'outside_fraction': 0.006103515625, 'skin_px': 33017, 'rewritten_px': 0, 'rewritten_fraction': 0.0, 'rewritten_largest': 0, 'rewritten_largest_fraction': 0.0} reason='escribió 1600 px fuera de la zona medida (0.6% de la foto)'
+OK   escritura fuera de la zona se rechaza — escribió 1600 px fuera de la zona medida (0.6% de la foto)
+OK   sin cambios no se rechaza
+TOTAL FAIL=0

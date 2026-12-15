@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "category": "pose",
+      "prompt": "Raise the astronaut's right arm",
+      "scope_hint": "pose",
+      "seconds": 149.28,
+      "note": "OK (96.7s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 95
+    },
+    {
+      "category": "body",
+      "prompt": "Make the astronaut taller",
+      "scope_hint": "body",
+      "seconds": 152.28,
+      "note": "OK (110.8s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 107
+    },
+    {
+      "category": "remove",
+      "prompt": "la mujer debe ir sin el casco negro en la mano",
+      "scope_hint": "clothing",
+      "seconds": 228.39,
+      "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «black helmet in her hand»; el resto de la foto se conserva | OK (115.4s) | el objetivo «black helmet in her hand» sigue medido en la zona (7505 px, 69 % de lo medido antes): el motor no lo quitó | Aviso: cumplimiento no confirmado; se conserva el exterior sin reintento global",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 166
+    }
+  ],
+  "config_unchanged": true
+}

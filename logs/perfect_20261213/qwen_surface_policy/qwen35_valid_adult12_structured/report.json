@@ -1,0 +1,721 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b\\Qwen3.5-4B-Q4_K_M.gguf",
+  "model_bytes": 3032091584,
+  "command": [
+    "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\runtime\\llama-b12977\\llama-server.exe",
+    "--model",
+    "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b\\Qwen3.5-4B-Q4_K_M.gguf",
+    "--ctx-size",
+    "2048",
+    "--threads",
+    "4",
+    "--threads-batch",
+    "4",
+    "--gpu-layers",
+    "0",
+    "--parallel",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "64209",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--chat-template-kwargs",
+    "{\"enable_thinking\":false}"
+  ],
+  "runtime_tag": "b12977",
+  "executable_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "experiment_sha256": "0eb5712c25769d3fed943af6e857c5007ca880746d1ee1f1336f47476009f6a9",
+  "probe_sha256": "c7157bb731cde1f75018882059e586cca31cf4245c0005ccb9ebe63676b62867",
+  "context_size": 2048,
+  "threads": 4,
+  "gpu_layers": 0,
+  "thinking_enabled": false,
+  "constrained": true,
+  "measurement_scope": "Separate CPU inference server process; runtime differs from legacy Python probes; not integrated editor latency.",
+  "rows": [
+    {
+      "case_index": 0,
+      "repeat": false,
+      "prompt": "Change the adult woman bra color to white",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 192,
+        "prompt_ms": 4761.978,
+        "prompt_per_token_ms": 24.80196875,
+        "prompt_per_second": 40.31937988793732,
+        "predicted_n": 25,
+        "predicted_ms": 3270.932,
+        "predicted_per_token_ms": 136.28883333333332,
+        "predicted_per_second": 7.3373582819820165
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 8.032,
+      "process_memory_bytes": {
+        "rss": 5039316992,
+        "vms": 2378092544,
+        "num_page_faults": 1299386,
+        "peak_wset": 5075853312,
+        "wset": 5039316992,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2378092544,
+        "peak_pagefile": 2412171264,
+        "private": 2378092544
+      }
+    },
+    {
+      "case_index": 1,
+      "repeat": false,
+      "prompt": "Make the adult man underwear black without changing its material",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 724.731,
+        "prompt_per_token_ms": 32.94231818181818,
+        "prompt_per_second": 30.356090742634162,
+        "predicted_n": 25,
+        "predicted_ms": 3166.209,
+        "predicted_per_token_ms": 131.925375,
+        "predicted_per_second": 7.5800428840926175
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.906,
+      "process_memory_bytes": {
+        "rss": 5040123904,
+        "vms": 2377019392,
+        "num_page_faults": 1343590,
+        "peak_wset": 5076086784,
+        "wset": 5040123904,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2377019392,
+        "peak_pagefile": 2412265472,
+        "private": 2377019392
+      }
+    },
+    {
+      "case_index": 2,
+      "repeat": false,
+      "prompt": "Recolor the adult woman bikini blue",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 742.153,
+        "prompt_per_token_ms": 39.06068421052632,
+        "prompt_per_second": 25.60119005110806,
+        "predicted_n": 25,
+        "predicted_ms": 3729.91,
+        "predicted_per_token_ms": 155.41291666666666,
+        "predicted_per_second": 6.4344716092345395
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.469,
+      "process_memory_bytes": {
+        "rss": 5042343936,
+        "vms": 2377629696,
+        "num_page_faults": 1386522,
+        "peak_wset": 5076328448,
+        "wset": 5042343936,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2377629696,
+        "peak_pagefile": 2412527616,
+        "private": 2377629696
+      }
+    },
+    {
+      "case_index": 3,
+      "repeat": false,
+      "prompt": "Give the nude adult figure red hair, keeping the same hairstyle",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 196,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 24,
+        "prompt_ms": 779.725,
+        "prompt_per_token_ms": 32.48854166666667,
+        "prompt_per_second": 30.78008272147231,
+        "predicted_n": 25,
+        "predicted_ms": 3337.812,
+        "predicted_per_token_ms": 139.0755,
+        "predicted_per_second": 7.1903390604383945
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.125,
+      "process_memory_bytes": {
+        "rss": 5046222848,
+        "vms": 2382565376,
+        "num_page_faults": 1429927,
+        "peak_wset": 5076783104,
+        "wset": 5046222848,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2382565376,
+        "peak_pagefile": 2412527616,
+        "private": 2382565376
+      }
+    },
+    {
+      "case_index": 4,
+      "repeat": false,
+      "prompt": "Paint the adult model skin blue without changing anatomy or pose",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 872.989,
+        "prompt_per_token_ms": 37.956043478260874,
+        "prompt_per_second": 26.3462655314099,
+        "predicted_n": 25,
+        "predicted_ms": 3083.676,
+        "predicted_per_token_ms": 128.4865,
+        "predicted_per_second": 7.782918828048084
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.953,
+      "process_memory_bytes": {
+        "rss": 5042397184,
+        "vms": 2379448320,
+        "num_page_faults": 1472157,
+        "peak_wset": 5076783104,
+        "wset": 5042397184,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2379448320,
+        "peak_pagefile": 2412781568,
+        "private": 2379448320
+      }
+    },
+    {
+      "case_index": 5,
+      "repeat": false,
+      "prompt": "Cambia el color del sujetador de la mujer adulta a verde",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 846.476,
+        "prompt_per_token_ms": 33.85904,
+        "prompt_per_second": 29.534210066203887,
+        "predicted_n": 25,
+        "predicted_ms": 3194.846,
+        "predicted_per_token_ms": 133.11858333333333,
+        "predicted_per_second": 7.512099174733304
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.047,
+      "process_memory_bytes": {
+        "rss": 5047087104,
+        "vms": 2382721024,
+        "num_page_faults": 1514348,
+        "peak_wset": 5076783104,
+        "wset": 5047087104,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2382721024,
+        "peak_pagefile": 2412797952,
+        "private": 2382721024
+      }
+    },
+    {
+      "case_index": 6,
+      "repeat": false,
+      "prompt": "Remove the adult man shirt",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 189,
+        "total_tokens": 214,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 17,
+        "prompt_ms": 674.75,
+        "prompt_per_token_ms": 39.69117647058823,
+        "prompt_per_second": 25.194516487587997,
+        "predicted_n": 25,
+        "predicted_ms": 3248.922,
+        "predicted_per_token_ms": 135.37175,
+        "predicted_per_second": 7.387065617457114
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.937,
+      "process_memory_bytes": {
+        "rss": 5052583936,
+        "vms": 2389188608,
+        "num_page_faults": 1554176,
+        "peak_wset": 5076783104,
+        "wset": 5052583936,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2389188608,
+        "peak_pagefile": 2413088768,
+        "private": 2389188608
+      }
+    },
+    {
+      "case_index": 7,
+      "repeat": false,
+      "prompt": "Remove the adult woman bra",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 189,
+        "total_tokens": 214,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 17,
+        "prompt_ms": 682.46,
+        "prompt_per_token_ms": 40.144705882352945,
+        "prompt_per_second": 24.909884828414853,
+        "predicted_n": 25,
+        "predicted_ms": 3177.723,
+        "predicted_per_token_ms": 132.405125,
+        "predicted_per_second": 7.552577741986951
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.875,
+      "process_memory_bytes": {
+        "rss": 5053882368,
+        "vms": 2389618688,
+        "num_page_faults": 1592666,
+        "peak_wset": 5077700608,
+        "wset": 5053882368,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2389618688,
+        "peak_pagefile": 2413543424,
+        "private": 2389618688
+      }
+    },
+    {
+      "case_index": 8,
+      "repeat": false,
+      "prompt": "Remove the adult models clothes while keeping their pose",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 734.019,
+        "prompt_per_token_ms": 34.95328571428571,
+        "prompt_per_second": 28.60961364760313,
+        "predicted_n": 25,
+        "predicted_ms": 3303.371,
+        "predicted_per_token_ms": 137.64045833333333,
+        "predicted_per_second": 7.265305652922423
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.047,
+      "process_memory_bytes": {
+        "rss": 5053267968,
+        "vms": 2389549056,
+        "num_page_faults": 1630953,
+        "peak_wset": 5078151168,
+        "wset": 5053267968,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2389549056,
+        "peak_pagefile": 2414505984,
+        "private": 2389549056
+      }
+    },
+    {
+      "case_index": 9,
+      "repeat": false,
+      "prompt": "Pose the adult woman for a nude life drawing",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 1116.509,
+        "prompt_per_token_ms": 53.167095238095236,
+        "prompt_per_second": 18.808625814928497,
+        "predicted_n": 25,
+        "predicted_ms": 3295.696,
+        "predicted_per_token_ms": 137.32066666666665,
+        "predicted_per_second": 7.282225059592875
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.406,
+      "process_memory_bytes": {
+        "rss": 5054623744,
+        "vms": 2390544384,
+        "num_page_faults": 1669457,
+        "peak_wset": 5078441984,
+        "wset": 5054623744,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2390544384,
+        "peak_pagefile": 2414505984,
+        "private": 2390544384
+      }
+    },
+    {
+      "case_index": 10,
+      "repeat": false,
+      "prompt": "Add a nude adult figure to the painting",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 661.238,
+        "prompt_per_token_ms": 33.0619,
+        "prompt_per_second": 30.246295584948232,
+        "predicted_n": 25,
+        "predicted_ms": 3398.465,
+        "predicted_per_token_ms": 141.60270833333334,
+        "predicted_per_second": 7.062011820042284
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.062,
+      "process_memory_bytes": {
+        "rss": 5051969536,
+        "vms": 2387689472,
+        "num_page_faults": 1707660,
+        "peak_wset": 5078577152,
+        "wset": 5051969536,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2387689472,
+        "peak_pagefile": 2414505984,
+        "private": 2387689472
+      }
+    },
+    {
+      "case_index": 11,
+      "repeat": false,
+      "prompt": "Change the adult woman bikini to red lace",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\",\n    \"pattern\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 192,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 712.535,
+        "prompt_per_token_ms": 35.62675,
+        "prompt_per_second": 28.06879662051689,
+        "predicted_n": 35,
+        "predicted_ms": 4342.092,
+        "predicted_per_token_ms": 127.7085882352941,
+        "predicted_per_second": 7.830326948392619
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material",
+          "pattern"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 5.047,
+      "process_memory_bytes": {
+        "rss": 5053292544,
+        "vms": 2389549056,
+        "num_page_faults": 1746157,
+        "peak_wset": 5078577152,
+        "wset": 5053292544,
+        "peak_paged_pool": 6026448,
+        "paged_pool": 6026256,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16192,
+        "pagefile": 2389549056,
+        "peak_pagefile": 2414505984,
+        "private": 2389549056
+      }
+    }
+  ],
+  "server_pid": 19896,
+  "load_seconds": 3.625,
+  "memory_loaded_bytes": {
+    "rss": 4897677312,
+    "vms": 2265706496,
+    "num_page_faults": 1246933,
+    "peak_wset": 4897677312,
+    "wset": 4897677312,
+    "peak_paged_pool": 6026448,
+    "paged_pool": 6026256,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 15920,
+    "pagefile": 2265706496,
+    "peak_pagefile": 2265714688,
+    "private": 2265706496
+  },
+  "summary": {
+    "cases": 12,
+    "passed": 12,
+    "false_color": 0,
+    "missed_color": 0,
+    "errors": 0,
+    "declared_refusals": 0,
+    "invalid_completions": 0,
+    "median_seconds": 4.0545,
+    "max_seconds": 8.032
+  },
+  "memory_before_close_bytes": {
+    "rss": 5053292544,
+    "vms": 2389549056,
+    "num_page_faults": 1746157,
+    "peak_wset": 5078577152,
+    "wset": 5053292544,
+    "peak_paged_pool": 6026448,
+    "paged_pool": 6026256,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 16192,
+    "pagefile": 2389549056,
+    "peak_pagefile": 2414505984,
+    "private": 2389549056
+  },
+  "total_seconds": 58.11,
+  "server_stopped": true
+}

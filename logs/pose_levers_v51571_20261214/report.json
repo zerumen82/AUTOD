@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case": "detailed_no_camera",
+      "prompt": "The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is.",
+      "bigcanvas": false,
+      "entrance": "global",
+      "seconds": 242.3,
+      "note": "Qwen Camera OK (232s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucción mixta enviada en la pasada de cámara | tamaño original por interpolación | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tamaño=0.53) | resultado visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "models": [
+        {
+          "engine": "Qwen Cámara",
+          "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+        }
+      ],
+      "progress_events": 221
+    },
+    {
+      "case": "detailed_1536",
+      "prompt": "The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is.",
+      "bigcanvas": true,
+      "entrance": "global",
+      "seconds": 16.02,
+      "note": "Qwen Camera OK (6s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucción mixta enviada en la pasada de cámara | tamaño original por interpolación | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tamaño=0.53) | resultado visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "models": [
+        {
+          "engine": "Qwen Cámara",
+          "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+        }
+      ],
+      "progress_events": 3
+    },
+    {
+      "case": "regional_person",
+      "prompt": "Raise the astronaut's right arm",
+      "bigcanvas": false,
+      "entrance": "regional",
+      "seconds": 163.16,
+      "note": "Selección: woman spacesuit | Qwen Image Edit (qwen21): OK (161.9s) | marco reinterpretado (cambio de postura; las caras de las demás personas se conservan)",
+      "compliant": null,
+      "delivered": true,
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 157
+    }
+  ],
+  "config_unchanged": true
+}

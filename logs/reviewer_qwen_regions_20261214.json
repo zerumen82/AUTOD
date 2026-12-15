@@ -1,0 +1,17 @@
+{
+  "roop/img_editor/selected_region_edit.py": "92eba20d82ef5f26afcb1b01d83d9e947ac79bf38fa1d5d981be1b474bc4d68a",
+  "roop/img_editor/img_editor_manager.py": "6be3c823540cd469be98fd10ff76016f96750fc57d15f1f6d116168cecdad5bd",
+  "roop/img_editor/gen_prompt_config.py": "0bd2e7d35b7e3cb5bd64ca1ea8e75f5e483d9c2bb114bee9a681cc215d2c75a7",
+  "roop/img_editor/qwen_edit_comfy_client.py": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f",
+  "config/model_configs.json": "7f4279d180581c0f6634c867fe8b36091f06d3128475af0eeeddd05fffea937f",
+  "config/editor_selection.json": "5ed94960a54338d79eea4af20a755bf3f38273d7ea01bd42dc88ac273243ab17",
+  "config/generation_prompt.json": "66cd070981c7c642a505d98b07d9bcb8b05f508403bec399dbdb5aa67abfdefc",
+  "ui/tabs/img_editor/ui.py": "d86684dab43ba424c5c0aaee296fcc1e2feca15f0f447f64f1d1acbe534ea216",
+  "ui/tabs/img_editor/events.py": "cf101c7403ea75f5f65664f5e592dd3448ac95e9fe17191d2a5223b4184493ac",
+  "diagnostics/probe_qwen_regions_20261214.py": "151470f453524839324a0404dc75f95e725d006da2fe38729ab3cc3c74766359",
+  "diagnostics/probe_ui_http_20261213.py": "8cba43f1416772fcc1426c26b1293655d30987c15d98eed2056fd4d78958df2e",
+  "diagnostics/probe_engine_compare_20261214.py": "b9ba9a44d919a3d08198d45b9390f6918ad5837ee6107717b9ab9b4a7e438894",
+  "diagnostics/probe_editor_barefoot_state_20261113.py": "ae125efa434be4c6d72c94eccc52e726ceda2a67bc8f9cd46186c225aa91ae2d",
+  "diagnostics/probe_editor_local_target_20261214.py": "f0d2ca53cd585665449adafc359baae59ded1999ad48b2fba7c27b21f05e88ec",
+  "diagnostics/verify_qwen_regions_real_20261214.py": "dba0092bd5073be58009729d7bab0bc1dc2bc24576410e7f3b5df55d93b114c3"
+}

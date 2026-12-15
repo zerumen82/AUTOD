@@ -41,6 +41,18 @@ CONCEPTS: Dict[str, list] = {
         # palabra de usuario (mismo precedente que «paint over/repaint»
         # en attribute_recolor).
         "dance dancing groove sway twirl spin rhythm",
+        # v5.1574 — el matcher tampoco conocía el nombre de la postura:
+        # «a cuatro patas» / «on all fours» medía 0,000 en TODOS los ejes
+        # (log 15/12 08:10) y caía en «Señal semántica CERO» → global 0,90
+        # con el wrapper de «región/selected element», falso para una foto
+        # entera. Medido: el alcance «A CUATRO PATAS» puntúa 0,82 de pose
+        # con estas anclas y 0,00 sin ellas; «AÑADE CUATRO PERSONAS» sigue
+        # mandando por structural (0,32 > 0,30) y «QUITA LAS PATAS DE LA
+        # MESA» por structural+attribute, así que no se promueven a pose.
+        # Texto de concepto, no palabra de usuario.
+        "on all fours on hands and knees, crawling on the floor",
+        "kneeling on hands and knees with the body close to the ground",
+        "a cuatro patas gateando a gatas sobre manos y rodillas con el cuerpo cerca del suelo",
     ],
     "camera_view": [
         "change the camera angle or the photographic perspective",

@@ -1,0 +1,25 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: Make the measured person taller. Keep the same room, objects and lighting. Preserve existing clothing, accessories and all unrequested details. The framing may adjust only as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: Change the measured surface. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+F..............
+======================================================================
+FAIL: test_all_body_retry_causes_use_the_approved_template (__main__.BodyFramePolicy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics\probe_editor_body_frame_policy_20261213.py", line 173, in test_all_body_retry_causes_use_the_approved_template
+    self.assertEqual(namespace["retry_prompt"], namespace["fast_prompt"])
+AssertionError: 'The input photo has not yet been changed.[175 chars]are.' != 'approved reframe prompt'
+- The input photo has not yet been changed. Do this visible edit now: Make the person taller. Keep the pose and the framing. Do not keep the previous state of what was asked to change. Leave every other person as they are.
++ approved reframe prompt
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.367s
+
+FAILED (failures=1)

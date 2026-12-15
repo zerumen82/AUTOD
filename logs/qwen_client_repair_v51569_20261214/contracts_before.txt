@@ -1,0 +1,261 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_cancel_after_upload_does_not_publish (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_cancel_during_wait_cleans_only_own_prompt (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_deadline_is_elapsed_time_not_poll_count (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_download_metadata_is_encoded_as_parameters (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_http_and_wait_have_finite_positive_timeouts (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_policy_rejection_precedes_external_effects (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_precancel_has_no_http_effects (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_progress_and_client_id_reach_shared_waiter (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_recipe_changes_are_read_from_configuration (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_roundtrip_preserves_non_aligned_geometry (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2511 (mejorado, ~8GB) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-edit-2511-Q2_K.gguf (GGUF Qwen 2511), clip=qwen_2.5_vl_7b_fp8_scaled.safetensors, vae=qwen_image_vae.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_seed_zero_and_40_steps_are_preserved_for_2511 (__main__.Contracts) ... FAIL
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+test_success_records_actual_model (__main__.Contracts) ... FAIL
+test_upload_error_does_not_publish_or_record (__main__.Contracts) ... Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\qwen_edit_comfy_client.py", line 156, in generate
+    raise Exception(f"Upload failed: {r.text}")
+Exception: Upload failed: {"name": "renamed image.png", "subfolder": "review folder", "type": "input"}
+ok
+test_upload_names_do_not_collide_with_same_clock (__main__.Contracts) ... FAIL
+test_upload_uses_server_returned_name (__main__.Contracts) ... FAIL
+
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+======================================================================
+FAIL: test_cancel_after_upload_does_not_publish (__main__.Contracts)
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+----------------------------------------------------------------------
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+Traceback (most recent call last):
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] ERROR: Upload failed: {"name": "renamed image.png", "subfolder": "review folder", "type": "input"}
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 132, in test_cancel_after_upload_does_not_publish
+    self.assertIsNone(result)
+AssertionError: GenResult(image=<PIL.Image.Image image mode=RGB size=64x64 at 0x1CF1048F190>, time_taken=0) is not None
+
+======================================================================
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+FAIL: test_cancel_during_wait_cleans_only_own_prompt (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 140, in test_cancel_during_wait_cleans_only_own_prompt
+    self.assertIsNone(result)
+AssertionError: GenResult(image=<PIL.Image.Image image mode=RGB size=64x64 at 0x1CF104C4940>, time_taken=0) is not None
+
+======================================================================
+FAIL: test_deadline_is_elapsed_time_not_poll_count (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 167, in test_deadline_is_elapsed_time_not_poll_count
+    self.assertIsNone(result)
+AssertionError: GenResult(image=<PIL.Image.Image image mode=RGB size=64x64 at 0x1CF104E8190>, time_taken=0) is not None
+
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: own-prompt
+[QwenEdit] OK en 0.0s
+======================================================================
+FAIL: test_download_metadata_is_encoded_as_parameters (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 223, in test_download_metadata_is_encoded_as_parameters
+    self.assertEqual(view.get("params"), transport.metadata())
+AssertionError: None != {'filename': 'output ü.png', 'subfolder':[35 chars]put'}
+
+======================================================================
+FAIL: test_http_and_wait_have_finite_positive_timeouts (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 159, in test_http_and_wait_have_finite_positive_timeouts
+    self.assertGreater(kwargs.get("timeout", 0), 0)
+AssertionError: 0 not greater than 0
+
+======================================================================
+FAIL: test_policy_rejection_precedes_external_effects (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 195, in test_policy_rejection_precedes_external_effects
+    self.assertIsNone(result)
+AssertionError: GenResult(image=<PIL.Image.Image image mode=RGB size=64x64 at 0x1CF105137F0>, time_taken=0) is not None
+
+======================================================================
+FAIL: test_precancel_has_no_http_effects (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 125, in test_precancel_has_no_http_effects
+    self.assertIsNone(result)
+AssertionError: GenResult(image=<PIL.Image.Image image mode=RGB size=64x64 at 0x1CF105066E0>, time_taken=0) is not None
+
+======================================================================
+FAIL: test_progress_and_client_id_reach_shared_waiter (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 150, in test_progress_and_client_id_reach_shared_waiter
+    self.assertTrue(events)
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_recipe_changes_are_read_from_configuration (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 186, in test_recipe_changes_are_read_from_configuration
+    self.assertEqual(graph["6"]["inputs"]["steps"], 6)
+AssertionError: 8 != 6
+
+======================================================================
+FAIL: test_roundtrip_preserves_non_aligned_geometry (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 105, in test_roundtrip_preserves_non_aligned_geometry
+    self.assertEqual(result.image.size, image.size)
+AssertionError: Tuples differ: (64, 64) != (101, 77)
+
+First differing element 0:
+64
+101
+
+- (64, 64)
++ (101, 77)
+
+======================================================================
+FAIL: test_seed_zero_and_40_steps_are_preserved_for_2511 (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 176, in test_seed_zero_and_40_steps_are_preserved_for_2511
+    self.assertEqual(sampler["inputs"]["seed"], 0)
+AssertionError: 12345 != 0
+
+======================================================================
+FAIL: test_success_records_actual_model (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 207, in test_success_records_actual_model
+    self.assertEqual(len(execution.models), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_upload_names_do_not_collide_with_same_clock (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 120, in test_upload_names_do_not_collide_with_same_clock
+    self.assertEqual(len(set(names)), 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_upload_uses_server_returned_name (__main__.Contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_qwen_client_contracts_20261214.py", line 112, in test_upload_uses_server_returned_name
+    self.assertEqual(transport.workflows[0]["1"]["inputs"]["image"],
+AssertionError: 'qwen_input_12345.png' != 'review folder/renamed image.png'
+- qwen_input_12345.png
++ review folder/renamed image.png
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.069s
+
+FAILED (failures=14)

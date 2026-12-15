@@ -1,0 +1,37 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 4800 px
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.min_seed_retention
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.generation_context_fraction
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.write_margin_fraction
+[ImgEditor] Política local inválida; máscara original conservada: invalid local target policy
+[ImgEditor] Política local inválida; máscara original conservada: invalid local target policy
+[ImgEditor] Medición local no disponible: measured failure
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4000 -> 4000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 2000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Sin selección: motor con visión en el recorte de la zona medida (116, 136) → (656, 768), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[ImgEditor] Piel en la zona (objetivo): parche 0% → 0%; entregada 0%
+[ImgEditor] Verificación del objetivo: «unlisted target» reducido a 0 px (0 % de lo medido antes)
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 3000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+...E..............
+======================================================================
+ERROR: test_global_contradiction_keeps_candidate_with_false_compliance_and_budget (__main__.LocalTargetContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_editor_local_target_20261214.py", line 199, in test_global_contradiction_keeps_candidate_with_false_compliance_and_budget
+    result = scope['exercise'](manager)
+  File "real_manager_acceptance_branch", line 10487, in exercise
+UnboundLocalError: local variable 'described' referenced before assignment
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.340s
+
+FAILED (errors=1)

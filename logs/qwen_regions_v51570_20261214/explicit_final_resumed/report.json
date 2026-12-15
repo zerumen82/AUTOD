@@ -1,0 +1,64 @@
+{
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_camera_neutral_20261110\\before.png",
+  "source_sha256": "74d3ec6cca600b36965c09e909769cea633b52668a183f36ad32f45187784441",
+  "analysis_message": "1 cabeza(s), 2 región(es) segmentada(s)",
+  "analysis_seconds": 59.6400000000001,
+  "measured_id": "head-0",
+  "measured_box": [
+    133,
+    0,
+    318,
+    262
+  ],
+  "cases": [
+    {
+      "mode": "painted",
+      "seconds": 162.23400000000015,
+      "note": "Qwen Image Edit (qwen21): OK (161.8s) | zona pintada; exterior protegido ",
+      "size": [
+        512,
+        512
+      ],
+      "changed_inside": 39678,
+      "changed_outside": 0,
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 154
+    },
+    {
+      "mode": "detected",
+      "seconds": 53.7349999999999,
+      "note": "Selección: Cabeza/rostro 1 | Qwen Image Edit (qwen21): OK (52.9s) | exterior protegido",
+      "size": [
+        512,
+        512
+      ],
+      "changed_inside": 40085,
+      "changed_outside": 0,
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 52
+    }
+  ],
+  "code_snapshot": {
+    "roop/img_editor/selected_region_edit.py": "92eba20d82ef5f26afcb1b01d83d9e947ac79bf38fa1d5d981be1b474bc4d68a",
+    "roop/img_editor/img_editor_manager.py": "6be3c823540cd469be98fd10ff76016f96750fc57d15f1f6d116168cecdad5bd",
+    "roop/img_editor/qwen_edit_comfy_client.py": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f",
+    "roop/img_editor/gen_prompt_config.py": "0bd2e7d35b7e3cb5bd64ca1ea8e75f5e483d9c2bb114bee9a681cc215d2c75a7",
+    "config/model_configs.json": "7f4279d180581c0f6634c867fe8b36091f06d3128475af0eeeddd05fffea937f",
+    "config/editor_selection.json": "5ed94960a54338d79eea4af20a755bf3f38273d7ea01bd42dc88ac273243ab17",
+    "ui/tabs/img_editor/ui.py": "d86684dab43ba424c5c0aaee296fcc1e2feca15f0f447f64f1d1acbe534ea216",
+    "ui/tabs/img_editor/events.py": "cf101c7403ea75f5f65664f5e592dd3448ac95e9fe17191d2a5223b4184493ac"
+  },
+  "config_unchanged": true,
+  "config_sha256_before": "5ed94960a54338d79eea4af20a755bf3f38273d7ea01bd42dc88ac273243ab17",
+  "config_sha256_after": "5ed94960a54338d79eea4af20a755bf3f38273d7ea01bd42dc88ac273243ab17"
+}

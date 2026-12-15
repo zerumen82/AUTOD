@@ -1,0 +1,258 @@
+[
+  {
+    "prompt": "Change the overcoat color to aubergine",
+    "only_color": true
+  },
+  {
+    "prompt": "Make the cardigan sky blue",
+    "only_color": true
+  },
+  {
+    "prompt": "Recolor the backpack magenta",
+    "only_color": true
+  },
+  {
+    "prompt": "Turn the cap to a lime green color",
+    "only_color": true
+  },
+  {
+    "prompt": "Make the jacket a solid orange color",
+    "only_color": true
+  },
+  {
+    "prompt": "Change the curtains color to ochre",
+    "only_color": true
+  },
+  {
+    "prompt": "Only recolor the bench dark brown",
+    "only_color": true
+  },
+  {
+    "prompt": "Make the gloves cyan without changing their construction",
+    "only_color": true
+  },
+  {
+    "prompt": "Cambia el color del abrigo a malva",
+    "only_color": true
+  },
+  {
+    "prompt": "La bufanda debe ser de color granate",
+    "only_color": true
+  },
+  {
+    "prompt": "Solo cambia el color del chaleco a verde botella",
+    "only_color": true
+  },
+  {
+    "prompt": "Pinta la puerta de azul conservando su textura",
+    "only_color": true
+  },
+  {
+    "prompt": "Cambia el tono del bolso a fucsia",
+    "only_color": true
+  },
+  {
+    "prompt": "El marco debe ser de color amarillo",
+    "only_color": true
+  },
+  {
+    "prompt": "Recolorea la gorra a violeta",
+    "only_color": true
+  },
+  {
+    "prompt": "Haz el impermeable de color verde oscuro sin modificar el material",
+    "only_color": true
+  },
+  {
+    "prompt": "Make the cushion turquoise boucle",
+    "only_color": false
+  },
+  {
+    "prompt": "Change the skirt to ivory organza",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the coat blue tweed",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the scarf pink cashmere",
+    "only_color": false
+  },
+  {
+    "prompt": "Change the jacket to scarlet neoprene",
+    "only_color": false
+  },
+  {
+    "prompt": "Turn the dress lavender chiffon",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the trousers red vinyl",
+    "only_color": false
+  },
+  {
+    "prompt": "Change the curtains to azure brocade",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz el vestido verde de tul",
+    "only_color": false
+  },
+  {
+    "prompt": "Cambia la falda a pana morada",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz el abrigo gris de pelo largo",
+    "only_color": false
+  },
+  {
+    "prompt": "Pon la bufanda de lana naranja",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz el traje de latex negro",
+    "only_color": false
+  },
+  {
+    "prompt": "Cambia el bolso a cuero rojo barnizado",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz la chaqueta azul tornasolada",
+    "only_color": false
+  },
+  {
+    "prompt": "Dale a las botas un acabado plateado reflectante",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the tie blue with a herringbone pattern",
+    "only_color": false
+  },
+  {
+    "prompt": "Change the shawl to burgundy paisley",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the jacket green camouflage",
+    "only_color": false
+  },
+  {
+    "prompt": "Give the dress purple polka dots",
+    "only_color": false
+  },
+  {
+    "prompt": "Add black pinstripes to the suit",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the surface red and marbled",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz la camisa azul con un estampado geometrico",
+    "only_color": false
+  },
+  {
+    "prompt": "Borda flores amarillas en el abrigo",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the green dress have wide pleats",
+    "only_color": false
+  },
+  {
+    "prompt": "Turn the trousers blue with bell bottoms",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the coat white and sleeveless",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the shirt red with a V neckline",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the skirt purple and high waisted",
+    "only_color": false
+  },
+  {
+    "prompt": "Cambia la chaqueta a azul y anade botones",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz el abrigo negro y mas ajustado",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the yellow blouse into a long ball gown",
+    "only_color": false
+  },
+  {
+    "prompt": "Replace the coat with a blue cape",
+    "only_color": false
+  },
+  {
+    "prompt": "Remove the white blouse",
+    "only_color": false
+  },
+  {
+    "prompt": "Add red cushions to the sofa",
+    "only_color": false
+  },
+  {
+    "prompt": "Put a person in green behind the chair",
+    "only_color": false
+  },
+  {
+    "prompt": "Change the room into a white marble hall",
+    "only_color": false
+  },
+  {
+    "prompt": "Reemplaza la cortina azul por una ventana",
+    "only_color": false
+  },
+  {
+    "prompt": "Haz desaparecer el casco negro",
+    "only_color": false
+  },
+  {
+    "prompt": "Coloca una bandera amarilla en la pared",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the helmet gold",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the vase silver",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the frame bronze",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the statue copper",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the buttons pearl",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the handle ivory",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the outfit look cooler",
+    "only_color": false
+  },
+  {
+    "prompt": "Make the fabric more dramatic",
+    "only_color": false
+  }
+]

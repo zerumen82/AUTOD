@@ -6,10 +6,10 @@ import requests
 import cv2
 from typing import Callable, Optional, Tuple
 
-_CANCELLED = "__cancelled__"
-
 from roop.comfy_workflows import get_comfyui_url
 from roop.utils import get_ffmpeg_path, get_vram_gb
+
+_CANCELLED = "__cancelled__"
 
 HF_BASE = "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main"
 
@@ -210,7 +210,6 @@ def _wait_for_audio(
             hist = r.json()[prompt_id]
             status = hist.get("status", {})
             if isinstance(status, dict) and status.get("status_str") == "error":
-                msgs = status.get("messages", [])
                 return None
             outputs = hist.get("outputs", {})
             for node_out in outputs.values():

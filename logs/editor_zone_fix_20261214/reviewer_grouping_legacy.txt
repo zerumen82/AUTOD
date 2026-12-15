@@ -1,0 +1,19 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\run_editor_contract_cpu.py", line 20, in <module>
+    runpy.run_path(script,run_name="__main__")
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "diagnostics/probe_editor_component_split_20261212.py", line 37, in <module>
+    parts = sre._split_zone_components(zone)
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\selected_region_edit.py", line 695, in _split_zone_components
+    min_native = settings.get("component_split_min_native_side", 0)
+AttributeError: 'NoneType' object has no attribute 'get'

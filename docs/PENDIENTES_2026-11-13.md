@@ -1,5 +1,180 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
+## Estado vigente 2026-12-15 - v5.1577
+
+v5.1577: revisión de la sesión 11:29. «sin medias» y el perfil, bien; «sin
+zapatos» visualmente bien pero con veredicto negativo (pies cubiertos por la
+media: la evidencia de piel de v5.1576 no aplica; pendiente medida por color
+de la prenda retirada). El añadido de persona fallaba por el splitter
+compuesto: «…, de rodillas un hombre calvo» se separaba como subedición y
+afeitaba al hombre existente. Corregido: el fragmento sin predicado se
+fusiona con la adición anterior cuando a esta le falta su objeto. Probe
+11/11, gate 14/14. Pendiente: reiniciar la UI y repetir el añadido y la
+prueba de postura «a cuatro patas» (v5.1575) con veredicto visual.
+
+v5.1576: el falso residual de «sin zapatos» (la máscara «shoes» sobre el pie
+desnudo medía 68-78 % de piel) ya no fuerza reintento: reconciliación por
+piel sobre mascara∩zona (≥55 % y mejora ≥25 pp, en config). Limitación
+medida: «pants» sobre piernas desnudas dispara sobre la sombra entre
+piernas (1,6 % de piel), pendiente de una medida por color de la prenda
+retirada. Revisión CUDA de la sesión 09:34 sin errores (solo avisos:
+torch cu128 < cu130 que pide ComfyUI 0.48.2, sin triton/sageattention);
+no se subió torch sin aprobación. Gate 14/14. La UI en marcha sigue en
+v5.1575 en memoria hasta reiniciar. Sigue pendiente el PASS visual de
+«LA MUJER ESTA A CUATRO PATAS» (realineado de color v5.1575).
+
+Color revisado antes de la prueba de postura. La piel de las
+ediciones regionales es fiel (coincide con la misma piel del original
+dentro de ±3 RGB). Lo que fallaba era la regeneración global: `Color
+OK vs original (sat ratio 0.82)` con 10 % menos de saturación real en
+el 37,6 % del cuadro que no cambió, y el vigilante no podía disparar
+porque exige desvío uniforme por baldosas. Nuevo
+`_realign_global_surfaces` (solo ediciones globales sin máscara):
+devuelve el color de lo intacto (38,2 → 42,2 frente a 41,6 del
+original; b +1,01 → +0,01) sin tocar el sujeto editado; los wrappers
+libre y global nombran el color de la escena. Probe 31/31, Ruff PASS.
+**Pendiente PASS visual del usuario** al reiniciar la UI:
+`docs/assets/color_postura_superficie_20261215.png` es la comparación
+sobre la foto ya entregada. Abiertos: el contador de «shoes» mide
+50-52 % con los pies ya descalzos y gasta un reintento de 50 s; el
+plan de regiones del rewriter puede devolver una acción (`['all
+fours']`); la UI no guarda la imagen de entrada, solo las salidas.
+Detalle en
+[Revisión edición Qwen](REVISION_EDICION_QWEN_2026-12-15.md).
+
+## Estado anterior 2026-12-15 - v5.1574
+
+Sesión Qwen real del usuario sobre la foto de la escalera: «sin
+ropa» entregó 91 % de piel en una pasada regional de 49,5 s, «a
+cuatro patas» cambió la postura en una pasada global de 50,3 s
+(50,80 % de píxeles, identidad 0,84) y «sin zapatos» dejó los pies
+limpios. **Pendiente PASS visual con v5.1574**: la postura no se
+medía («a cuatro patas» = 0,00 en todos los ejes → señal cero,
+mag 0,90, prompt de «región» sobre una foto entera). Ahora el
+concepto pose incluye el nombre de la postura (0,82 medido) y el
+wrapper global ya no habla de región ni de elemento seleccionado.
+Aplica al reiniciar la UI. Sigue abierto: el contador de «shoes»
+mide 50-52 % con los pies ya descalzos y gasta un reintento de
+50 s; el plan de regiones del rewriter puede devolver una acción
+(`['all fours']`). Detalle en
+[Revisión edición Qwen](REVISION_EDICION_QWEN_2026-12-15.md).
+
+## Estado anterior 2026-12-15 - v5.1573
+
+**Qwen Image 2.1 Turbo es el motor por defecto del Editor** por
+decisión expresa del usuario tras dos FAIL absolutos de LongCat en
+su foto; `Auto` (LongCat) sigue disponible en el desplegable y
+Generate no cambia. Sin PASS visual de Qwen todavía en esa foto ni
+en las nueve categorías: la promoción es decisión del usuario, y
+pose/clothing/remove de Qwen conservan sus límites documentados.
+Aplica al reiniciar la UI.
+
+## Estado anterior 2026-12-15 — v5.1572
+
+Primer ejemplo real del usuario en Image Editor («debe ir descalza»):
+**FAIL visual** (pies fantasma translúcidos, puntas de zapato
+residuales) con validación automática en OK. Corregida la causa en
+código (prenda medida por componentes cuando el segmentador de ropa
+no la ve, cubierta LaMa sobre esa medición, fondo de armonización
+acotado a 30 L y verificador de componentes); regresiones 17/17 y
+build PASS. **Pendiente re-verificación visual del usuario** tras
+reiniciar la UI: la categoría ropa/descalzo sigue sin PASS.
+
+## Estado anterior 2026-12-14 — v5.1571
+
+Prompts de pose/body en `qwen_edit` sin wrapper de preservación ni
+sufijo de edad fuera del régimen anclado, y guarda de piel descubierta
+por solape+intensidad en config: **body resuelto** en render real sin
+parches. Pose en Qwen global sigue abierta (las tres palancas
+probadas —descripción detallada vía cámara, canvas 1536 y regional
+de persona entera— no dan un arreglo limpio; documentadas en
+[Mejora Qwen](MEJORA_QWEN_2026-12-14.md)). Remove regional del casco
+sigue sin retirarlo (residual 69 % avisado). Auto sigue LongCat; sin
+PASS visual del usuario ni promoción de Qwen.
+
+## Estado anterior 2026-12-14 — v5.1570
+
+Qwen regional conectado (selección visual, persona/objetivo medidos,
+pintada/detectada/descrita) con exterior protegido tras el acabado y
+cancelación real regional verificada; «Motor»/«Tipo de edición» en
+Avanzado. Inferencias con hashes del reviewer: exterior 0 px fuera de
+máscara en los tres casos. Auto sigue LongCat. Siguen abiertos
+diversidad/nueve categorías, aceptación visual del usuario y promoción
+de Qwen (exige esa evaluación). [Pruebas y límites](QWEN_REGIONAL_UI_2026-12-14.md).
+
+## Estado anterior 2026-12-14 — v5.1569
+
+Cliente Qwen reparado técnicamente: canvas reversible, cancelación/progreso,
+timeouts, upload, receta en configuración, estado del motor y gasto único de
+pasadas. Comparador aislado; Auto sigue LongCat. Siguen abiertos integración
+local Qwen, conservación del exterior, diversidad/nueve categorías y aceptación
+visual. [Pruebas y límites](REPARACION_CLIENTE_QWEN_2026-12-14.md).
+
+## Estado anterior 2026-12-14 — v5.1568
+
+ComfyUI actualizado a 0.48.2 y Qwen2.1 Turbo instalado/probado; Auto sigue con
+LongCat. La nueva muestra de pies mejora visualmente, sin aceptación general.
+Siguen abiertos geometría/cancelación/transporte del cliente, preservación del
+exterior, matriz de nueve categorías y regresiones reales de las otras rutas.
+Revisión transversal y evidencia: [motor y estado global](REVISION_GLOBAL_Y_MOTOR_2026-12-14.md).
+El presupuesto vigente es `edit.max_passes=2`, con N−1 adicionales solamente
+en zonas divididas en N componentes. Ninguna categoría obtiene PASS visual.
+
+## Estado anterior 2026-12-14 — v5.1566
+
+v5.1566 cierra el tono de la piel contra la referencia medida (`tone_converge_l`)
+y contra la piel de la foto en el borde de la zona (`_match_edge_skin_tone`,
+tope 14 L, 24 px de caída). El escalón del tobillo baja de +18 a +14 L a 12 px
+dentro de la zona: el anillo suave sigue visible. Contratos CPU 30/30, 21/21,
+33/33, 10/10 y Ruff PASS; render real en
+`logs/editor_zone_fix_20261214/v51566b/`.
+
+La medición local del objetivo nombrado ya entrega un resultado real con los
+tacones eliminados en dos fotos (`docs/CORRECCION_ZONA_EDITOR_2026-12-14.md`).
+Contratos finales verdes no acreditan calidad visual: siguen abiertos el número
+de dedos y la longitud de los pies generados, el anillo de tono en los tobillos
+de una entrega y la anatomía del pie adelantado de la otra. El gate global
+sigue midiendo el calzado sobre la piel nueva; se entrega con aviso y sin
+repetir render. Ninguna categoría obtiene PASS visual del usuario.
+
+## Estado previo 2026-12-13 — v5.1557
+
+La revisión de [v5.1553](CORRECCION_VERSATILIDAD_2026-12-13.md) y las
+[reparaciones](REPARACIONES_2026-12-13.md) y la
+[continuación vigente](CONTINUACION_EDITOR_2026-12-13.md) prevalecen sobre los
+experimentos históricos conservados debajo. Ninguna categoría obtiene PASS
+visual por contratos CPU ni por una máscara vacía.
+
+| Pendiente | Implementación vigente y aceptación pendiente |
+| --- | --- |
+| P1 | Matriz real por categoría; resultados y límites en el informe actual. PASS del usuario pendiente. |
+| P2 | Zapatos: mejora aceptada en una sesión; no acredita toda ropa, medias ni cuerpo completo. |
+| P3 | En esta instantánea v5.1557 el presupuesto era edit.max_passes=3; vigente v5.1568: 2, según cabecera. Reserva2GB completa eliminación antes atascada; caché distinta y latencia fría aún abierta. |
+| P4 | Residual nombrado edit.residual_failure_fraction=0.05; ropa 0.25. El 40 % histórico no describe el código actual. |
+| P5 | Fondo medido y personas restauradas; receta con referencia espacial. Falta aceptación visual representativa. |
+| P6/P8 | Añadidos medidos antes/después; una cara extra no acredita un objeto distinto. Falta calibración visual variada. |
+| P7 | Pelo negro mejorado; cuerpo fuerte medido permite reencuadre y elimina cortes en muestra real con guantes. Color de ropa aún experimental; Qwen3B omite materiales. Faltan diversidad y PASS del usuario. |
+| P9 | Encuadre/landmarks medidos; no sustituyen el PASS visual del ángulo. |
+| P10 | Calibración con diversidad de fotos sigue abierta. |
+| P11 | La armonización mide tono entregado; falta aceptación sobre fotos variadas. |
+| P12 | Precedencia categoría/calidad medida por conceptos; conservar regresiones y validación real. |
+| P13 | Contratos históricos reparados; barrido actual en el informe, sin extrapolar a calidad visual. |
+| P14 | Ejemplos son ayuda de UI, no lógica de enrutado. |
+| P15 | Solo acabado necesita aceptación visual independiente del despacho CPU. |
+
+El perro y el casco se eliminan enteros en las nuevas muestras de producción;
+el sofá se reconstruye. Mejora observada por el agente, sin cierre general ni
+PASS del usuario. Resultados/imágenes y variación de la mano vecina en el informe.
+
+## Registro histórico: sesiones y experimentos anteriores
+
+Las versiones, porcentajes y frases «pendiente» siguientes pertenecen a cada
+sesión citada; no sustituyen la tabla vigente.
+
+## Nota de vigencia 2026-12-13 — sesión v5.1552
+
+El usuario confirma mejora general y señala la eliminación del perro como fallo. La comparación real muestra eliminación de cabeza con cuerpo/patas restantes; CLIPSeg devuelve máscara vacía pese al residuo visible. Eliminación sigue abierta: evidencia y diagnóstico pendiente de cobertura en `docs/REVISION_EDITOR_2026-12-13.md` y `spec/03-PENDIENTES.md`. Los zapatos mejoran en este caso; no equivale a cerrar ropa, versatilidad ni uncover de cuerpo completo.
+
 ## Nota de vigencia 2026-12-04 — v5.1495
 
 Esta auditoría conserva los resultados y límites históricos de P1–P15. Para el estado de aceptación actual consultar `spec/02-REQUISITOS.md`, `spec/03-PENDIENTES.md` y las entradas recientes de `MEMORY.md`. Los probes CPU o de despacho de «Mejorar fotos» no sustituyen el PASS visual de las fotos exportadas; el estado de Autopilot, el preset «Restauración extrema» y el riesgo de sesiones simultáneas están documentados en `spec/03`. La receta completa baja las franjas medidas de 0,845 a 0,000 en una foto real y el recorte inspeccionado ya no muestra franjas fuertes, aunque quedan variaciones tenues. v5.1495 protege los bordes verticales reales y conserva Deband 90 al apilar el preset. El falso positivo del medidor (0,000→0,330 en una foto con juntas verticales reales) y el PASS visual del usuario siguen pendientes; la historia permanece abierta.

@@ -31,6 +31,15 @@ def run(manager, prompt, **kwargs):
         "roop.img_editor.top_tier_finish.run_top_tier_quality", finish,
     ), patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True), patch(
         "ui.tabs.comfy_launcher.start", side_effect=AssertionError("no debe arrancar"),
+    ), patch(
+        "requests.sessions.Session.request", side_effect=AssertionError("CPU contract forbids HTTP"),
+    ), patch(
+        "roop.face_util.get_face_analyser", return_value=None,
+    ), patch(
+        "roop.face_util.get_face_analyser_cpu", return_value=None,
+    ), patch(
+        "roop.img_editor.flux_edit_comfy_client.get_flux_edit_comfy_client",
+        side_effect=AssertionError("CPU contract forbids generation"),
     ):
         result, message, mask = manager.generate_intelligent(
             image=Image.new("RGB", (64, 48), "gray"), prompt=prompt, **kwargs,

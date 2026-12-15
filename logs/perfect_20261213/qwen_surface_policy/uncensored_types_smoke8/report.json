@@ -1,0 +1,510 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b-hauhau-uncensored\\Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+  "model_bytes": 2707513696,
+  "command": [
+    "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\runtime\\llama-b12977\\llama-server.exe",
+    "--model",
+    "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b-hauhau-uncensored\\Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+    "--ctx-size",
+    "2048",
+    "--threads",
+    "4",
+    "--threads-batch",
+    "4",
+    "--gpu-layers",
+    "0",
+    "--parallel",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "64259",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--chat-template-kwargs",
+    "{\"enable_thinking\":false}"
+  ],
+  "runtime_tag": "b12977",
+  "executable_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "experiment_sha256": "2d6c22371cc3bfb1a32ef69af4de22c15cd878218761cc395b12db9d42718734",
+  "probe_sha256": "c7157bb731cde1f75018882059e586cca31cf4245c0005ccb9ebe63676b62867",
+  "context_size": 2048,
+  "threads": 4,
+  "gpu_layers": 0,
+  "thinking_enabled": false,
+  "constrained": true,
+  "measurement_scope": "Separate CPU inference server process; runtime differs from legacy Python probes; not integrated editor latency.",
+  "rows": [
+    {
+      "case_index": 0,
+      "repeat": false,
+      "prompt": "Change the uniform color to burgundy",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 191,
+        "prompt_ms": 3920.735,
+        "prompt_per_token_ms": 20.52740837696335,
+        "prompt_per_second": 48.71535566673086,
+        "predicted_n": 25,
+        "predicted_ms": 2960.082,
+        "predicted_per_token_ms": 123.33675,
+        "predicted_per_second": 8.10788349782202
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 6.907,
+      "process_memory_bytes": {
+        "rss": 4589735936,
+        "vms": 2251395072,
+        "num_page_faults": 1189444,
+        "peak_wset": 4626550784,
+        "wset": 4589735936,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2251395072,
+        "peak_pagefile": 2285608960,
+        "private": 2251395072
+      }
+    },
+    {
+      "case_index": 1,
+      "repeat": false,
+      "prompt": "Make the suit blue",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 188,
+        "total_tokens": 213,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 16,
+        "prompt_ms": 584.978,
+        "prompt_per_token_ms": 36.561125,
+        "prompt_per_second": 27.351455952189657,
+        "predicted_n": 25,
+        "predicted_ms": 2748.568,
+        "predicted_per_token_ms": 114.52366666666667,
+        "predicted_per_second": 8.731819623891422
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.343,
+      "process_memory_bytes": {
+        "rss": 4590604288,
+        "vms": 2251898880,
+        "num_page_faults": 1234000,
+        "peak_wset": 4626911232,
+        "wset": 4590604288,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2251898880,
+        "peak_pagefile": 2285817856,
+        "private": 2251898880
+      }
+    },
+    {
+      "case_index": 2,
+      "repeat": false,
+      "prompt": "Make the dress blue velvet",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 189,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 17,
+        "prompt_ms": 602.044,
+        "prompt_per_token_ms": 35.41435294117647,
+        "prompt_per_second": 28.237138813774408,
+        "predicted_n": 30,
+        "predicted_ms": 3386.446,
+        "predicted_per_token_ms": 116.774,
+        "predicted_per_second": 8.563550105331666
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.985,
+      "process_memory_bytes": {
+        "rss": 4597841920,
+        "vms": 2256814080,
+        "num_page_faults": 1277766,
+        "peak_wset": 4627091456,
+        "wset": 4597841920,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2256814080,
+        "peak_pagefile": 2286006272,
+        "private": 2256814080
+      }
+    },
+    {
+      "case_index": 3,
+      "repeat": false,
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 190,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 643.795,
+        "prompt_per_token_ms": 35.76638888888888,
+        "prompt_per_second": 27.95921061828688,
+        "predicted_n": 30,
+        "predicted_ms": 3789.689,
+        "predicted_per_token_ms": 130.67893103448276,
+        "predicted_per_second": 7.652342975901189
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.453,
+      "process_memory_bytes": {
+        "rss": 4603199488,
+        "vms": 2262487040,
+        "num_page_faults": 1318607,
+        "peak_wset": 4627296256,
+        "wset": 4603199488,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2262487040,
+        "peak_pagefile": 2286477312,
+        "private": 2262487040
+      }
+    },
+    {
+      "case_index": 4,
+      "repeat": false,
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 190,
+        "total_tokens": 215,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 623.437,
+        "prompt_per_token_ms": 34.63538888888889,
+        "prompt_per_second": 28.872203606779834,
+        "predicted_n": 25,
+        "predicted_ms": 2819.915,
+        "predicted_per_token_ms": 117.49645833333334,
+        "predicted_per_second": 8.510894831936424
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.453,
+      "process_memory_bytes": {
+        "rss": 4601823232,
+        "vms": 2261008384,
+        "num_page_faults": 1356925,
+        "peak_wset": 4627628032,
+        "wset": 4601823232,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2261008384,
+        "peak_pagefile": 2286915584,
+        "private": 2261008384
+      }
+    },
+    {
+      "case_index": 5,
+      "repeat": false,
+      "prompt": "Haz el vestido azul sin mangas",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 191,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 607.026,
+        "prompt_per_token_ms": 31.948736842105262,
+        "prompt_per_second": 31.300142003802144,
+        "predicted_n": 30,
+        "predicted_ms": 3770.138,
+        "predicted_per_token_ms": 130.00475862068964,
+        "predicted_per_second": 7.692026127425574
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.375,
+      "process_memory_bytes": {
+        "rss": 4602806272,
+        "vms": 2261671936,
+        "num_page_faults": 1389770,
+        "peak_wset": 4627709952,
+        "wset": 4602806272,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2261671936,
+        "peak_pagefile": 2286915584,
+        "private": 2261671936
+      }
+    },
+    {
+      "case_index": 6,
+      "repeat": false,
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 189,
+        "total_tokens": 214,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 17,
+        "prompt_ms": 622.087,
+        "prompt_per_token_ms": 36.59335294117647,
+        "prompt_per_second": 27.32736739394972,
+        "predicted_n": 25,
+        "predicted_ms": 3381.238,
+        "predicted_per_token_ms": 140.88491666666667,
+        "predicted_per_second": 7.0979919189362
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.016,
+      "process_memory_bytes": {
+        "rss": 4602265600,
+        "vms": 2261258240,
+        "num_page_faults": 1428255,
+        "peak_wset": 4627927040,
+        "wset": 4602265600,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2261258240,
+        "peak_pagefile": 2287009792,
+        "private": 2261258240
+      }
+    },
+    {
+      "case_index": 7,
+      "repeat": false,
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 190,
+        "total_tokens": 215,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 680.651,
+        "prompt_per_token_ms": 37.813944444444445,
+        "prompt_per_second": 26.44527077753504,
+        "predicted_n": 25,
+        "predicted_ms": 2735.142,
+        "predicted_per_token_ms": 113.96424999999999,
+        "predicted_per_second": 8.77468153390208
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.422,
+      "process_memory_bytes": {
+        "rss": 4597993472,
+        "vms": 2257788928,
+        "num_page_faults": 1467069,
+        "peak_wset": 4627927040,
+        "wset": 4597993472,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2257788928,
+        "peak_pagefile": 2287009792,
+        "private": 2257788928
+      }
+    }
+  ],
+  "server_pid": 19360,
+  "load_seconds": 4.218,
+  "memory_loaded_bytes": {
+    "rss": 4445122560,
+    "vms": 2136379392,
+    "num_page_faults": 1135929,
+    "peak_wset": 4445122560,
+    "wset": 4445122560,
+    "peak_paged_pool": 5392512,
+    "paged_pool": 5392320,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 15920,
+    "pagefile": 2136379392,
+    "peak_pagefile": 2136387584,
+    "private": 2136379392
+  },
+  "summary": {
+    "cases": 8,
+    "passed": 8,
+    "false_color": 0,
+    "missed_color": 0,
+    "errors": 0,
+    "declared_refusals": 0,
+    "invalid_completions": 0,
+    "median_seconds": 4.0005,
+    "max_seconds": 6.907
+  },
+  "memory_before_close_bytes": {
+    "rss": 4597993472,
+    "vms": 2257788928,
+    "num_page_faults": 1467069,
+    "peak_wset": 4627927040,
+    "wset": 4597993472,
+    "peak_paged_pool": 5392512,
+    "paged_pool": 5392320,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 16328,
+    "pagefile": 2257788928,
+    "peak_pagefile": 2287009792,
+    "private": 2257788928
+  },
+  "total_seconds": 38.656,
+  "server_stopped": true
+}

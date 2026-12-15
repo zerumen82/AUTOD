@@ -1,0 +1,16 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+PASS  [1] default_engine = flux_dev_q4 (seguro, no adulto) | got='flux_dev_q4'
+PASS  [2] archivo instalado flux1-dev-Q4_K.gguf | got='D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\diffusion_models\\flux1-dev-Q4_K.gguf'
+PASS  [3a] conf steps=20 | got=20
+PASS  [3b] conf cfg=3.5 | got=3.5
+PASS  [3c] conf explicit=false (NO adulto por defecto) | got=False
+PASS  [2b] load() del default acepta el alias | got='Listo'
+PASS  [4] el default está en el desplegable de la UI | got=['biglove_xl4', 'chroma', 'cyberrealistic_pony', 'flux_dev_abliterated', 'flux_dev_q4', 'flux_q2', 'illustrious_xl_v2', 'juggernaut_xl', 'lustify4', 'noobai_vpred', 'pony_realism', 'schnell', 'wai_illustrious_v17']
+PASS  [5a] abliterated sigue como opción NSFW | got=['biglove_xl4', 'chroma', 'cyberrealistic_pony', 'flux_dev_abliterated', 'flux_dev_q4', 'flux_q2', 'illustrious_xl_v2', 'juggernaut_xl', 'lustify4', 'noobai_vpred', 'pony_realism', 'schnell', 'wai_illustrious_v17']
+PASS  [5b] chroma sigue como opción NSFW | got=['biglove_xl4', 'chroma', 'cyberrealistic_pony', 'flux_dev_abliterated', 'flux_dev_q4', 'flux_q2', 'illustrious_xl_v2', 'juggernaut_xl', 'lustify4', 'noobai_vpred', 'pony_realism', 'schnell', 'wai_illustrious_v17']
+OK: 9 comprobaciones de default_engine de Generate

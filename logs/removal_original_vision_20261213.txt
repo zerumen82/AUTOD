@@ -1,0 +1,60 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Región medida a 622x826 con la foto alrededor (8.7% de máscara); fuera de esa ventana no entra
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[FluxClient] Unload sincrono (VRAM baja (1111MB libres)): OK — 7078MB libres de 8192MB
+[FluxClient] Resolución efectiva LongCat: 622x826 -> 896x1184 (1.06 MP)
+[FluxClient] LongCat Turbo CFG=1: omitida codificación negativa redundante
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=index_timestep_zero, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '11', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/12 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/12 | transcurrido 0:01 | último evento WS hace 0.0s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:03 | último evento WS hace 0.6s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:11 | último evento WS hace 8.8s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 0:13 | último evento WS hace 0.5s | HTTP máx 0.03s | callback máx 0.00s
+[FluxClient] Muestreando (15s)
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 0:21 | último evento WS hace 8.7s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 0:29 | último evento WS hace 17.0s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando (30s)
+[ComfyUI] Muestreando paso 1/12 | 8% | paso 1/12 | transcurrido 0:33 | último evento WS hace 0.7s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 1/12 | 8% | paso 1/12 | transcurrido 0:41 | último evento WS hace 8.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/12 | 17% | paso 2/12 | transcurrido 0:43 | último evento WS hace 0.6s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 2/12 (45s)
+[ComfyUI] Muestreando paso 2/12 | 17% | paso 2/12 | transcurrido 0:51 | último evento WS hace 8.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/12 | 25% | paso 3/12 | transcurrido 0:52 | último evento WS hace 0.9s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/12 | 33% | paso 4/12 | transcurrido 1:00 | último evento WS hace 0.1s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 4/12 (60s)
+[ComfyUI] Muestreando paso 4/12 | 33% | paso 4/12 | transcurrido 1:08 | último evento WS hace 8.2s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/12 | 42% | paso 5/12 | transcurrido 1:09 | último evento WS hace 0.1s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 5/12 (75s)
+[ComfyUI] Muestreando paso 5/12 | 42% | paso 5/12 | transcurrido 1:17 | último evento WS hace 8.2s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/12 | 50% | paso 6/12 | transcurrido 1:19 | último evento WS hace 0.9s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/12 | 50% | paso 6/12 | transcurrido 1:27 | último evento WS hace 9.1s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 7/12 | 58% | paso 7/12 | transcurrido 1:28 | último evento WS hace 0.6s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 7/12 (90s)
+[ComfyUI] Muestreando paso 7/12 | 58% | paso 7/12 | transcurrido 1:37 | último evento WS hace 8.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 8/12 | 67% | paso 8/12 | transcurrido 1:38 | último evento WS hace 0.6s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 8/12 (105s)
+[ComfyUI] Muestreando paso 9/12 | 75% | paso 9/12 | transcurrido 1:46 | último evento WS hace 0.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/12 | 83% | paso 10/12 | transcurrido 1:54 | último evento WS hace 0.5s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 10/12 (120s)
+[ComfyUI] Muestreando paso 10/12 | 83% | paso 10/12 | transcurrido 2:02 | último evento WS hace 8.7s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 11/12 | 92% | paso 11/12 | transcurrido 2:03 | último evento WS hace 0.7s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Decodificando VAE | 100% | paso 12/12 | transcurrido 2:11 | último evento WS hace 0.5s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Decodificando VAE (135s)
+[ComfyUI] Guardando imagen | 100% | paso 12/12 | transcurrido 2:16 | último evento WS hace 0.4s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 12/12 | transcurrido 2:17 | último evento WS hace 1.0s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 10s | KSampler 119s | VAEDecode 4s | SaveImage 0s | 8.9s/paso ×12
+[ComfyUI] Tiempos: cliente monotónico=137.094s | reloj pared=137.106s | servidor=136.107s | HTTP máx=0.078s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 5063MB de 8192MB)
+[FluxClient] Generación completa. std=59.60, mean=94.75
+[ImgEditor] Pegado con borde suave: 1px de feather (8.7% del recorte); transición mínima en el contorno
+RESULT diagnostics\out\removal_20261213\original_vision OK (201s)

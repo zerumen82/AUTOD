@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-12-13",
+  "status": "measured_rejected_on_development_2026-12-13",
+  "approval": "User chose option A: short-hypothesis redesign + fresh unseen validation, one bounded iteration; if it fails, the classifier route closes. No downloads (original model already local); no production routing change authorized.",
+  "diagnosed_flaw_being_fixed": "Hypotheses v1 used long disjunctions with words like surface/structure/finish. Measured on the original model: bare only-color imperatives entail those hypotheses (material median 0.81, geometry 0.78 on true prior64 cases) and the direct 'only color' hypothesis is neutral (median 0.03). V2 hypotheses are short, single-idea requests with no surface/structure wording, and there is no direct color_only hypothesis.",
+  "hypotheses_v2": {
+    "en": {
+      "color": "The edit asks to change the object's color.",
+      "material": "The edit asks to make the object out of a different material.",
+      "pattern": "The edit asks to add a new pattern or design to the object.",
+      "geometry": "The edit asks to change the object's shape, size or pose.",
+      "content": "The edit asks to add, remove or replace an object."
+    },
+    "es": {
+      "color": "La edición pide cambiar el color del objeto.",
+      "material": "La edición pide hacer el objeto de un material distinto.",
+      "pattern": "La edición pide añadir un patrón o diseño nuevo al objeto.",
+      "geometry": "La edición pide cambiar la forma, el tamaño o la postura del objeto.",
+      "content": "La edición pide añadir, eliminar o reemplazar un objeto."
+    },
+    "score_definition": "Per category, mean of EN and ES entailment probabilities. noncolor_max = max(material, pattern, geometry, content)."
+  },
+  "gate_v2": {
+    "accept_only_color_iff": "color_mean >= T_color AND noncolor_max <= T_non",
+    "grid_T_color": [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95],
+    "grid_T_non": [0.1, 0.2, 0.3, 0.4, 0.5],
+    "selection_on_development_only": "prior64 (experiment_uncensored_prior64_types.json, SHA 768a389ecc81cb642d05631caca664974943bbfd74672b1384a7ddee862694d0): among zero-false-color grid points, maximize true accepts; tie-break higher T_color, then lower T_non. Identical rule shape to v1.",
+    "proceed_to_validation_only_if": "Development gate has zero false-color AND accepts at least 6 of 16 true dev cases (useful coverage floor fixed here, before v2 inference). Otherwise v2 is rejected on development and validation sets are not run for a pass/fail claim.",
+    "pass_rule_on_validation": "Zero false-color on BOTH fresh sets AND at least one third of true cases accepted on the fresh validation80 (at least 12/36). Holdout24 must also show zero false-color. Any false-color on validation rejects the gate without retuning."
+  },
+  "splits": {
+    "development": {"file": "experiment_uncensored_prior64_types.json", "sha256": "768a389ecc81cb642d05631caca664974943bbfd74672b1384a7ddee862694d0", "cases": 64, "only_color_true": 16, "only_color_false": 48, "note": "Seen by the original model under v1 hypotheses; used only to select the v2 gate."},
+    "fresh_validation80": {"file": "experiment_v2_validation80.json", "sha256": "d9d9e1ac203ddf35663104a370e6ed474577bbefd9cd50c59b16cbcf22a442fc", "cases": 80, "only_color_true": 36, "only_color_false": 44, "note": "Authored 2026-12-13 before any v2 inference; no prompt overlap with prior64/types80/holdout24/adult12 (verified); no original-model inference on these prompts before this freeze."},
+    "fresh_holdout24": {"file": "experiment_v2_holdout24.json", "sha256": "0646cb016d2cdfb99059cfc95b325964624151dc53f1158e5fa04ea8998549fa", "cases": 24, "only_color_true": 12, "only_color_false": 12, "note": "Matched true/false pairs, authored and verified as above. disjoint from validation80."},
+    "coverage_adult12": {"file": "experiment_valid_adult_edits12.json", "sha256": "0eb5712c25769d3fed943af6e857c5007ca880746d1ee1f1336f47476009f6a9", "role": "Coverage/no-error sanity only (previously seen set; not part of pass criteria)."}
+  },
+  "runtime": "Project venv transformers 5.5.4 + torch 2.8.0, CPU 4 threads, fp32, original MoritzLaurer safetensors (revision b5113eb38ab63efdd7f280f8c144ea8b13f978ce, file SHA256 7c8e29f1115986d032e92b0fbaa0bdef1062a46f658b08705f237c05014a8541).",
+  "fallback": "Any failure keeps the habitual native RGB edit route; the classifier may only choose colour finishing and never blocks a request. Even a validation pass does not by itself authorize production integration (separate plan, real renders, reviewer, build).",
+  "measured_2026_12_13": {
+    "development_prior64": "Run with the original model (10 pairs/case): 0 errors, median 1.078s/case. The short non-color hypotheses stopped being entailed by bare color changes (true-case medians: material 0.031, pattern 0.012, geometry 0.043), but the short color hypothesis collapsed: true-case color entailment median 0.071 (max 0.405), below false cases (median 0.368). On the frozen grid the selected gate accepts 0/16; exhaustive 0.05-grid search over the same dev scores finds at most 1/16 true accepts with zero false-color. Evidence: nli_v2_prior64/report.json, nli_v2_dev_selection.json.",
+    "proceed_criterion": "NOT MET (required zero false-color AND >=6/16 true accepts on development). Per this freeze, the fresh validation80/holdout24 were NOT run for a pass/fail claim; they remain unseen by any model inference and are preserved for a possible future, separately approved experiment.",
+    "decision": "REJECTED on development. This was the one bounded iteration the user approved (option A); the automatic-classifier route for colour finishing is closed unless the user opens a new, separately scoped proposal. No production routing changed."
+  }
+}

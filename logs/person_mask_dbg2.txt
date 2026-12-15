@@ -1,0 +1,10 @@
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+INFO:roop.img_editor.clothing_segmenter:[ClothingSegmenter] Ô£à CLIPSeg cargado localmente en cpu
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] CLIPSeg persona: cov=59.5%
+MINMAX= 0 255 MEAN= 151.80542222222223
+UNIQUE_SAMPLE= [np.uint8(0), np.uint8(1), np.uint8(2), np.uint8(5), np.uint8(9)] ... [np.uint8(249), np.uint8(250), np.uint8(251), np.uint8(254), np.uint8(255)]

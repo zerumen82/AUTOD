@@ -1,0 +1,101 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Análisis semántico desactivado — params por defecto
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: Remove the spoon beside the cup. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: subject (Global: True)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: Remove the spoon beside the cup. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Edición global detectada (sin máscara)
+[ImgEditor] Iniciando generación con motor: longcat
+[ImgEditor] Enviando a ComfyUI (longcat, version=test.gguf)...
+[ImgEditor] Kontext ref=index
+[ImgEditor] Acabado TOP post-edit (LongCat pulido + caras)
+[QualityFinisher] Análisis adaptativo tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[TopTier] Post-edit TOP — mag=0.58 poster=0.84 body=False
+[ImgEditor] Post-acabado omitido: 'Client' object has no attribute 'is_available'
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-acabado medido (poster=0.84, nit=0.00): acabado adaptativo (nitidez 1.08)
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis adaptativo tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-calidad conservadora: limpieza descartada (poster 0.84→0.84)
+[ImgEditor] Color OK vs original (sat ratio 1.00, color equilibrado)
+[ImgEditor] Verificación medida omitida: 'str' object has no attribute 'get'
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[DEBUG] Haciendo request HTTP a puerto 8188...
+[DEBUG] HTTP error en puerto 8188: CPU contract forbids HTTP; inject an explicit test double
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[ImgEditor] Cambio medido: 1600 px (4.17%)
+ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+[InstructionVerifier] Moondream no se puede ejecutar: la compilación de llama_cpp no expone descarga a GPU (el proyector se ejecutaría en CPU, ruta que aborta el proceso)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[2026-12-14 09:15:05,834] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 09:15:08,894] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] Verificación del objetivo: «spoon» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[PASS] remove: image produced
+[PASS] remove: no extra focal regeneration
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Análisis semántico desactivado — params por defecto
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: Add a spoon beside the cup. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: subject (Global: True)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: Add a spoon beside the cup. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Edición global detectada (sin máscara)
+[ImgEditor] Iniciando generación con motor: longcat
+[ImgEditor] Enviando a ComfyUI (longcat, version=test.gguf)...
+[ImgEditor] Kontext ref=index
+[ImgEditor] Acabado TOP post-edit (LongCat pulido + caras)
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[TopTier] Post-edit TOP — mag=0.58 poster=0.84 body=False
+[ImgEditor] Post-acabado omitido: 'Client' object has no attribute 'is_available'
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-acabado medido (poster=0.84, nit=0.00): acabado adaptativo (nitidez 1.08)
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-calidad conservadora: limpieza descartada (poster 0.84→0.84)
+[ImgEditor] Color OK vs original (sat ratio 1.00, color equilibrado)
+[ImgEditor] Verificación medida omitida: 'str' object has no attribute 'get'
+[ImgEditor] Cambio medido: 1600 px (4.17%)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[PASS] add: image produced
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Análisis semántico desactivado — params por defecto
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: Change the spoon color to red. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Target: subject (Global: True)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: Change the spoon color to red. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Edición global detectada (sin máscara)
+[ImgEditor] Iniciando generación con motor: longcat
+[ImgEditor] Enviando a ComfyUI (longcat, version=test.gguf)...
+[ImgEditor] Kontext ref=index
+[ImgEditor] Acabado TOP post-edit (LongCat pulido + caras)
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[TopTier] Post-edit TOP — mag=0.58 poster=0.84 body=False
+[ImgEditor] Post-acabado omitido: 'Client' object has no attribute 'is_available'
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-acabado medido (poster=0.84, nit=0.00): acabado adaptativo (nitidez 1.08)
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[QualityFinisher] Análisis reutilizado tier=HD 240×160: plan=restaurar route=naturalidad-global poster=0.84 rest=0.98 nit=0.00 up=0.83 engine=LSDIR x4 (~6 tiles) clahe=off | tiles=omit tex=0% dep=58% sharpen=1.24
+[ImgEditor] Auto-calidad conservadora: limpieza descartada (poster 0.84→0.84)
+[ImgEditor] Color OK vs original (sat ratio 1.00, color equilibrado)
+[ImgEditor] Verificación medida omitida: 'str' object has no attribute 'get'
+[ImgEditor] Cambio medido: 1600 px (4.17%)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[PASS] edit: image produced
+[PASS] non-removal control completed
+
+5/5

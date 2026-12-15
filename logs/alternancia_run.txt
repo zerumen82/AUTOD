@@ -1,0 +1,241 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+
+[ComfyLauncher] ========================================
+[ComfyLauncher] INICIANDO ComfyUI en puerto 8188
+[ComfyLauncher] ========================================
+
+[ComfyLauncher] Puerto establecido: 8188
+[ComfyLauncher] VRAM detectada: 8GB ÔåÆ usando normal (por defecto)
+[ComfyLauncher] Ejecutando: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe -u D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\main.py --port 8188 --reserve-vram 2.0 --temp-directory D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime --disable-async-offload --disable-dynamic-vram
+[ComfyLauncher] Directorio: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI
+[ComfyLauncher] Python: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ComfyLauncher] ---------------------------------------
+[ComfyLauncher] Proceso creado (PID: 21476)
+
+[ComfyLauncher] Esperando respuesta de ComfyUI...
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.tables
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.types
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.comments
+[ComfyUI] [1m[33m[WARNING][0m On windows we are currently forcing single GPU mode in ComfyUI due to a Nvidia related issue, if you want to disable this use: --cuda-device all
+[ComfyUI] [32m[INFO][0m Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] [32m[INFO][0m Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] [32m[INFO][0m Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+[ComfyUI] [32m[INFO][0m Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] Prestartup times for custom nodes:
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] [1m[33m[WARNING][0m WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[ComfyUI] WARNING WARNING WARNING
+[ComfyUI] If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+[ComfyUI] 
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_hit_on_mesh', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'vsa2_attn', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'channel_scale', 'channel_scale_backward', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'loha_bypass', 'loha_bypass_backward', 'loha_merge', 'loha_merge_backward', 'lokr_bypass', 'lokr_bypass_backward', 'lokr_merge', 'lokr_merge_backward', 'lora_bypass', 'lora_bypass_backward', 'lora_merge', 'lora_merge_backward', 'na3d', 'oft_apply', 'oft_apply_backward', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'vsa2_attn', 'w4a8_int8_linear', 'w4a8_packed_linear', 'weight_decompose', 'weight_decompose_backward', 'window_attention']}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Checkpoint files will always be loaded safely.
+[ComfyUI] [32m[INFO][0m Total VRAM 8192 MB, total RAM 32713 MB
+[ComfyUI] [32m[INFO][0m pytorch version: 2.8.0+cu128
+[ComfyUI] [32m[INFO][0m Set vram state to: NORMAL_VRAM
+[ComfyUI] [32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+[ComfyUI] [32m[INFO][0m Enabled pinned memory 13085.0
+[ComfyUI] [32m[INFO][0m Using pytorch attention
+[ComfyUI] [32m[INFO][0m Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+[ComfyUI] [32m[INFO][0m ComfyUI version: 0.48.2
+[ComfyUI] [32m[INFO][0m comfy-aimdo version: 0.6.2
+[ComfyUI] [32m[INFO][0m comfy-kitchen version: 0.2.43
+[ComfyUI] [1m[33m[WARNING][0m WARNING: Python 3.10 will be EOL on October 31 2026, please consider upgrading to a newer version.
+[ComfyUI] [1m[33m[WARNING][0m Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon. If you use gguf we recommend keeping dynamic vram enabled and using native ComfyUI model formats instead. ComfyUI native formats like fp8, int8 and w4a8 will be faster even if they are larger than your memory.
+[ComfyUI] [32m[INFO][0m Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+[ComfyUI] [32m[INFO][0m comfyui-frontend-package version: 1.61.13
+[ComfyUI] [32m[INFO][0m comfyui-workflow-templates version: 0.11.132
+[ComfyUI] [32m[INFO][0m comfyui-embedded-docs version: 0.5.19
+[ComfyUI] [32m[INFO][0m comfy-aimdo version: 0.6.2
+[ComfyUI] [32m[INFO][0m comfy-kitchen version: 0.2.43
+[ComfyUI] [32m[INFO][0m [Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+[ComfyUI] [32m[INFO][0m Asset seeder disabled
+[ComfyUI] [32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[ComfyUI] W1215 00:08:52.169000 20728 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[ComfyUI] [32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[ComfyUI] [1m[33m[WARNING][0m Warning: Could not load sageattention: No module named 'triton'
+[ComfyUI] [1m[33m[WARNING][0m sageattention package is not installed, sageattention will not be available
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] Import times for custom nodes:
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+[ComfyUI] [32m[INFO][0m    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+[ComfyUI] [32m[INFO][0m    2.4 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+[ComfyUI] [32m[INFO][0m    3.3 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+[ComfyUI] [32m[INFO][0m   19.5 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] [32m[INFO][0m Using RAM pressure cache.
+[ComfyUI] [32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[ComfyUI] [1m[33m[WARNING][0m [33m
+[ComfyUI] ========================================================================
+[ComfyUI] WARNING: PYTORCH CUDA VERSION BELOW 13.0
+[ComfyUI] Your GPU has compute capability 8.6 (Turing or newer).
+[ComfyUI] PyTorch is using CUDA 12.8.
+[ComfyUI] Performance will be terrible with PyTorch CUDA versions below 13.0.
+[ComfyUI] Please upgrade PyTorch to a CUDA 13.0 or newer build (cu130 or newer).
+[ComfyUI] Update your NVIDIA driver if needed to use that build.
+[ComfyUI] ========================================================================[0m
+[ComfyUI] [32m[INFO][0m Starting server
+[ComfyUI] 
+[ComfyUI] [32m[INFO][0m To see the GUI go to: http://127.0.0.1:8188
+
+[ComfyLauncher] OK ComfyUI INICIADO (tiempo: 93.9s)
+[ComfyLauncher] URL: http://127.0.0.1:8188
+[ComfyLauncher] ========================================
+
+[GenFlux] Usando path: PURE T2I (recomendado para GENERAR sin foto) para flux1-dev-Q4_K.gguf, cfg=3.5
+[GenFlux] Rewriter omitido (modo r├ípido)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[GenFlux] Contenido NSFW OFF: sin prefijo adulto, sin anti-censor ni LoRA adulta
+[GenFlux] [Smart] modelo=flux_dev_q4 steps=20 cfg=3.5 sampler=euler_ancestral scheduler=simple tipo=photoreal explicit=False
+[GenFlux] [1/4] Usuario: a red lighthouse on a rocky shore at sunset, photorealistic, detailed
+[GenFlux] [2/4] Traducci├│n base: a red lighthouse on a rocky shore at sunset, photorealistic, detailed
+[GenFlux] [3/4] A├▒adidos UI: photorealistic RAW photo, film grain, realistic skin, natural daylight, detailed skin pores
+[GenFlux] [4/4] Final ÔåÆ ComfyUI: a red lighthouse on a rocky shore at sunset, photorealistic, detailed, film grain, realistic skin, natural daylight, detailed skin pores
+[GenFlux] Tokens~26 | Neg~82
+[GenFlux] Negativo: lowres, blurry, bad anatomy, text, watermark, cartoon, 3d render, oversaturated, deformed, anime, manga, comic, illustration, cel shaded, stylized, digital art, concept art, painting, drawing, sketch, 2d, toon, cgi, render, overrendered, plastic skin, doll, figurine, airbrushed, waxy skin, smooth skin, flawless skin, video game, flat shading, painterly, artistic
+[GenFlux] LoRA Auto: cat├ílogo autom├ítico SDXL no activo para flux_dev_q4.
+[GenFlux] Negativo sin efecto: el muestreo usa CFG=1; se conserva el texto para otros modelos.
+[ComfyUI] [32m[INFO][0m got prompt
+[GenFlux] Ejecutando: flux1-dev-Q4_K.gguf | Steps=20 | CFG=3.5 | Sampler=euler_ancestral | Scheduler=simple
+[ComfyUI] En cola ComfyUI | 0% | paso 0/20 | transcurrido 0:00 | sin eventos WS | HTTP m├íx 0.00s | callback m├íx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/20 | transcurrido 0:00 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.20s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=['D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\vae\\ae.safetensors']
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] [32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] Cargando modelos | 0% | paso 0/20 | transcurrido 0:08 | ├║ltimo evento WS hace 1.8s | HTTP m├íx 0.20s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m gguf qtypes: Q4_K (161), F32 (50), Q5_K (7), Q6_K (1)
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=['D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\text_encoders\\clip_l.safetensors']
+[ComfyUI] [1m[33m[WARNING][0m clip missing: ['text_projection.weight']
+[ComfyUI] [32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] [32m[INFO][0m Requested to load FluxClipModel_
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:15 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:23 | ├║ltimo evento WS hace 9.2s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:31 | ├║ltimo evento WS hace 17.6s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded completely; 4272.80 MB usable, 3098.31 MB loaded, full load: True
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:40 | ├║ltimo evento WS hace 0.3s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/20 | transcurrido 0:41 | ├║ltimo evento WS hace 0.7s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] [1m[33m[WARNING][0m Warning: This gguf model file is loaded in compatibility mode 'sd.cpp' [arch:flux]
+[ComfyUI] [32m[INFO][0m gguf qtypes: F32 (476), Q4_K (304)
+[ComfyUI] [32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] [32m[INFO][0m model_type FLUX
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[ComfyUI] [32m[INFO][0m Requested to load Flux
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 0:43 | ├║ltimo evento WS hace 0.6s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 0:51 | ├║ltimo evento WS hace 8.9s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 0:59 | ├║ltimo evento WS hace 17.1s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 1:08 | ├║ltimo evento WS hace 25.4s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 1:16 | ├║ltimo evento WS hace 33.8s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 1:24 | ├║ltimo evento WS hace 42.2s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 4220.67 MB usable, 4198.96 MB loaded, 2531.65 MB offloaded, 20.30 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [34m[ComfyUI-Easy-Use] server: [0mv1.3.7 [92mLoaded[0m
+[ComfyUI] [34m[ComfyUI-Easy-Use] web root: [0mD:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use\web_version/v2 [92mLoaded[0m
+[ComfyUI] 
+[ComfyUI] Muestreando | 0% | paso 0/20 | transcurrido 1:33 | ├║ltimo evento WS hace 50.3s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]   0%|          | 0/20 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/20 | 5% | paso 1/20 | transcurrido 1:36 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]   5%|5         | 1/20 [00:05<01:35,  5.01s/it]
+[ComfyUI] Muestreando paso 2/20 | 10% | paso 2/20 | transcurrido 1:39 | ├║ltimo evento WS hace 0.6s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  10%|#         | 2/20 [00:07<01:07,  3.73s/it]
+[ComfyUI] Muestreando paso 3/20 | 15% | paso 3/20 | transcurrido 1:42 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  15%|#5        | 3/20 [00:10<00:56,  3.33s/it]
+[ComfyUI] Muestreando paso 4/20 | 20% | paso 4/20 | transcurrido 1:44 | ├║ltimo evento WS hace 0.0s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  20%|##        | 4/20 [00:13<00:50,  3.17s/it]
+[ComfyUI] Muestreando paso 5/20 | 25% | paso 5/20 | transcurrido 1:47 | ├║ltimo evento WS hace 0.3s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  25%|##5       | 5/20 [00:16<00:45,  3.03s/it]
+[ComfyUI] Muestreando paso 6/20 | 30% | paso 6/20 | transcurrido 1:50 | ├║ltimo evento WS hace 0.5s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  30%|###       | 6/20 [00:19<00:41,  2.98s/it]
+[ComfyUI] Muestreando paso 7/20 | 35% | paso 7/20 | transcurrido 1:53 | ├║ltimo evento WS hace 0.7s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  35%|###5      | 7/20 [00:22<00:38,  2.94s/it]
+[ComfyUI] Muestreando paso 8/20 | 40% | paso 8/20 | transcurrido 1:56 | ├║ltimo evento WS hace 1.0s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  40%|####      | 8/20 [00:25<00:35,  2.92s/it]
+[ComfyUI] Muestreando paso 9/20 | 45% | paso 9/20 | transcurrido 1:58 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  45%|####5     | 9/20 [00:27<00:31,  2.89s/it]
+[ComfyUI] Muestreando paso 10/20 | 50% | paso 10/20 | transcurrido 2:01 | ├║ltimo evento WS hace 0.3s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  50%|#####     | 10/20 [00:30<00:29,  2.93s/it]
+[ComfyUI] Muestreando paso 11/20 | 55% | paso 11/20 | transcurrido 2:05 | ├║ltimo evento WS hace 0.6s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  55%|#####5    | 11/20 [00:33<00:25,  2.89s/it]
+[ComfyUI] Muestreando paso 12/20 | 60% | paso 12/20 | transcurrido 2:08 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  60%|######    | 12/20 [00:36<00:23,  2.90s/it]
+[ComfyUI] Muestreando paso 13/20 | 65% | paso 13/20 | transcurrido 2:10 | ├║ltimo evento WS hace 0.1s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  65%|######5   | 13/20 [00:39<00:20,  2.87s/it]
+[ComfyUI] Muestreando paso 14/20 | 70% | paso 14/20 | transcurrido 2:13 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  70%|#######   | 14/20 [00:42<00:17,  2.85s/it]
+[ComfyUI] Muestreando paso 15/20 | 75% | paso 15/20 | transcurrido 2:16 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  75%|#######5  | 15/20 [00:44<00:14,  2.82s/it]
+[ComfyUI] Muestreando paso 16/20 | 80% | paso 16/20 | transcurrido 2:18 | ├║ltimo evento WS hace 0.1s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  80%|########  | 16/20 [00:47<00:11,  2.81s/it]
+[ComfyUI] Muestreando paso 17/20 | 85% | paso 17/20 | transcurrido 2:21 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  85%|########5 | 17/20 [00:50<00:08,  2.80s/it]
+[ComfyUI] Muestreando paso 18/20 | 90% | paso 18/20 | transcurrido 2:24 | ├║ltimo evento WS hace 0.7s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  90%|######### | 18/20 [00:53<00:05,  2.80s/it]
+[ComfyUI] Muestreando paso 19/20 | 95% | paso 19/20 | transcurrido 2:27 | ├║ltimo evento WS hace 1.0s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI]  95%|#########5| 19/20 [00:56<00:02,  2.80s/it]
+[ComfyUI] 100%|##########| 20/20 [00:58<00:00,  2.82s/it]
+[ComfyUI] 100%|##########| 20/20 [00:58<00:00,  2.95s/it]
+[ComfyUI] [32m[INFO][0m Requested to load AutoencodingEngine
+[ComfyUI] Decodificando VAE | 100% | paso 20/20 | transcurrido 2:29 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Unloaded partially: 1703.57 MB freed, 2495.39 MB remains loaded, 30.45 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [32m[INFO][0m loaded completely; 212.23 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] [32m[INFO][0m [32mPrompt executed in 151.80 seconds[0m
+[ComfyUI] Guardando imagen | 100% | paso 20/20 | transcurrido 2:32 | ├║ltimo evento WS hace 0.3s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Completado | 100% | paso 20/20 | transcurrido 2:32 | ├║ltimo evento WS hace 0.5s | HTTP m├íx 0.33s | callback m├íx 0.00s
+[ComfyUI] Fases: VAELoader 7s | DualCLIPLoaderGGUF 8s | CLIPTextEncode 26s | CLIPTextEncode 1s | UnetLoaderGGUF 2s | KSampler 107s | VAEDecode 2s | SaveImage 0s | 2.8s/paso ├ù20
+[ComfyUI] Tiempos: cliente monot├│nico=152.250s | reloj pared=152.250s | servidor=151.794s | HTTP m├íx=0.328s | callback m├íx=0.000s
+[QualityFinisher] An├ílisis adaptativo tier=HD 768├ù768: plan=restaurar route=naturalidad-global poster=0.81 rest=0.93 nit=0.69 up=0.54 engine=ESRGAN x2 clahe=off | tiles=omit tex=0% dep=58% sharpen=1.07
+[GenFlux] Post-acabado (1/1): acabado adaptativo (r├ípido, nitidez 1.06)
+RESULT {"engine": "flux_dev_q4", "prompt": "a red lighthouse on a rocky shore at sunset, photorealistic, detailed", "seed": 424242, "started_comfy": true, "load": [true, "Listo"], "seconds": 255.25, "message": "OK", "delivered": true, "file": "logs\\alternancia_v51571_20261215\\generate_lighthouse.png", "sha256": "847887fc132b77878ef95f3796a8227ffe7f75fec643e8988f9705affab30766", "size": [768, 768], "queue_clean_after": true, "config_unchanged": true}
+
+[DEBUG] stop() llamado - COMFYUI_PORT=8188
+[DEBUG] stop() origen:
+File "D:\PROJECTS\AUTOAUTO\diagnostics\run_generate_alternancia_20261215.py", line 108, in <module>
+    main()
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\run_generate_alternancia_20261215.py", line 103, in main
+    comfy_launcher.stop()
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\comfy_launcher.py", line 602, in stop
+    _stop_origin = "".join(traceback.format_stack(limit=6)).strip()
+[DEBUG] Hay proceso tracked: 21476
+[ComfyLauncher] Terminando proceso tracked PID (tree): 21476
+[DEBUG] Puerto a liberar: 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188 ya no tiene LISTENING
+[ComfyLauncher] Acciones: ['tracked 21476 tree-killed']
+ALTERNANCIA DONE

@@ -1,0 +1,20 @@
+{
+  "name": "Sin bandas",
+  "description": "Preset de fábrica v5.1437 — degradados limpios con grano fino",
+  "sliders": {
+    "denoise_strength": 45,
+    "sharpen_strength": 10,
+    "recover_faces_strength": 0.0,
+    "upscale_factor": 1,
+    "exposure": 1.0,
+    "shadow": 1.0,
+    "highlight": 1.0,
+    "temperature": 50,
+    "grain_strength": 3,
+    "grain_size": 2,
+    "deband_strength": 65,
+    "vibrance": 100,
+    "face_model": "GFPGAN"
+  },
+  "models": {}
+}

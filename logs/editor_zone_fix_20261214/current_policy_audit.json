@@ -1,0 +1,32 @@
+{
+  "configured_longcat_steps": 8,
+  "body_zone_steps_in_code": 24,
+  "local_policy": {
+    "enabled": true,
+    "measurement_context_fraction": 0.35,
+    "generation_context_fraction": 1.0,
+    "probability_threshold": 0.4,
+    "min_seed_retention": 0.2,
+    "min_candidate_anchor": 0.5,
+    "min_component_share": 0.01,
+    "max_crop_coverage": 0.9,
+    "max_photo_coverage": 0.5,
+    "max_growth_ratio": 8.0,
+    "min_pixels": 400,
+    "preserve_original_reference": true,
+    "_doc": "v5.1565: local measurement keeps every substantial anchored source component; ambiguous instance selection retains the original mask. Confirmed local targets use wider generation context and the original photo instead of a LaMa cover, measured on real source photos. No class or vocabulary rules; budget unchanged. Source component recall 0.20 measured on the transparent-heel photo: one coarse component includes the lower leg and its local shoe retains 24.6%; each local component must separately retain >=50% source anchoring. Confirmed local target margin 0.16*sqrt(area) covers thin boundary remnants.",
+    "write_margin_fraction": 0.16,
+    "restore_background": true,
+    "min_subject_write_fraction": 0.1,
+    "min_generated_skin_retention": 0.8,
+    "group_small_components": true
+  },
+  "review_snapshot": {
+    "roop/img_editor/object_grounding.py": "455e7d1c87fb4e4358d5cb51cd3ef6f0c9c6d6138acfa7298207a59079cdf51f",
+    "roop/img_editor/selected_region_edit.py": "eb1f9df4a0a24e49b61954ccc4da7f76cf9282aa293277d7b1cba07ec97717d3",
+    "roop/img_editor/img_editor_manager.py": "d23220ad969540465b0ed6d43abd517eb9b807d8e32672ca830b32f327dc3b20",
+    "config/editor_selection.json": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+    "diagnostics/probe_editor_local_target_20261214.py": "2dd6b4f27815504905b5372a8c6b70f585f51a28f9d03225114eb153e7754b40",
+    "diagnostics/verify_editor_zone_fix_real_20261214.py": "4e516fede5a6c7cde8cab7f0d145a6b8ae03440f699b2777becbe14c263605a1"
+  }
+}

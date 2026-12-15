@@ -1,0 +1,16 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[FluxClient] Resolución efectiva LongCat: 512x512 -> 1024x1024 (1.05 MP)
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\logs\perfect_20261213\try_aligned_body.py", line 25, in <module>
+    assert result is not None,note
+AssertionError: Error subiendo imagen a ComfyUI (500): 500 Internal Server Error  Server got itself in trouble; no se reintenta automáticamente

@@ -1,0 +1,140 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: exposición completa EXPLÍCITA → persona medida completa (con cabeza)
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.74) → persona medida completa (con cabeza) (51636 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+PASS measured_body_change_writes_the_measured_zone
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: exposición completa EXPLÍCITA → persona medida completa (con cabeza)
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.74) → persona medida completa (con cabeza) (51636 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+PASS body_change_with_other_people_preserves_the_frame
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: exposición completa EXPLÍCITA → persona medida completa (con cabeza)
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.74) → persona medida completa (con cabeza) (51636 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+PASS body_change_without_other_people_writes_the_measured_zone
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: retirada corporal coordinada; zona ampliada a persona medida menos la cabeza
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.71) → persona medida menos la cabeza (39936 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'VestSegmenter' object has no attribute 'model'
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.71) → zona de ropa medida (39936 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: retirada corporal coordinada; zona ampliada a persona medida menos la cabeza
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.26) → persona medida menos la cabeza (39936 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'VestSegmenter' object has no attribute 'model'
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.26) → zona de ropa medida (39936 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+PASS garment_fragment_widens_to_the_person
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+PASS multi_clause_uncover_preserves_requested_scope
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: cambio de apariencia medido sobre la cabeza seleccionada → recorte con contexto y texto medido (la zona marcada es lo que se escribe)
+[ImgEditor] Borde de cabeza armonizado con la foto
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS appearance_change_on_a_head_uses_the_focal_recipe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: cambio de postura/ángulo medido → Kontext img2img puro, marco reinterpretado (el texto manda; las caras de las demás personas se conservan)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS pose_change_reinterprets_the_frame
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS clothing_change_does_not_reinterpret_the_frame
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS unmeasured_instruction_is_reported_not_hidden
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS ordinary_edit_keeps_its_own_regime
+[ImgEditor] Dynamic Params: Mag=0.65, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: exposición completa EXPLÍCITA → persona medida completa (con cabeza)
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.74) → persona medida completa (con cabeza) (51636 px)
+[ImgEditor] Kontext Prompt: Instruction: The woman is naked, without shoes.... Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The woman is fully nude, bare skin, no clothing at all. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Selección: cambio corporal medido → LongCat Turbo con máscara, el prompt se escribe en la persona medida completa (con cabeza) (el resto de la foto se conserva)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona falló: 'MeasuredSegmenter' object has no attribute 'model'
+PASS explicit_longcat_selection_uses_the_measured_native_recipe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS selected_head_is_not_blinded
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['person']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['person'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS ordinary_edit_exterior_stays_pixel_exact
+H-EDIT-SELECT regime CPU: 13/13 PASS; failures=[]

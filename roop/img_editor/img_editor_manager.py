@@ -254,8 +254,8 @@ class ImgEditorManager:
         caza a primera pasada).
         """
         try:
-            from roop.face_util import get_face_analyser, preprocess_image_for_detection
-            analyser = get_face_analyser()
+            from roop.face_util import get_face_analyser_cpu, preprocess_image_for_detection
+            analyser = get_face_analyser_cpu()
             if analyser is None:
                 return []
             bgr = cv2.cvtColor(np.array(image.convert("RGB")), cv2.COLOR_RGB2BGR)
@@ -493,8 +493,8 @@ class ImgEditorManager:
             faces_after = len(self._detect_edit_faces(edited))
             person_gain = faces_after - faces_before
             target = (
-                self._extract_addition_target(raw_prompt)
-                or self._extract_addition_target(translated_prompt)
+                self._extract_addition_target(translated_prompt)
+                or self._extract_addition_target(raw_prompt)
             )
             evidence: Dict[str, Any] = {}
             if target:
@@ -518,7 +518,6 @@ class ImgEditorManager:
                         masker.unload()
             fresh_area = float(evidence.get("fresh_area") or 0.0)
             min_fresh = settings["addition"]["min_fresh_area"]
-            min_people = settings["addition"]["min_person_count_gain"]
             detail["addition"] = {
                 "target": target,
                 "faces_before": faces_before,
@@ -527,21 +526,27 @@ class ImgEditorManager:
                 "fresh_area": fresh_area,
                 "evidence": evidence,
             }
-            if person_gain < min_people and fresh_area < min_fresh:
+            # A new face is not evidence that the requested object exists.
+            # The exact target must be grounded even when faces increase.
+            if fresh_area < min_fresh:
                 problems.append(
                     "no se midió rastro del añadido pedido "
                     f"(caras {faces_before}→{faces_after}, "
                     f"evidencia nueva {fresh_area:.4%})"
                 )
+        missing_measurement = bool(wants_zone and zone is None)
         if wants_zone and zone is not None:
             zone_report = zone_change(original, edited, zone)
             detail["zone"] = zone_report
+            missing_measurement = not bool(zone_report.get("available"))
             if zone_report.get("available") and not zone_report.get("ok"):
                 problems.append(
                     "el cambio medido no se ciñó a la zona pedida "
                     f"(dentro {zone_report['inside_ratio']:.2%}, "
                     f"fuera {zone_report['outside_ratio']:.2%})"
                 )
+        if not problems and missing_measurement:
+            return None
         if not problems:
             return {"ok": True, "unmet": "", "detail": detail}
         return {
@@ -1734,6 +1739,40 @@ class ImgEditorManager:
                 ).get("denoise", 1.0))))
         return regime
 
+    def _has_cover_clause(self, text: str) -> bool:
+        """True if any and/y-split part of the instruction measures cover.
+
+        Shared by the global body-state suffix and the local target prompt
+        so both obey the same measured mixed-direction decision (v5.1559:
+        the local prompt added bare-skin wording even when another clause
+        asked to cover, measured in the real log 2026-12-13 «sin zapatos y
+        en ropa interior»). The analyzer already installed measures each
+        part; no vocabulary list decides this.
+        """
+        try:
+            scorer = self._get_semantic_analyzer(full_ai=False)
+        except Exception:
+            return False
+        if scorer is None:
+            return False
+        parts = []
+        for clause_text in self._instruction_clauses(text or ""):
+            parts.extend(
+                part.strip()
+                for part in re.split(r"\s+(?:and|y)\s+", clause_text, flags=re.I)
+                if part.strip()
+            )
+        for scope in parts:
+            try:
+                if (
+                    str(scorer.get_body_direction(scope)) == "cover"
+                    and float(scorer.get_body_transform_intensity(scope)) > 0
+                ):
+                    return True
+            except Exception:
+                continue
+        return False
+
     def _body_state_clause(self, raw: str, body_direction: str,
                            body_intensity: float) -> str:
         """Measured final-state sentence for a body change.
@@ -1768,44 +1807,20 @@ class ImgEditorManager:
             # enviado con la contradicción literal). Medido por
             # cláusula con el mismo analizador: si alguna mide cover
             # sobre el mínimo, no se añade sufijo y manda el texto.
-            try:
-                _scorer = self._get_semantic_analyzer(full_ai=False)
-            except Exception:
-                _scorer = None
-            if _scorer is not None:
-                _mixed_cover = False
-                # «and»/«y» reparten la petición en subcláusulas que el
-                # divisor principal no separa («go without a blouse and
-                # wear a bra» es una sola cláusula para él, pero la
-                # segunda mitad mide cover por sí sola). La forma
-                # elíptica («y con sujetador») no mide nada en el
-                # analizador: ahí el sufijo sigue saliendo (límite de
-                # medición conocido, sin inventar vocabulario).
-                _parts = []
-                for _clause_text in self._instruction_clauses(raw):
-                    _parts.extend(
-                        part.strip() for part in re.split(
-                            r"\s+(?:and|y)\s+", _clause_text, flags=re.I,
-                        ) if part.strip()
-                    )
-                for _scope in _parts:
-                    try:
-                        if (
-                            str(_scorer.get_body_direction(_scope)) == "cover"
-                            and float(_scorer.get_body_transform_intensity(_scope)) > 0
-                        ):
-                            _mixed_cover = True
-                            break
-                    except Exception:
-                        continue
-                if _mixed_cover:
-                    print(
-                        "[ImgEditor] Sufijo de desnudez omitido: otra "
-                        "cláusula mide cover (direcciones mezcladas); "
-                        "manda el texto del usuario",
-                        flush=True,
-                    )
-                    return ""
+            # «and»/«y» reparten la petición en subcláusulas que el divisor
+            # principal no separa («go without a blouse and wear a bra» es
+            # una sola cláusula para él, pero la segunda mitad mide cover
+            # por sí sola). La forma elíptica («y con sujetador») no mide
+            # nada en el analizador: ahí el sufijo sigue saliendo (límite
+            # de medición conocido, sin inventar vocabulario).
+            if self._has_cover_clause(raw):
+                print(
+                    "[ImgEditor] Sufijo de desnudez omitido: otra "
+                    "cláusula mide cover (direcciones mezcladas); "
+                    "manda el texto del usuario",
+                    flush=True,
+                )
+                return ""
             measured_clauses = self._full_body_exposure_clauses(raw)
             if measured_clauses:
                 _suffix_clause = max(measured_clauses, key=lambda item: item[1])[0]
@@ -1905,6 +1920,8 @@ class ImgEditorManager:
         body_intensity: float = 0.0,
         angle_change: bool = False,
         pose_change: bool = False,
+        body_reframe: bool = False,
+        global_edit: bool = False,
     ) -> str:
         user_prompt = (user_prompt or "").strip()
         img_context = (img_context or "").strip()
@@ -1947,7 +1964,10 @@ class ImgEditorManager:
                     # la única autoridad: si el pedido no exige pose, se ancla.
                     # 2026-10-08: la cara puede cambiar. El cuarto, los objetos
                     # y la luz se quedan. Sin pose, también el encuadre.
-                    if angle_change or pose_change:
+                    if body_reframe:
+                        from roop.img_editor.element_selection import load_settings
+                        base = load_settings()["edit"]["body_frame_policy"]["prompt_template"].format(instruction=raw)
+                    elif angle_change or pose_change:
                         base = f"Instruction: {raw}. Keep the same room, objects and lighting. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible."
                     else:
                         base = f"Instruction: {raw}. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible."
@@ -1974,6 +1994,19 @@ class ImgEditorManager:
             _free_framing = angle_change or pose_change
             if body_transform:
                 pass  # wrapper body ya asignado arriba (autoridad, con sufijo por dirección)
+            elif _free_framing:
+                # v5.1571 — la postura/vista medida gana a la magnitud: antes
+                # «magnitude < 0.62» atrapaba el pedido en el wrapper de
+                # preservación («keep composition unchanged») y pose/body no
+                # se ejecutaban en qwen_edit (medido 14/12, A/B con wrapper
+                # libre: body resuelto y sin envejecer).
+                # La vista o la postura pedida no existen en la foto. La escena sí.
+                # v5.1575 — el color de la escena sí existe y se queda: medido
+                # 15/12, la regeneración global devolvió paredes y alfombra un
+                # 10 % menos saturadas (sat 0,82) y más frías. El modelo
+                # re-tiñe las superficies grandes al recomponer; nombrarlas es
+                # lo único que el texto puede hacer antes de la medida.
+                base = f"Instruction: Edit this exact photo: {raw}. Keep the same room, objects and lighting. Keep the colours of the room, walls and floor exactly as they are. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible."
             elif magnitude < 0.62:
                 base = f"Instruction: Edit this exact photo: {raw}. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment."
             elif magnitude < 0.75:
@@ -1982,14 +2015,31 @@ class ImgEditorManager:
                 # composición se preserva; el lock de identidad peleaba contra
                 # cambios de pelo/gafas/atributos en el rango anclado).
                 base = f"Instruction: Edit this exact photo: {raw}. Keep the same people present with a strong likeness to them, and preserve the overall composition. The appearance may change as required by the instruction. Apply the change as completely as possible."
-            elif _free_framing:
-                # La vista o la postura pedida no existen en la foto. La escena sí.
-                base = f"Instruction: Edit this exact photo: {raw}. Keep the same room, objects and lighting. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible."
             else:
                 # A local edit may address any visible element. Reuse the
                 # measured-region template without inventing a person/face.
-                from roop.img_editor.element_selection import load_settings
-                base = load_settings()["edit"]["prompt_template"].format(instruction=raw)
+                # v5.1574 — el wrapper de región solo es cierto cuando hay una
+                # zona medida. En una edición GLOBAL sin máscara (señal cero,
+                # cuerpo, postura…) el modelo regenera la foto entera y el
+                # texto le decía «this exact image region» / «selected element»:
+                # no existe tal región ni tal selección (log real 15/12 08:10,
+                # «LA MUJER ESTA A CUATRO PATAS» con mag 0,90 global). El
+                # wrapper global conserva la misma preservación y cambia solo
+                # la geometría que nombra.
+                if global_edit:
+                    # v5.1575 — misma razón que en el wrapper libre: la foto se
+                    # regenera entera y las superficies grandes se re-tiñen.
+                    base = (
+                        f"Instruction: Edit this exact photo: {raw}. Keep the "
+                        "same room, objects, lighting and composition. Keep the "
+                        "colours of the room, walls and floor exactly as they "
+                        "are. Apply "
+                        "the requested change to the subject as completely, "
+                        "strongly and obviously as possible."
+                    )
+                else:
+                    from roop.img_editor.element_selection import load_settings
+                    base = load_settings()["edit"]["prompt_template"].format(instruction=raw)
             # Bypass sin ancla: el cambio pedido manda sobre el estado anterior.
             # Genérico, sin vocabulario (vale para pelo, ropa, pose, fondo...).
             # Sin esto, "strong likeness" hace que el modelo conserve justo el
@@ -2008,6 +2058,7 @@ class ImgEditorManager:
                 magnitude >= 0.70
                 or (body_transform and body_direction == "uncover")
                 or multi_region_edit
+                or _free_framing
             )
             if _bypass_enforce and is_longcat and not quality_only:
                 base += self._change_enforce_clause()
@@ -2020,7 +2071,12 @@ class ImgEditorManager:
             age_hint = ""
             # Solo si claramente madura (InsightFace se equivoca ±10) y NUNCA en
             # body_transform (el hint de arrugas + edición corporal = envejecido).
-            if detected_age is not None and detected_age >= 55 and not body_transform:
+            # v5.1571 — tampoco fuera del régimen anclado de preservación
+            # (< 0.62): en los wrappers libre/similarity el hint envejecía la
+            # cara en cambios globales (medido 14/12: «around 63 years old»
+            # sobre una persona joven, con la estimación además errónea).
+            if (detected_age is not None and detected_age >= 55 and not body_transform
+                    and magnitude < 0.62 and not _free_framing):
                 age_hint = (
                     " The person appears to be around "
                     + str(detected_age)
@@ -2093,8 +2149,23 @@ class ImgEditorManager:
         # and shoes…») y en el recorte a denoise 1.00 —sin ancla— el motor
         # volvió a pintar lo que nombraba: el resultado conservó las medias de
         # rejilla (edit_1793710149.png).
+        # v5.1559 — direcciones mezcladas: el prompt global ya omite el
+        # sufijo de desnudez si otra cláusula mide cover, pero este prompt
+        # local añadía «bare skin with nothing covering it» siempre. Log
+        # real 2026-12-13 («sin zapatos y en ropa interior»): el prompt
+        # local ordenó piel descubierta mientras la petición pedía ropa
+        # interior. Misma medición compartida; si hay cover, la zona se
+        # reconstruye sin ese estado (rama de reconstrucción neutra).
+        mixed_cover = bool(body_transform and self._has_cover_clause(instruction))
+        if mixed_cover:
+            print(
+                "[ImgEditor] Prompt local sin estado de piel descubierta: "
+                "otra cláusula mide cover (direcciones mezcladas)",
+                flush=True,
+            )
+        effective_body_transform = bool(body_transform and not mixed_cover)
         parts = [f"Remove the {object_name} completely; nothing of it may remain."]
-        if body_transform:
+        if effective_body_transform:
             parts.append(
                 "Naturally reconstruct the area it occupied: the measured area "
                 "shows bare skin with nothing covering it, and no translucent, "
@@ -2104,7 +2175,7 @@ class ImgEditorManager:
             from roop.img_editor.element_selection import load_settings
 
             parts.append(load_settings()["edit"]["removal_reconstruction_prompt"])
-        if lower_body and body_transform:
+        if lower_body and effective_body_transform:
             # La zona medida cae en la parte baja de la persona, así que lo que
             # el muestreador tiene que pintar allí es el estado posterior al
             # «quitar». «Bare feet» se quedaba corto cuando lo medido son unas
@@ -2152,6 +2223,93 @@ class ImgEditorManager:
 
             return Image.fromarray(gen_arr.astype(np.uint8))
         return generated
+
+    def _realign_global_surfaces(
+        self, original: Image.Image, generated: Image.Image, strength: float = 0.8,
+    ):
+        """Devuelve el color de las superficies que NO cambiaron (v5.1575).
+
+        Medido el 15/12 sobre `edit_1797318710.png` («LA MUJER ESTA A CUATRO
+        PATAS», Qwen global): el vigilante de color imprimió «Color OK vs
+        original (sat ratio 0.82, color equilibrado)» porque su umbral es 35 %.
+        Aunque se bajara el umbral tampoco dispararía: exige que el desvío sea
+        uniforme por baldosas y un cambio de postura mueve el cuerpo de baldosa
+        (dispersión medida 0,53-1,20), así que toda regeneración global se
+        queda sin corrección. Sobre el 37,6 % del cuadro que quedó intacto la
+        entrega había perdido 10 % de saturación, 2,4 de L y ganado 1,0 de b
+        (paredes y alfombra hacia gris-verde).
+
+        Este realineado mide SOLO esa superficie intacta —diferencia por píxel
+        menor que 10, erosionada 5×5 para no rozar bordes— y aplica un ajuste
+        difuminado de L, b y saturación con límites estrechos (±6 L, ±4 b,
+        saturación dentro de 0,80-1,25). La zona cambiada queda fuera por
+        construcción: el sujeto editado no se toca. En la foto medida devuelve
+        las superficies intactas a la saturación del original (38,2 → 42,6
+        frente a 42,1) y elimina el tinte frío (b +1,01 → +0,02) sin costura
+        visible. Se omite si hay poca superficie intacta, si el resultado ya es
+        casi monocromo (un blanco y negro pedido) o si el color ya es fiel.
+        Solo se llama en ediciones globales SIN máscara.
+        """
+        try:
+            import cv2
+
+            src = np.asarray(original.convert("RGB"), dtype=np.float32)
+            dst_img = generated.convert("RGB")
+            if dst_img.size != original.size:
+                return generated, "omitido: tamaños distintos"
+            dst = np.asarray(dst_img, dtype=np.float32)
+            diff = np.abs(src - dst).mean(axis=2)
+            stable = cv2.erode(
+                (diff < 10.0).astype(np.uint8), np.ones((5, 5), np.uint8),
+            ).astype(bool)
+            share = float(stable.mean())
+            if share < 0.15:
+                return generated, f"omitido: superficie intacta {share:.1%}"
+            src_lab = cv2.cvtColor(src.astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+            dst_lab = cv2.cvtColor(dst.astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+            d_l = float(np.clip(
+                np.median(dst_lab[:, :, 0][stable] - src_lab[:, :, 0][stable]), -6.0, 6.0,
+            ))
+            d_b = float(np.clip(
+                np.median(dst_lab[:, :, 2][stable] - src_lab[:, :, 2][stable]), -4.0, 4.0,
+            ))
+            src_hsv = cv2.cvtColor(src.astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+            dst_hsv = cv2.cvtColor(dst.astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
+            chroma = stable & (src_hsv[:, :, 1] >= 8.0)
+            if int(chroma.sum()) < 500:
+                return generated, "omitido: sin superficie con color"
+            sat_ratio = float(dst_hsv[:, :, 1][chroma].mean()) / max(
+                1.0, float(src_hsv[:, :, 1][chroma].mean()),
+            )
+            if not 0.80 <= sat_ratio <= 1.25:
+                return generated, f"omitido: saturación {sat_ratio:.2f} fuera de rango"
+            if float(dst_hsv[:, :, 1].mean()) < 12.0:
+                return generated, "omitido: resultado casi monocromo"
+            if abs(d_l) < 0.5 and abs(d_b) < 0.5 and abs(sat_ratio - 1.0) < 0.02:
+                return generated, "omitido: color ya fiel"
+            weight = np.clip(
+                cv2.GaussianBlur(stable.astype(np.float32), (0, 0), 9), 0.0, 1.0,
+            )
+            lab = dst_lab.copy()
+            lab[:, :, 0] -= d_l * strength * weight
+            lab[:, :, 2] -= d_b * strength * weight
+            rgb = cv2.cvtColor(
+                np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB,
+            )
+            hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
+            hsv[:, :, 1] = np.clip(
+                hsv[:, :, 1] * (
+                    1.0 + (1.0 / max(0.5, sat_ratio) - 1.0) * strength * weight
+                ),
+                0, 255,
+            )
+            out = Image.fromarray(cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB))
+            return out, (
+                f"aplicado dL={d_l:+.2f} dB={d_b:+.2f} sat={sat_ratio:.3f} "
+                f"superficie intacta={share:.1%}"
+            )
+        except Exception as exc:  # noqa: BLE001 - nunca debe romper una edición
+            return generated, f"omitido: {exc}"
 
     def _feather_mask(self, mask: Image.Image, amount: int = 15) -> Image.Image:
         """Aplica un borde suave a la máscara"""
@@ -4753,7 +4911,7 @@ class ImgEditorManager:
                 f"{scale_up:.2f}x)",
                 flush=True,
             )
-            result, msg = fast_client.generate(
+            result, msg = self._generate_after_gpu_release(fast_client,
                 image=zoom_image, prompt=prompt,
                 negative_prompt=negative_prompt,
                 guidance_scale=1.0,
@@ -4847,6 +5005,36 @@ class ImgEditorManager:
                 part for part in re.split(r"[;\n]|\.(?=\s+|$)", text)
                 if part.strip()
             ]) > 1
+            if not sentence_boundary:
+                # v5.1577 — un fragmento sin predicado ni sesgo propio tras una
+                # adición a la que le falta su objeto es ese objeto (o su
+                # descripción), no una edición independiente: «adds behind the
+                # man watching the scene, on his knees a bald man» (2026-12-15
+                # 11:51) se partía en dos y la segunda subedición afeitaba al
+                # hombre existente en vez de añadir al nuevo. La cláusula
+                # anterior se considera incompleta cuando, siendo adición, no
+                # nombra ningún NP indefinido (el objeto añadido); si ya lo
+                # nombra («pon a la mujer una falda roja, al hombre una camisa
+                # azul»), el fragmento conserva su independencia elíptica. El
+                # sesgo de adición se exige por cláusula, no del texto completo:
+                # en inglés el fragmento lo diluye a neutral (medido 2026-12-15).
+                merged = []
+                for clause in clauses:
+                    if (merged
+                            and not ImgEditorManager._PREDICATE_RE.search(clause)
+                            and analyzer.get_structural_bias(clause) == "neutral"
+                            and analyzer.get_structural_bias(merged[-1]) == "add"
+                            and not re.search(
+                                r"\b(?:a|an|un|una|unos|unas)\s+\w+",
+                                merged[-1], flags=re.I)):
+                        merged[-1] = f"{merged[-1]}, {clause}"
+                    else:
+                        merged.append(clause)
+                clauses = merged
+                has_predicate = any(
+                    ImgEditorManager._PREDICATE_RE.search(clause)
+                    for clause in clauses
+                )
             # Coordinated noun lists belong to one addition. A different
             # measured operation in another clause remains an independent edit,
             # even when it is an imperative without a modal/copular predicate.
@@ -5055,7 +5243,10 @@ class ImgEditorManager:
             (people >= 96).astype(np.uint8), np.ones((3, 3), np.uint8),
         ) * 255
         keep = Image.fromarray(shrunk, "L").filter(ImageFilter.GaussianBlur(2))
-        return Image.composite(source.convert("RGB"), generated.convert("RGB"), keep)
+        resized = generated.convert("RGB")
+        if resized.size != source.size:
+            resized = resized.resize(source.size, Image.Resampling.LANCZOS)
+        return Image.composite(source.convert("RGB"), resized, keep)
 
     def _background_change_fraction(
         self, source: Image.Image, generated: Image.Image,
@@ -5074,6 +5265,17 @@ class ImgEditorManager:
             return 0.0
         delta = np.max(np.abs(right - left), axis=2)
         return float((delta[zone] > 30).mean())
+
+    @staticmethod
+    def _measured_sampling(operation: str) -> dict:
+        from roop.img_editor.element_selection import load_settings
+
+        sample = dict(load_settings()["edit"]["measured_sampling"][operation])
+        if (int(sample["num_inference_steps"]) < 1
+                or not 0.0 < float(sample["denoise"]) <= 1.0
+                or not isinstance(sample["no_kontext"], bool)):
+            raise ValueError(f"Invalid measured sampling recipe: {operation}")
+        return sample
 
     def _compose_background_prompt(self, instruction: str) -> str:
         """Prompt of a scenery change that must keep the measured people.
@@ -6978,6 +7180,121 @@ class ImgEditorManager:
             )
             return None
 
+    def _use_body_full_frame(self, image, facts, passes, request_region, faces):
+        """Use the approved reframe only for a measured whole person."""
+        from roop.img_editor.element_selection import load_settings
+
+        settings = load_settings()["edit"]["body_frame_policy"]
+        hint = (_SCOPE_HINT.get() or "auto").strip().lower()
+        hint_applied = _SCOPE_HINT_APPLIED.get() is True
+        if hint_applied and hint != "body":
+            return False
+        if (not (hint_applied and hint == "body")
+                and float(facts.get("body_intensity") or 0.0) < _SCOPE_HINT_STRONG_INTENSITY):
+            return False
+        if (not settings["enabled"] or not facts.get("body")
+                or facts.get("pose") or facts.get("body_direction") != "change"
+                or request_region is not None or len(passes) != 1
+                or len(faces or ()) != 1
+                or passes[0].get("requested_part")
+                or facts.get("local_appearance") or facts.get("local_region")
+                or facts.get("structural_add") or facts.get("structural_remove")
+                or facts.get("scenario")):
+            return False
+        mask = passes[0].get("mask")
+        if mask is None:
+            return False
+        measured = np.asarray(mask.convert("L").resize(image.size, Image.Resampling.NEAREST))
+        if not self._region_contains_a_face(measured, faces, *image.size):
+            return False
+        minimum = float(settings["min_person_retention"])
+        if not np.isfinite(minimum) or not 0 < minimum <= 1:
+            raise ValueError("Invalid body frame person retention")
+        person = self._build_clipseg_person_mask(image)
+        if person is None:
+            return False
+        person = np.asarray(person.convert("L").resize(image.size, Image.Resampling.NEAREST)) >= 96
+        return bool(person.any() and ((measured >= 96) & person).sum() / person.sum() >= minimum)
+
+    def _body_frame_has_one_face(self, output):
+        """A moved face is allowed; an absent or extra detected face is not."""
+        from roop.img_editor.element_selection import load_settings
+
+        edit_settings = load_settings()["edit"]
+        threshold = float(edit_settings["body_frame_policy"]["face_duplicate_iou"])
+        minimum_side = float(edit_settings["regenerated_face_min_side_px"])
+        if not np.isfinite(minimum_side) or minimum_side <= 0:
+            raise ValueError("Invalid regenerated face minimum side")
+        if not np.isfinite(threshold) or not 0 < threshold < 1:
+            raise ValueError("Invalid body frame face overlap")
+        faces = self._detect_edit_faces(output)
+        boxes, scores = [], []
+        for face in faces:
+            x1, y1, x2, y2 = (float(value) for value in face.bbox)
+            if not np.isfinite([x1, y1, x2, y2]).all() or x2 <= x1 or y2 <= y1:
+                continue
+            if min(x2-x1, y2-y1) < minimum_side:
+                continue
+            boxes.append([x1, y1, x2-x1, y2-y1])
+            scores.append(float(getattr(face, "det_score", 1.0)))
+        return bool(boxes and len(cv2.dnn.NMSBoxes(boxes, scores, 0.0, threshold)) == 1)
+
+    def _body_surface_finish(self, source, generated, mask, texts, box, faces):
+        """Paste the generated surface whole, preserving material and pattern too."""
+        from roop.img_editor.element_selection import load_settings
+        from roop.img_editor.measured_contour import measure_contour
+
+        settings = load_settings()["edit"]["measured_contour"]
+        if any(len(self._instruction_clauses(text)) != 1 for text in texts if text):
+            return None
+        facts = self._prompt_authority_facts(texts[0], texts[-1]) if texts else {}
+        if facts.get("body_direction") in ("uncover", "cover"):
+            return None
+        try:
+            masker = self._get_clipseg_masker()
+            probability = getattr(masker, "probability", None)
+            if not callable(probability):
+                return None
+            local_box = tuple(box) if box is not None else (0, 0, *source.size)
+            sample = generated.convert("RGB").resize(
+                (local_box[2] - local_box[0], local_box[3] - local_box[1]),
+                Image.Resampling.LANCZOS,
+            )
+            updated = source.convert("RGB").copy()
+            updated.paste(sample, local_box[:2])
+            for query in self._request_change_queries(texts):
+                original = measure_contour(source, mask, query, probability,
+                                           settings, faces)
+                if original is None:
+                    continue
+                surface, protected = original
+                if faces and len(protected) != len(faces):
+                    # A whole body/head remains on the geometry route. A
+                    # surface finish cannot silently change its composition.
+                    continue
+                delivered = measure_contour(updated, surface, query, probability,
+                                            settings, faces)
+                if delivered is None:
+                    continue
+                support = np.maximum(np.asarray(surface), np.asarray(delivered[0]))
+                seed = np.asarray(mask.convert("L").resize(source.size, Image.Resampling.NEAREST)) >= 96
+                proposed = support >= 96
+                if (int(proposed.sum()) > max(1, int(seed.sum())) * float(settings["max_growth_ratio"])
+                        or proposed.mean() > float(settings["max_photo_coverage"])):
+                    continue
+                for face_box in set(protected + delivered[1]):
+                    x1, y1, x2, y2 = face_box
+                    support[y1:y2, x1:x2] = 0
+                output = self._integrate_local_generation(
+                    source, sample, Image.fromarray(support), local_box,
+                    keep_measured_mask=True, exact_paste=True,
+                )
+                print("[ImgEditor] Superficie generada completa sobre contorno medido; material y patron conservados", flush=True)
+                return output
+        except (OSError, RuntimeError) as error:
+            print(f"[ImgEditor] Contorno corporal no medido: {error}", flush=True)
+        return None
+
     @staticmethod
     def _recolor_source_texture(
         original: Image.Image, generated: Image.Image, surface: Image.Image,
@@ -7050,6 +7367,16 @@ class ImgEditorManager:
         if bounds is None:
             return None
         result = source.copy()
+        src_small = cv2.cvtColor(photo.astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+        edit_small = cv2.cvtColor(np.asarray(edited.resize(work, Image.Resampling.BOX)), cv2.COLOR_RGB2LAB).astype(np.float32)
+        light_delta = float(np.median((edit_small[..., 0] - src_small[..., 0])[seed]))
+        luminance_delta = None
+        if abs(light_delta) >= float(settings["recolor_texture_min_luminance_shift"]):
+            sigma = max(1.0, span * float(settings["recolor_texture_luminance_sigma_fraction"]))
+            # A bounded work map keeps large photographs tiled as before.
+            delta = (cv2.GaussianBlur(edit_small[..., 0], (0, 0), sigma)
+                     - cv2.GaussianBlur(src_small[..., 0], (0, 0), sigma))
+            luminance_delta = Image.fromarray(delta, "F")
         tile = int(settings["recolor_texture_tile_px"])
         if tile < 64:
             raise ValueError("edit.recolor_texture_tile_px must be at least 64")
@@ -7070,6 +7397,14 @@ class ImgEditorManager:
                 src_lab = cv2.cvtColor(src, cv2.COLOR_RGB2LAB)
                 edit_lab = cv2.cvtColor(sample, cv2.COLOR_RGB2LAB)
                 src_lab[..., 1:] = edit_lab[..., 1:]
+                if luminance_delta is not None:
+                    delta_tile = np.asarray(luminance_delta.resize(
+                        (x2-x, y2-y), Image.Resampling.BILINEAR,
+                        box=(x*work[0]/width, y*work[1]/height,
+                             x2*work[0]/width, y2*work[1]/height)))
+                    src_lab[..., 0] = np.clip(
+                        src_lab[..., 0].astype(np.float32) + delta_tile, 0, 255,
+                    ).astype(np.uint8)
                 coloured = cv2.cvtColor(src_lab, cv2.COLOR_LAB2RGB)
                 blended = (
                     coloured.astype(np.float32) * weight[..., None]
@@ -7091,7 +7426,8 @@ class ImgEditorManager:
         v5.1522: CLIPSeg paint for «boy» can cover several people or stray
         fragments; the writable target is the component(s) holding a face
         (measured geometry, no word lists). With no face inside any
-        component, keep the largest (previous behaviour for cropped people).
+        component, preserve every measured component: the target can be an
+        object, animal or disconnected parts without a human face.
         """
         arr = np.asarray(mask_arr)
         binary = (arr >= 128).astype(np.uint8)
@@ -7102,46 +7438,23 @@ class ImgEditorManager:
             return mask_arr
         height, width = binary.shape[:2]
         keep = np.zeros(num, dtype=bool)
+        from roop.img_editor.element_selection import load_settings
+        face_coverage = float(load_settings()["segmenter"]["face_coverage"])
         for face in faces or ():
             bbox = getattr(face, "bbox", None)
             if bbox is None or len(bbox) < 4:
                 continue
-            cx = int(min(max((float(bbox[0]) + float(bbox[2])) / 2.0, 0), width - 1))
-            cy = int(min(max((float(bbox[1]) + float(bbox[3])) / 2.0, 0), height - 1))
-            label = int(labels[cy, cx])
-            if label > 0:
-                keep[label] = True
+            x1,y1,x2,y2 = (int(value) for value in bbox)
+            x1,y1,x2,y2 = max(0,x1),max(0,y1),min(width,x2),min(height,y2)
+            if x2 <= x1 or y2 <= y1:
+                continue
+            counts = np.bincount(labels[y1:y2,x1:x2].ravel(), minlength=num)
+            keep[1:] |= counts[1:] / float((x2-x1)*(y2-y1)) >= face_coverage
         if not keep[1:].any():
-            # v5.1522 (delta F2 revisor): voto por solape bbox∩componente
-            # antes de caer al mayor (centro fuera no es ausencia de cara).
-            _best_label, _best_overlap = 0, 0
-            for face in faces or ():
-                _bbox = getattr(face, "bbox", None)
-                if _bbox is None or len(_bbox) < 4:
-                    continue
-                _x1 = max(0, int(float(_bbox[0])))
-                _y1 = max(0, int(float(_bbox[1])))
-                _x2 = min(width - 1, int(float(_bbox[2])))
-                _y2 = min(height - 1, int(float(_bbox[3])))
-                if _x2 < _x1 or _y2 < _y1:
-                    continue
-                _counts = np.bincount(
-                    labels[_y1:_y2 + 1, _x1:_x2 + 1].ravel(), minlength=num)
-                _counts[0] = 0
-                _lab = int(np.argmax(_counts))
-                if _lab and int(_counts[_lab]) > _best_overlap:
-                    _best_label, _best_overlap = _lab, int(_counts[_lab])
-            if _best_label:
-                keep[_best_label] = True
-        if not keep[1:].any():
-            print(
-                "[ImgEditor] Eliminación: ninguna cara en la máscara; "
-                "se conserva el componente mayor",
-                flush=True,
-            )
-            sizes = np.bincount(labels.ravel())
-            sizes[0] = 0
-            keep[int(np.argmax(sizes))] = True
+            # A mask without a measured human face can name any object,
+            # animal or disconnected parts. Human-face evidence cannot
+            # authorize discarding the other measured components.
+            return mask_arr
         filtered = keep[labels]
         return np.where(filtered, arr, 0).astype(np.uint8)
 
@@ -7153,7 +7466,11 @@ class ImgEditorManager:
         if not xs.size:
             return mask_image
         span = max(int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1))
-        radius = float(min(80, max(8, round(span * 0.05))))
+        from roop.img_editor.element_selection import load_settings
+        settings = load_settings()["edit"]
+        radius = float(min(settings["removal_margin_max_pixels"], max(
+            settings["removal_margin_min_pixels"],
+            round(span * settings["removal_margin_fraction"]))))
         dilated = cv2.distanceTransform(
             (~arr).astype(np.uint8), cv2.DIST_L2, 5,
         ) <= radius
@@ -7215,6 +7532,8 @@ class ImgEditorManager:
         if masker is None:
             return []
         from roop.img_editor.nlp.semantic_analyzer import LightLocalIntentAnalyzer
+        from roop.img_editor.element_selection import load_settings
+        segment_settings = load_settings()["segmenter"]
 
         removal_target = (
             self._extract_removal_target(translated_prompt)
@@ -7242,6 +7561,14 @@ class ImgEditorManager:
                         f"{removal_target!r}, cobertura={coverage:.1%}",
                         flush=True,
                     )
+                    from roop.img_editor.element_selection import load_settings
+                    from roop.img_editor.object_grounding import refine_target_mask
+                    refined = refine_target_mask(
+                        image, candidate, removal_target, masker,
+                        load_settings()["edit"]["removal_grounding"],
+                    )
+                    best = np.asarray(refined, dtype=np.uint8)
+                    best_coverage = self._mask_coverage(refined)
 
         allow_multiple_regions = (
             not surface_recolor and LightLocalIntentAnalyzer().get_structural_bias(
@@ -7264,7 +7591,9 @@ class ImgEditorManager:
             if candidate is None:
                 continue
             coverage = self._mask_coverage(candidate)
-            if coverage < 0.04 or coverage > 0.90 or coverage <= best_coverage:
+            if (coverage < segment_settings["min_coverage"]
+                    or coverage > segment_settings["max_coverage"]
+                    or coverage <= best_coverage):
                 continue
             region = np.asarray(candidate.convert("L"))
             if region.shape[:2] != (height, width):
@@ -7326,15 +7655,10 @@ class ImgEditorManager:
             # pintado en una esquirla de la pared. Con complemento solo se
             # mide ese (la copula ya medía 'de color gris'/'grey'); sin él,
             # el flujo de partes de persona queda intacto.
-            changes = [
-                change for change in (
-                    self._imperative_change(raw_prompt),
-                    self._imperative_change(translated_prompt),
-                ) if change
-            ]
             requested = self._request_region_on_subject(
                 image, subject,
-                changes if changes else [raw_prompt, translated_prompt],
+                [raw_prompt, translated_prompt],
+                queries=self._request_change_queries([raw_prompt, translated_prompt]),
             )
         if requested is not None:
             # A recolor can name a part of a subject. The subject locator
@@ -7410,6 +7734,14 @@ class ImgEditorManager:
                 zone = refined
         if surface_recolor:
             zone = self._close_recolor_halo(image, zone, faces) or zone
+        protected = None
+        if structural_remove and removal_target:
+            from roop.img_editor.element_selection import load_settings
+            from roop.img_editor.object_grounding import target_occlusion
+            protected = target_occlusion(
+                image, zone, removal_target, masker,
+                load_settings()["edit"]["removal_occlusion"], faces,
+            )
         return [{
             "text": (translated_prompt or raw_prompt or "").strip(),
             "mask": zone,
@@ -7417,6 +7749,7 @@ class ImgEditorManager:
             # Removal already measured its writable target. Filtering that
             # support again by pixel delta restores low-contrast source remnants.
             "measured_request": bool(structural_remove),
+            "protected": protected,
         }]
 
     def _measured_subject_passes(
@@ -7594,6 +7927,10 @@ class ImgEditorManager:
                     mask.convert("L").resize(image.size, Image.Resampling.NEAREST),
                     dtype=np.uint8,
                 )
+                protected = item.get("protected")
+                if protected is not None:
+                    veto = np.asarray(protected.convert("L").resize(image.size,Image.Resampling.NEAREST)) >= 128
+                    measured = np.where(veto,0,measured).astype(np.uint8)
                 zone = measured if zone is None else np.maximum(zone, measured)
         return Image.fromarray(zone, "L") if zone is not None else None
 
@@ -7641,9 +7978,20 @@ class ImgEditorManager:
             })
         return narrowed
 
+    def _body_part_queries(self, texts) -> list:
+        """A whole grammatical subject is not a distinct body part."""
+        subjects = {
+            query.strip().casefold()
+            for text in texts for query in self._visual_subject_descriptions(text)
+        }
+        return [
+            query for query in self._request_change_queries(texts)
+            if query.strip().casefold() not in subjects
+        ]
+
     def _body_paste_zone(
         self, source, generated, subject_mask, request_region, texts, box,
-        queries: Optional[list] = None,
+        queries: Optional[list] = None, faces=(),
     ) -> Optional[Image.Image]:
         """Measure a body's requested change in source and generated coordinates.
 
@@ -7693,6 +8041,69 @@ class ImgEditorManager:
                 subject_mask.convert("L").resize(source.size, Image.Resampling.NEAREST),
                 dtype=np.uint8,
             )
+        allowed = np.array(allowed, dtype=np.uint8, copy=True)
+        geometry_measured = False
+        geometry_facts = self._prompt_authority_facts(texts[0], texts[-1]) if texts else {}
+        if request_region is None and geometry_facts.get("body_direction") != "uncover":
+            from roop.img_editor.element_selection import load_settings
+            settings = load_settings()
+            minimum = float(settings["edit"]["body_geometry_min_seed_overlap"])
+            max_growth = float(settings["edit"]["body_geometry_max_growth_ratio"])
+            max_coverage = float(settings["edit"]["body_geometry_max_photo_coverage"])
+            containment = float(settings["segmenter"]["face_coverage"])
+            if not (0 < minimum <= 1 and max_growth >= 1 and 0 < max_coverage < 1):
+                raise ValueError("Invalid measured body geometry limits")
+            masker = self._get_clipseg_masker()
+            if masker is not None:
+                base = allowed >= 96
+                protected_faces = []
+                for face in faces or ():
+                    x1, y1, x2, y2 = (int(value) for value in face.bbox)
+                    x1, y1 = max(0, x1), max(0, y1)
+                    x2, y2 = min(source.width, x2), min(source.height, y2)
+                    patch = base[y1:y2, x1:x2]
+                    if patch.size and float(patch.mean()) < containment:
+                        protected_faces.append((x1, y1, x2, y2))
+                for text in texts:
+                    for query in self._visual_subject_descriptions(text):
+                        for photo in (source, updated_photo):
+                            measured = masker.generate_mask(photo, query)
+                            if measured is None:
+                                continue
+                            candidate = np.asarray(measured.convert("L").resize(source.size, Image.Resampling.NEAREST)) >= 96
+                            if candidate.mean() > max_coverage:
+                                continue
+                            count, labels = cv2.connectedComponents(candidate.astype(np.uint8))
+                            for label in range(1, count):
+                                component = labels == label
+                                if any(float(component[y1:y2, x1:x2].mean()) >= containment
+                                       for x1, y1, x2, y2 in protected_faces):
+                                    continue
+                                united = (allowed >= 96) | component
+                                if united.sum() > max(1, int(base.sum())) * max_growth or united.mean() > max_coverage:
+                                    continue
+                                if (component & base).sum() / max(1, int(component.sum())) >= minimum:
+                                    allowed[component] = 255
+                                    geometry_measured = True
+                if not geometry_measured and len(faces or ()) == 1 and not protected_faces:
+                    # Use the same single-person fallback that located this
+                    # subject before generation. An unsegmentable grammatical
+                    # description must not amputate its new face/body.
+                    before_person = self._build_clipseg_person_mask(source)
+                    after_person = self._build_clipseg_person_mask(updated_photo)
+                    if before_person is not None and after_person is not None:
+                        before_on = np.asarray(before_person.convert("L").resize(source.size, Image.Resampling.NEAREST)) >= 96
+                        after_on = np.asarray(after_person.convert("L").resize(source.size, Image.Resampling.NEAREST)) >= 96
+                        union = base | before_on | after_on
+                        generated_faces = self._detect_edit_faces(updated_photo)
+                        if (before_on.any() and after_on.any()
+                                and int((before_on & base).sum()) / max(1, int(before_on.sum())) >= minimum
+                                and union.mean() <= max_coverage
+                                and int(union.sum()) <= max(1, int(base.sum())) * max_growth
+                                and len(generated_faces) == len(faces)):
+                            allowed = union.astype(np.uint8) * 255
+                            geometry_measured = True
+                            print("[ImgEditor] Cuerpo completo: siluetas medidas antes/después, incluida la cabeza; sin pegado por fragmentos", flush=True)
         local_allowed = Image.fromarray(allowed, "L").crop(box)
         changed = self._changed_zone_on_subject(
             updated_crop, original_crop, local_allowed,
@@ -7700,7 +8111,7 @@ class ImgEditorManager:
         if changed is None:
             return None
         zone = Image.new("L", source.size, 0)
-        if request_region is not None:
+        if request_region is not None or geometry_measured:
             # Región pedida medida → se pega entera (el cambio Otsu solo
             # acredita que el motor respondió; no sustituye la zona).
             zone.paste(local_allowed, box[:2])
@@ -7751,6 +8162,7 @@ class ImgEditorManager:
             if body_pass:
                 request_region = self._request_region_on_subject(
                     current, pass_mask, [item.get("text", "")],
+                    queries=self._body_part_queries([item.get("text", "")]),
                 )
                 if request_region is not None:
                     request_region = self._continue_body_part(
@@ -7861,7 +8273,7 @@ class ImgEditorManager:
                 )
                 continue
             try:
-                result, msg = client.generate(
+                result, msg = self._generate_after_gpu_release(client,
                     image=work_image, prompt=job_prompt,
                     negative_prompt=negative_prompt,
                     guidance_scale=1.0,
@@ -7906,13 +8318,22 @@ class ImgEditorManager:
                 body_zone = self._body_paste_zone(
                     before, updated, pass_mask, request_region,
                     [item.get("text", "")], zone_box,
+                    faces=faces,
                 )
-                updated = (
-                    self._integrate_local_generation(
-                        before, updated, body_zone, zone_box,
-                        keep_measured_mask=True,
-                    ) if body_zone is not None else before
+                surface_finished = self._body_surface_finish(
+                    before, updated, pass_mask, [item.get("text", "")],
+                    zone_box, faces,
                 )
+                if surface_finished is not None:
+                    updated = surface_finished
+                    body_zone = pass_mask
+                else:
+                    updated = (
+                        self._integrate_local_generation(
+                            before, updated, body_zone, zone_box,
+                            keep_measured_mask=True,
+                        ) if body_zone is not None else before
+                    )
             elif local_box is not None:
                 updated = self._integrate_local_generation(
                     current, updated, pass_mask, local_box,
@@ -7952,7 +8373,7 @@ class ImgEditorManager:
                     retry_prompt += f" Avoid: {negative_prompt}."
                 retry_prompt += self._bald_recipe_tail(item["text"])
                 try:
-                    retry, retry_msg = client.generate(
+                    retry, retry_msg = self._generate_after_gpu_release(client,
                         image=work_image, prompt=retry_prompt,
                         negative_prompt=negative_prompt,
                         guidance_scale=1.0,
@@ -7980,13 +8401,22 @@ class ImgEditorManager:
                         body_zone = self._body_paste_zone(
                             before, updated, pass_mask, request_region,
                             [item.get("text", "")], zone_box,
+                            faces=faces,
                         )
-                        updated = (
-                            self._integrate_local_generation(
-                                before, updated, body_zone, zone_box,
-                                keep_measured_mask=True,
-                            ) if body_zone is not None else before
+                        surface_finished = self._body_surface_finish(
+                            before, updated, pass_mask, [item.get("text", "")],
+                            zone_box, faces,
                         )
+                        if surface_finished is not None:
+                            updated = surface_finished
+                            body_zone = pass_mask
+                        else:
+                            updated = (
+                                self._integrate_local_generation(
+                                    before, updated, body_zone, zone_box,
+                                    keep_measured_mask=True,
+                                ) if body_zone is not None else before
+                            )
                     elif local_box is not None:
                         updated = self._integrate_local_generation(
                             before, updated, pass_mask, local_box,
@@ -8777,7 +9207,7 @@ class ImgEditorManager:
         from roop.img_editor.flux_edit_comfy_client import SURFACE_CONTINUATION_DENOISE
         filled = self._continue_measured_surface(work_image, work_mask)
         try:
-            repaired, message = client.generate(
+            repaired, message = self._generate_after_gpu_release(client,
                 image=filled, prompt=prompt,
                 negative_prompt=negative_prompt,
                 num_inference_steps=12, guidance_scale=1.0,
@@ -9130,60 +9560,58 @@ class ImgEditorManager:
         return Image.fromarray(union).convert("L") if union.max() > 0 else None
 
     def _build_clipseg_person_mask(
-        self,
-        image: Image.Image,
-        dilation: int = 20,
+        self, image: Image.Image, dilation: Optional[int] = None,
     ) -> Optional[Image.Image]:
-        """CLIPSeg segmentación de cuerpo completo. Múltiples thresholds, sin filtro restrictivo."""
+        """Measure the generic person once at the configured threshold.
+
+        All previous thresholds used the same deterministic probability map.
+        Dilation/blur preserve inclusion, so the smallest threshold always
+        supplied the largest mask. Repeating inference five times was redundant.
+        """
+        from roop.img_editor.element_selection import load_settings
+
+        settings = load_settings()["segmenter"]["person_mask"]
+        prompts = settings["queries"]
+        threshold = float(settings["threshold"])
+        dilation = int(settings["dilation"] if dilation is None else dilation)
+        if (not prompts or any(not isinstance(q, str) or not q.strip() for q in prompts)
+                or not 0.0 < threshold < 1.0 or dilation < 0):
+            raise ValueError("Invalid segmenter.person_mask configuration")
+        previous_device = None
+        seg = None
         try:
             import torch
             seg = self._get_clothing_segmenter()
             if not seg or not seg.is_available():
                 return None
-            prev_dev = getattr(seg, "device", None)
-            try:
-                seg.device = torch.device("cpu")
-                if seg.model is not None:
-                    seg.model.to(seg.device)
-            except Exception:
-                pass
-
-            prompts = [
-                "person", "human body", "full body person", "people",
-                "man", "woman", "body", "torso",
-            ]
-
-            best_mask = None
-            best_cov = 0.0
-            for th in (0.35, 0.40, 0.50, 0.30, 0.60):
-                mask_img, _ = seg.segment_with_prompt(
-                    image, prompts,
-                    threshold=th, dilation=dilation,
-                )
-                if mask_img is None or np.array(mask_img).max() == 0:
-                    continue
-                cov = self._mask_coverage(mask_img)
-                if cov > 0.05 and cov > best_cov:
-                    best_mask = mask_img
-                    best_cov = cov
-
-            if prev_dev is not None:
+            previous_device = getattr(seg, "device", None)
+            seg.device = torch.device("cpu")
+            if seg.model is not None:
+                seg.model.to(seg.device)
+            mask, _ = seg.segment_with_prompt(
+                image, prompts, threshold=threshold, dilation=dilation,
+            )
+            if mask is not None:
+                coverage = self._mask_coverage(mask)
+                if coverage > float(settings["min_coverage"]):
+                    print(f"[ImgEditor] CLIPSeg persona: cov={coverage:.1%} (una inferencia)", flush=True)
+                    return mask
+            return None
+        except Exception as error:
+            print(f"[ImgEditor] CLIPSeg persona falló: {error}", flush=True)
+            return None
+        finally:
+            if seg is not None and previous_device is not None:
                 try:
-                    seg.device = prev_dev
+                    seg.device = previous_device
                     if seg.model is not None:
-                        seg.model.to(prev_dev)
-                except Exception:
-                    pass
+                        seg.model.to(previous_device)
+                except Exception as error:
+                    print(f"[ImgEditor] Dispositivo del segmentador no restaurado: {error}", flush=True)
 
-            if best_mask is not None:
-                print(f"[ImgEditor] CLIPSeg persona: cov={best_cov*100:.1f}%")
-                return best_mask
-        except Exception as e:
-            print(f"[ImgEditor] CLIPSeg persona falló: {e}")
-        return None
 
     def _build_object_removal_mask(
-        self, image: Image.Image, target: Optional[str] = None,
+        self, image: Image.Image, target: Optional[str] = None, faces=(),
     ) -> Optional[Image.Image]:
         """Measure only the requested removal target, without generic substitutes."""
         if not target or not str(target).strip():
@@ -9200,6 +9628,19 @@ class ImgEditorManager:
             mask_img = mask_img.convert("L")
             if mask_img.size != image.size:
                 mask_img = mask_img.resize(image.size, Image.Resampling.NEAREST)
+            from roop.img_editor.object_grounding import refine_target_mask
+            mask_img = refine_target_mask(
+                image, mask_img, str(target).strip(), masker,
+                load_settings()["edit"]["removal_grounding"],
+            )
+            from roop.img_editor.object_grounding import target_occlusion
+            protected = target_occlusion(
+                image, mask_img, str(target).strip(), masker,
+                load_settings()["edit"]["removal_occlusion"], faces,
+            )
+            if protected is not None:
+                mask_img = Image.fromarray(np.where(np.asarray(protected)>=128,
+                    0,np.asarray(mask_img)).astype(np.uint8),"L")
             settings = load_settings()["segmenter"]
             coverage = self._mask_coverage(mask_img)
             if settings["min_coverage"] <= coverage <= settings["max_coverage"]:
@@ -9509,6 +9950,11 @@ class ImgEditorManager:
             except (TypeError, ValueError):
                 budget["used"] = 1
 
+    def _generate_after_gpu_release(self, client, *args, **kwargs):
+        """Late masks/face checks may reload CUDA models between passes."""
+        self._release_local_gpu_before_comfy()
+        return client.generate(*args, **kwargs)
+
     @staticmethod
     def _local_appearance_quality() -> Tuple[int, int]:
         """Steps and maximum work-image side for local appearance edits.
@@ -9643,7 +10089,10 @@ class ImgEditorManager:
         manual_mask_requested = (
             mask_image is not None and str(mask_mode).lower() == "manual"
         )
-        if manual_mask_requested and engine != "longcat":
+        regional_finish_only = bool(engine == "qwen_edit" and quality_mode and (
+            (quality_steps or {}).get("only_finish") or quality_enhance_style == "solo_mejora"
+            or not (prompt or "").strip()))
+        if manual_mask_requested and engine not in ("longcat", "qwen_edit"):
             return None, (
                 "Omitida: la máscara pintada requiere Auto o LongCat, "
                 "que respetan la zona seleccionada; el motor elegido no admite "
@@ -9657,13 +10106,23 @@ class ImgEditorManager:
         else:
             img = Image.open(image.name).copy().convert("RGB")
 
+        if manual_mask_requested and engine == "qwen_edit":
+            if selection_analysis is not None or selected_region_ids:
+                return None, "Usa la máscara pintada o las zonas detectadas, no ambas", None
+            from roop.img_editor.selected_region_edit import edit_painted_qwen_region
+            return edit_painted_qwen_region(
+                self, img, prompt, mask_image, seed=seed, progress_callback=progress_callback,
+                cancel_check=cancel_check, quality_mode=quality_mode, auto_upscale=auto_upscale,
+                enhance_tier=enhance_tier, quality_preserve_faces=quality_preserve_faces,
+                quality_steps=quality_steps,
+                finish_only=regional_finish_only,
+            )
+
         # Explicit visual intent precedes quality, face/NLP preflight, camera,
         # body routing and rewriter recursion. Invalid selection must abstain.
         print(f"[ImgEditor] DEBUG generate_intelligent: selection_analysis={selection_analysis is not None}, selected_region_ids={selected_region_ids}", flush=True)
         if selection_analysis is not None or selected_region_ids:
             print("[ImgEditor] DEBUG: Taking selected_region_edit path", flush=True)
-            if engine == "qwen_edit":
-                return None, "Qwen Edit no admite una selección regional; usa Auto o LongCat", None
             from roop.img_editor.selected_region_edit import edit_selected_region
             return edit_selected_region(
                 self, img, prompt, selection_analysis, selected_region_ids,
@@ -9674,6 +10133,7 @@ class ImgEditorManager:
                 quality_mode=quality_mode, auto_upscale=auto_upscale,
                 enhance_tier=enhance_tier, quality_preserve_faces=quality_preserve_faces,
                 quality_steps=quality_steps, cancel_check=cancel_check,
+                finish_only=regional_finish_only,
             )
 
         # Calidad sin prompt usa restauración/upscale local y no necesita ComfyUI.
@@ -9971,7 +10431,7 @@ class ImgEditorManager:
                         flush=True,
                     )
                 else:
-                    camera_result, camera_message = QwenCameraComfyClient().generate(
+                    camera_result, camera_message = self._generate_after_gpu_release(QwenCameraComfyClient(),
                         img, camera_prompt, seed=seed, progress_callback=progress_callback,
                         cancel_check=cancel_check,
                     )
@@ -10020,7 +10480,7 @@ class ImgEditorManager:
                                 int(seed) + 1 if seed is not None else None
                             )
                             _retry_result, _retry_message = (
-                                QwenCameraComfyClient().generate(
+                                self._generate_after_gpu_release(QwenCameraComfyClient(),
                                     img, _retry_prompt, seed=_retry_seed,
                                     progress_callback=progress_callback,
                                     cancel_check=cancel_check,
@@ -10177,7 +10637,7 @@ class ImgEditorManager:
         if (prompt and mask_image is None and _compound_depth == 0
                 and not quality_only and quality_style != "solo_mejora"
                 and not (quality_hybrid and quality_use_generative is True)
-                and (engine == "kontext" or auto_requested)
+                and (engine in ("kontext", "qwen_edit") or auto_requested)
                 and not explicit_viewpoint_request
                 and not _simple_structural_remove):
             from roop.img_editor.selected_region_edit import edit_described_subject
@@ -10196,6 +10656,20 @@ class ImgEditorManager:
                 out_img, out_note, out_mask = described
                 # v5.1357 (P3): la ruta descrita ya gastó sus pasadas.
                 passes_used = int(pass_budget.get("used", passes_used))
+                if engine == "qwen_edit":
+                    # A measured local request must not fall through to a full-frame retry.
+                    if out_img is None:
+                        return described
+                    from roop.img_editor.selected_region_edit import _note_reports_residual_failure
+                    residual = _note_reports_residual_failure(out_note)
+                    left = self._measured_removal_left(img, out_img, prompt_raw, prompt, out_mask)
+                    if residual or left:
+                        self._last_instruction_compliance = {
+                            "compliant": False, "source": "described_subject",
+                            "detail": "resultado local conservado; cumplimiento visual no confirmado",
+                        }
+                        out_note += " | Aviso: cumplimiento no confirmado; se conserva el exterior sin reintento global"
+                    return out_img, out_note, out_mask
                 # v5.1311 — residual del objetivo medido: el pase cambió
                 # píxeles pero no retiró lo pedido (zapatos/medias/objeto).
                 # No aceptar como «Validación visual OK»; probar ruta fuerte.
@@ -10255,6 +10729,23 @@ class ImgEditorManager:
                             "ruta directa",
                             flush=True,
                         )
+                        _local_evidence = self._last_instruction_compliance or {}
+                        _confirmed_local = (
+                            _local_evidence.get("source") == "described_subject"
+                            and _local_evidence.get("local_target_confirmed") is True
+                        )
+                        if _confirmed_local and not _budget_spent:
+                            self._last_instruction_compliance = {
+                                "compliant": False, "source": "measured_removal",
+                                "detail": "la medida global contradice la zona local; candidato conservado sin repetir",
+                            }
+                            return (
+                                out_img,
+                                f"{out_note} | Aviso: el objetivo «{_acc_left}» sigue medido "
+                                "globalmente; cumplimiento visual no verificado; se conserva "
+                                "el candidato local sin otra pasada",
+                                out_mask,
+                            )
                         if _budget_spent:
                             self._last_instruction_compliance = {
                                 "compliant": False,
@@ -10577,7 +11068,7 @@ class ImgEditorManager:
                         ),
                         flush=True,
                     )
-                    fast_result, fast_msg = fast_client.generate(
+                    fast_result, fast_msg = self._generate_after_gpu_release(fast_client,
                         image=generation_image, prompt=fast_prompt,
                         negative_prompt=negative_prompt,
                         guidance_scale=1.0, seed=seed,
@@ -10661,6 +11152,11 @@ class ImgEditorManager:
                             "; no aplicado por falta de zona: "
                             + ", ".join(partial_missing)
                         )
+                        self._last_instruction_compliance = {
+                            "compliant": False,
+                            "source": "unmeasured_clauses",
+                            "detail": "No aplicado: " + ", ".join(partial_missing),
+                        }
                     if output.size != img.size:
                         output = output.resize(img.size, Image.Resampling.LANCZOS)
                     passes_used = int(pass_budget.get("used", passes_used))
@@ -10680,7 +11176,7 @@ class ImgEditorManager:
                                 retry_prompt += f" Avoid: {negative_prompt}."
                             retry_prompt += self._bald_recipe_tail(_prompt_source)
                             try:
-                                retry, retry_msg = fast_client.generate(
+                                retry, retry_msg = self._generate_after_gpu_release(fast_client,
                                     image=generation_image, prompt=retry_prompt,
                                     negative_prompt=negative_prompt,
                                     guidance_scale=1.0, seed=seed,
@@ -10770,9 +11266,9 @@ class ImgEditorManager:
                             # Fantasma: marcar en la nota pero continuar
                             note += f" | ADVERTENCIA: {reason}"
                     else:
-                        print("[ImgEditor] Validación visual OK en LongCat compuesto", flush=True)
-                        if not _compound_left:
-                            note += " | validación visual aprobada"
+                        print("[ImgEditor] Cambio de píxeles medido en LongCat compuesto", flush=True)
+                        if not _compound_left and not partial_missing:
+                            note += " | cambio de píxeles medido"
                     print(f"[ImgEditor] {note}", flush=True)
                     return output, f"{fast_msg}; {note}", None
                 if cancel_check and cancel_check():
@@ -10815,6 +11311,7 @@ class ImgEditorManager:
                 if scenario_edit:
                     preserve_frame = False
                 subject_mask = None
+                removal_protected_mask = None
                 paste_limit = None
                 subject_passes = []
                 edit_text = prompt
@@ -11026,7 +11523,6 @@ class ImgEditorManager:
                             )
                 if recolor_edit and subject_passes:
                     kept_passes = []
-                    whole = Image.new("L", img.size, 255)
                     for item in subject_passes:
                         if item.get("requested_part"):
                             # The requested part may belong to a person.
@@ -11035,13 +11531,9 @@ class ImgEditorManager:
                             kept_passes.append(item)
                             continue
                         surface = item.get("mask")
-                        extended = self._complete_request_surface(
-                            img, surface, whole, source_faces,
-                            masker=self._get_clipseg_masker(),
-                            complete_hair=False,
-                        )
-                        if extended is not None:
-                            surface = extended
+                        # The semantic surface was already completed/refined.
+                        # Repeating the colour flood over the whole photo grew
+                        # 3.7% measured hair to 32.5% of the photograph.
                         surface = self._surface_without_people(
                             img, surface, source_faces,
                         )
@@ -11050,7 +11542,8 @@ class ImgEditorManager:
                         coverage = float((np.asarray(surface.convert("L")) >= 96).mean())
                         # A speck whose box already fills the photo is not the
                         # surface. Painting it at full strength leaves a stain.
-                        if coverage < 0.08:
+                        from roop.img_editor.element_selection import load_settings
+                        if coverage < load_settings()["segmenter"]["min_coverage"]:
                             print(
                                 f"[ImgEditor] La superficie medida queda en {coverage:.1%}; "
                                 "no se sustituye la foto",
@@ -11092,6 +11585,14 @@ class ImgEditorManager:
                             "coverage": coverage,
                         })
                     subject_passes = closed_passes
+                    for item in subject_passes:
+                        protected = item.get("protected")
+                        if protected is not None:
+                            removal_protected_mask = (
+                                protected if removal_protected_mask is None
+                                else Image.fromarray(np.maximum(
+                                    np.asarray(removal_protected_mask), np.asarray(protected)), "L")
+                            )
                 if preserve_frame:
                     if len(subject_passes) == 1:
                         subject_mask = subject_passes[0]["mask"]
@@ -11237,7 +11738,7 @@ class ImgEditorManager:
                         # más»: ES el sujeto, y el traje entero se repinta.
                         body_request_region = self._request_region_on_subject(
                             img, subject_mask, [score_raw, edit_text],
-                            queries=self._request_change_queries(
+                            queries=self._body_part_queries(
                                 [score_raw, edit_text],
                             ),
                         )
@@ -11251,8 +11752,17 @@ class ImgEditorManager:
                     # (edit_1791840439). The measured person is the zone; the
                     # local pass keeps the photo anchored, the same recipe
                     # that fixed the appearance fallback.
-                    body_local = bool(
+                    body_full_frame = bool(
                         multi_output is None and body_edit
+                        and self._use_body_full_frame(
+                            img, authority_facts, subject_passes,
+                            body_request_region, detected_faces or source_faces,
+                        )
+                    )
+                    if body_full_frame:
+                        frame_note = "cambio corporal completo; encuadre y fondo pueden cambiar"
+                    body_local = bool(
+                        multi_output is None and body_edit and not body_full_frame
                         and body_request_region is None and subject_mask is not None
                     )
                     instruction_on_photo = bool(
@@ -11280,7 +11790,10 @@ class ImgEditorManager:
                         )
                         else None
                     )
-                    if multi_output is None and background_zone is not None:
+                    if body_full_frame:
+                        generation_image, generation_mask, local_box = img, None, None
+                        print("[ImgEditor] Cuerpo completo medido: se permite ajustar el fondo sin pegado local", flush=True)
+                    elif multi_output is None and background_zone is not None:
                         generation_image = img
                         generation_mask = background_zone
                         # local_box stays None: the scenery is already the
@@ -11419,6 +11932,7 @@ class ImgEditorManager:
                                     body_transform=bool(authority_facts["body"]),
                                     body_direction=str(authority_facts["body_direction"]),
                                     body_intensity=float(authority_facts["body_intensity"]),
+                                    body_reframe=body_full_frame,
                                 )
                             if scenario_edit:
                                 authority_label = "Escenario"
@@ -11460,10 +11974,7 @@ class ImgEditorManager:
                             # v5.1357: el fondo medido se repinta entero
                             # (fuerza 1,00) y el texto manda; los píxeles de
                             # las personas no entran en el ruido.
-                            appearance_sample = {
-                                "num_inference_steps": 12, "denoise": 1.0,
-                                "no_kontext": True,
-                            }
+                            appearance_sample = self._measured_sampling("background")
                         else:
                             appearance_sample = (
                                 measured_appearance_sample(generation_mask is not None)
@@ -11565,6 +12076,12 @@ class ImgEditorManager:
                                 generation_mask = generation_mask.resize(
                                     bounded, Image.Resampling.BILINEAR,
                                 )
+                        if region_edit and authority_facts.get("structural_remove"):
+                            appearance_sample = self._measured_sampling("removal")
+                        elif recolor_edit or (body_edit and authority_facts["body_direction"] != "uncover"):
+                            appearance_sample = self._measured_sampling("surface")
+                            sampling_mask = None
+                            print("[ImgEditor] Superficie medida: edición nativa del original; el pegado conserva su región", flush=True)
                         if passes_used >= max_passes:
                             # v5.1517: presupuesto agotado en rutas previas —
                             # la ruta directa ya no genera otra pasada.
@@ -11612,7 +12129,27 @@ class ImgEditorManager:
                                     subject_mask = Image.fromarray(
                                         (_zone_arr.astype(np.uint8) * 255), "L",
                                     )
-                                if is_available():
+                                if removal_protected_mask is not None:
+                                    protected_full = np.asarray(removal_protected_mask) >= 128
+                                    if subject_mask is not None:
+                                        subject_mask = Image.fromarray(
+                                            np.where(protected_full, 0, np.asarray(subject_mask)).astype(np.uint8), "L")
+                                    protected_work = (
+                                        removal_protected_mask.crop(local_box)
+                                        if local_box is not None else removal_protected_mask)
+                                    def exclude_occlusion(mask):
+                                        if mask is None:
+                                            return None
+                                        veto = np.asarray(protected_work.resize(mask.size, Image.Resampling.NEAREST)) >= 128
+                                        return Image.fromarray(np.where(veto, 0, np.asarray(mask)).astype(np.uint8), "L")
+                                    generation_mask = exclude_occlusion(generation_mask)
+                                    sampling_mask = exclude_occlusion(sampling_mask)
+                                    print("[ImgEditor] Oclusiones de otras personas protegidas tras el margen de eliminación", flush=True)
+                                from roop.img_editor.element_selection import load_settings
+                                fill_mode = load_settings()["edit"]["removal_fill_mode"]
+                                if fill_mode not in ("lama", "selected_engine"):
+                                    raise ValueError("Invalid edit.removal_fill_mode")
+                                if fill_mode == "lama" and is_available():
                                     print(
                                         "[ImgEditor] Eliminación con inpaint LaMa "
                                         "(relleno desde el entorno, sin invención)",
@@ -11629,7 +12166,7 @@ class ImgEditorManager:
                                     fast_msg = "LaMa inpaint: zona rellenada desde el entorno"
                                     passes_used = passes_used
                                 else:
-                                    fast_result, fast_msg = fast_client.generate(
+                                    fast_result, fast_msg = self._generate_after_gpu_release(fast_client,
                                         image=generation_image, prompt=fast_prompt,
                                         negative_prompt=negative_prompt,
                                         guidance_scale=1.0,
@@ -11650,7 +12187,7 @@ class ImgEditorManager:
                                     f"{_lama_error}",
                                     flush=True,
                                 )
-                                fast_result, fast_msg = fast_client.generate(
+                                fast_result, fast_msg = self._generate_after_gpu_release(fast_client,
                                     image=generation_image, prompt=fast_prompt,
                                     negative_prompt=negative_prompt,
                                     guidance_scale=1.0,
@@ -11666,7 +12203,7 @@ class ImgEditorManager:
                                     **appearance_sample,
                                 )
                         else:
-                            fast_result, fast_msg = fast_client.generate(
+                            fast_result, fast_msg = self._generate_after_gpu_release(fast_client,
                                 image=generation_image, prompt=fast_prompt,
                             negative_prompt=negative_prompt,
                             guidance_scale=1.0,
@@ -11690,7 +12227,17 @@ class ImgEditorManager:
                         else:
                             output = fast_result.image.convert("RGB")
                             gen_size = output.size
-                            texture_recolor_applied = False
+                            surface_composite_applied = False
+                            if (body_edit and not body_full_frame and subject_mask is not None
+                                    and len(subject_passes) == 1
+                                    and authority_facts.get("body_direction") not in ("uncover", "cover")):
+                                recolored = self._body_surface_finish(
+                                    img, output, subject_mask, [score_raw, edit_text],
+                                    local_box, source_faces,
+                                )
+                                if recolored is not None:
+                                    output = recolored
+                                    surface_composite_applied = True
                             if (
                                 recolor_edit and subject_mask is not None
                                 and len(subject_passes) == 1
@@ -11705,16 +12252,15 @@ class ImgEditorManager:
                                 )
                                 if recolored is not None:
                                     output = recolored
-                                    texture_recolor_applied = True
+                                    surface_composite_applied = True
                             if background_zone is not None:
                                 # v5.1357: las personas medidas vuelven sobre el
                                 # escenario nuevo; la costura se suaviza y el
                                 # fondo se mide para saber si el modelo repintó
                                 # algo (si no cambió, el pedido no se cumplió).
-                                if output.size == img.size:
-                                    output = self._restore_measured_people(
-                                        img, output, people_mask,
-                                    )
+                                output = self._restore_measured_people(
+                                    img, output, people_mask,
+                                )
                                 changed = self._background_change_fraction(
                                     img, output, background_zone,
                                 )
@@ -11765,7 +12311,7 @@ class ImgEditorManager:
                                         + self._compose_background_prompt(edit_text)
                                     )
                                     try:
-                                        retry_result, retry_msg = fast_client.generate(
+                                        retry_result, retry_msg = self._generate_after_gpu_release(fast_client,
                                             image=generation_image, prompt=retry_prompt,
                                             negative_prompt=negative_prompt,
                                             guidance_scale=1.0,
@@ -11784,10 +12330,9 @@ class ImgEditorManager:
                                         retry_result, retry_msg = None, str(retry_error)
                                     if retry_result is not None:
                                         output = retry_result.image.convert("RGB")
-                                        if output.size == img.size:
-                                            output = self._restore_measured_people(
-                                                img, output, people_mask,
-                                            )
+                                        output = self._restore_measured_people(
+                                            img, output, people_mask,
+                                        )
                                         leftover = self._added_face_mask(
                                             img, output, detected_faces or source_faces,
                                         )
@@ -11819,7 +12364,7 @@ class ImgEditorManager:
                                             None,
                                         )
                             if (region_edit and generation_mask is not None
-                                    and not texture_recolor_applied
+                                    and not surface_composite_applied
                                     and not (recolor_edit
                                              and any(item.get("requested_part") for item in subject_passes))):
                                 output, repair_msg = self._repair_inserted_surface(
@@ -11831,12 +12376,17 @@ class ImgEditorManager:
                                 if repair_msg:
                                     fast_msg = f"{fast_msg}; {repair_msg}"
 
-                            if texture_recolor_applied:
+                            if surface_composite_applied:
                                 print(
-                                    "[ImgEditor] Color integrado en la textura "
-                                    "y el contorno medidos",
+                                    "[ImgEditor] Superficie integrada sobre "
+                                    "el contorno medido",
                                     flush=True,
                                 )
+                            elif body_full_frame:
+                                output = output.resize(img.size, Image.Resampling.LANCZOS)
+                                if not self._body_frame_has_one_face(output):
+                                    return img, "Cambio corporal no aplicado: no se pudo confirmar una sola cara en el resultado; foto conservada | cumplimiento visual no verificado", None
+                                print("[ImgEditor] Resultado corporal completo, sin costuras de pegado", flush=True)
                             elif body_edit and subject_mask is not None:
                                 zone_box = (
                                     local_box
@@ -11846,9 +12396,9 @@ class ImgEditorManager:
                                 body_zone = self._body_paste_zone(
                                     img, output, subject_mask, body_request_region,
                                     [score_raw, edit_text], zone_box,
-                                    queries=self._request_change_queries(
+                                    queries=self._body_part_queries(
                                         [score_raw, edit_text],
-                                    ),
+                                    ), faces=source_faces,
                                 )
                                 output = (
                                     self._integrate_local_generation(
@@ -11967,7 +12517,7 @@ class ImgEditorManager:
                         if (
                             multi_output is None
                             and recolor_edit
-                            and not texture_recolor_applied
+                            and not surface_composite_applied
                             and subject_mask is not None
                             and len(subject_passes) == 1
                         ):
@@ -12014,6 +12564,7 @@ class ImgEditorManager:
                             # poster tapo la cara de la mujer arrodillada).
                             added_face = (
                                 (not no_op) and (not ghost)
+                                and not body_full_frame
                                 and not self._instruction_moves_people_position(
                                     edit_text, prompt,
                                 )
@@ -12026,7 +12577,9 @@ class ImgEditorManager:
                                     and (no_op or ghost or added_face)
                                     and passes_used < max_passes
                                     and not (cancel_check and cancel_check())):
-                                if added_face:
+                                if body_full_frame:
+                                    retry_prompt = fast_prompt
+                                elif added_face:
                                     print(
                                         "[ImgEditor] Cara añadida por el modelo "
                                         "sin contrapartida en la foto; segundo "
@@ -12109,7 +12662,7 @@ class ImgEditorManager:
                                             Image.Resampling.LANCZOS,
                                         )
                                 try:
-                                    retry_result, retry_msg = fast_client.generate(
+                                    retry_result, retry_msg = self._generate_after_gpu_release(fast_client,
                                         image=_retry_image, prompt=retry_prompt,
                                         negative_prompt=negative_prompt,
                                         guidance_scale=1.0,
@@ -12137,7 +12690,11 @@ class ImgEditorManager:
                                     pass_budget["used"] = int(pass_budget.get("used", 0)) + 1
                                     passes_used = int(pass_budget["used"])
                                     output = retry_result.image.convert("RGB")
-                                    if body_edit and subject_mask is not None:
+                                    if body_full_frame:
+                                        output = output.resize(img.size, Image.Resampling.LANCZOS)
+                                        if not self._body_frame_has_one_face(output):
+                                            return img, "Cambio corporal no aplicado: reintento sin una sola cara confirmada; foto conservada | cumplimiento visual no verificado", None
+                                    elif body_edit and subject_mask is not None:
                                         zone_box = (
                                             local_box
                                             if local_box is not None
@@ -12146,13 +12703,22 @@ class ImgEditorManager:
                                         body_zone = self._body_paste_zone(
                                             img, output, subject_mask, body_request_region,
                                             [score_raw, edit_text], zone_box,
+                                            faces=source_faces,
                                         )
-                                        output = (
-                                            self._integrate_local_generation(
-                                                img, output, body_zone, zone_box,
-                                                keep_measured_mask=True,
-                                            ) if body_zone is not None else img
+                                        surface_finished = self._body_surface_finish(
+                                            img, output, subject_mask, [score_raw, edit_text],
+                                            zone_box, source_faces,
                                         )
+                                        if surface_finished is not None:
+                                            output = surface_finished
+                                            body_zone = subject_mask
+                                        else:
+                                            output = (
+                                                self._integrate_local_generation(
+                                                    img, output, body_zone, zone_box,
+                                                    keep_measured_mask=True,
+                                                ) if body_zone is not None else img
+                                            )
                                     elif local_box is not None:
                                         keep_request = bool(
                                             len(subject_passes) == 1
@@ -12228,7 +12794,7 @@ class ImgEditorManager:
                                             img, output,
                                             detected_faces or source_faces,
                                         )
-                                        if not self._instruction_moves_people_position(
+                                        if not body_full_frame and not self._instruction_moves_people_position(
                                             edit_text, prompt,
                                         )
                                         else None
@@ -13122,18 +13688,42 @@ class ImgEditorManager:
             # salía con ropa de playa (piel 0,2101) en lugar del estado
             # pedido. El régimen de bypass es el medido para esta dirección.
             _state_magnitude = max(0.75, float(mag_suggested))
+        # v5.1571 — la ruta semántica principal no veía los ejes pose/body que
+        # la categoría («Tipo de edición») eleva vía _prompt_authority_facts
+        # (la ruta rápida de Auto sí). Sin esto, pose/body por qwen_edit
+        # recibían el wrapper de preservación y no se ejecutaban (medido
+        # 14/12). Los hechos ya medidos mandan también aquí, solo para el
+        # texto del prompt; el enrutado posterior no cambia.
+        _authority_facts = self._prompt_authority_facts(prompt_raw, prompt)
+        if _authority_facts.get("pose") or _authority_facts.get("body"):
+            # Un eje pose/body medido (o elevado por la categoría) ya es una
+            # instrucción fuerte: su wrapper es el de bypass, como en la ruta
+            # rápida de Auto (medido 14/12: sin esto, mag 0.65 dejaba body en
+            # el wrapper de preservación de composición).
+            _state_magnitude = max(0.75, _state_magnitude)
+        # v5.1574 — una edición global sin máscara regenera la foto entera: el
+        # prompt no puede hablar de «región medida» ni de «elemento
+        # seleccionado». Se excluyen las rutas estructurales (añadir/quitar),
+        # que sí construyen su propia zona después.
+        _whole_photo_prompt = (
+            bool(analysis.get("is_global", False))
+            and mask_image is None
+            and not high_structural
+        )
         prompt_enhanced = self._compose_generation_prompt(
             prompt, img_context=img_description, engine=effective_engine, magnitude=_state_magnitude,
             quality_only=quality_only, has_quality_request=has_quality_request,
             enhance_tier=enhance_tier, high_structural=high_structural,
-            structural_bias=structural_bias, body_transform=body_transform,
+            structural_bias=structural_bias,
+            body_transform=body_transform or bool(_authority_facts.get("body")),
             multi_region_edit=bool(analysis.get("multi_region_edit", False)),
             mask_target=mask_target, quality_hybrid=quality_hybrid,
             detected_age=detected_age, shot_type=shot_type,
             body_direction=_state_direction,
             body_intensity=_state_intensity,
             angle_change=bool(analysis.get("angle_change", False)),
-            pose_change=bool(analysis.get("pose_change", False)),
+            pose_change=bool(analysis.get("pose_change", False)) or bool(_authority_facts.get("pose")) or bool(_authority_facts.get("body")),
+            global_edit=_whole_photo_prompt,
         )
         is_global = bool(analysis.get("is_global", False))
         mag_suggested = float(analysis.get("magnitude", mag_suggested))
@@ -13167,6 +13757,11 @@ class ImgEditorManager:
         # The semantic + preservation text is enough to guide the model.
 
         final_mask = mask_image
+        # v5.1575 — ruta global sin máscara: la foto se regenera entera y el
+        # color de las superficies que no cambian puede derivar. Se marca aquí,
+        # donde se decide la ruta, y no al final (varios ramos regionales
+        # reasignan `final_mask` después de generar).
+        _global_no_mask = False
         _focal_protected_heads = None
         _focal_rejected_target = False
         _focal_write_mask = None
@@ -13189,7 +13784,7 @@ class ImgEditorManager:
             print("[ImgEditor] Compuesto body+remove → global puro (sin máscara persona; el bypass regenera la escena sin el objeto)")
         elif high_structural and structural_bias == "remove" and final_mask is None:
             target = self._extract_removal_target(prompt) or self._extract_removal_target(prompt_raw)
-            final_mask = self._build_object_removal_mask(img, target=target)
+            final_mask = self._build_object_removal_mask(img, target=target, faces=source_faces)
             if final_mask is None:
                 return img, (
                     "Objetivo de eliminación no medido; foto conservada | "
@@ -13728,6 +14323,7 @@ class ImgEditorManager:
             )
 
         if final_mask is None and is_global:
+             _global_no_mask = True
              print("[ImgEditor] Edición global detectada (sin máscara)")
 
         if final_mask is None and (body_transform or cloth_mask_rejected):
@@ -14116,6 +14712,12 @@ class ImgEditorManager:
                             )
                             prompt_enhanced = self._apply_pov_hint(prompt_enhanced, analysis, quality_only)
                             print(f"[ImgEditor] Prompt recompuesto para {engine}: {prompt_enhanced}", flush=True)
+                    # El reintento de geometría de más abajo lee `_vision_body`
+                    # en todas las ramas. Solo se asignaba dentro del `else`
+                    # final, así que en hart/qwen_edit/kontext la lectura
+                    # lanzaba UnboundLocalError y la entrega se perdía con
+                    # «SIN IMAGEN» pese a que el motor ya había generado.
+                    _vision_body = False
                     if engine == "hart":
                         print("[ImgEditor] Generando con HART (autoregresivo) - prompt puro...")
                         hart_prompt = prompt_enhanced or prompt
@@ -14155,14 +14757,14 @@ class ImgEditorManager:
                         gen_params = {
                             "image": img,
                             "prompt": qwen_prompt,
-                            "num_inference_steps": params.get("num_inference_steps", 8),
-                            "guidance_scale": params.get("guidance_scale", 3.5),
+                            "num_inference_steps": params.get("num_inference_steps"),
+                            "guidance_scale": params.get("guidance_scale"),
                             "seed": params.get("seed", None),
-                            "denoise": params.get("denoise", 0.80),
+                            "denoise": params.get("denoise"),
+                            "progress_callback": progress_callback,
+                            "cancel_check": cancel_check,
                         }
-                        result_obj, msg = client.generate(**gen_params)
-                        if result_obj:
-                            self._spend_active_pass()
+                        result_obj, msg = self._generate_after_gpu_release(client, **gen_params)
                     else:
                         self._release_local_gpu_before_comfy()
                         # v5.1232 — el cambio corporal medido («quitar») se
@@ -14515,7 +15117,7 @@ class ImgEditorManager:
                                 flush=True,
                             )
                         else:
-                            result_obj, msg = client.generate(**gen_params)
+                            result_obj, msg = self._generate_after_gpu_release(client, **gen_params)
                         if cancel_check and cancel_check():
                             return None, "Cancelado", final_mask
                     if result_obj:
@@ -14560,7 +15162,7 @@ class ImgEditorManager:
                                 gen_params.get("prompt") or prompt_enhanced or prompt
                             )
                             try:
-                                retry_obj, retry_msg = client.generate(**retry_params)
+                                retry_obj, retry_msg = self._generate_after_gpu_release(client, **retry_params)
                             except Exception as retry_error:
                                 retry_obj, retry_msg = None, str(retry_error)
                             if cancel_check and cancel_check():
@@ -14990,6 +15592,18 @@ class ImgEditorManager:
                     try:
                         import cv2 as _cv2c
                         import numpy as _npc
+                        # v5.1575 — en una edición GLOBAL sin máscara la foto se
+                        # regenera entera y las superficies que no cambiaron
+                        # (paredes, alfombra, suelo) pueden perder color. La
+                        # corrección de umbral de abajo no puede disparar ahí
+                        # (exige desvío uniforme por baldosas y un cambio de
+                        # postura mueve el cuerpo de baldosa), así que se mide
+                        # aparte la superficie intacta. Medido 15/12: sat 0,82
+                        # declarada «color equilibrado» con 10 % menos de
+                        # saturación real en el 37,6 % del cuadro.
+                        if _global_no_mask and not quality_only:
+                            result, _surface_note = self._realign_global_surfaces(img, result)
+                            print(f"[ImgEditor] Color de superficies: {_surface_note}", flush=True)
                         _src = _npc.array(img.convert("RGB"))
                         _dst = _npc.array(result.convert("RGB"))
                         # Nunca reescalar el RESULTADO para medir color: esa
@@ -15663,13 +16277,13 @@ class ImgEditorManager:
         scope = ImgEditorManager._requested_change_scope(text) or text
         article = (
             r"(?:(?:the|a|an|any|my|your|his|her|their|its|el|la|los|las|"
-            r"un|una|unos|unas|mi|tu|su|sus)\s+)?"
+            r"un|una|unos|unas|mi|tu|su|sus|al)\s+)?"
         )
         patterns = (
             rf"\b(?:without|sin)\s+(?:wearing\s+|llevar\s+)?{article}"
             r"(?P<target>[^,;.!?]+)",
             rf"\bno\s+{article}(?P<target>[^,;.!?]+)",
-            rf"^\s*(?:please\s+)?(?:remove|delete|eliminate|erase|"
+            rf"^\s*(?:please\s+)?(?:(?:remove|delete|eliminate|erase)(?:s|d)?|"
             rf"take\s+(?:away|off)|quitar|quita|quítale|eliminar|elimina|"
             rf"retirar|retira)\s+{article}(?P<target>.+?)"
             r"(?:\s+(?:from|off|out\s+of|de|del|de\s+la|de\s+los|"
@@ -15686,6 +16300,17 @@ class ImgEditorManager:
                 "", target, flags=re.IGNORECASE,
             )
             target = re.sub(r"\s+", " ", target).strip(" \t\r\n\"'")
+            # v5.1559 — una conjunción seguida de preposición de estado
+            # («and in underwear», «y en ropa interior») es otra cláusula
+            # (cover), no parte del objeto a quitar. Log real 2026-12-13:
+            # «without shoes and in underwear» extraía el objetivo entero
+            # «shoes and in underwear» y se medía/pintaba como una sola
+            # cosa. «and without…»/«y sin…» (otra retirada) se conservan:
+            # la palabra siguiente no es la preposición de estado.
+            target = re.sub(
+                r"\s+(?:and|y)\s+(?:in|en|con|with|wearing)\b.*$",
+                "", target, flags=re.IGNORECASE,
+            ).strip(" \t\r\n\"'")
             if len(target) >= 2:
                 return target
         return ""

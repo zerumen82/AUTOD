@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[PASS] dos partes separadas: split en 2 ÔÇö partes=2
+[PASS] split cubre la zona exacta una vez
+[PASS] partes cercanas: una sola pasada
+[PASS] un componente: lista de uno identica
+[PASS] 5 partes sustanciales (>max config): una sola pasada
+[PASS] fragmento menor asignado al componente cercano
+[PASS] margen = round(fraccion_config * sqrt(area)) ÔÇö esperado=11
+[PASS] margen de zona vacia = 0
+[PASS] min_share=0 en config -> ValueError
+[PASS] max_components=1 en config -> ValueError
+
+10/10

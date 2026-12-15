@@ -1,0 +1,64 @@
+{
+  "python_files": 139,
+  "json_files": 25,
+  "errors": [],
+  "real_image_checks": {
+    "dog": {
+      "source": "img_editor/edit_1797112390.png",
+      "output": "diagnostics/out/editor_repairs_20261213/reserve2_removal/dog.png",
+      "changed_pixels": 44100,
+      "rois": {
+        "woman_face": {
+          "different_pixels": 0,
+          "total_pixels": 24650,
+          "max_delta": 0
+        },
+        "man_hand": {
+          "different_pixels": 129,
+          "total_pixels": 3800,
+          "max_delta": 117
+        }
+      }
+    },
+    "background": {
+      "source": "diagnostics/out/editor_camera_neutral_20261110/before.png",
+      "output": "diagnostics/out/editor_repairs_20261213/final_geometry/background.png",
+      "changed_pixels": 147316,
+      "rois": {
+        "face": {
+          "different_pixels": 0,
+          "total_pixels": 6375,
+          "max_delta": 0
+        },
+        "suit_core": {
+          "different_pixels": 0,
+          "total_pixels": 18125,
+          "max_delta": 0
+        }
+      }
+    }
+  },
+  "version_checks": {
+    "run.py": true,
+    "roop/core.py": true,
+    "AGENTS.md": true,
+    "spec/00-PRINCIPIOS.md": true,
+    "MEMORY.md": true,
+    "README.md": true
+  },
+  "required_files_hashed": 16,
+  "regression_probes": 17,
+  "android_argument_contracts": [
+    10,
+    9,
+    8
+  ],
+  "ui_probe_exit": 0,
+  "inherited_memory_lines_preserved": true,
+  "super_brain_log_index_consistent": true,
+  "final_comfy_queue_counts": [
+    0,
+    0
+  ],
+  "head": "fd1b81c"
+}

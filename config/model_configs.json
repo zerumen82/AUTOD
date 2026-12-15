@@ -312,11 +312,31 @@
     "align_recover_photo_kps": true,
     "align_photo_min_shape_scale": 0.85,
     "align_video_min_shape_scale": 0.85,
-    "video_occlusion_skin_hsv_lower": [0, 10, 35],
-    "video_occlusion_skin_hsv_upper": [24, 185, 255],
-    "video_occlusion_skin_wrap_hsv_lower": [165, 10, 35],
-    "video_occlusion_skin_wrap_hsv_upper": [180, 185, 255],
-    "video_occlusion_bbox_expansion": [0.04, 0.02, 0.06],
+    "video_occlusion_skin_hsv_lower": [
+      0,
+      10,
+      35
+    ],
+    "video_occlusion_skin_hsv_upper": [
+      24,
+      185,
+      255
+    ],
+    "video_occlusion_skin_wrap_hsv_lower": [
+      165,
+      10,
+      35
+    ],
+    "video_occlusion_skin_wrap_hsv_upper": [
+      180,
+      185,
+      255
+    ],
+    "video_occlusion_bbox_expansion": [
+      0.04,
+      0.02,
+      0.06
+    ],
     "video_hold_fade_frames": 12,
     "video_aligned_ema_max_matrix_delta": 10.0,
     "video_closed_mouth_probe_bbox_margin": 0.15,
@@ -403,5 +423,71 @@
     "shaped_fallback_floor": 0.55,
     "raw_detail_strength": 0.35,
     "raw_detail_sigma": 1.5
+  },
+  "qwen_edit": {
+    "models_dir": "ui/tob/ComfyUI/models",
+    "reference_canvas": {"max_side": 1024, "multiple": 64},
+    "request_timeout_seconds": 30.0,
+    "availability_timeout_seconds": 3.0,
+    "generation_timeout_seconds": 1800.0,
+    "poll_interval_seconds": 1.0,
+    "stop_timeout_seconds": 45.0,
+    "upload_prefix": "qwen_input",
+    "output_prefix": "QwenEdit_output",
+    "recipe": {
+      "steps": 25,
+      "cfg": 3.5,
+      "denoise": 0.75,
+      "sampler": "euler_ancestral",
+      "scheduler": "simple",
+      "negative_prompt": "low quality, blurry, bad anatomy, deformed, ugly",
+      "display_name": "Qwen Image Edit",
+      "regional_reference": "crop",
+      "regional_finish": "harmonize",
+      "fixed_sampling": false
+    },
+    "variants": {
+      "qwen21": {
+        "display_name": "Qwen Image 2.1 Turbo",
+        "regional_reference": "source",
+        "regional_finish": "native",
+        "model_file": "diffusion_models/qwen-image-2.1-turbo-Q4_K_M.gguf",
+        "clip_file": "text_encoders/qwen3vl_8b_w4a8.safetensors",
+        "vae_file": "vae/qwen_image_2.1_vae_bf16.safetensors",
+        "steps": 8,
+        "cfg": 1.0,
+        "denoise": 1.0,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "negative_prompt": "",
+        "resolution": 1024,
+        "fixed_sampling": true
+      },
+      "nsfw": {
+        "model_file": "diffusion_models/Qwen-Rapid-NSFW-v23_Q2_K.gguf",
+        "clip_file": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae_file": "vae/qwen_image_vae.safetensors",
+        "steps": 8
+      },
+      "2511": {
+        "model_file": "diffusion_models/qwen-image-edit-2511-Q2_K.gguf",
+        "clip_file": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae_file": "vae/qwen_image_vae.safetensors",
+        "steps": 40
+      },
+      "q2": {
+        "model_file": "diffusion_models/Qwen_Image_Edit-Q2_K.gguf",
+        "clip_file": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae_file": "vae/qwen_image_vae.safetensors"
+      },
+      "q3": {
+        "model_file": "diffusion_models/Qwen_Image_Edit-Q3_K_M.gguf",
+        "clip_file": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "vae_file": "vae/qwen_image_vae.safetensors"
+      }
+    }
+  },
+  "comfy_runtime": {
+    "reserve_vram_gb": 2.0
   }
 }

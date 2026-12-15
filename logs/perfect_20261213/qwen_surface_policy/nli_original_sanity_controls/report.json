@@ -1,0 +1,203 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-original\\model.safetensors",
+  "model_sha256": "7c8e29f1115986d032e92b0fbaa0bdef1062a46f658b08705f237c05014a8541",
+  "runtime": {
+    "torch_version": "2.8.0+cu128",
+    "transformers_version": "5.5.4",
+    "device": "cpu",
+    "threads": 4,
+    "param_dtype": "torch.float32"
+  },
+  "seconds_total": 4.328,
+  "rows": [
+    {
+      "premise": "A man is sleeping on a bench in the park.",
+      "hypothesis": "A man is sleeping.",
+      "expected": "entailment",
+      "predicted_argmax": "entailment",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        4.336598,
+        -0.935036,
+        -3.273299
+      ],
+      "probs": {
+        "entailment": 0.994401,
+        "neutral": 0.005106,
+        "contradiction": 0.000493
+      }
+    },
+    {
+      "premise": "A man is sleeping on a bench in the park.",
+      "hypothesis": "A man is awake and walking.",
+      "expected": "contradiction",
+      "predicted_argmax": "contradiction",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        -3.382169,
+        -0.102757,
+        3.938412
+      ],
+      "probs": {
+        "entailment": 0.00065,
+        "neutral": 0.017262,
+        "contradiction": 0.982088
+      }
+    },
+    {
+      "premise": "Two dogs are running through the snow.",
+      "hypothesis": "The animals are outside.",
+      "expected": "entailment",
+      "predicted_argmax": "entailment",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        3.628886,
+        0.018277,
+        -3.509266
+      ],
+      "probs": {
+        "entailment": 0.972924,
+        "neutral": 0.026303,
+        "contradiction": 0.000773
+      }
+    },
+    {
+      "premise": "Two dogs are running through the snow.",
+      "hypothesis": "Two cats are swimming in a pool.",
+      "expected": "contradiction",
+      "predicted_argmax": "neutral",
+      "argmax_passed": false,
+      "entailment_separation_passed": true,
+      "logits": [
+        -3.037898,
+        5.601702,
+        -1.773242
+      ],
+      "probs": {
+        "entailment": 0.000177,
+        "neutral": 0.999197,
+        "contradiction": 0.000626
+      }
+    },
+    {
+      "premise": "Stocks rose sharply after the earnings report.",
+      "hypothesis": "The stock market fell today.",
+      "expected": "contradiction",
+      "predicted_argmax": "contradiction",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        -3.513724,
+        -0.933326,
+        5.093505
+      ],
+      "probs": {
+        "entailment": 0.000182,
+        "neutral": 0.002407,
+        "contradiction": 0.997411
+      }
+    },
+    {
+      "premise": "Stocks rose sharply after the earnings report.",
+      "hypothesis": "The stock market went up today.",
+      "expected": "entailment",
+      "predicted_argmax": "entailment",
+      "argmax_passed": true,
+      "entailment_separation_passed": false,
+      "logits": [
+        3.230719,
+        2.389031,
+        -4.871895
+      ],
+      "probs": {
+        "entailment": 0.698673,
+        "neutral": 0.301116,
+        "contradiction": 0.000212
+      }
+    },
+    {
+      "premise": "Juan vive en Madrid con su familia desde hace muchos años.",
+      "hypothesis": "Juan reside en Madrid.",
+      "expected": "entailment",
+      "predicted_argmax": "entailment",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        4.27271,
+        -1.083643,
+        -3.082517
+      ],
+      "probs": {
+        "entailment": 0.994671,
+        "neutral": 0.004693,
+        "contradiction": 0.000636
+      }
+    },
+    {
+      "premise": "Juan vive en Madrid con su familia desde hace muchos años.",
+      "hypothesis": "Juan vive en Barcelona.",
+      "expected": "contradiction",
+      "predicted_argmax": "contradiction",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        -3.054199,
+        -0.402992,
+        3.926179
+      ],
+      "probs": {
+        "entailment": 0.000917,
+        "neutral": 0.012995,
+        "contradiction": 0.986088
+      }
+    },
+    {
+      "premise": "María compró un coche rojo ayer.",
+      "hypothesis": "El coche de María es azul.",
+      "expected": "contradiction",
+      "predicted_argmax": "contradiction",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        -2.2507,
+        -0.960014,
+        3.492762
+      ],
+      "probs": {
+        "entailment": 0.003157,
+        "neutral": 0.011476,
+        "contradiction": 0.985367
+      }
+    },
+    {
+      "premise": "María compró un coche rojo ayer.",
+      "hypothesis": "María tiene un coche.",
+      "expected": "entailment",
+      "predicted_argmax": "entailment",
+      "argmax_passed": true,
+      "entailment_separation_passed": true,
+      "logits": [
+        3.537843,
+        -0.724085,
+        -2.881959
+      ],
+      "probs": {
+        "entailment": 0.984519,
+        "neutral": 0.013877,
+        "contradiction": 0.001604
+      }
+    }
+  ],
+  "argmax_correct": 9,
+  "entailment_separation_correct": 9,
+  "cases": 10,
+  "probe_sha256": "041b525b7f95b42d4bb83a6ee9d4aa2f5bd30d8fd1c2db587c37f6f8ae529357",
+  "labels_order_note": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ]
+}

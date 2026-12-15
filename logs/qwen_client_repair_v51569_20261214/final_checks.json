@@ -1,0 +1,30 @@
+{
+  "review_snapshot_matches": true,
+  "inference_snapshot_matches": true,
+  "real_cancel_snapshot_matches": true,
+  "cpu_probes": 10,
+  "python_files": 140,
+  "syntax_errors": [],
+  "config_json_files": 25,
+  "markdown_documents": 11,
+  "broken_links": [],
+  "defaults_unchanged": true,
+  "ui_title": "AutoAuto - AI Editor v5.1569 (2026-12-14)",
+  "queue": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "diff_check_exit": 2,
+  "trailing_whitespace_warnings": 82,
+  "executable_sha256": "ff2c9930cda8209de3d37afd8db6ed2552fb409654798246aa14e4ce9a3bf547",
+  "exterior_pixel_changes_not_quality_pass": {
+    "8": {
+      "outside_foot": 132561,
+      "upper_700_rows": 45662
+    },
+    "16": {
+      "outside_foot": 20933,
+      "upper_700_rows": 8148
+    }
+  }
+}

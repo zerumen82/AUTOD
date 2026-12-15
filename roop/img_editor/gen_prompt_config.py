@@ -129,3 +129,44 @@ def get_longcat_full_model_config() -> Dict[str, Any]:
     if not model_file:
         raise ValueError("longcat_full configuration has no model_file")
     return {**model, "model_file": model_file}
+
+
+def get_qwen_edit_model_config(version: str) -> Dict[str, Any]:
+    """Read the selected Qwen recipe and its bounded local transport settings."""
+    path = os.path.join(_project_root(), "config", "model_configs.json")
+    with open(path, encoding="utf-8") as stream:
+        raw = json.load(stream)["qwen_edit"]
+    if version not in raw["variants"]:
+        raise ValueError(f"Unknown Qwen variant: {version}")
+    model = {**raw["recipe"], **raw["variants"][version]}
+    for key in ("models_dir", "upload_prefix", "output_prefix"):
+        if not isinstance(raw[key], str) or not raw[key].strip():
+            raise ValueError(f"Invalid Qwen setting: {key}")
+    for key in ("model_file", "clip_file", "vae_file", "sampler", "scheduler"):
+        if not isinstance(model[key], str) or not model[key].strip():
+            raise ValueError(f"Invalid Qwen model setting: {key}")
+    for key in ("model_file", "clip_file", "vae_file"):
+        parts = model[key].replace("\\", "/").split("/")
+        if os.path.isabs(model[key]) or len(parts) < 2 or any(part in ("", ".", "..") for part in parts):
+            raise ValueError(f"Qwen model path must be relative to its model collection: {key}")
+    for key in ("request_timeout_seconds", "generation_timeout_seconds",
+                "poll_interval_seconds", "stop_timeout_seconds", "availability_timeout_seconds"):
+        value = raw[key]
+        if isinstance(value, bool) or not math.isfinite(float(value)) or float(value) <= 0:
+            raise ValueError(f"Invalid Qwen timing: {key}")
+    if (type(model["steps"]) is not int or model["steps"] < 1
+            or not math.isfinite(float(model["cfg"])) or float(model["cfg"]) <= 0
+            or not math.isfinite(float(model["denoise"])) or not 0 <= float(model["denoise"]) <= 1
+            or type(model["fixed_sampling"]) is not bool
+            or not isinstance(model["negative_prompt"], str)):
+        raise ValueError("Invalid Qwen sampling recipe")
+    canvas = raw["reference_canvas"]
+    if model["regional_reference"] not in ("source", "crop") or model["regional_finish"] not in ("native", "harmonize"):
+        raise ValueError("Invalid Qwen regional recipe")
+    if (type(canvas["max_side"]) is not int or type(canvas["multiple"]) is not int
+            or canvas["multiple"] < 1 or canvas["max_side"] < canvas["multiple"]
+            or canvas["max_side"] % canvas["multiple"]):
+        raise ValueError("Invalid Qwen reference canvas")
+    if version == "qwen21" and (type(model["resolution"]) is not int or model["resolution"] < 0):
+        raise ValueError("Invalid Qwen 2.1 resolution")
+    return {**raw, "model": model}

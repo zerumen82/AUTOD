@@ -1,0 +1,33 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: camera concepts separate viewpoint requests from edits and retain mixed clauses
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de cámara
+[ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado
+[ImgEditor] Cambio de cámara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera OK (<sks> front view high-angle shot medium shot) + cambios restantes sobre regiones medidas | cambio de cámara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de cámara
+[ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado
+OK: missing local support preserves the input and skips every follow-up generator
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de cámara
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 23975.42it/s]
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] 'cambia el POV...' -> 'changes the POV...'
+[ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado
+[ImgEditor] Qwen Camera no disponible: Sin muestreo (300s)
+[ImgEditor] POV no aplicado; LongCat no se encola
+[QwenCamera] <sks> front-right quarter view elevated shot medium shot 48x32
+[QwenCamera] Carga sin paso 1; se descarga y se reintenta una vez
+[QwenCamera] <sks> front-right quarter view elevated shot medium shot 48x32
+OK: camera budget covers the measured 202 s cold load (stall=300s, timeout=420s, attempts=2)
+OK: camera pass followed by a measured local edit, without global regeneration

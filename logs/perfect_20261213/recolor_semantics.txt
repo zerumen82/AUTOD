@@ -1,0 +1,27 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Cargando modelo semántico all-MiniLM-L6-v2 en CPU...
+[NLP] Modo HF_HUB_OFFLINE activado. Usando solo cache local.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6965.26it/s]
+BertModel LOAD REPORT from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[NLP] Analizador semántico listo.
+{"prompt": "Change the astronaut suit to blue", "recolor": true}
+{"prompt": "Make the astronaut taller", "recolor": false}
+{"prompt": "Remove the woman dress", "recolor": false}
+{"prompt": "Put a woman beside the astronaut", "recolor": false}
+{"prompt": "Make the woman thinner", "recolor": false}
+{"prompt": "Change the pose of the woman", "recolor": false}
+{"prompt": "Change the woman dress to red", "recolor": true}
+{"prompt": "Remove the black helmet", "recolor": false}
+{"prompt": "Change the background to a forest", "recolor": false}

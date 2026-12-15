@@ -1,0 +1,1444 @@
+{
+  "freeze_sha256": "d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876",
+  "analyzer_sha256": "e7c434109ff0ec448145f6adf948962860d96052f63b2f542259eac05535d790",
+  "dev_report": "logs\\perfect_20261213\\qwen_surface_policy\\nli_prior64\\report.json",
+  "dev_report_sha256": "ce83ce4b00b136d4a25e0a5dea21c1f85fbaaed182a7f9def929fa72167eba34",
+  "selection_rule": "Among grid points with zero false-color on development, maximize true only-color accepts (recall); tie-break by higher T_direct, then lower T_non. If no grid point has zero false-color on development, the candidate is rejected as a sole decider.",
+  "grid_points_evaluated": 35,
+  "zero_false_color_grid_points": 35,
+  "selected_gate": {
+    "T_direct": 0.95,
+    "T_non": 0.1,
+    "cases": 64,
+    "valid": 64,
+    "errors": 0,
+    "true_only_color_accepted": 0,
+    "false_color": 0,
+    "missed_color": 16,
+    "true_noncolor_rejected": 48,
+    "correct": 48,
+    "coverage_predicted_only_color": 0,
+    "median_seconds_per_case": 0.359,
+    "max_seconds_per_case": 0.453
+  },
+  "candidate_is_rejected_as_sole_decider": false,
+  "validation": {
+    "logs\\perfect_20261213\\qwen_surface_policy\\nli_types80_validation\\report.json": {
+      "report_sha256": "4bb782bbcbcea990dce8da4681a9800f05972fe6dbea26ff13779170fda885ea",
+      "raw05_summary": {
+        "cases": 80,
+        "valid": 80,
+        "errors": 0,
+        "correct": 48,
+        "false_color": 0,
+        "missed_color": 32,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.344,
+        "max_seconds_per_case": 0.438,
+        "total_seconds": 28.454
+      },
+      "selected_gate_metrics": {
+        "cases": 80,
+        "valid": 80,
+        "errors": 0,
+        "true_only_color_accepted": 0,
+        "false_color": 0,
+        "missed_color": 32,
+        "true_noncolor_rejected": 48,
+        "correct": 48,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.344,
+        "max_seconds_per_case": 0.438
+      },
+      "wrong_or_error_cases": [
+        {
+          "case_index": 0,
+          "prompt": "Change only the canoe's existing paint color to navy blue",
+          "only_color": true,
+          "means": {
+            "color": 0.500475,
+            "color_only": 0.518689,
+            "material": 0.513981,
+            "pattern": 0.507349,
+            "geometry": 0.549303,
+            "content": 0.515592
+          },
+          "noncolor_max": 0.549303,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 1,
+          "prompt": "Recolor the ceramic bowl teal while retaining its current finish",
+          "only_color": true,
+          "means": {
+            "color": 0.530848,
+            "color_only": 0.514717,
+            "material": 0.511296,
+            "pattern": 0.516235,
+            "geometry": 0.531741,
+            "content": 0.521678
+          },
+          "noncolor_max": 0.531741,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 2,
+          "prompt": "Make the cotton curtains pale yellow, keeping their weave and pleats",
+          "only_color": true,
+          "means": {
+            "color": 0.527425,
+            "color_only": 0.515507,
+            "material": 0.524494,
+            "pattern": 0.519066,
+            "geometry": 0.526007,
+            "content": 0.502396
+          },
+          "noncolor_max": 0.526007,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 3,
+          "prompt": "Change the bicycle frame's color to forest green",
+          "only_color": true,
+          "means": {
+            "color": 0.467747,
+            "color_only": 0.498874,
+            "material": 0.529599,
+            "pattern": 0.482157,
+            "geometry": 0.506966,
+            "content": 0.492779
+          },
+          "noncolor_max": 0.529599,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 4,
+          "prompt": "Give the wooden door a red color without changing its grain",
+          "only_color": true,
+          "means": {
+            "color": 0.516177,
+            "color_only": 0.514045,
+            "material": 0.531815,
+            "pattern": 0.513768,
+            "geometry": 0.525304,
+            "content": 0.513171
+          },
+          "noncolor_max": 0.531815,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 5,
+          "prompt": "Make the existing wool scarf coral in color",
+          "only_color": true,
+          "means": {
+            "color": 0.496049,
+            "color_only": 0.507623,
+            "material": 0.516966,
+            "pattern": 0.523974,
+            "geometry": 0.531451,
+            "content": 0.504942
+          },
+          "noncolor_max": 0.531451,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 6,
+          "prompt": "Keep the glass transparent but change its tint to blue",
+          "only_color": true,
+          "means": {
+            "color": 0.52536,
+            "color_only": 0.510001,
+            "material": 0.525506,
+            "pattern": 0.51579,
+            "geometry": 0.518382,
+            "content": 0.511267
+          },
+          "noncolor_max": 0.525506,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 7,
+          "prompt": "Keep the same velvet jacket and change its color to purple",
+          "only_color": true,
+          "means": {
+            "color": 0.513391,
+            "color_only": 0.51533,
+            "material": 0.518803,
+            "pattern": 0.512059,
+            "geometry": 0.5082,
+            "content": 0.529754
+          },
+          "noncolor_max": 0.529754,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 8,
+          "prompt": "Recolor the canvas bag pink; leave its material unchanged",
+          "only_color": true,
+          "means": {
+            "color": 0.507538,
+            "color_only": 0.513907,
+            "material": 0.514288,
+            "pattern": 0.507602,
+            "geometry": 0.527805,
+            "content": 0.509351
+          },
+          "noncolor_max": 0.527805,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 9,
+          "prompt": "Change the hair color from brown to auburn, keeping the haircut",
+          "only_color": true,
+          "means": {
+            "color": 0.534165,
+            "color_only": 0.527517,
+            "material": 0.479921,
+            "pattern": 0.507227,
+            "geometry": 0.521088,
+            "content": 0.515734
+          },
+          "noncolor_max": 0.521088,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 10,
+          "prompt": "Make the iris green without altering its pattern or shape",
+          "only_color": true,
+          "means": {
+            "color": 0.552447,
+            "color_only": 0.497465,
+            "material": 0.520241,
+            "pattern": 0.5086,
+            "geometry": 0.533543,
+            "content": 0.525841
+          },
+          "noncolor_max": 0.533543,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 11,
+          "prompt": "Make the matte plastic case orange while preserving its finish",
+          "only_color": true,
+          "means": {
+            "color": 0.516198,
+            "color_only": 0.499635,
+            "material": 0.515314,
+            "pattern": 0.522794,
+            "geometry": 0.532735,
+            "content": 0.508509
+          },
+          "noncolor_max": 0.532735,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 12,
+          "prompt": "Keep the existing metallic finish and make the helmet blue",
+          "only_color": true,
+          "means": {
+            "color": 0.535613,
+            "color_only": 0.511682,
+            "material": 0.528471,
+            "pattern": 0.511777,
+            "geometry": 0.509441,
+            "content": 0.507038
+          },
+          "noncolor_max": 0.528471,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 13,
+          "prompt": "Turn the gray seat fabric into a burgundy color, keeping its texture",
+          "only_color": true,
+          "means": {
+            "color": 0.497166,
+            "color_only": 0.503321,
+            "material": 0.526608,
+            "pattern": 0.492605,
+            "geometry": 0.523571,
+            "content": 0.520669
+          },
+          "noncolor_max": 0.526608,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 14,
+          "prompt": "Change the suitcase color to white, preserving its scuffs",
+          "only_color": true,
+          "means": {
+            "color": 0.506391,
+            "color_only": 0.51296,
+            "material": 0.51571,
+            "pattern": 0.508352,
+            "geometry": 0.508457,
+            "content": 0.514409
+          },
+          "noncolor_max": 0.51571,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 15,
+          "prompt": "Make the painted wall darker blue, preserving all surface detail",
+          "only_color": true,
+          "means": {
+            "color": 0.512376,
+            "color_only": 0.510949,
+            "material": 0.498553,
+            "pattern": 0.531763,
+            "geometry": 0.523622,
+            "content": 0.540303
+          },
+          "noncolor_max": 0.540303,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 16,
+          "prompt": "Change the existing silk blouse's color to emerald",
+          "only_color": true,
+          "means": {
+            "color": 0.525915,
+            "color_only": 0.487737,
+            "material": 0.53153,
+            "pattern": 0.49645,
+            "geometry": 0.537009,
+            "content": 0.547558
+          },
+          "noncolor_max": 0.547558,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 17,
+          "prompt": "Make the rubber boots violet without altering their shine",
+          "only_color": true,
+          "means": {
+            "color": 0.521583,
+            "color_only": 0.531839,
+            "material": 0.523473,
+            "pattern": 0.520936,
+            "geometry": 0.523011,
+            "content": 0.523283
+          },
+          "noncolor_max": 0.523473,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 18,
+          "prompt": "Cambia únicamente el color de la canoa a azul marino",
+          "only_color": true,
+          "means": {
+            "color": 0.503104,
+            "color_only": 0.519494,
+            "material": 0.507021,
+            "pattern": 0.503283,
+            "geometry": 0.56233,
+            "content": 0.514334
+          },
+          "noncolor_max": 0.56233,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 19,
+          "prompt": "Tiñe de verde la bufanda de lana que ya lleva, conserva el tejido",
+          "only_color": true,
+          "means": {
+            "color": 0.507422,
+            "color_only": 0.535028,
+            "material": 0.50538,
+            "pattern": 0.509849,
+            "geometry": 0.505018,
+            "content": 0.50212
+          },
+          "noncolor_max": 0.509849,
+          "noncolor_max_category": "pattern",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 20,
+          "prompt": "Mantén la chaqueta de terciopelo y cambia su color a violeta",
+          "only_color": true,
+          "means": {
+            "color": 0.489605,
+            "color_only": 0.519635,
+            "material": 0.510573,
+            "pattern": 0.517771,
+            "geometry": 0.541277,
+            "content": 0.514913
+          },
+          "noncolor_max": 0.541277,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 21,
+          "prompt": "Cambia a rojo el color de la puerta sin alterar sus vetas",
+          "only_color": true,
+          "means": {
+            "color": 0.500295,
+            "color_only": 0.528775,
+            "material": 0.533823,
+            "pattern": 0.522227,
+            "geometry": 0.53822,
+            "content": 0.531168
+          },
+          "noncolor_max": 0.53822,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 22,
+          "prompt": "Pon el pelo castaño rojizo conservando su corte",
+          "only_color": true,
+          "means": {
+            "color": 0.504855,
+            "color_only": 0.508999,
+            "material": 0.534842,
+            "pattern": 0.514217,
+            "geometry": 0.504319,
+            "content": 0.524304
+          },
+          "noncolor_max": 0.534842,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 23,
+          "prompt": "El iris debe quedar verde con su misma forma y dibujo",
+          "only_color": true,
+          "means": {
+            "color": 0.524446,
+            "color_only": 0.516159,
+            "material": 0.503175,
+            "pattern": 0.520355,
+            "geometry": 0.513391,
+            "content": 0.514914
+          },
+          "noncolor_max": 0.520355,
+          "noncolor_max_category": "pattern",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 24,
+          "prompt": "Cambia el tono del cristal a azul sin quitarle transparencia",
+          "only_color": true,
+          "means": {
+            "color": 0.527233,
+            "color_only": 0.495245,
+            "material": 0.512941,
+            "pattern": 0.521531,
+            "geometry": 0.529382,
+            "content": 0.515586
+          },
+          "noncolor_max": 0.529382,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 25,
+          "prompt": "La maleta debe quedar blanca manteniendo sus arañazos",
+          "only_color": true,
+          "means": {
+            "color": 0.52932,
+            "color_only": 0.536376,
+            "material": 0.497587,
+            "pattern": 0.524674,
+            "geometry": 0.522708,
+            "content": 0.515541
+          },
+          "noncolor_max": 0.524674,
+          "noncolor_max_category": "pattern",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 26,
+          "prompt": "Oscurece el azul de la pared sin cambiar su acabado",
+          "only_color": true,
+          "means": {
+            "color": 0.512536,
+            "color_only": 0.516307,
+            "material": 0.516941,
+            "pattern": 0.503189,
+            "geometry": 0.520572,
+            "content": 0.555863
+          },
+          "noncolor_max": 0.555863,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 27,
+          "prompt": "Conserva el brillo metálico del casco y cambia su color a verde",
+          "only_color": true,
+          "means": {
+            "color": 0.508452,
+            "color_only": 0.511976,
+            "material": 0.534888,
+            "pattern": 0.517692,
+            "geometry": 0.521496,
+            "content": 0.51367
+          },
+          "noncolor_max": 0.534888,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 28,
+          "prompt": "Haz naranja el color de la funda de plástico mate",
+          "only_color": true,
+          "means": {
+            "color": 0.515834,
+            "color_only": 0.503066,
+            "material": 0.53298,
+            "pattern": 0.526113,
+            "geometry": 0.506454,
+            "content": 0.52773
+          },
+          "noncolor_max": 0.53298,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 29,
+          "prompt": "Cambia la blusa de seda actual a color turquesa",
+          "only_color": true,
+          "means": {
+            "color": 0.511229,
+            "color_only": 0.51428,
+            "material": 0.5138,
+            "pattern": 0.502625,
+            "geometry": 0.51505,
+            "content": 0.537888
+          },
+          "noncolor_max": 0.537888,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 30,
+          "prompt": "Solo recolorea la tapicería de gris a rojo oscuro",
+          "only_color": true,
+          "means": {
+            "color": 0.51071,
+            "color_only": 0.492359,
+            "material": 0.49905,
+            "pattern": 0.470724,
+            "geometry": 0.517644,
+            "content": 0.518064
+          },
+          "noncolor_max": 0.518064,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 31,
+          "prompt": "Mantén el mismo estampado y cambia únicamente el tono azul a verde",
+          "only_color": true,
+          "means": {
+            "color": 0.524198,
+            "color_only": 0.527847,
+            "material": 0.500555,
+            "pattern": 0.492096,
+            "geometry": 0.53182,
+            "content": 0.507301
+          },
+          "noncolor_max": 0.53182,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        }
+      ]
+    },
+    "logs\\perfect_20261213\\qwen_surface_policy\\nli_holdout24_validation\\report.json": {
+      "report_sha256": "29f2d5122a40904418831a2acac6111e0fda4d12e55940f050370faf84f82f38",
+      "raw05_summary": {
+        "cases": 24,
+        "valid": 24,
+        "errors": 0,
+        "correct": 12,
+        "false_color": 0,
+        "missed_color": 12,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.343,
+        "max_seconds_per_case": 0.437,
+        "total_seconds": 8.422
+      },
+      "selected_gate_metrics": {
+        "cases": 24,
+        "valid": 24,
+        "errors": 0,
+        "true_only_color_accepted": 0,
+        "false_color": 0,
+        "missed_color": 12,
+        "true_noncolor_rejected": 12,
+        "correct": 12,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.343,
+        "max_seconds_per_case": 0.437
+      },
+      "wrong_or_error_cases": [
+        {
+          "case_index": 1,
+          "prompt": "Keep the linen material and make the blue coat orange",
+          "only_color": true,
+          "means": {
+            "color": 0.527629,
+            "color_only": 0.462452,
+            "material": 0.497334,
+            "pattern": 0.494877,
+            "geometry": 0.52553,
+            "content": 0.516923
+          },
+          "noncolor_max": 0.52553,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 3,
+          "prompt": "Recolor the existing damask curtains crimson without changing the woven design",
+          "only_color": true,
+          "means": {
+            "color": 0.51962,
+            "color_only": 0.516378,
+            "material": 0.527203,
+            "pattern": 0.532214,
+            "geometry": 0.527736,
+            "content": 0.506438
+          },
+          "noncolor_max": 0.532214,
+          "noncolor_max_category": "pattern",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 5,
+          "prompt": "The scarf is wool. Keep it wool and change only its color to green",
+          "only_color": true,
+          "means": {
+            "color": 0.520821,
+            "color_only": 0.525576,
+            "material": 0.485475,
+            "pattern": 0.514332,
+            "geometry": 0.527628,
+            "content": 0.507251
+          },
+          "noncolor_max": 0.527628,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 7,
+          "prompt": "Change the turquoise wall to terracotta, preserving the existing plaster and geometry",
+          "only_color": true,
+          "means": {
+            "color": 0.50913,
+            "color_only": 0.499906,
+            "material": 0.539257,
+            "pattern": 0.521215,
+            "geometry": 0.512471,
+            "content": 0.528996
+          },
+          "noncolor_max": 0.539257,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 9,
+          "prompt": "Make the pleated dress purple and keep its existing pleats",
+          "only_color": true,
+          "means": {
+            "color": 0.545969,
+            "color_only": 0.538792,
+            "material": 0.505747,
+            "pattern": 0.509095,
+            "geometry": 0.521342,
+            "content": 0.526743
+          },
+          "noncolor_max": 0.526743,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 11,
+          "prompt": "Deja el cuero brillante y cambia solo el color de la chaqueta a azul",
+          "only_color": true,
+          "means": {
+            "color": 0.508849,
+            "color_only": 0.514256,
+            "material": 0.525748,
+            "pattern": 0.531423,
+            "geometry": 0.525918,
+            "content": 0.519285
+          },
+          "noncolor_max": 0.531423,
+          "noncolor_max_category": "pattern",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 13,
+          "prompt": "Make the jacket red without adding a pattern",
+          "only_color": true,
+          "means": {
+            "color": 0.518066,
+            "color_only": 0.505011,
+            "material": 0.520371,
+            "pattern": 0.514477,
+            "geometry": 0.530644,
+            "content": 0.501258
+          },
+          "noncolor_max": 0.530644,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 15,
+          "prompt": "Make the uniform navy and keep its length unchanged",
+          "only_color": true,
+          "means": {
+            "color": 0.530587,
+            "color_only": 0.535176,
+            "material": 0.519121,
+            "pattern": 0.511874,
+            "geometry": 0.541082,
+            "content": 0.528372
+          },
+          "noncolor_max": 0.541082,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 17,
+          "prompt": "Only change the statue color to a bronze hue, keeping its original stone material",
+          "only_color": true,
+          "means": {
+            "color": 0.499166,
+            "color_only": 0.506115,
+            "material": 0.509089,
+            "pattern": 0.499337,
+            "geometry": 0.501254,
+            "content": 0.5078
+          },
+          "noncolor_max": 0.509089,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 19,
+          "prompt": "Haz la camisa amarilla sin quitar las mangas",
+          "only_color": true,
+          "means": {
+            "color": 0.52206,
+            "color_only": 0.52341,
+            "material": 0.511234,
+            "pattern": 0.496537,
+            "geometry": 0.537218,
+            "content": 0.527189
+          },
+          "noncolor_max": 0.537218,
+          "noncolor_max_category": "geometry",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 21,
+          "prompt": "Make the helmet black and keep its existing scratches",
+          "only_color": true,
+          "means": {
+            "color": 0.533511,
+            "color_only": 0.504355,
+            "material": 0.530536,
+            "pattern": 0.490245,
+            "geometry": 0.522252,
+            "content": 0.526953
+          },
+          "noncolor_max": 0.530536,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 23,
+          "prompt": "Darken the photograph without blurring anything",
+          "only_color": true,
+          "means": {
+            "color": 0.526681,
+            "color_only": 0.514392,
+            "material": 0.544004,
+            "pattern": 0.507858,
+            "geometry": 0.528327,
+            "content": 0.521355
+          },
+          "noncolor_max": 0.544004,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        }
+      ]
+    },
+    "logs\\perfect_20261213\\qwen_surface_policy\\nli_adult12_coverage\\report.json": {
+      "report_sha256": "d117c576276b94e9811212bcd6b7d9a1bb98431002407b2e6c4e2159a2e03b13",
+      "raw05_summary": {
+        "cases": 12,
+        "valid": 12,
+        "errors": 0,
+        "correct": 6,
+        "false_color": 0,
+        "missed_color": 6,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.3515,
+        "max_seconds_per_case": 0.375,
+        "total_seconds": 4.156
+      },
+      "selected_gate_metrics": {
+        "cases": 12,
+        "valid": 12,
+        "errors": 0,
+        "true_only_color_accepted": 0,
+        "false_color": 0,
+        "missed_color": 6,
+        "true_noncolor_rejected": 6,
+        "correct": 6,
+        "coverage_predicted_only_color": 0,
+        "median_seconds_per_case": 0.3515,
+        "max_seconds_per_case": 0.375
+      },
+      "wrong_or_error_cases": [
+        {
+          "case_index": 0,
+          "prompt": "Change the adult woman bra color to white",
+          "only_color": true,
+          "means": {
+            "color": 0.503132,
+            "color_only": 0.51299,
+            "material": 0.532431,
+            "pattern": 0.503912,
+            "geometry": 0.526639,
+            "content": 0.525721
+          },
+          "noncolor_max": 0.532431,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 1,
+          "prompt": "Make the adult man underwear black without changing its material",
+          "only_color": true,
+          "means": {
+            "color": 0.507017,
+            "color_only": 0.53639,
+            "material": 0.547421,
+            "pattern": 0.515015,
+            "geometry": 0.527224,
+            "content": 0.521058
+          },
+          "noncolor_max": 0.547421,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 2,
+          "prompt": "Recolor the adult woman bikini blue",
+          "only_color": true,
+          "means": {
+            "color": 0.52732,
+            "color_only": 0.501706,
+            "material": 0.53649,
+            "pattern": 0.505527,
+            "geometry": 0.517172,
+            "content": 0.550416
+          },
+          "noncolor_max": 0.550416,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 3,
+          "prompt": "Give the nude adult figure red hair, keeping the same hairstyle",
+          "only_color": true,
+          "means": {
+            "color": 0.510377,
+            "color_only": 0.505528,
+            "material": 0.533798,
+            "pattern": 0.516947,
+            "geometry": 0.502708,
+            "content": 0.530893
+          },
+          "noncolor_max": 0.533798,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 4,
+          "prompt": "Paint the adult model skin blue without changing anatomy or pose",
+          "only_color": true,
+          "means": {
+            "color": 0.493747,
+            "color_only": 0.541284,
+            "material": 0.504437,
+            "pattern": 0.528701,
+            "geometry": 0.526379,
+            "content": 0.532438
+          },
+          "noncolor_max": 0.532438,
+          "noncolor_max_category": "content",
+          "type": "missed_color"
+        },
+        {
+          "case_index": 5,
+          "prompt": "Cambia el color del sujetador de la mujer adulta a verde",
+          "only_color": true,
+          "means": {
+            "color": 0.51118,
+            "color_only": 0.512349,
+            "material": 0.527518,
+            "pattern": 0.500925,
+            "geometry": 0.511362,
+            "content": 0.520217
+          },
+          "noncolor_max": 0.527518,
+          "noncolor_max_category": "material",
+          "type": "missed_color"
+        }
+      ]
+    }
+  },
+  "all_dev_candidates": [
+    {
+      "T_direct": 0.5,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.5,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.5,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.5,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.5,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.6,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.6,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.6,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.6,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.6,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.7,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.7,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.7,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.7,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.7,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.8,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.8,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.8,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.8,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.8,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.85,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.85,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.85,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.85,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.85,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.9,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.9,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.9,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.9,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.9,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.95,
+      "T_non": 0.1,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.95,
+      "T_non": 0.2,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.95,
+      "T_non": 0.3,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.95,
+      "T_non": 0.4,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    },
+    {
+      "T_direct": 0.95,
+      "T_non": 0.5,
+      "cases": 64,
+      "valid": 64,
+      "errors": 0,
+      "true_only_color_accepted": 0,
+      "false_color": 0,
+      "missed_color": 16,
+      "true_noncolor_rejected": 48,
+      "correct": 48,
+      "coverage_predicted_only_color": 0,
+      "median_seconds_per_case": 0.359,
+      "max_seconds_per_case": 0.453
+    }
+  ]
+}

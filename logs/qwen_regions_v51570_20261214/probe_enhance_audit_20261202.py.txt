@@ -1,0 +1,6 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+PASS: 16 recipes, cumulative stack, explicit GFPGAN, deband/noise, per-image Autopilot, auto-recommendation without a selection, manual overrides, wired preview/export

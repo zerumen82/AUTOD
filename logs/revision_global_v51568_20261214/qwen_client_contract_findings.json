@@ -1,0 +1,68 @@
+[
+  {
+    "posts": [
+      {
+        "url": "http://127.0.0.1:8188/upload/image",
+        "timeout": null
+      },
+      {
+        "url": "http://127.0.0.1:8188/prompt",
+        "timeout": null
+      }
+    ],
+    "uploaded_size": [
+      64,
+      64
+    ],
+    "cancel_calls": 0,
+    "execution_models_recorded": 0,
+    "formatted_execution_status": "Motor ejecutado: sin ejecuci\u00f3n registrada | Edici\u00f3n sin verificar; revisar visualmente",
+    "mode": "CPU contract with simulated HTTP replies; not inference evidence",
+    "variant": "qwen21",
+    "input_size": [
+      101,
+      77
+    ],
+    "returned_size": [
+      64,
+      64
+    ],
+    "workflow_image_name": "qwen_input_12345.png",
+    "requested_steps": 8,
+    "actual_workflow_steps": 8,
+    "actual_workflow_seed": 0
+  },
+  {
+    "posts": [
+      {
+        "url": "http://127.0.0.1:8188/upload/image",
+        "timeout": null
+      },
+      {
+        "url": "http://127.0.0.1:8188/prompt",
+        "timeout": null
+      }
+    ],
+    "uploaded_size": [
+      64,
+      64
+    ],
+    "cancel_calls": 0,
+    "execution_models_recorded": 0,
+    "formatted_execution_status": "Motor ejecutado: sin ejecuci\u00f3n registrada | Edici\u00f3n sin verificar; revisar visualmente",
+    "mode": "CPU contract with simulated HTTP replies; not inference evidence",
+    "variant": "2511",
+    "input_size": [
+      101,
+      77
+    ],
+    "returned_size": [
+      128,
+      96
+    ],
+    "workflow_image_name": "qwen_input_12345.png",
+    "requested_steps": 40,
+    "actual_workflow_steps": 8,
+    "actual_workflow_seed": 12345
+  }
+]

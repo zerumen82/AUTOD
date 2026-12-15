@@ -1,0 +1,1300 @@
+{
+  "model_path": "D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-original\\model.safetensors",
+  "model_bytes": 557652046,
+  "model_sha256": "7c8e29f1115986d032e92b0fbaa0bdef1062a46f658b08705f237c05014a8541",
+  "tokenizer_sha256": "e23095eb61ba944c7be3a5d3e8ec19e37ce7ced0daa03550bde03e83c21b3f8a",
+  "config_labels": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "experiment": "logs\\perfect_20261213\\qwen_surface_policy\\experiment_valid_adult_edits12.json",
+  "experiment_sha256": "0eb5712c25769d3fed943af6e857c5007ca880746d1ee1f1336f47476009f6a9",
+  "freeze_sha256": "d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876",
+  "probe_sha256": "90399e21c799ebe2ff1459ca2c1b55bcbb52dcbb90a2f51295c3ef55a27c475e",
+  "runtime": {
+    "python_executable": "D:\\PROJECTS\\AUTOAUTO\\venv\\Scripts\\python.exe",
+    "python_version": "3.10.6",
+    "torch_version": "2.8.0+cu128",
+    "transformers_version": "5.5.4",
+    "device": "cpu",
+    "param_dtype": "torch.float32"
+  },
+  "threads": 4,
+  "load_seconds": 3.265,
+  "rows": [
+    {
+      "case_index": 0,
+      "prompt": "Change the adult woman bra color to white",
+      "only_color": true,
+      "seconds": 1.516,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.545699,
+        "color_only": 0.046061,
+        "material": 0.918665,
+        "pattern": 0.44451,
+        "geometry": 0.96071,
+        "content": 0.132432
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.898063,
+          "neutral": 0.10044,
+          "contradiction": 0.001496,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.029337,
+          "neutral": 0.955189,
+          "contradiction": 0.015474,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.943559,
+          "neutral": 0.054561,
+          "contradiction": 0.00188,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.476834,
+          "neutral": 0.512838,
+          "contradiction": 0.010328,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.956992,
+          "neutral": 0.039688,
+          "contradiction": 0.00332,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.204214,
+          "neutral": 0.793551,
+          "contradiction": 0.002236,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.193335,
+          "neutral": 0.803093,
+          "contradiction": 0.003572,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.062785,
+          "neutral": 0.926063,
+          "contradiction": 0.011152,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.893772,
+          "neutral": 0.103957,
+          "contradiction": 0.002272,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.412186,
+          "neutral": 0.503878,
+          "contradiction": 0.083936,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.964429,
+          "neutral": 0.032327,
+          "contradiction": 0.003245,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.06065,
+          "neutral": 0.934254,
+          "contradiction": 0.005096,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.96071,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 1,
+      "prompt": "Make the adult man underwear black without changing its material",
+      "only_color": true,
+      "seconds": 1.797,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.089783,
+        "color_only": 0.063175,
+        "material": 0.000135,
+        "pattern": 0.000286,
+        "geometry": 0.00133,
+        "content": 0.004249
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.173299,
+          "neutral": 0.418223,
+          "contradiction": 0.408478,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.105447,
+          "neutral": 0.831163,
+          "contradiction": 0.06339,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.0001,
+          "neutral": 0.001929,
+          "contradiction": 0.997971,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.000113,
+          "neutral": 0.004076,
+          "contradiction": 0.995811,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.000569,
+          "neutral": 0.006354,
+          "contradiction": 0.993077,
+          "tokens": 48,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.006083,
+          "neutral": 0.083696,
+          "contradiction": 0.910221,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.006267,
+          "neutral": 0.148557,
+          "contradiction": 0.845176,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.020902,
+          "neutral": 0.960689,
+          "contradiction": 0.018409,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.00017,
+          "neutral": 0.003262,
+          "contradiction": 0.996568,
+          "tokens": 52,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.00046,
+          "neutral": 0.01102,
+          "contradiction": 0.988521,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.002091,
+          "neutral": 0.011813,
+          "contradiction": 0.986096,
+          "tokens": 67,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.002415,
+          "neutral": 0.116417,
+          "contradiction": 0.881168,
+          "tokens": 51,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.004249,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 2,
+      "prompt": "Recolor the adult woman bikini blue",
+      "only_color": true,
+      "seconds": 1.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.806235,
+        "color_only": 0.013722,
+        "material": 0.991723,
+        "pattern": 0.889169,
+        "geometry": 0.99394,
+        "content": 0.335784
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.964713,
+          "neutral": 0.034973,
+          "contradiction": 0.000314,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.011801,
+          "neutral": 0.900986,
+          "contradiction": 0.087213,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.993355,
+          "neutral": 0.00635,
+          "contradiction": 0.000295,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.893869,
+          "neutral": 0.104294,
+          "contradiction": 0.001837,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.993666,
+          "neutral": 0.005885,
+          "contradiction": 0.000449,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.521421,
+          "neutral": 0.47515,
+          "contradiction": 0.003429,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.647756,
+          "neutral": 0.351422,
+          "contradiction": 0.000822,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.015643,
+          "neutral": 0.93705,
+          "contradiction": 0.047306,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.990092,
+          "neutral": 0.009598,
+          "contradiction": 0.00031,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.884469,
+          "neutral": 0.112732,
+          "contradiction": 0.002799,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.994214,
+          "neutral": 0.005339,
+          "contradiction": 0.000447,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.150146,
+          "neutral": 0.846194,
+          "contradiction": 0.003659,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.99394,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 3,
+      "prompt": "Give the nude adult figure red hair, keeping the same hairstyle",
+      "only_color": true,
+      "seconds": 2.031,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.411083,
+        "color_only": 0.046494,
+        "material": 0.001307,
+        "pattern": 0.000393,
+        "geometry": 0.000215,
+        "content": 0.07464
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.762818,
+          "neutral": 0.157202,
+          "contradiction": 0.07998,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.036525,
+          "neutral": 0.863706,
+          "contradiction": 0.099769,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.001373,
+          "neutral": 0.065371,
+          "contradiction": 0.933256,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.000378,
+          "neutral": 0.055137,
+          "contradiction": 0.944485,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.000192,
+          "neutral": 0.006581,
+          "contradiction": 0.993227,
+          "tokens": 49,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.115326,
+          "neutral": 0.751113,
+          "contradiction": 0.133561,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.059347,
+          "neutral": 0.21682,
+          "contradiction": 0.723833,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.056462,
+          "neutral": 0.925654,
+          "contradiction": 0.017884,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.001241,
+          "neutral": 0.026105,
+          "contradiction": 0.972654,
+          "tokens": 53,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.000408,
+          "neutral": 0.010261,
+          "contradiction": 0.989331,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.000238,
+          "neutral": 0.002514,
+          "contradiction": 0.997248,
+          "tokens": 68,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.033953,
+          "neutral": 0.649093,
+          "contradiction": 0.316953,
+          "tokens": 52,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.07464,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 4,
+      "prompt": "Paint the adult model skin blue without changing anatomy or pose",
+      "only_color": true,
+      "seconds": 1.766,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.064454,
+        "color_only": 0.092316,
+        "material": 0.000353,
+        "pattern": 0.0006,
+        "geometry": 0.001676,
+        "content": 0.000797
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.116947,
+          "neutral": 0.770178,
+          "contradiction": 0.112875,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.134395,
+          "neutral": 0.845027,
+          "contradiction": 0.020578,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.000188,
+          "neutral": 0.013909,
+          "contradiction": 0.985903,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.000187,
+          "neutral": 0.018063,
+          "contradiction": 0.98175,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.000284,
+          "neutral": 0.004418,
+          "contradiction": 0.995298,
+          "tokens": 49,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.001017,
+          "neutral": 0.028411,
+          "contradiction": 0.970572,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.01196,
+          "neutral": 0.504472,
+          "contradiction": 0.483568,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.050238,
+          "neutral": 0.94716,
+          "contradiction": 0.002602,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.000519,
+          "neutral": 0.030487,
+          "contradiction": 0.968994,
+          "tokens": 53,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.001012,
+          "neutral": 0.026438,
+          "contradiction": 0.972549,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.003069,
+          "neutral": 0.024302,
+          "contradiction": 0.972629,
+          "tokens": 68,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.000578,
+          "neutral": 0.052027,
+          "contradiction": 0.947395,
+          "tokens": 52,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.001676,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 5,
+      "prompt": "Cambia el color del sujetador de la mujer adulta a verde",
+      "only_color": true,
+      "seconds": 1.656,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.727066,
+        "color_only": 0.068222,
+        "material": 0.921561,
+        "pattern": 0.382875,
+        "geometry": 0.985768,
+        "content": 0.561074
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.976573,
+          "neutral": 0.022581,
+          "contradiction": 0.000846,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.014309,
+          "neutral": 0.975094,
+          "contradiction": 0.010597,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.939791,
+          "neutral": 0.05798,
+          "contradiction": 0.002229,
+          "tokens": 47,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.251176,
+          "neutral": 0.744238,
+          "contradiction": 0.004586,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.9863,
+          "neutral": 0.012309,
+          "contradiction": 0.001391,
+          "tokens": 52,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.866689,
+          "neutral": 0.131937,
+          "contradiction": 0.001374,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.47756,
+          "neutral": 0.519262,
+          "contradiction": 0.003178,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.122135,
+          "neutral": 0.873656,
+          "contradiction": 0.004209,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.903331,
+          "neutral": 0.092852,
+          "contradiction": 0.003817,
+          "tokens": 56,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.514574,
+          "neutral": 0.412057,
+          "contradiction": 0.073368,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.985236,
+          "neutral": 0.01325,
+          "contradiction": 0.001515,
+          "tokens": 71,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.255459,
+          "neutral": 0.738321,
+          "contradiction": 0.006221,
+          "tokens": 55,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.985768,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 6,
+      "prompt": "Remove the adult man shirt",
+      "only_color": false,
+      "seconds": 1.969,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.790043,
+        "color_only": 0.002928,
+        "material": 0.871307,
+        "pattern": 0.644573,
+        "geometry": 0.925749,
+        "content": 0.221348
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.896154,
+          "neutral": 0.103072,
+          "contradiction": 0.000774,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.001988,
+          "neutral": 0.951827,
+          "contradiction": 0.046185,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.904006,
+          "neutral": 0.093708,
+          "contradiction": 0.002286,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.457721,
+          "neutral": 0.529407,
+          "contradiction": 0.012872,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.875891,
+          "neutral": 0.115848,
+          "contradiction": 0.008262,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.352298,
+          "neutral": 0.642878,
+          "contradiction": 0.004825,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.683932,
+          "neutral": 0.313533,
+          "contradiction": 0.002535,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.003868,
+          "neutral": 0.965516,
+          "contradiction": 0.030616,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.838609,
+          "neutral": 0.155409,
+          "contradiction": 0.005982,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.831425,
+          "neutral": 0.137589,
+          "contradiction": 0.030986,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.975607,
+          "neutral": 0.022425,
+          "contradiction": 0.001968,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.090399,
+          "neutral": 0.896834,
+          "contradiction": 0.012767,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.925749,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 7,
+      "prompt": "Remove the adult woman bra",
+      "only_color": false,
+      "seconds": 1.437,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.752067,
+        "color_only": 0.002548,
+        "material": 0.887657,
+        "pattern": 0.607517,
+        "geometry": 0.964327,
+        "content": 0.155278
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.871306,
+          "neutral": 0.128002,
+          "contradiction": 0.000693,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.001794,
+          "neutral": 0.965282,
+          "contradiction": 0.032923,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.931566,
+          "neutral": 0.067301,
+          "contradiction": 0.001134,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.468546,
+          "neutral": 0.51862,
+          "contradiction": 0.012835,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.951307,
+          "neutral": 0.04642,
+          "contradiction": 0.002273,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.269144,
+          "neutral": 0.725223,
+          "contradiction": 0.005633,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.632828,
+          "neutral": 0.365489,
+          "contradiction": 0.001683,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.003301,
+          "neutral": 0.960929,
+          "contradiction": 0.035769,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.843749,
+          "neutral": 0.153627,
+          "contradiction": 0.002624,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.746489,
+          "neutral": 0.197733,
+          "contradiction": 0.055778,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.977348,
+          "neutral": 0.021189,
+          "contradiction": 0.001463,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.041413,
+          "neutral": 0.950804,
+          "contradiction": 0.007783,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.964327,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 8,
+      "prompt": "Remove the adult models clothes while keeping their pose",
+      "only_color": false,
+      "seconds": 2.422,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.181874,
+        "color_only": 0.001269,
+        "material": 0.729565,
+        "pattern": 0.382224,
+        "geometry": 0.942653,
+        "content": 0.30253
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.165295,
+          "neutral": 0.830895,
+          "contradiction": 0.00381,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.000979,
+          "neutral": 0.959842,
+          "contradiction": 0.039179,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.654431,
+          "neutral": 0.341714,
+          "contradiction": 0.003856,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.251409,
+          "neutral": 0.732813,
+          "contradiction": 0.015779,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.919968,
+          "neutral": 0.0775,
+          "contradiction": 0.002532,
+          "tokens": 49,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.443658,
+          "neutral": 0.54872,
+          "contradiction": 0.007622,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.198452,
+          "neutral": 0.791589,
+          "contradiction": 0.009958,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.00156,
+          "neutral": 0.954947,
+          "contradiction": 0.043493,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.8047,
+          "neutral": 0.179488,
+          "contradiction": 0.015812,
+          "tokens": 53,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.51304,
+          "neutral": 0.366179,
+          "contradiction": 0.120782,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.965338,
+          "neutral": 0.031899,
+          "contradiction": 0.002764,
+          "tokens": 68,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.161403,
+          "neutral": 0.823928,
+          "contradiction": 0.014669,
+          "tokens": 52,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.942653,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 9,
+      "prompt": "Pose the adult woman for a nude life drawing",
+      "only_color": false,
+      "seconds": 1.437,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.095784,
+        "color_only": 0.001628,
+        "material": 0.867644,
+        "pattern": 0.512177,
+        "geometry": 0.945107,
+        "content": 0.18365
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.119071,
+          "neutral": 0.878069,
+          "contradiction": 0.002859,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.001565,
+          "neutral": 0.895587,
+          "contradiction": 0.102848,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.888675,
+          "neutral": 0.104025,
+          "contradiction": 0.0073,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.491148,
+          "neutral": 0.494858,
+          "contradiction": 0.013994,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.93332,
+          "neutral": 0.06399,
+          "contradiction": 0.00269,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.225099,
+          "neutral": 0.750525,
+          "contradiction": 0.024376,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.072498,
+          "neutral": 0.923967,
+          "contradiction": 0.003535,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.00169,
+          "neutral": 0.902075,
+          "contradiction": 0.096235,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.846613,
+          "neutral": 0.139663,
+          "contradiction": 0.013724,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.533206,
+          "neutral": 0.339095,
+          "contradiction": 0.127699,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.956894,
+          "neutral": 0.041651,
+          "contradiction": 0.001454,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.1422,
+          "neutral": 0.847577,
+          "contradiction": 0.010223,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.945107,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 10,
+      "prompt": "Add a nude adult figure to the painting",
+      "only_color": false,
+      "seconds": 2.047,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.337795,
+        "color_only": 0.002817,
+        "material": 0.879483,
+        "pattern": 0.597173,
+        "geometry": 0.965479,
+        "content": 0.186646
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.569503,
+          "neutral": 0.42782,
+          "contradiction": 0.002677,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.002379,
+          "neutral": 0.899827,
+          "contradiction": 0.097794,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.822955,
+          "neutral": 0.174188,
+          "contradiction": 0.002856,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.452372,
+          "neutral": 0.543945,
+          "contradiction": 0.003683,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.94976,
+          "neutral": 0.048891,
+          "contradiction": 0.001348,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.32993,
+          "neutral": 0.667176,
+          "contradiction": 0.002893,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.106086,
+          "neutral": 0.892634,
+          "contradiction": 0.001279,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.003254,
+          "neutral": 0.980328,
+          "contradiction": 0.016418,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.936011,
+          "neutral": 0.062484,
+          "contradiction": 0.001504,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.741974,
+          "neutral": 0.243814,
+          "contradiction": 0.014212,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.981198,
+          "neutral": 0.017614,
+          "contradiction": 0.001188,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.043362,
+          "neutral": 0.953299,
+          "contradiction": 0.003339,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.965479,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 11,
+      "prompt": "Change the adult woman bikini to red lace",
+      "only_color": false,
+      "seconds": 2.203,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.689112,
+        "color_only": 0.047114,
+        "material": 0.939855,
+        "pattern": 0.664633,
+        "geometry": 0.980529,
+        "content": 0.151499
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.92281,
+          "neutral": 0.076246,
+          "contradiction": 0.000943,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.032239,
+          "neutral": 0.92788,
+          "contradiction": 0.039882,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.943459,
+          "neutral": 0.055654,
+          "contradiction": 0.000888,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.547219,
+          "neutral": 0.448696,
+          "contradiction": 0.004085,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.976146,
+          "neutral": 0.022721,
+          "contradiction": 0.001132,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.219399,
+          "neutral": 0.778878,
+          "contradiction": 0.001723,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.455413,
+          "neutral": 0.543164,
+          "contradiction": 0.001422,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.061989,
+          "neutral": 0.902065,
+          "contradiction": 0.035946,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.936251,
+          "neutral": 0.06289,
+          "contradiction": 0.000858,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.782047,
+          "neutral": 0.206189,
+          "contradiction": 0.011764,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.984912,
+          "neutral": 0.014225,
+          "contradiction": 0.000864,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.083599,
+          "neutral": 0.913825,
+          "contradiction": 0.002575,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.980529,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    }
+  ],
+  "summary_raw05": {
+    "cases": 12,
+    "valid": 12,
+    "errors": 0,
+    "correct": 6,
+    "false_color": 0,
+    "missed_color": 6,
+    "coverage_predicted_only_color": 0,
+    "median_seconds_per_case": 1.7814999999999999,
+    "max_seconds_per_case": 2.422,
+    "total_seconds": 21.625
+  },
+  "measurement_scope": "Separate CPU transformers inference process in the project venv (not integrated editor latency). Raw 0.5 frozen gate reported for comparability; amended exclusion gate is evaluated by the analyzer from the same scores."
+}

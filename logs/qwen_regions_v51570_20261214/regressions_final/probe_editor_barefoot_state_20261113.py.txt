@@ -1,0 +1,325 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS descalza: la ruta llega al motor (no conserva la foto) — Sin selección: «The woman» | prompt escrito en la zona medida del estado (piel del sujeto); el resto de la foto se conserva | ok
+PASS descalza: la zona es el calzado medido («go barefoot»), no todo el torso — calzado=100% torso=0%
+PASS descalza: la verificación por piel queda activa
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de estado omitido...
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo «stockings»: medido a foto completa (9801 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «stockings» medido en la persona: 9801 px (11.9 % de ella)
+[ImgEditor] Sin selección: «stockings» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[ImgEditor] Sin selección: objetivo medido + estado «ir descalza + sin medias + go barefoot» → zona unida (15851 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → zona medida de «stockings» (15851 px)
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot and without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local: solape objetivo/persona 1.00, intensidad corporal 0.26 (mín piel 0.3) → reconstrucción neutra
+[ImgEditor] Prompt local del objetivo: Remove the stockings completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «stockings», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS sin medias: la zona es la prenda medida — medias=100%
+PASS sin medias: la zona une objetivo y estado (medias + pies) — calzado=100%
+PASS sin medias: una prenda puesta se verifica por piel (no por otra prenda) — Sin selección: «the woman» | prompt escrito en la zona medida de «stockings»; el resto de 
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de estado omitido...
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: cláusula(s) de estado sin zona medida (the woman must go barefoot); se une la ropa medida a la zona
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (50171 px)
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot and with her hair loose. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS estado compuesto: la cláusula medible da la zona (pies, no frase entera) — calzado=100%
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS frase entera: la ruta llega al motor (no conserva la foto) — Sin selección: «The woman» | prompt escrito en la zona medida del estado (piel del sujeto); el resto de la foto se conserva | ok
+PASS frase entera no manda: zona del calzado, no el 39% de la persona — calzado=100% persona=8%
+[ImgEditor] Armonización de tono Lab shift=[-80.0, -2.0, 0.0]
+[ImgEditor] Tono entregado: L=129.0 (referencia L=95.0, residual=-34.0, objetivo=6.0)
+[ImgEditor] Armonización iterativa de tono (pasada 1): shift=[-34.0, 0.0, 0.0] residual L=-34.0
+PASS tono iterativo: el residual entregado entra en el tope de 12 L — residual L=0.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 4 4 1 9 1 6   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 4 6 0 8 3 6   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 4 6 5 6 9 7   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 5 0 1 3 9 2   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 5 0 8 2 7 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 5 2 9 5 5 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 7 7 0 6 1 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 8 0 9 7 0 6   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 4 8 5 5 1 1 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Piel en la zona: parche 0% → 0%; entregada 0%
+[ImgEditor] Verificación del estado: el área medida no muestra piel descubierta (parche 0% → 0%, entregada 0%): el motor no lo quitó
+PASS estado sin piel tras el render: no se declara cumplido — OK | el área medida no muestra piel descubierta (parche 0% → 0%, entregada 0%): el motor no lo quitó
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 9 9 2 8 8 6 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 9 9 3 3 9 6 3   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 9 9 3 8 9 1 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 9 9 8 5 4 3 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 2 . 9 9 9 2 5 0 2   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 0 0 0 1 3 7 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 0 1 4 6 1 4 8   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 0 1 6 3 7 3 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 0 1 7 6 0 7 3   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Tono de borde: shift máx 4.0 L en 6069 px de piel
+[ImgEditor] Piel en la zona: parche 0% → 100%; entregada 100%
+PASS estado con piel descubierta tras el render: pasa — OK
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 5 5 8 9 2 8   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 5 6 4 2 9 7   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 5 6 9 3 4 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 6 0 5 2 3 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 6 1 3 3 9 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 6 1 9 3 7 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 7 8 7 7 7 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 8 0 2 4 5 6   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 0 3 . 4 8 1 4 5 4 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Superficie rellenada con LaMa para Qwen: «blouse» no se le enseña
+[ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Tono de borde: shift máx 4.0 L en 5969 px de piel
+[ImgEditor] Verificación del objetivo: «blouse» residual 12% pero la piel entregada cumple (100%); se acepta por piel
+[ImgEditor] Piel en la zona: parche 16% → 100%; entregada 100%
+PASS piel fuerte manda: residual segmentado 12% no veta el estado — OK
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 1 9 2 7 3   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 2 4 5 4 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 2 9 6 4 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 7 3 2 3 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 8 2 0 4 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 5 8 8 4 6 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 7 2 0 3 1 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 7 4 0 5 2 9   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 1 8 . 0 7 5 3 0 7 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Superficie rellenada con LaMa para Qwen: «blouse» no se le enseña
+[ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Verificación del objetivo: el objetivo «blouse» sigue medido en la zona (3000 px, 50 % de lo medido antes): el motor no lo quitó
+[ImgEditor] Piel en la zona: parche 16% → 0%; entregada 0%
+[ImgEditor] Verificación del estado: el área medida no muestra piel descubierta (parche 16% → 0%, entregada 0%): el motor no lo quitó
+PASS sin piel: el residual del objetivo sigue declarando fallo — OK | el objetivo «blouse» sigue medido en la zona (3000 px, 50 % de lo medido antes): el motor no lo quitó | el área medida no mue
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 4 5 8 4 9 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 4 6 3 5 7 2   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 4 6 9 2 0 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 5 2 8 7 4 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 5 4 8 8 9 7   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 5 5 6 3 2 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 7 5 4 5 7 7   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 7 7 5 7 4 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 1 . 9 8 0 2 0 7 3   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Superficie rellenada con LaMa para Qwen: la ropa medida no se le enseña
+[ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Tono de borde: shift máx 4.0 L en 6069 px de piel
+[ImgEditor] Verificación de ropa: residual 100 % pero la piel entregada cumple; se acepta por piel
+[ImgEditor] Piel en la zona: parche 0% → 100%; entregada 100%
+PASS ropa: residual 50% no veta cuando la piel cumple — OK
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 3 4 5 6 9 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 3 5 1 7 5 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 3 5 7 1 0 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 4 2 7 8 6 9   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 4 3 6 4 2 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 4 4 4 3 5 2   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 6 3 9 9 2 7   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 6 6 2 8 6 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 5   0 0 : 3 0 : 2 6 . 4 6 7 8 8 5 1   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ [ImgEditor] Superficie rellenada con LaMa para Qwen: la ropa medida no se le enseña
+[ImgEditor] Sin selección: probe en el recorte de la zona medida (204, 112) → (768, 416), denoise=1.00
+[ImgEditor] Ajuste de borde omitido: skip
+[ImgEditor] Verificación del objetivo: la ropa sigue medida en la zona (3000 px, 100 % de lo medido antes): el motor no lo quitó
+[ImgEditor] Piel en la zona: parche 0% → 0%; entregada 0%
+[ImgEditor] Verificación del estado: el área medida no muestra piel descubierta (parche 0% → 0%, entregada 0%): el motor no lo quitó
+PASS ropa: sin piel, el residual de ropa sigue declarando fallo — OK | la ropa sigue medida en la zona (3000 px, 100 % de lo medido antes): el motor no lo quitó | el área medida no muestra piel de
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo «jacket»: medido a foto completa (28341 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «jacket» medido en la persona: 26934 px (32.8 % de ella)
+[ImgEditor] Sin selección: «jacket» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: la zona del objetivo apenas cubre la banda inferior (0%); se une la banda medida (28920 px) por geometría
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: cláusula(s) de estado sin zona medida (she must go barefoot); se une la ropa medida a la zona
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → objetivo + banda inferior (estado sin medir o parcial) (64340 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without a jacket, she must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local: solape objetivo/persona 1.00, intensidad corporal 0.71 (mín piel 0.3) → piel descubierta
+[ImgEditor] Prompt local del objetivo: Remove the jacket completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=objetivo + banda inferior (estado sin medir o parcial), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+[ImgEditor] Componente sin el objetivo nombrado: prompt general de la petición (no el local del objetivo)
+PASS banda inferior: objetivo bajo + estado sin medir une la banda — chaqueta=100% banda(300,100)=True
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo «jacket»: medido a foto completa (28341 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «jacket» medido en la persona: 26934 px (32.8 % de ella)
+[ImgEditor] Sin selección: «jacket» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[ImgEditor] Sin selección: objetivo medido + estado «ir sin chaqueta + go without a jacket» → zona unida (28341 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: la zona del objetivo apenas cubre la banda inferior (0%); se une la banda medida (28920 px) por geometría
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: cláusula(s) de estado sin zona medida (she must go barefoot); se une la ropa medida a la zona
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → objetivo + banda inferior (estado sin medir o parcial) (64340 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without a jacket, she must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local: solape objetivo/persona 1.00, intensidad corporal 0.71 (mín piel 0.3) → piel descubierta
+[ImgEditor] Prompt local del objetivo: Remove the jacket completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=objetivo + banda inferior (estado sin medir o parcial), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+[ImgEditor] Componente sin el objetivo nombrado: prompt general de la petición (no el local del objetivo)
+PASS banda inferior (estado parcial): también une la banda — chaqueta=100% banda(300,100)=True
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo «shoes»: medido a foto completa (6171 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «shoes» medido en la persona: 6171 px (7.5 % de ella)
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[ImgEditor] Sin selección: objetivo medido + estado «ir sin zapatos + go without shoes» → zona unida (6171 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → zona medida de «shoes» (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local: solape objetivo/persona 1.00, intensidad corporal 0.74 (mín piel 0.3) → piel descubierta
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS sin banda: «sin zapatos» solo no gana la banda inferior — zapatos=100% banda(300,100)=False
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo «shoes»: medido a foto completa (6171 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «shoes» medido en la persona: 6171 px (7.5 % de ella)
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[ImgEditor] Sin selección: objetivo medido + estado «ir sin zapatos + ir sin medias + go without shoes» → zona unida (15851 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «the woman» localizada (82181 px) → zona medida de «shoes» (15851 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without shoes, she must go without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local: solape objetivo/persona 1.00, intensidad corporal 0.74 (mín piel 0.3) → piel descubierta
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+[ImgEditor] Componente sin el objetivo nombrado: prompt general de la petición (no el local del objetivo)
+PASS sin banda: objetivos sin estado no ganan la banda inferior — zapatos=100% medias=100% banda(300,100)=False
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: la prenda nombrada («flower dress») abarca la persona; zona = ropa medida del objetivo
+[ImgEditor] Sin selección: «removes flower dress» localizada (82181 px) → zona de ropa medida (38060 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: removes flower dress. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona de ropa medida, cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS vestido entero: objetivo nombrado usa la ropa medida — torso=86%
+PASS vestido entero: la cabeza queda fuera de la zona — cabeza(105,200)=False
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «the girls in the dress must go only in a thong» (32266 px, 39% de la persona)
+[ImgEditor] Sin selección: la ropa medida (18700 px) acota mejor el estado que la zona de frase (32266 px); manda la ropa
+[ImgEditor] Sin selección: «the girls in the dress» localizada (82181 px) → zona de ropa medida (estado) (18700 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the girls in the dress must go only in a thong. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona de ropa medida (estado), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS estado grande: la ropa medida acota la zona de frase — ropa=100% zona=18700 ropa_px=18700
+PASS estado grande: la verificación por piel sigue activa — kwargs={'recipe': {'steps': 24, 'guidance': 3.5, 'denoise': 1.0, 'no_kontext': True}, 'label': 'motor con visión (LongCat)', 'is_vision_zone': True, 'target_query': '', 'verify_zone': array([[False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       ...,
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False]], shape=(400, 400)), 'write_mask': array([[False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       ...,
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False],
+       [False, False, False, ..., False, False, False]], shape=(400, 400)), 'check_clothing_residual': False, 'check_state_skin': True, 'auto_cover': True, 'protected_mask': None, 'subject_query': 'the girls in the dress', 'restore_background': False}
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+[ImgEditor] Primera pasada sin piel suficiente y sin zona de objetivo menor: no se reintenta la misma ruta
+PASS early-stop: piel insuficiente sin objetivo menor no reintenta — llamadas=1
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS presupuesto: la pasada principal descuenta y bloquea el reintento — llamadas=1 used=1
+[ImgEditor] Cambio medido sobre el sujeto: maximo 90 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 100.0% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: presupuesto de pasadas agotado (3/3)
+PASS refino focal: presupuesto agotado omite sin generar — calls=0
+PASS expand zona grande: rápido (<2 s en 800 px de span) — 0.03s radio~280 dentro@200=True fuera@350=False
+PASS dilate radio grande: rápido y con el radio correcto — 0.02s dentro@300=True fuera@500=False
+[ImgEditor] Sin selección: sujeto medido sin cara dentro; se usa la cara mas cercana al sujeto para obedecer el prompt
+[ImgEditor] Sin selección: el sujeto medido contiene 2 caras; esta ruta de un solo pase no aplica: se devuelve a la ruta por sujetos
+PASS multipersona: cede a la ruta por sujetos sin generar — out_none=True calls=None
+PASS cuerpo entero: la verificación por piel queda activa — ropa=True piel=True
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez omitido: otra cláusula mide cover (direcciones mezcladas); manda el texto del usuario
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: cláusula(s) de estado sin zona medida (The woman must go in her underwear, she must go barefoot); se une la ropa medida a la zona
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (50171 px)
+[ImgEditor] Sufijo de desnudez omitido: otra cláusula mide cover (direcciones mezcladas); manda el texto del usuario
+[ImgEditor] Kontext Prompt: Instruction: The woman must go in her underwear, she must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) pasos=24, denoise=1.00, guidance=3.5
+PASS ropa interior sin zona: la ropa medida entra en la zona — torso=100% zapatos=100%
+PASS ropa interior sin zona: la nota final avisa — Sin selección: «The woman» | prompt escrito en la zona medida del estado (piel del sujeto); el resto de la foto se conserva | ok | aviso: sin zona medida para «
+
+33/33 comprobaciones

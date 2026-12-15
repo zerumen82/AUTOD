@@ -52,7 +52,6 @@ def get_svd_turbo_workflow_fixed(image_filename, prompt, seed=None, width=720, h
         import random
         seed = random.randint(0, 1000000000)
 
-    negative_prompt = "low quality, blurry, distorted, bad anatomy"
     
     # Obtener modelos desde ComfyUI
     models = get_models_from_comfyui()

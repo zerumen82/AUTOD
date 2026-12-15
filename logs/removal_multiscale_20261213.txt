@@ -1,0 +1,11 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+dog {'pixels': 12814, 'bbox': [260, 616, 380, 770], 'seconds': 4.328000000001339}
+crop 0.5 (183, 539, 457, 847) 25961
+crop 1.0 (106, 462, 534, 924) 29090
+crop 2.0 (0, 308, 688, 1078) 43394
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)

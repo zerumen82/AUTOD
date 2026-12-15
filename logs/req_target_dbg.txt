@@ -1,0 +1,13 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+sin zapatos -> 'shoes'
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+sin medias -> 'stockings'
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+quita el sombrero -> 'hat'
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+sin gafas -> 'glasses'

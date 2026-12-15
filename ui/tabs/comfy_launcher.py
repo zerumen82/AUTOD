@@ -294,6 +294,20 @@ def detect_comfyui_port() -> Optional[int]:
     return None
 
 
+def configured_vram_reservation(vram_gb):
+    """Read the explicit shared-server memory budget without changing models."""
+    import json
+    import math
+
+    root = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+    with open(os.path.join(root, "config", "model_configs.json"), encoding="utf-8") as handle:
+        config = json.load(handle)
+    reserve = float(config["comfy_runtime"]["reserve_vram_gb"])
+    if not math.isfinite(reserve) or reserve < 0 or (vram_gb > 0 and reserve >= vram_gb):
+        raise ValueError("comfy_runtime.reserve_vram_gb must be nonnegative and below available VRAM")
+    return ["--reserve-vram", str(reserve)] if reserve else []
+
+
 def get_comfyui_executable() -> str:
     """Get the ComfyUI main.py path"""
     main_py = os.path.join(COMFYUI_DIR, "main.py")
@@ -367,11 +381,19 @@ def start(
             # LowVRAM global hace lentas las ediciones normales, así que dejamos
             # el planificador de ComfyUI en normal: Wan ya va limitado a bloques
             # pequeños y Comfy hará offload solo si ese modelo lo necesita.
-            vram_mode = "--normalvram"
+            # v5.1568 — ComfyUI 0.48 quitó --normalvram: "normal" es el modo
+            # por defecto, así que en 8 GB no se pasa ningún flag de VRAM.
+            vram_mode = None
         else:
             vram_mode = "--highvram"
-        print(f"[ComfyLauncher] VRAM detectada: {vram_gb}GB → usando {vram_mode}")
-        cmd = [python_exe, "-u", exe, "--port", str(port), vram_mode]
+        print(f"[ComfyLauncher] VRAM detectada: {vram_gb}GB → usando {vram_mode or 'normal (por defecto)'}")
+        cmd = [python_exe, "-u", exe, "--port", str(port)]
+        if vram_mode:
+            cmd.append(vram_mode)
+        try:
+            cmd.extend(configured_vram_reservation(vram_gb))
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            return False, f"Configuración de memoria ComfyUI no válida: {error}", port
         try:
             os.makedirs(COMFYUI_TEMP_ROOT, exist_ok=True)
             cmd.extend(["--temp-directory", COMFYUI_TEMP_ROOT])
@@ -569,7 +591,7 @@ def _sweep_orphans():
 def stop() -> Tuple[bool, str]:
     """Stop ComfyUI - robust tree-kill + orphan sweep. Always cleans tracked + port + orphans."""
     global comfy_process, COMFYUI_PORT
-    
+
     print(f"\n[DEBUG] stop() llamado - COMFYUI_PORT={COMFYUI_PORT}")
     # Diagnóstico de ciclo de vida: cuando un backend se detiene entre el
     # arranque de la UI y una edición, el origen exacto importa más que matar
@@ -581,7 +603,7 @@ def stop() -> Tuple[bool, str]:
         print(f"[DEBUG] stop() origen:\n{_stop_origin}")
     except Exception:
         pass
-    
+
     actions = []
     killed_any = False
     

@@ -1,0 +1,7 @@
+{
+  "roop/img_editor/qwen_edit_comfy_client.py": "9afc241c71e77265093fb29f1e3bb241e13413e5d3d07e449ddd231e5e700653",
+  "roop/img_editor/gen_prompt_config.py": "4f368ba2fd06db09a95b27ec76dc8bd4997e70f5a7c47346c80102371897fed8",
+  "config/model_configs.json": "6ea58459cb52415e535c8fa3b11e40aaf54a1ead7bda42b79dfe1aff696bf498",
+  "roop/img_editor/img_editor_manager.py": "f9d11ace66ea8ec10d159877dcf1a0b4ed50f94f94a8ca378877314746b291a1",
+  "diagnostics/probe_qwen_client_contracts_20261214.py": "88fc30b5650880312f2fc244fd755f31a608d4edcced928033fbf4847df421f5"
+}

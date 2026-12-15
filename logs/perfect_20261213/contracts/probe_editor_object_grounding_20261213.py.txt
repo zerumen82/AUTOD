@@ -1,0 +1,12 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+...[ImgEditor] Objetivo 'unlisted element': medición multiescala 400 → 600 px; solo componentes unidos al objetivo
+....[ImgEditor] Máscara objetivo: cov=1.0% target='named subject'
+..........
+----------------------------------------------------------------------
+Ran 17 tests in 0.192s
+
+OK

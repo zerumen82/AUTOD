@@ -1,0 +1,19 @@
+742 INFO: PyInstaller: 6.20.0, contrib hooks: 2026.6
+742 INFO: Python: 3.10.6
+756 INFO: Platform: Windows-10-10.0.26300-SP0
+756 INFO: Python environment: D:\PROJECTS\AUTOAUTO\venv
+892 INFO: Module search paths (PYTHONPATH):
+['D:\\PROJECTS\\AUTOAUTO',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\python310.zip',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\DLLs',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\lib',
+ 'C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310',
+ 'D:\\PROJECTS\\AUTOAUTO\\venv',
+ 'D:\\PROJECTS\\AUTOAUTO\\venv\\lib\\site-packages',
+ 'D:\\PROJECTS\\AUTOAUTO']
+7585 INFO: checking Analysis
+7771 INFO: checking PYZ
+7805 INFO: checking PKG
+7817 INFO: Bootloader D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+7817 INFO: checking EXE
+7860 INFO: Build complete! The results are available in: D:\PROJECTS\AUTOAUTO\dist

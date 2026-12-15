@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Objetivo «shoes»: medido a foto completa (7013 px); la zona es el objeto medido
+[ImgEditor] Objetivo local «shoes» medido en la persona: 7013 px (19.5 % de ella)
+[PASS] zona del objetivo medida
+[PASS] la zona cubre el zapato A entero
+[PASS] la zona cubre el zapato B entero
+[PASS] el componente que sale de la silueta entra entero
+[PASS] objetivo limpio en toda la persona: no queda
+[PASS] objetivo intacto en toda la persona: queda
+[PASS] sin objetivo antes: no queda
+[PASS] objetivo por debajo del ruido antes y medible después: queda
+
+8/8

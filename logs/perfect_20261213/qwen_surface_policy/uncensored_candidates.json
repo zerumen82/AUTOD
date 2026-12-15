@@ -1,0 +1,29 @@
+[
+  {
+    "repo": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+    "files": [
+      {
+        "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "size": 2707513696,
+        "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741"
+      }
+    ]
+  },
+  {
+    "repo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+    "revision": "9d3aebb998fcf084086a3d1c60c31035fcfbf8e1",
+    "files": [
+      {
+        "name": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+        "size": 2707514688,
+        "sha256": "423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c"
+      }
+    ]
+  },
+  {
+    "repo": "huihui-ai/Huihui-Qwen3.5-4B-abliterated",
+    "revision": "5581467dfd52bf338c782006a6cdce05c42594be",
+    "files": []
+  }
+]

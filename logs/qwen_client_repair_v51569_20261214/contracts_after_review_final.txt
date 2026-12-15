@@ -1,0 +1,55 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[QwenEdit] ComfyUI devolvió un nombre de upload inválido
+test_bad_upload_metadata_does_not_publish (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+[QwenEdit] UI callback failed
+test_callback_failure_cleans_own_prompt (__main__.Contracts) ... ok
+[QwenEdit] Cancelado
+test_cancel_after_upload_does_not_publish (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+[QwenEdit] Cancelado
+test_cancel_during_wait_cleans_only_own_prompt (__main__.Contracts) ... ok
+[QwenEdit] Timeout de generación Qwen
+test_deadline_is_elapsed_time_not_poll_count (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_download_metadata_is_encoded_as_parameters (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_http_and_wait_have_finite_positive_timeouts (__main__.Contracts) ... ok
+[QwenEdit] POST accepted; acknowledgement lost; tarea propia recuperada y detenida
+test_lost_ack_waits_for_late_queue_acceptance (__main__.Contracts) ... ok
+[QwenEdit] POST accepted; acknowledgement lost; tarea propia recuperada y detenida
+test_lost_submission_ack_recovers_only_own_client_id (__main__.Contracts) ... ok
+[ImgEditor] Petición detenida: Kontext está seleccionado y esta ruta intentó utilizar otro motor. No se permite la sustitución automática. Modelo rechazado: qwen-image-2.1-turbo-Q4_K_M.gguf
+test_policy_rejection_precedes_external_effects (__main__.Contracts) ... ok
+[QwenEdit] Cancelado
+test_precancel_has_no_http_effects (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_progress_and_client_id_reach_shared_waiter (__main__.Contracts) ... ok
+test_real_manager_branch_counts_one_success_and_no_failed_pass (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 6 pasos, CFG 2.0; prompt=own-prompt
+test_recipe_changes_are_read_from_configuration (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_roundtrip_preserves_non_aligned_geometry (__main__.Contracts) ... ok
+[QwenEdit] 2511: 40 pasos, CFG 3.5; prompt=own-prompt
+test_seed_zero_and_40_steps_are_preserved_for_2511 (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+[ImgEditor] Motor ejecutado: Qwen Image Edit (qwen21); modelo=qwen-image-2.1-turbo-Q4_K_M.gguf
+test_success_records_actual_model (__main__.Contracts) ... ok
+[QwenEdit] POST accepted; acknowledgement lost; no se pudo confirmar la retirada de la tarea client_id=autoauto-84a3ab519dde43b6
+test_unconfirmed_submission_is_bounded_and_never_stops_foreign_work (__main__.Contracts) ... ok
+[QwenEdit] 500 Server Error: None for url: None
+test_upload_error_does_not_publish_or_record (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_upload_names_do_not_collide_with_same_clock (__main__.Contracts) ... ok
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=own-prompt
+test_upload_uses_server_returned_name (__main__.Contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.980s
+
+OK

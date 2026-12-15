@@ -19,6 +19,7 @@ from roop.img_editor.config.editor_selection import get_config
 from roop.img_editor.gen_prompt_config import (
     get_kontext_model_config,
     get_longcat_model_config,
+    get_qwen_edit_model_config,
 )
 from roop.img_editor.edit_execution import allow_model, permit_automatic_model, current_execution
 from roop.img_editor.img_editor_manager import _skin_pixels
@@ -31,6 +32,33 @@ from roop.img_editor.img_editor_manager import _skin_pixels
 # sigue una instrucción de estado final: piel 0,5299. La excepción de motor
 # sigue siendo estrecha: solo la pide la ruta global medida.
 VISION_BODY_MODEL = "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+
+
+def _regional_model(engine, settings):
+    """Use the chosen engine's configured native recipe for the same region."""
+    if engine == "qwen_edit":
+        version = settings["qwen_version"]
+        model = dict(get_qwen_edit_model_config(version)["model"])
+        model["model_file"] = "/".join(Path(model["model_file"]).parts[1:])
+        model["qwen_version"] = version
+        return model, f"Qwen Image Edit ({version})"
+    if engine == "longcat":
+        return get_longcat_model_config(), "LongCat Turbo"
+    if engine == "kontext":
+        return get_kontext_model_config(), "Kontext"
+    raise ValueError(f"El motor no admite edición regional: {engine}")
+
+
+def _load_regional_client(engine, model):
+    if engine == "qwen_edit":
+        from roop.img_editor.qwen_edit_comfy_client import get_qwen_edit_comfy_client
+        client = get_qwen_edit_comfy_client()
+        ok, note = client.load(qwen_version=model["qwen_version"])
+    else:
+        from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
+        client = get_flux_edit_comfy_client()
+        ok, note = client.load(flux_version=model["model_file"], allow_vision_engine=engine == "longcat")
+    return client, ok, note
 
 
 def _measured_clothing_zone(manager, image, support, analysis=None):
@@ -95,6 +123,23 @@ def _dilate(mask, radius):
     return cv2.dilate(mask.astype(np.uint8), kernel).astype(bool)
 
 
+def _zone_crop_box(x1, y1, x2, y2, width, height, context):
+    """Crop box around a measured zone bbox with symmetric context.
+
+    v5.1563 — the pad on BOTH axes comes from the LONGER side of the
+    bbox. Per-axis padding left an elongated zone (measured 2026-12-14:
+    a 52x160 part in a 95x272 crop) with almost no context on its short
+    axis, and the engine repainted the removed target inside that
+    sliver. The long axis keeps exactly the old pad, so its resolution
+    at the configured maximum side does not change; only the short
+    axis gains context. Square zones are unchanged.
+    """
+    span = max(int(x2) - int(x1), int(y2) - int(y1))
+    pad = int(math.ceil(span * float(context)))
+    return (max(0, int(x1) - pad), max(0, int(y1) - pad),
+            min(int(width), int(x2) + pad), min(int(height), int(y2) + pad))
+
+
 def _lab_mean(image, mask):
     """Mean Lab of the pixels of `image` inside `mask`, or None."""
     if mask is None or not mask.any():
@@ -121,6 +166,95 @@ def _clothing_residual_threshold() -> float:
         )
     except Exception:
         return 0.25
+
+
+def _uncover_cover_enabled() -> bool:
+    """¿Se cubre la ropa medida antes de pedirle al motor que la quite?
+
+    v5.1552 — la cubierta que funcionó en un objetivo nombrado (medido
+    2026-11-07: 74 % residual sin cubierta → 26 % con ella) no se aplicaba
+    a un uncover de cuerpo/ropa sin objetivo nombrado: el motor recibía la
+    foto vestida y la repintaba. Medido en `logs/ui_start_20261212_012117.log`
+    («la mujer debe ir sin ropa», zona de ropa 626.967 px): 63 % de ropa
+    residual en la pasada de 24 pasos y 62 % en el reintento, sin una sola
+    línea de cubierta en todo el log.
+
+    La decisión no es una lista de prendas: la toma el flag medido
+    `check_clothing_residual` de `_uncover_verification_flags`. El
+    interruptor vive en `config/editor_selection.json` para poder
+    revertirlo sin tocar código.
+    """
+    try:
+        value = selection.load_settings()["edit"].get(
+            "covered_surface_for_uncover", True)
+    except Exception:
+        return True
+    if isinstance(value, str):
+        return value.strip().lower() not in ("", "0", "false", "no", "off")
+    return bool(value)
+
+
+def _measured_clothing_cover_mask(manager, image, zone):
+    """Ropa que el segmentador mide DENTRO de la zona medida.
+
+    v5.1552 — en una zona de cuerpo la ropa convive con piel; cubrir la
+    zona entera borraría brazos y piernas. La máscara de cubierta es la
+    misma medición que después decide el residual (`check_clothing
+    _residual` usa `segment_clothing` sobre la misma imagen).
+    """
+    try:
+        seg = manager._get_clothing_segmenter()
+        if seg is None or not seg.is_available():
+            return None
+        clothing_mask, _ = seg.segment_clothing(image, threshold=0.45)
+        if clothing_mask is None:
+            return None
+        measured = np.asarray(
+            clothing_mask.convert("L").resize(
+                image.size, Image.Resampling.NEAREST)) > 127
+        measured = measured & np.asarray(zone, dtype=bool)
+        return measured if measured.any() else None
+    except Exception:
+        return None
+
+
+def _uncover_garment_components(zone, skin, support):
+    """Prenda cubierta por la zona medida, componente a componente.
+
+    v5.1572 — cuando el segmentador de ropa no mide ninguna prenda
+    dentro de la zona de un uncover («la mujer debe ir descalza»,
+    15/12: zapatos negros no detectados, sin cubierta y puntas de
+    zapato intactas fuera de la zona), la prenda a quitar se mide
+    sobre la foto: componentes no-piel dentro de la silueta de la
+    persona de los que la zona medida cubre al menos la mitad. Un
+    pantalón solo toca la zona por el bajo (fracción mínima) y queda
+    fuera; un zapato medido en su mayor parte entra entero.
+    """
+    import cv2
+
+    z = np.asarray(zone, dtype=bool)
+    if support is None:
+        s = np.ones_like(z)
+    else:
+        s = np.asarray(support, dtype=bool)
+    sk = np.asarray(skin, dtype=bool)
+    if s.shape != z.shape or sk.shape != z.shape or not z.any():
+        return np.zeros_like(z)
+    garment = s & ~sk
+    if not garment.any():
+        return np.zeros_like(z)
+    count, labels = cv2.connectedComponents(
+        garment.astype(np.uint8), connectivity=8)
+    keep = np.zeros_like(z)
+    for label in range(1, count):
+        component = labels == label
+        size = int(component.sum())
+        if size < 48:
+            continue
+        overlapped = int((component & z).sum())
+        if overlapped >= max(48, int(round(0.5 * size))):
+            keep |= component
+    return keep
 
 
 def _uncover_verification_flags(direction, zone_label, target_on_body=False,
@@ -166,7 +300,8 @@ def _harmonization_settings() -> dict:
         return {}
 
 
-def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mask=None):
+def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mask=None,
+                     harmonize_background=True):
     """Match the patch's skin tone to the ring of original skin around it.
 
     Measured on the user's photo (2026-10-26, V2/V4): the model delivers a
@@ -192,9 +327,30 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
     
     # For full-person zones, use person's own skin as reference
     if person_mask is not None and person_mask.any():
-        # Use original person's skin pixels as reference
-        person_skin = person_mask & skin
-        if person_skin.any():
+        # Use original person's EXPOSED skin as reference (outside the
+        # write zone). v5.1564 — skin inside the zone is the target
+        # being replaced (shoe/foot pixels classified as skin), and a
+        # boundary ring alone can be mostly warm floor classified as
+        # skin by the colour detector (measured 2026-12-14: ring
+        # reference L≈102 against real leg skin L≈141; feet delivered
+        # dark red-brown). Exposed person skin is the measured tone
+        # the patch must match.
+        person_skin = person_mask & skin & ~full_write
+        # v5.1572 — primero la piel del anillo cercano DENTRO de la
+        # silueta: la media de toda la persona mezcla la cara clara
+        # con las piernas en sombra y el bucle persigue un tono que
+        # no es el de la zona (log 15/12: referencia L 157,7 para
+        # piernas a L≈135). El anillo solo entra si es de la persona
+        # (el suelo cálido clasificado como piel queda fuera), y la
+        # media completa sigue siendo la reserva.
+        _near_ring = (
+            _dilate(full_write, ring_px) & ~full_write & skin & person_mask)
+        _near_mean = (
+            _lab_mean(image, _near_ring)
+            if int(_near_ring.sum()) >= 200 else None)
+        if _near_mean is not None:
+            ring_mean = _near_mean
+        elif person_skin.any():
             ring_mean = _lab_mean(image, person_skin)
         else:
             ring = _dilate(full_write, ring_px) & ~full_write & skin
@@ -289,7 +445,7 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
     # la alfombra mal clasificada tiene peso 0 y entra; el pie peso ~1 y no).
     _skin_w = np.clip(weight, 0.0, 1.0)
     _bg_like = write_crop & (_sat < 25.0) & (_skin_w < 0.5)
-    if _bg_like.any():
+    if harmonize_background and _bg_like.any():
         _bg_med = np.median(gen_lab[_bg_like], axis=0)
         _ring_bg = _dilate(full_write, ring_px) & ~full_write
         _ring_bg = _ring_bg & ~skin
@@ -299,7 +455,13 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
         _ring_bg = _ring_bg & (_ring_sat < 25.0)
         if _ring_bg.any():
             _bg_ref = _ring_lab[_ring_bg].mean(axis=0)
-            _bg_shift = np.clip(_bg_ref - _bg_med, -80.0, 80.0)
+            # v5.1572 — el fondo se acota aparte y mucho más abajo que
+            # la piel: un shift de fondo al tope de piel (log 15/12:
+            # −80 L sobre el suelo de la zona) dibuja rayas oscuras
+            # translúcidas entre los pies. El desplazamiento de fondo
+            # medido en casos reales era ~17 L.
+            _bg_cap = float(_harmonization.get("background_max_shift_l", 30.0))
+            _bg_shift = np.clip(_bg_ref - _bg_med, -_bg_cap, _bg_cap)
             if float(np.linalg.norm(_bg_shift)) > 1.5:
                 print(
                     f"[ImgEditor] Armonización de fondo Lab shift="
@@ -323,12 +485,28 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
     _shift_limit = float(_harmonization.get("max_shift_l", 80.0))
     try:
         _max_residual = float(_harmonization.get("max_skin_l_residual", 12.0))
+        # v5.1566 — el tono entregado converge a la referencia medida, no al
+        # umbral de aviso. Medido 2026-12-14 (foto del vestido negro): la piel
+        # entregada quedó en L 132,4 con referencia L 141,4 y el bucle paró
+        # porque 9,1 L entraba en el umbral de 12 L. Ese escalón de 9 L sobre
+        # la transición de 12 px es lo que se ve como anillo suave donde el
+        # borde de la zona toca piel de la foto; no es un defecto del motor ni
+        # de la máscara. El objetivo de convergencia es un parámetro medido
+        # (configuración) y por defecto la mitad del umbral de aviso: la misma
+        # regla para cualquier foto, prenda o parte del cuerpo.
+        _converge_l = min(
+            _max_residual,
+            float(_harmonization.get("tone_converge_l", _max_residual * 0.5)),
+        )
         # v5.1513: el desplazamiento único dejaba residuales de +41 L en
         # zonas grandes (log 2026-12-10): el tope recorta el shift y la
         # puerta de piel no lo aplica entero. Se re-mide lo entregado y se
         # corrige con el mismo peso suavizado de piel hasta entrar en el
-        # tope o agotar 3 pasadas; el aviso se mantiene si aun así no entra.
-        for _tone_iter in range(3):
+        # objetivo o dejar de mejorar; el aviso se mantiene si aun así no
+        # entra en el umbral.
+        _prev_residual_l = None
+        _last_residual_l = 0.0
+        for _tone_iter in range(6):
             _delivered_lab = cv2.cvtColor(
                 np.asarray(harmonized.convert("RGB")), cv2.COLOR_RGB2LAB,
             ).astype(np.float32)
@@ -338,23 +516,25 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
                 break
             _delivered_mean = _delivered_lab[_delivered_skin].mean(axis=0)
             _residual = ring_mean - _delivered_mean
+            _last_residual_l = abs(float(_residual[0]))
             if _tone_iter == 0:
                 print(
                     f"[ImgEditor] Tono entregado: L={_delivered_mean[0]:.1f} "
                     f"(referencia L={ring_mean[0]:.1f}, "
-                    f"residual={_residual[0]:+.1f})",
+                    f"residual={_residual[0]:+.1f}, "
+                    f"objetivo={_converge_l:.1f})",
                     flush=True,
                 )
-            if abs(float(_residual[0])) <= _max_residual:
+            if _last_residual_l <= _converge_l:
                 break
-            if _tone_iter == 2:
-                print(
-                    f"[ImgEditor] Aviso: el tono entregado se aleja "
-                    f"{abs(float(_residual[0])):.1f} L del esperado "
-                    f"(tope {_max_residual:.0f} L)",
-                    flush=True,
-                )
+            # Sin ganancia real no se gasta otra pasada: la puerta direccional
+            # puede dejar el residual donde está y el bucle giraría en vacío.
+            if (
+                _prev_residual_l is not None
+                and _last_residual_l > _prev_residual_l - 0.3
+            ):
                 break
+            _prev_residual_l = _last_residual_l
             _corr = np.clip(_residual, -_shift_limit, _shift_limit)
             _corr_w = cv2.GaussianBlur(
                 (_delivered_skin & write_crop).astype(np.float32), (0, 0), 2.0)
@@ -385,10 +565,91 @@ def _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mas
             )
             harmonized = Image.fromarray(
                 cv2.cvtColor(_delivered_lab.astype(np.uint8), cv2.COLOR_LAB2RGB))
+        if _last_residual_l > _converge_l:
+            print(
+                f"[ImgEditor] Tono final: residual {_last_residual_l:.1f} L "
+                f"(objetivo {_converge_l:.1f} L)",
+                flush=True,
+            )
+        if _last_residual_l > _max_residual:
+            print(
+                f"[ImgEditor] Aviso: el tono entregado se aleja "
+                f"{_last_residual_l:.1f} L del esperado "
+                f"(tope {_max_residual:.0f} L)",
+                flush=True,
+            )
     except Exception as _tone_error:
         print(f"[ImgEditor] Tono entregado no medido: {_tone_error}", flush=True)
     # Smooth the boundary transition to avoid visible seam
     return _smooth_boundary_transition(harmonized, image, box, write_crop, blend_px=12)
+
+
+def _debug_dump(name, image_obj):
+    """Guarda una etapa intermedia solo si se pide por entorno (diagnóstico).
+
+    Sin `AUTOAUTO_EDITOR_DUMP_DIR` no hace nada: el producto no escribe archivos
+    extra. Sirve para separar un defecto del motor de uno del pegado sin
+    cambiar el procesamiento.
+    """
+    import os
+    folder = os.environ.get("AUTOAUTO_EDITOR_DUMP_DIR")
+    if not folder or image_obj is None:
+        return
+    try:
+        os.makedirs(folder, exist_ok=True)
+        image_obj.save(os.path.join(folder, f"{name}.png"))
+    except Exception as dump_error:
+        print(f"[ImgEditor] Volcado {name} omitido: {dump_error}", flush=True)
+
+
+def _match_edge_skin_tone(photo, composed, full_write):
+    """Acerca el tono de la piel entregada al de la piel de la foto en el borde.
+
+    Medido 2026-12-14 (tobillos, foto del vestido negro): la piel generada
+    quedaba 10-20 niveles L más clara que la pierna original que toca el borde
+    de la zona medida; esa pierna está en sombra y el tono medio de la persona
+    no la representa, así que la armonización global no cierra el escalón y se
+    ve una banda suave pegada al borde. El campo de tono de referencia se mide
+    por interpolación normalizada de la piel exterior (foto, nunca inventada) y
+    la corrección se aplica solo a piel entregada, con caída hacia el interior
+    de la zona; fuera de la zona no se toca nada y el tope es de configuración.
+    """
+    import cv2
+    settings = _harmonization_settings()
+    falloff_px = float(settings.get("edge_skin_falloff_px", 24.0))
+    limit_l = float(settings.get("edge_skin_max_shift_l", 14.0))
+    if falloff_px <= 0 or limit_l <= 0 or not full_write.any():
+        return composed
+    photo_arr = np.asarray(photo.convert("RGB"))
+    comp_arr = np.asarray(composed.convert("RGB"))
+    photo_lab = cv2.cvtColor(photo_arr, cv2.COLOR_RGB2LAB).astype(np.float32)
+    comp_lab = cv2.cvtColor(comp_arr, cv2.COLOR_RGB2LAB).astype(np.float32)
+    outside = _skin_pixels(photo_arr) & ~full_write
+    if int(outside.sum()) < 200:
+        return composed
+    sigma = max(8.0, falloff_px * 1.5)
+    weight_ext = cv2.GaussianBlur(outside.astype(np.float32), (0, 0), sigma)
+    num = cv2.GaussianBlur(photo_lab[:, :, 0] * outside, (0, 0), sigma)
+    ref_l = num / np.maximum(weight_ext, 1e-3)
+    valid = weight_ext > 0.15
+    target = full_write & _skin_pixels(comp_arr) & valid
+    if not target.any():
+        return composed
+    dist = cv2.distanceTransform(full_write.astype(np.uint8), cv2.DIST_L2, 5)
+    fall = np.clip(1.0 - dist / falloff_px, 0.0, 1.0)
+    w = cv2.GaussianBlur(target.astype(np.float32), (0, 0), 2.0)
+    w = np.clip(w, 0.0, 1.0) * fall
+    delta = np.clip(ref_l - comp_lab[:, :, 0], -limit_l, limit_l) * w
+    if float(np.abs(delta).max()) < 0.5:
+        return composed
+    print(
+        f"[ImgEditor] Tono de borde: shift máx {float(np.abs(delta).max()):.1f} L "
+        f"en {int((np.abs(delta) > 0.5).sum())} px de piel",
+        flush=True,
+    )
+    comp_lab[:, :, 0] = np.clip(comp_lab[:, :, 0] + delta, 0, 255)
+    return Image.fromarray(
+        cv2.cvtColor(comp_lab.astype(np.uint8), cv2.COLOR_LAB2RGB))
 
 
 def _smooth_boundary_transition(patch, image, box, write_crop, blend_px=8):
@@ -435,6 +696,30 @@ def _smooth_boundary_transition(patch, image, box, write_crop, blend_px=8):
 TARGET_RESIDUAL_FAIL = "el motor no lo quitó"
 
 
+def _target_mask_bool(manager, image, query):
+    """Máscara booleana del objetivo según el segmentador, o None si no mide.
+
+    v5.1576 — extraída de `_measured_residual` (misma medida: misma consulta,
+    mismo umbral por defecto del masker, mismo resize NEAREST) para que la
+    reconciliación por piel mida exactamente la misma máscara que el residual.
+    """
+    if not query or image is None:
+        return None
+    try:
+        masker = manager._get_clipseg_masker()
+        mask = masker.generate_mask(image, query) if masker is not None else None
+    except Exception:
+        return None
+    if mask is None:
+        return None
+    try:
+        return np.asarray(
+            mask.convert("L").resize(image.size, Image.Resampling.NEAREST)
+        ) > 127
+    except Exception:
+        return None
+
+
 def _measured_residual(manager, image, zone, query):
     """Píxeles del objetivo que siguen medidos DENTRO de la zona medida.
 
@@ -445,22 +730,78 @@ def _measured_residual(manager, image, zone, query):
     """
     if not query or zone is None:
         return None
-    try:
-        masker = manager._get_clipseg_masker()
-        mask = masker.generate_mask(image, query)
-    except Exception:
-        return None
-    if mask is None:
-        return None
-    try:
-        arr = np.asarray(
-            mask.convert("L").resize(image.size, Image.Resampling.NEAREST)
-        ) > 127
-    except Exception:
+    arr = _target_mask_bool(manager, image, query)
+    if arr is None:
         return None
     if arr.shape != np.asarray(zone).shape:
         return None
     return int((arr & np.asarray(zone, dtype=bool)).sum())
+
+
+def _residual_skin_policy(settings=None):
+    """Fracciones de la reconciliación por piel del residual (config validada)."""
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    accept = _residual_fraction(
+        settings.get("residual_skin_accept_fraction", 0.55),
+        "residual_skin_accept_fraction", positive=True)
+    improvement = _residual_fraction(
+        settings.get("residual_skin_improvement_fraction", 0.25),
+        "residual_skin_improvement_fraction")
+    return accept, improvement
+
+
+def _residual_skin_shares(manager, before, after, zone, query):
+    """Piel dentro de la máscara residual∩zona, antes y después: (después, antes).
+
+    v5.1576 — medido el 2026-12-15 sobre entregas reales: la máscara «shoes»
+    sobre pies ya desnudos cae 68-78 % sobre piel de producción (75,1 % en la
+    intersección con «bare feet»), mientras una prenda presente de control
+    («skirt», edit_1797028222) cae 6,4 %. El segmentador nombra la parte del
+    cuerpo desnuda con el nombre de la prenda retirada; el píxel ya no es la
+    prenda. Devuelve None sin medida en algún lado: sin evidencia no se acepta.
+    """
+    if not query or zone is None or before is None or after is None:
+        return None
+    zone_arr = np.asarray(zone, dtype=bool)
+    if zone_arr.shape != (before.height, before.width):
+        return None
+    if zone_arr.shape != (after.height, after.width):
+        return None
+    after_mask = _target_mask_bool(manager, after, query)
+    before_mask = _target_mask_bool(manager, before, query)
+    if after_mask is None or before_mask is None:
+        return None
+    after_residual = after_mask & zone_arr
+    before_residual = before_mask & zone_arr
+    if not after_residual.any() or not before_residual.any():
+        return None
+    try:
+        after_share = float(
+            _skin_pixels(np.asarray(after.convert("RGB")))[after_residual].mean())
+        before_share = float(
+            _skin_pixels(np.asarray(before.convert("RGB")))[before_residual].mean())
+    except Exception:
+        return None
+    return after_share, before_share
+
+
+def _residual_skin_accepts(manager, before, after, zone, query, settings=None):
+    """(acepta, piel_después, piel_antes) de la reconciliación por piel.
+
+    Exige mayoría de piel entregada dentro de la máscara residual Y mejora
+    medida sobre la misma máscara∩zona antes de la edición: una prenda de
+    color piel que ya medía como piel no se da por quitada sin cambio.
+    """
+    accept_fraction, improvement = _residual_skin_policy(settings)
+    shares = _residual_skin_shares(manager, before, after, zone, query)
+    if shares is None:
+        return False, None, None
+    after_share, before_share = shares
+    accepted = (
+        after_share >= accept_fraction
+        and after_share >= before_share + improvement
+    )
+    return accepted, after_share, before_share
 
 
 def _target_globally_remains(manager, before, after, support, query, settings):
@@ -507,6 +848,23 @@ def _target_globally_remains(manager, before, after, support, query, settings):
     if before_px is None:
         return False
     if float(after_px) <= fraction * float(before_px):
+        return False
+    # v5.1576 — la máscara residual puede seguir encima de la parte del
+    # cuerpo ya desnuda (pie sin calzado segmentado como «shoes», 68-78 %
+    # de piel dentro de la máscara sobre las entregas del 2026-12-15): el
+    # objetivo sigue segmentado, pero el píxel ya es piel y mide mejora
+    # sobre la misma consulta∩región antes de editar. Manda esa evidencia
+    # sobre el recuento, igual que la reconciliación por piel de la zona.
+    _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
+        manager, before, after, zone, query, settings)
+    if _skin_ok:
+        print(
+            f"[ImgEditor] Verificación del objetivo: «{query}» sigue "
+            f"segmentado ({after_px} px) pero la máscara residual cae "
+            f"sobre piel entregada ({_skin_after:.0%}; antes "
+            f"{_skin_before:.0%}); se acepta por piel",
+            flush=True,
+        )
         return False
     if before_px >= min_pixels:
         return True
@@ -561,6 +919,152 @@ def _residual_ratio_failed(residual, zone, threshold=None):
     return float(residual) / float(before) >= float(threshold)
 
 
+def _component_split_policy(settings=None):
+    """Split policy for multi-part measured zones (config, validated).
+
+    v5.1551 — a named target measured as several separated parts (two
+    shoes on two feet) was generated in ONE crop spanning both parts:
+    measured 2026-12-12 on the real 2608x4263 photo («sin zapatos»,
+    logs/ui_start_20261211_232254.log), the single 1903x2048 crop was
+    reduced to 720x768, so each foot worked at thumbnail resolution and
+    the three passes (same crop, seed+1/+2) left residual 64 %->51 %.
+    Splitting only applies when the measured geometry says the parts are
+    far apart: at least two substantial components and the union bbox
+    clearly larger than the sum of the part bboxes.
+    """
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    min_share = settings.get("component_split_min_share", 0.10)
+    max_components = settings.get("component_split_max_components", 4)
+    min_gain = settings.get("component_split_min_bbox_gain", 1.5)
+    min_share = _residual_fraction(
+        min_share, "component_split_min_share", positive=True)
+    if isinstance(max_components, bool) or not isinstance(max_components, int) \
+            or max_components < 2:
+        raise ValueError(
+            "edit.component_split_max_components debe ser un entero >= 2")
+    if isinstance(min_gain, bool) or not isinstance(min_gain, (int, float)) \
+            or not math.isfinite(float(min_gain)) or float(min_gain) < 1.0:
+        # Una ganancia no es una fraccion: la bbox de la union siempre es
+        # >= la suma de las partes; el umbral util empieza en 1.
+        raise ValueError(
+            "edit.component_split_min_bbox_gain debe ser un numero >= 1")
+    return min_share, max_components, float(min_gain)
+
+
+def _split_zone_components(zone, settings=None):
+    """Partition a measured zone by connected components, or keep it whole.
+
+    Returns a list of boolean masks covering the zone exactly once:
+    the substantial components (each >= min_share of the zone), with
+    every smaller fragment assigned to the nearest substantial one.
+    Returns ``[zone]`` when the split geometry does not apply (one
+    component, too many, or parts too close for their own crops to gain
+    resolution), preserving the single-pass behaviour.
+    """
+    zone = np.asarray(zone, dtype=bool)
+    total = int(zone.sum())
+    if total == 0:
+        return [zone]
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    min_share, max_components, min_gain = _component_split_policy(settings)
+    import cv2
+    count, labels, stats, centroids = cv2.connectedComponentsWithStats(
+        zone.astype(np.uint8), connectivity=8)
+    parts = []
+    for label in range(1, count):
+        x, y, w, h, area = (int(v) for v in stats[label])
+        parts.append({
+            "label": label, "area": area, "bbox": (x, y, w, h),
+            "centroid": (float(centroids[label][0]), float(centroids[label][1])),
+        })
+    min_native = settings.get("component_split_min_native_side", 0)
+    if isinstance(min_native, bool) or not isinstance(min_native, int) or min_native < 0:
+        raise ValueError("edit.component_split_min_native_side debe ser un entero no negativo")
+    substantial = [p for p in parts if p["area"] >= min_share * total]
+    if len(substantial) < 2 or len(substantial) > max_components:
+        return [zone]
+    if any(min(p["bbox"][2:]) < min_native for p in substantial):
+        print("[ImgEditor] Componentes pequeños: se conserva el contexto conjunto", flush=True)
+        return [zone]
+    xs = [p["bbox"][0] for p in substantial]
+    ys = [p["bbox"][1] for p in substantial]
+    xe = [p["bbox"][0] + p["bbox"][2] for p in substantial]
+    ye = [p["bbox"][1] + p["bbox"][3] for p in substantial]
+    union_area = max(1, (max(xe) - min(xs)) * (max(ye) - min(ys)))
+    parts_area = sum(p["bbox"][2] * p["bbox"][3] for p in substantial)
+    if parts_area <= 0 or union_area < min_gain * parts_area:
+        return [zone]
+    masks = []
+    for p in substantial:
+        masks.append({
+            "mask": labels == p["label"],
+            "centroid": p["centroid"],
+            "area": p["area"],
+        })
+    substantial_labels = {p["label"] for p in substantial}
+    for p in parts:
+        if p["label"] in substantial_labels:
+            continue
+        cx, cy = p["centroid"]
+        nearest = min(
+            masks,
+            key=lambda m: (m["centroid"][0] - cx) ** 2
+            + (m["centroid"][1] - cy) ** 2,
+        )
+        nearest["mask"] |= labels == p["label"]
+        nearest["area"] += p["area"]
+    masks.sort(key=lambda m: m["area"], reverse=True)
+    return [m["mask"] for m in masks]
+
+
+def _component_prompt_for(component, target_zone, local_prompt, global_prompt):
+    """Prompt for one split zone component (v5.1560).
+
+    The local target prompt («Remove the shoes…») describes only the
+    named-target crop. When a mixed request joins other measured zones
+    into one union zone (e.g. measured clothing for an unmeasured cover
+    clause), the split also produces components that do not overlap the
+    named target; sending them the local prompt makes the engine invent
+    changes in a crop that shows none of the target (measured log
+    2026-12-14: the clothing component received the shoes prompt and the
+    dress became an invented jacket/white dress with altered hands).
+    A component whose majority overlaps the measured target zone keeps
+    the local prompt; every other component uses the general prompt of
+    the full instruction. No target: always the local/general prompt as
+    before (they are the same prompt in that case at the call site).
+    """
+    if target_zone is None:
+        return local_prompt
+    comp = np.asarray(component, dtype=bool)
+    total = int(comp.sum())
+    if total <= 0:
+        return global_prompt
+    overlap = int((comp & np.asarray(target_zone, dtype=bool)).sum())
+    return local_prompt if overlap >= 0.5 * total else global_prompt
+
+
+def _target_write_margin_px(zone, settings=None):
+    """Write ring (px, full resolution) around a named-target zone.
+
+    The measured mask stops at the segmenter's boundary; thin straps
+    and soles just outside it are never overwritten, because the
+    delivered composite is clipped to the measured zone (measured
+    2026-12-12: dark sandal remnants at the toes/heel of a bare foot,
+    outside the mask, diagnostics/diag_shoes_big_20261212.py). The ring
+    scales with the zone's own size (sqrt of its area), so it is a
+    similar relative margin on a thumbnail shoe and a foreground one.
+    """
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    fraction = _residual_fraction(
+        settings.get("target_write_margin_fraction", 0.08),
+        "target_write_margin_fraction", positive=True,
+    )
+    area = int(np.asarray(zone, dtype=bool).sum())
+    if area <= 0:
+        return 0
+    return max(0, int(round(fraction * math.sqrt(area))))
+
+
 def _note_reports_residual_failure(note):
     return bool(note) and TARGET_RESIDUAL_FAIL in str(note)
 
@@ -575,7 +1079,7 @@ BODY_SKIN_BLOCK_SHARE = 0.05
 BODY_SKIN_MIN_FRACTION = 0.002
 
 
-def _body_destruction_metrics(original, edited, zone) -> dict:
+def _body_destruction_metrics(original, edited, zone, write_support=None) -> dict:
     """Measure whether a pass destroyed the body instead of editing it.
 
     v5.1325 — el 2026-11-10 el caso «la mujer debe ir descalza» entregó las
@@ -607,6 +1111,12 @@ def _body_destruction_metrics(original, edited, zone) -> dict:
                 original.size, Image.Resampling.NEAREST)
         ) > 127
 
+    exterior_support = mask
+    if write_support is not None:
+        exterior_support = np.asarray(write_support, dtype=bool)
+        if exterior_support.shape != before.shape[:2]:
+            raise ValueError("El soporte de escritura no corresponde a la foto")
+
     # Mismo criterio a <=1024 px: coste acotado y medidas comparables.
     longest = max(before.shape[:2])
     scale = min(1.0, 1024.0 / float(longest))
@@ -617,8 +1127,11 @@ def _body_destruction_metrics(original, edited, zone) -> dict:
         after_s = cv2.resize(after, size, interpolation=cv2.INTER_AREA)
         mask_s = cv2.resize(mask.astype(np.uint8), size,
                             interpolation=cv2.INTER_NEAREST) > 0
+        exterior_s = cv2.resize(exterior_support.astype(np.uint8), size,
+                                interpolation=cv2.INTER_NEAREST) > 0
     else:
         before_s, after_s, mask_s = before, after, mask
+        exterior_s = exterior_support
     if mask_s.shape != before_s.shape[:2]:
         return {}
 
@@ -628,7 +1141,7 @@ def _body_destruction_metrics(original, edited, zone) -> dict:
     kernel = cv2.getStructuringElement(
         cv2.MORPH_ELLIPSE, (radius * 2 + 1, radius * 2 + 1),
     )
-    allowed = cv2.dilate(mask_s.astype(np.uint8), kernel) > 0
+    allowed = cv2.dilate(exterior_s.astype(np.uint8), kernel) > 0
     outside = (~allowed) & (diff > 12)
 
     from roop.img_editor.img_editor_manager import _skin_pixels
@@ -670,9 +1183,9 @@ def _body_destruction_metrics(original, edited, zone) -> dict:
     }
 
 
-def _body_destruction_reason(original, edited, zone) -> str:
+def _body_destruction_reason(original, edited, zone, write_support=None) -> str:
     """Empty when the pass kept the body; the measured reason when it did not."""
-    metrics = _body_destruction_metrics(original, edited, zone)
+    metrics = _body_destruction_metrics(original, edited, zone, write_support=write_support)
     if not metrics:
         return ""
     if metrics["outside_fraction"] > BODY_OUTSIDE_MAX_FRACTION:
@@ -866,7 +1379,9 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                       target_query="", verify_zone=None,
                       check_clothing_residual=False, check_state_skin=False,
                       reference_image=None,
-                      no_hole=False, auto_cover=True, write_mask=None):
+                      no_hole=False, auto_cover=True, write_mask=None,
+                      protected_mask=None, subject_query="",
+                      restore_background=False, write_recorder=None):
     """Measured zone on the vision engine, at the person's own resolution.
 
     Measured on the user's photo (2026-10-26, nine real renders, seed
@@ -885,9 +1400,17 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     """
     if target_query:
         _residual_policy(settings)
+        _residual_skin_policy(settings)
     if recipe is None:
         recipe = {"steps": 12, "guidance": 1.0, "denoise": 1.0, "no_kontext": True}
+    source_reference = recipe.get("regional_reference") == "source"
+    native_finish = recipe.get("regional_finish") == "native"
     zone = np.asarray(zone, dtype=bool).copy()
+    if protected_mask is not None:
+        protected_mask = np.asarray(protected_mask, dtype=bool)
+        if protected_mask.shape != zone.shape:
+            return None, "la protección no corresponde a la zona medida"
+        zone &= ~protected_mask
     if support is not None:
         measured_support = np.asarray(support, dtype=bool)
         if measured_support.shape != zone.shape:
@@ -978,11 +1501,51 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     context = float(settings.get("crop_context_fraction", 0.35))
     if not math.isfinite(context) or context < 0:
         return None, "contexto de recorte inválido"
-    pad_x = math.ceil((x2 - x1) * context)
-    pad_y = math.ceil((y2 - y1) * context)
-    box = (max(0, x1 - pad_x), max(0, y1 - pad_y),
-           min(image.width, x2 + pad_x), min(image.height, y2 + pad_y))
-    if target_query and reference_image is None and auto_cover:
+    # v5.1563 — contexto simétrico desde el lado mayor (ver _zone_crop_box).
+    box = _zone_crop_box(x1, y1, x2, y2, image.width, image.height, context)
+    # v5.1552 — un uncover de cuerpo/ropa sin objetivo nombrado también
+    # necesita la vista cubierta: sin ella el motor repinta la prenda que
+    # ve (logs/ui_start_20261212_012117.log: 63 % y 62 % de ropa residual
+    # en dos pasadas de 24). La señal sale del flag medido, no del texto.
+    _cover_measured_clothing = bool(
+        check_clothing_residual and _uncover_cover_enabled())
+    _cover_mask = zone
+    _garment_fallback = np.zeros_like(zone)
+    if _cover_measured_clothing and not target_query:
+        # Cubrir solo la ropa que el segmentador mide DENTRO de la zona
+        # (ver `_measured_clothing_cover_mask`): en una zona de cuerpo la
+        # ropa convive con piel y cubrirla entera borraría brazos y piernas.
+        _cover_mask = _measured_clothing_cover_mask(manager, image, zone)
+        if _cover_mask is None:
+            # v5.1572 — sin medición del segmentador de ropa, los
+            # componentes no-piel que la zona medida ya cubre en su
+            # mayor parte (el zapato bajo la zona «descalza») son la
+            # prenda medida: entran enteros en cubierta, generación y
+            # escritura. Log 15/12: sin esto, el motor repintaba la
+            # silueta del zapato y las puntas quedaban intactas.
+            _garment_fallback = _uncover_garment_components(
+                zone_no_head, _skin_pixels(np.asarray(image.convert("RGB"))),
+                support)
+            if _garment_fallback.any():
+                _cover_mask = _garment_fallback
+                zone = zone | _garment_fallback
+                zone_no_head = zone_no_head | _garment_fallback
+                original_zone = original_zone | _garment_fallback
+                print(
+                    "[ImgEditor] Cubierta de uncover por componentes "
+                    f"medidas: {int(_garment_fallback.sum())} px de prenda "
+                    "dentro de la zona",
+                    flush=True,
+                )
+            else:
+                print(
+                    "[ImgEditor] Cubierta de uncover omitida: el segmentador no "
+                    "mide ropa dentro de la zona",
+                    flush=True,
+                )
+    if (_cover_mask is not None
+            and (target_query or _cover_measured_clothing)
+            and reference_image is None and auto_cover and not source_reference):
         # v5.1318 — superficie cubierta automática en un QUITAR: Qwen repite
         # la superficie que ve en la foto, así que se le enseña la zona ya
         # pintada con el color de alrededor (el objeto no está). Medido en el
@@ -1006,11 +1569,22 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                 )
 
                 if _lama_available():
-                    covered_full = _lama_inpaint(
-                        image,
-                        Image.fromarray(
-                            np.asarray(zone, dtype=np.uint8) * 255, "L"),
+                    # v5.1551 — LaMa sobre el RECORTE de la zona, no sobre
+                    # la foto entera: big-lama recibe un lienzo 512x512 y
+                    # sobre una foto 2608x4263 el objetivo ocupaba ~20 px
+                    # de ese lienzo (relleno borroso con la silueta del
+                    # objeto, medido 2026-12-12). Sobre el recorte —y más
+                    # con las pasadas por componente— el relleno conserva
+                    # la textura del entorno cercano al objetivo.
+                    _crop_mask = np.asarray(_cover_mask, dtype=np.uint8)[
+                        box[1]:box[3], box[0]:box[2]]
+                    _filled_crop = _lama_inpaint(
+                        image.crop(box),
+                        Image.fromarray(_crop_mask * 255, "L"),
                     )
+                    if _filled_crop is not None:
+                        covered_full = image.copy()
+                        covered_full.paste(_filled_crop, box)
                     _used_lama = covered_full is not None
             except Exception:
                 covered_full = None
@@ -1018,16 +1592,20 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
             if covered_full is None:
                 covered_full = manager._covered_surface_view(
                     image,
-                    Image.fromarray(np.asarray(zone, dtype=np.uint8) * 255, "L"),
+                    Image.fromarray(
+                        np.asarray(_cover_mask, dtype=np.uint8) * 255, "L"),
                     Image.fromarray(
                         np.asarray(support, dtype=bool).astype(np.uint8) * 255, "L"),
                 )
             if covered_full is not None:
                 reference_image = covered_full.crop(box)
+                _covered_target = (
+                    f"«{target_query}»" if target_query
+                    else "la ropa medida")
                 print(
                     "[ImgEditor] Superficie "
                     + ("rellenada con LaMa" if _used_lama else "cubierta")
-                    + f" para Qwen: el objeto medido «{target_query}» no "
+                    + f" para Qwen: {_covered_target} no "
                     "se le enseña",
                     flush=True,
                 )
@@ -1048,16 +1626,33 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         zone_crop = np.asarray(zone, dtype=bool)[box[1]:box[3], box[0]:box[2]]
     if not zone_crop.any():
         return None, "la zona medida quedó fuera del recorte"
+    # v5.1551 — anillo (px a resolucion completa) que la escritura de un
+    # objetivo nombrado puede pisar fuera de la mascara medida; ver
+    # `_target_write_margin_px`.
+    _target_margin_px = (
+        _target_write_margin_px(zone, settings) if target_query else 0)
     zone_big = np.asarray(
         Image.fromarray(zone_crop.astype(np.uint8) * 255, "L").resize(
             size, Image.Resampling.NEAREST)
     ) > 127
+    if target_query and _target_margin_px:
+        # La mascara de generacion crece el mismo anillo (a la escala del
+        # recorte entregado al motor): sin el, el muestreador conserva el
+        # latente original justo donde quedan las correas finas.
+        _margin_gen = max(
+            1, int(round(_target_margin_px * size[0] / max(1, crop.width))))
+        zone_big = _dilate(zone_big, _margin_gen)
     if no_hole:
         # v5.1318 — sin agujero: el modelo transforma el recorte entero (un
         # agujero con forma de objeto se rellena con otro objeto) y la
         # escritura sigue limitada a la zona medida, así que el resto de la
         # foto queda píxel a píxel. Misma opción que `_kontext_zone_pass`.
         zone_big = np.ones((size[1], size[0]), dtype=bool)
+    if protected_mask is not None:
+        protected_big = np.asarray(Image.fromarray(
+            protected_mask[box[1]:box[3], box[0]:box[2]].astype(np.uint8) * 255,
+            "L").resize(size, Image.Resampling.NEAREST)) > 127
+        zone_big &= ~protected_big
     # Compute write_zone (same logic as _kontext_zone_pass)
     skin = _skin_pixels(np.asarray(image.convert("RGB")))
     garment = zone & ~skin
@@ -1071,7 +1666,12 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         # el suelo alrededor mientras el calzado quedaba intacto: 0 de 4248 px
         # cambiados en las cuatro variantes de render. Kontext ya escribía la
         # zona entera (write_mask=target_zone); con visión, la misma medida.
-        write_zone = zone
+        # v5.1551 — mas el anillo de `_target_write_margin_px`: la mascara
+        # medida deja fuera correas/suelas finas junto al borde y, sin
+        # anillo, el compuesto final las devolvia intactas (medido
+        # 2026-12-12: restos oscuros junto a dedos/talon ya descalzos).
+        write_zone = (
+            _dilate(zone, _target_margin_px) if _target_margin_px else zone)
     elif check_clothing_residual or check_state_skin:
         # State/uncover verifications operate on the whole measured support.
         # Protecting only non-skin pixels leaves exposed clothing residual
@@ -1087,7 +1687,14 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         # (log 2026-11-10: 18848 → 81345 px y el cuerpo reescrito).
         measured_write = np.asarray(write_mask, dtype=bool)
         if measured_write.shape == write_zone.shape:
+            if target_query and _target_margin_px:
+                # v5.1551 — el limite de lo medido lleva el mismo anillo
+                # de escritura que la zona (si no, el reintento recortaria
+                # el anillo que la primera pasada si puede escribir).
+                measured_write = _dilate(measured_write, _target_margin_px)
             write_zone = write_zone & measured_write
+    if protected_mask is not None:
+        write_zone &= ~protected_mask
     print(
         f"[ImgEditor] Sin selección: {label} en el recorte de la "
         f"zona medida {crop.size} → {size}, denoise="
@@ -1109,8 +1716,10 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         reference_image = None
     else:
         generation_image = crop_big
+    if source_reference:
+        generation_image = image
     generate_options = {
-        "prompt": prompt,
+        "prompt": recipe["source_prompt"] if source_reference else prompt,
         "negative_prompt": negative_prompt,
         "num_inference_steps": int(recipe.get("steps", 12)),
         "guidance_scale": float(recipe.get("guidance", 1.0)),
@@ -1131,6 +1740,8 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         "preserve_frame": True,
         "cancel_check": cancel_check,
     }
+    if source_reference:
+        generate_options.pop("mask_image", None)
     if recipe.get("kontext_img2img_denoise") is not None:
         generate_options["kontext_img2img_denoise"] = float(
             recipe["kontext_img2img_denoise"])
@@ -1149,21 +1760,38 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     if generated is None or generated.image is None:
         return None, f"el motor no produjo una imagen: {note}"
     import cv2
-    patch = generated.image.convert("RGB").resize(crop.size, Image.Resampling.LANCZOS)
+    if source_reference:
+        patch = generated.image.convert("RGB").resize(image.size, Image.Resampling.LANCZOS).crop(box)
+    else:
+        patch = generated.image.convert("RGB").resize(crop.size, Image.Resampling.LANCZOS)
     # v5.1353 — copia sin armonizar: la verificación del estado mide lo que
     # produjo el MOTOR. La armonización de tono puede bajar la piel ~29 niveles
     # (log 2026-11-13 23:21) y `_skin_pixels` la lee como no-piel, disparando
     # un reintento de 60 s por un artefacto del post-proceso.
     raw_patch = patch.copy()
+    _debug_dump("raw_patch", raw_patch)
     write_crop = write_zone[box[1]:box[3], box[0]:box[2]]
     if not write_crop.any():
         write_crop = zone_crop
     # v5.1253 — el parche se escribe sobre la ZONA MEDIDA (la ropa), no sobre
     # todo el agujero: el antebrazo delante de la prenda vuelve de la foto
     # original. La máscara del pegado es la write_zone, no el agujero entero.
-    # For vision zone (clothing), use exposed skin (support & ~zone) as reference
-    # For vision zone (clothing), use boundary ring (28px) for harmonization reference
-    patch = _harmonize_patch(patch, image, box, write_crop, skin, ring_px=28, person_mask=None)
+    # v5.1564 — referencia de tono: piel expuesta del soporte medido
+    # (como ya hacia la pasada Kontext), no el anillo, que junto a los
+    # pies es suelo calido clasificado como piel (ver _harmonize_patch).
+    if not native_finish:
+        patch = _harmonize_patch(
+            patch, image, box, write_crop, skin, ring_px=28, person_mask=support,
+            harmonize_background=not restore_background,
+        )
+    if restore_background and not native_finish:
+        from roop.img_editor.object_grounding import compose_local_subject_surface
+
+        patch, composition_note = compose_local_subject_surface(
+            manager, patch, raw_patch, image, box, write_crop, subject_query, settings,
+        )
+        if composition_note:
+            note = f"{note} | {composition_note}"
     soft_zone = Image.fromarray(write_crop.astype(np.uint8) * 255, "L")
     # Larger feathering for vision zone clothing edges
     radius = max(4, min(10, int(min(crop.size) * 0.03))) if is_vision_zone else max(2, min(6, int(min(crop.size) * 0.02)))
@@ -1192,17 +1820,20 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     soft = Image.fromarray(feathered.astype(np.uint8), "L")
     composed = image.copy()
     composed.paste(Image.composite(patch, crop, soft), box)
+    _debug_dump("composed_before_poisson", composed)
     # Poisson blend also for vision zone: larger alpha/dilation smooths clothing edges
+    blend_write_limit = np.zeros_like(original_zone)
     try:
         full_write = np.zeros((image.height, image.width), dtype=bool)
         full_write[box[1]:box[3], box[0]:box[2]] = write_crop
         effective = _dilate(full_write, 6)
+        blend_write_limit = effective
         alpha = cv2.GaussianBlur(
             effective.astype(np.float32) * 255.0, (31, 31), 0)
         alpha[~effective] = 0.0
         alpha_arr = np.asarray(Image.fromarray(alpha.astype(np.uint8), "L"))
         ys, xs = np.nonzero(alpha_arr >= 128)
-        if xs.size:
+        if xs.size and not native_finish:
             center = (int((xs.min() + xs.max()) // 2),
                       int((ys.min() + ys.max()) // 2))
             blended = cv2.seamlessClone(
@@ -1217,17 +1848,50 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
             print("[ImgEditor] Borde del cuerpo armonizado con la foto", flush=True)
     except cv2.error as blend_error:
         print(f"[ImgEditor] Ajuste de borde omitido: {blend_error}", flush=True)
+    # v5.1566 — el tono de la piel entregada se cierra contra la piel de la
+    # foto en el borde (sombra local incluida), no solo contra el tono medio
+    # de la persona.
+    try:
+        if not native_finish:
+            composed = _match_edge_skin_tone(image, composed, full_write)
+    except Exception as _edge_error:
+        print(f"[ImgEditor] Tono de borde no medido: {_edge_error}", flush=True)
     # Feathering and Poisson operate on a wider context, but the measured zone
     # is the write contract returned to the caller, including holes/neighbors.
     write_limit = np.zeros_like(original_zone)
     write_limit[box[1]:box[3], box[0]:box[2]] = write_crop
-    composed = Image.composite(
-        composed, image,
-        Image.fromarray((write_limit & original_zone).astype(np.uint8) * 255, "L"),
-    )
+    # v5.1551 — con objetivo nombrado, lo entregado incluye el anillo de
+    # escritura (write_limit ya lo lleva dentro del recorte); sin
+    # objetivo nombrado se conserva el recorte exacto a la zona medida
+    # original (v5.1352: la zona ampliada solo da contexto).
+    # v5.1562 — con objetivo nombrado se entrega el compuesto tal cual:
+    # el pegado ya lleva el feather hacia fuera acotado por su radio y
+    # Poisson solo actúa dentro de su alpha dilatado, así que fuera de
+    # ahí el compuesto ES la foto. Reimponer el borde binario de
+    # write_limit descartaba ese feather y dibujaba el contorno medido
+    # sobre la foto (log 2026-12-14, pies fantasma en
+    # edit_1797205092; probe_zone_delivery_budget). Sin objetivo
+    # nombrado el recorte exacto se conserva.
+    _delivered_limit = write_limit
+    if not target_query:
+        _delivered_limit = write_limit & original_zone
+        composed = Image.composite(
+            composed, image,
+            Image.fromarray(_delivered_limit.astype(np.uint8) * 255, "L"),
+        )
+    if protected_mask is not None:
+        composed = Image.composite(
+            image, composed,
+            Image.fromarray(protected_mask.astype(np.uint8) * 255, "L"),
+        )
     del soft_zone
+    # El guard de destruccion sigue midiendo la zona medida exacta (su
+    # calibracion v5.1325 es sobre esa zona): el anillo de escritura es
+    # una franja acotada por la propia generacion, y un bloque plano
+    # sobre la zona misma sigue disparando el guard igual que antes.
     destroyed = _body_destruction_reason(
         image, composed, write_limit & original_zone,
+        write_support=write_limit if target_query else None,
     )
     if destroyed:
         print(f"[ImgEditor] Resultado rechazado: {destroyed}", flush=True)
@@ -1253,12 +1917,24 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
     # 78 % — los pliegues de piel se segmentan como prenda residual. Cuando
     # la piel cumple (efectiva ≥55% o ≥antes+10pp: negación del fallo de
     # piel), su evidencia manda sobre el residual segmentado (que sigue
-    # mandando cuando la piel no cumple).
+    # mandando cuando la piel no cumple). v5.1563 — para VETAR un
+    # residual fallido se exige además mejora sobre la partida
+    # (efectiva ≥antes+10pp junto a la mayoría): una zona que ya era
+    # «piel» antes de editar (pie con media dentro de un tacón
+    # transparente, 75 %) no puede aceptar un residual del 97 % con la
+    # piel entregada menor que la de partida (log 2026-12-14).
     _skin_shares = None
 
     def _compute_skin_shares():
         nonlocal _skin_shares
-        if _skin_shares is None and check_state_skin and write_crop.any():
+        # v5.1551 — las shares tambien se miden con objetivo nombrado
+        # (sin check_state_skin): el residual segmentado del objetivo no
+        # distingue el pie descalzo del calzado (medido 2026-12-12: la
+        # mascara 'shoes' tras la edicion cubre los pies desnudos, 88 %
+        # solapada con 'feet'), asi que la reconciliacion por piel de
+        # v5.1516 debe poder aplicar tambien aqui, no solo en estados.
+        if _skin_shares is None and (check_state_skin or target_query) \
+                and write_crop.any():
             try:
                 _before = np.asarray(crop.convert("RGB"))
                 _after = np.asarray(raw_patch.convert("RGB"))
@@ -1267,7 +1943,7 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     (_skin_pixels(_before) & write_crop).sum()) / _area
                 _after_share = float(
                     (_skin_pixels(_after) & write_crop).sum()) / _area
-                _delivered_zone = write_limit & original_zone
+                _delivered_zone = _delivered_limit
                 _delivered_area = max(1, int(_delivered_zone.sum()))
                 _delivered_share = float(
                     (_skin_pixels(np.asarray(composed.convert("RGB")))
@@ -1286,7 +1962,11 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
             return False
         _before_share, _after_share, _delivered_share = shares
         _effective = min(_after_share, _delivered_share)
-        return not (_effective < 0.55 and _effective < _before_share + 0.10)
+        # v5.1563 — esta ayuda solo veta residuales fallidos (objetivo,
+        # global y ropa): exige mayoría Y mejora sobre la partida. La
+        # verificación de estado de piel conserva su criterio propio
+        # (efectiva ≥55% o ≥antes+10pp, abajo).
+        return _effective >= 0.55 and _effective >= _before_share + 0.10
 
     if target_query:
         # v5.1285 — «no cambia bien ropa» no se veía en ninguna parte: el guard
@@ -1304,6 +1984,18 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
             before = max(1, int(_verify_zone.sum()))
             ratio = float(residual) / float(before)
             _failed = _residual_ratio_failed(residual, _verify_zone)
+            _shares_now = _compute_skin_shares()
+            if _shares_now is not None and not check_state_skin:
+                # v5.1551 — la evidencia de piel del objetivo nombrado se
+                # dice siempre (antes solo existia con check_state_skin),
+                # para que el log muestre por que el residual segmentado
+                # manda o cede (pie descalzo segmentado como calzado).
+                print(
+                    f"[ImgEditor] Piel en la zona (objetivo): parche "
+                    f"{_shares_now[0]:.0%} → {_shares_now[1]:.0%}; "
+                    f"entregada {_shares_now[2]:.0%}",
+                    flush=True,
+                )
             if _failed and _skin_passes_strongly():
                 _shares = _compute_skin_shares()
                 print(
@@ -1313,13 +2005,32 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     flush=True,
                 )
             elif _failed:
-                message = (
-                    f"el objetivo «{target_query}» sigue medido en la zona "
-                    f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
-                    f"{TARGET_RESIDUAL_FAIL}"
-                )
-                print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
-                note = f"{note} | {message}" if note else message
+                # v5.1576 — la reconciliación por piel de la zona entera
+                # (≥55 % y +10 pp) no ve el pie descalzo cuando la zona
+                # medida incluye suelo alrededor del calzado retirado
+                # (medido 2026-12-15: zona 44 % de piel sin mejora, pero la
+                # máscara residual «shoes» sobre la entrega es 68-78 % piel).
+                # La misma evidencia, medida sobre la máscara residual∩zona
+                # en vez de sobre la zona, distingue el pie desnudo de la
+                # prenda presente (control con prenda: 6,4 %).
+                _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
+                    manager, image, composed, _verify_zone, target_query, settings)
+                if _skin_ok:
+                    print(
+                        f"[ImgEditor] Verificación del objetivo: «{target_query}» "
+                        f"residual {ratio:.0%} pero la máscara residual cae "
+                        f"sobre piel entregada ({_skin_after:.0%}; antes "
+                        f"{_skin_before:.0%}); se acepta por piel",
+                        flush=True,
+                    )
+                else:
+                    message = (
+                        f"el objetivo «{target_query}» sigue medido en la zona "
+                        f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
+                        f"{TARGET_RESIDUAL_FAIL}"
+                    )
+                    print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                    note = f"{note} | {message}" if note else message
             else:
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target_query}» "
@@ -1388,9 +2099,24 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                                 )
                     except Exception:
                         pass
-                    if _target_globally_remains(
-                            manager, image, composed, _global_region,
-                            target_query, settings):
+                    _global_left = _target_globally_remains(
+                        manager, image, composed, _global_region,
+                        target_query, settings)
+                    if _global_left and _skin_passes_strongly():
+                        # v5.1551 — misma reconciliacion que en la zona:
+                        # la mascara global del objetivo puede seguir
+                        # cubriendo el miembro ya desnudo (pie sin calzado
+                        # segmentado como calzado, medido 2026-12-12).
+                        _gshares = _compute_skin_shares()
+                        print(
+                            f"[ImgEditor] Verificación del objetivo: "
+                            f"«{target_query}» sigue medido sobre la "
+                            f"persona fuera de la zona, pero la piel "
+                            f"entregada cumple ({_gshares[2]:.0%}); "
+                            "se acepta por piel",
+                            flush=True,
+                        )
+                    elif _global_left:
                         message = (
                             f"el objetivo «{target_query}» sigue medido "
                             f"sobre la persona fuera de la zona verificada: "
@@ -1472,6 +2198,50 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     note = f"{note} | {message}" if note else message
         except Exception:
             pass
+    if _garment_fallback.any() and (
+            check_state_skin or check_clothing_residual):
+        # v5.1572 — residual medido por componentes: la misma
+        # medición que construyó la cubierta decide si la prenda
+        # sigue ahí, sin depender del segmentador de ropa que no la
+        # vio (log 15/12: piel 75 % «OK» con las puntas del zapato
+        # intactas en la foto).
+        try:
+            _after_skin = _skin_pixels(np.asarray(composed.convert("RGB")))
+            _residual_px = int((_garment_fallback & ~_after_skin).sum())
+            _fallback_px = max(1, int(_garment_fallback.sum()))
+            _ratio = _residual_px / _fallback_px
+            print(
+                f"[ImgEditor] Verificación de componentes: prenda medida "
+                f"{_fallback_px} px, residual no-piel {_residual_px} px "
+                f"({100.0 * _ratio:.0f} %)",
+                flush=True,
+            )
+            if _ratio >= 0.60:
+                message = (
+                    "la prenda medida por componentes sigue en la zona "
+                    f"({_residual_px} px, {100.0 * _ratio:.0f} %): "
+                    f"{TARGET_RESIDUAL_FAIL}"
+                )
+                print(
+                    f"[ImgEditor] Verificación de componentes: {message}",
+                    flush=True,
+                )
+                note = f"{note} | {message}" if note else message
+        except Exception:
+            pass
+    if write_recorder is not None:
+        allowed_write = np.zeros_like(original_zone)
+        if target_query:
+            allowed_write[box[1]:box[3], box[0]:box[2]] = feathered > 0
+            allowed_write |= blend_write_limit
+        else:
+            allowed_write = _delivered_limit.copy()
+        if protected_mask is not None:
+            allowed_write &= ~protected_mask
+        composed = Image.composite(
+            composed, image, Image.fromarray(allowed_write.astype(np.uint8) * 255, "L"),
+        )
+        write_recorder(allowed_write)
     return composed, note
 
 
@@ -1510,10 +2280,8 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
     context = float(settings.get("crop_context_fraction", 0.35))
     if not math.isfinite(context) or context < 0:
         return None, "contexto de recorte inválido"
-    pad_x = math.ceil((x2 - x1) * context)
-    pad_y = math.ceil((y2 - y1) * context)
-    box = (max(0, x1 - pad_x), max(0, y1 - pad_y),
-           min(image.width, x2 + pad_x), min(image.height, y2 + pad_y))
+    # v5.1563 — contexto simétrico desde el lado mayor (ver _zone_crop_box).
+    box = _zone_crop_box(x1, y1, x2, y2, image.width, image.height, context)
     minimum = max(64, int(settings.get("minimum_reference_side", 64)))
     maximum = max(minimum, int(settings.get("maximum_reference_side", 768)))
     crop = image.crop(box)
@@ -1577,6 +2345,7 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
     # v5.1525: copia sin armonizar para la guarda de escala, como en la
     # pasada con visión.
     raw_patch = patch.copy()
+    _debug_dump("raw_patch", raw_patch)
     # Harmonize tone and paste back (same as vision pass)
     patch = _harmonize_patch(patch, image, box, write_crop, skin, person_mask=support)
     soft_zone = Image.fromarray(write_crop.astype(np.uint8) * 255, "L")
@@ -1619,6 +2388,11 @@ def _kontext_zone_pass(manager, client, image, zone, support, prompt,
             print("[ImgEditor] Borde del cuerpo armonizado con la foto", flush=True)
     except cv2.error as blend_error:
         print(f"[ImgEditor] Ajuste de borde omitido: {blend_error}", flush=True)
+    # v5.1566 — misma medida de tono de borde que en la ruta con visión.
+    try:
+        composed = _match_edge_skin_tone(image, composed, full_write)
+    except Exception as _edge_error:
+        print(f"[ImgEditor] Tono de borde no medido: {_edge_error}", flush=True)
     del soft_zone
     written = np.zeros((image.height, image.width), dtype=bool)
     written[box[1]:box[3], box[0]:box[2]] = write_crop
@@ -1893,7 +2667,8 @@ def _described_subject_mask(manager, image, queries, max_coverage=0.70):
     return None, ""
 
 
-def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
+def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction,
+                         exclude_named_targets=False):
     """Segmenter zone of the STATE the instruction asks for.
 
     A state («descalza», «topless») is skin by definition and
@@ -1916,6 +2691,7 @@ def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
     subj = np.asarray(subject_mask, dtype=bool)
     subject_area = max(1, int(subj.sum()))
     queries, clause_queries, seen = [], [], set()
+    state_clauses = []
     for text in (raw_prompt, instruction):
         if not text:
             continue
@@ -1926,6 +2702,9 @@ def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
             clause = (clause or "").strip()
             if not clause:
                 continue
+            if exclude_named_targets and manager._requested_removal_target(clause, clause):
+                continue
+            state_clauses.append(clause)
             try:
                 scope = manager._requested_change_scope(clause)
             except Exception:
@@ -1935,11 +2714,14 @@ def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
                 seen.add(query)
                 queries.append(query)
                 clause_queries.append(query)
+    if exclude_named_targets and not state_clauses:
+        return None, "", 0.0
+    query_texts = state_clauses if exclude_named_targets else [raw_prompt, instruction]
     try:
-        queries.extend(manager._visual_request_queries([raw_prompt, instruction]))
+        queries.extend(manager._visual_request_queries(query_texts))
     except Exception:
         pass
-    for extra in (instruction, raw_prompt):
+    for extra in (state_clauses if exclude_named_targets else (instruction, raw_prompt)):
         if extra and extra not in seen:
             seen.add(extra)
             queries.append(extra)
@@ -1997,6 +2779,39 @@ def _measured_state_zone(manager, image, subject_mask, raw_prompt, instruction):
     return best_mask, best_query, best_part
 
 
+def _whole_target_zone(manager, image, query, max_ratio=0.5):
+    """Objeto nombrado medido sobre la foto completa.
+
+    v5.1549 — para un objetivo nombrado («sin zapatos», «quita el coche»), la
+    medida a foto completa es la que ve el objeto entero; la silueta de
+    persona puede terminar por encima de él (pies fuera de la máscara de
+    «The woman», medido 2026-12-11) y el barrido dentro de esa caja pierde la
+    mayor parte. El tope es la foto: un objeto local no puede cubrir media
+    imagen. Sin medición utilizable devuelve None y el caller conserva la
+    medición por mitades.
+    """
+    if not query:
+        return None
+    try:
+        masker = manager._get_clipseg_masker()
+        mask = masker.generate_mask(image, query) if masker is not None else None
+    except Exception:
+        return None
+    if mask is None:
+        return None
+    try:
+        found = np.asarray(
+            mask.convert("L").resize(image.size, Image.Resampling.NEAREST)
+        ) > 127
+    except Exception:
+        return None
+    pixels = int(found.sum())
+    photo_px = max(1, int(image.width) * int(image.height))
+    if pixels < 400 or pixels > max_ratio * photo_px:
+        return None
+    return found
+
+
 def _measured_target_zone(manager, image, support, query, faces=(),
                           max_ratio=0.5, threshold=0.35):
     """Measured region of the object a LOCAL removal names.
@@ -2026,12 +2841,28 @@ def _measured_target_zone(manager, image, support, query, faces=(),
     # un elemento de fondo). Medir solo a la persona deja fuera lo que quita
     # pero no lleva: el «quitar» local ya no se limita a lo que la persona
     # lleva, porque cualquier objeto medido sirve de zona.
-    try:
-        body_zone = _measured_body_zone(manager, image, support, query,
-                                       threshold, max_ratio)
-    except Exception:
-        body_zone = None
-    zone = body_zone
+    # v5.1549 — el objetivo NOMBRADO se mide primero a foto completa. Medido
+    # 2026-12-11 en la foto real de 850x1280 («la mujer debe ir sin zapatos»):
+    # el segmentador da 109.265 px de «shoes» en dos componentes limpios, pero
+    # la silueta «The woman» termina en y870 y no solapa el calzado (0 px), así
+    # que el barrido por mitades sobre la caja de la persona solo veía 6.782 px
+    # (una loncha de sandalia) y la ruta editaba esa loncha mientras el resto
+    # del objetivo quedaba fuera (residual 9 % de la loncha, 0 % visible). El
+    # objeto medido para la consulta manda sobre la silueta.
+    zone = _whole_target_zone(manager, image, query, max_ratio)
+    if zone is not None:
+        print(
+            f"[ImgEditor] Objetivo «{query}»: medido a foto completa "
+            f"({int(zone.sum())} px); la zona es el objeto medido",
+            flush=True,
+        )
+    else:
+        try:
+            body_zone = _measured_body_zone(manager, image, support, query,
+                                            threshold, max_ratio)
+        except Exception:
+            body_zone = None
+        zone = body_zone
     if zone is not None:
         # v5.1533 — la medición en mitades puede quedarse en un
         # fragmento del objeto (1435 px sobre un muslo cuando los
@@ -2116,8 +2947,25 @@ def _measured_target_zone(manager, image, support, query, faces=(),
             zone &= ~_head_with_hair(head, support)
     pixels = int(zone.sum())
     person = int(support.sum())
-    if pixels < 400 or pixels > max_ratio * max(1, person):
+    # v5.1549 — un objetivo NOMBRADO («sin zapatos», «quita el coche») no se
+    # descarta por ser grande respecto a la silueta medida: la foto real del
+    # caso «la mujer debe ir sin zapatos» (850x1280) mide «shoes» 109 k px y
+    # la silueta «The woman» solo 196 k px (los pies quedan fuera de esa
+    # máscara), así que la cuota de la persona (50 %) rechazaba el objetivo
+    # real y la ruta editaba la ropa con el prompt de los zapatos (medido
+    # 2026-12-11 21:47: residual 0 % en la zona de ropa y objetivo intacto
+    # fuera de ella). El tope pasa a ser la foto: un objeto local no puede
+    # cubrir media imagen, pero sí más de media silueta fragmentada.
+    photo_px = max(1, int(image.width) * int(image.height))
+    if pixels < 400 or pixels > max_ratio * photo_px:
         return None
+    if person and pixels > max_ratio * person:
+        print(
+            f"[ImgEditor] Objetivo local «{query}»: {pixels} px = "
+            f"{100.0 * pixels / person:.0f} % de la silueta medida; es el "
+            "objetivo nombrado y la silueta no lo contiene entero",
+            flush=True,
+        )
     print(
         f"[ImgEditor] Objetivo local «{query}» medido en la persona: "
         f"{pixels} px ({100.0 * pixels / max(1, person):.1f} % de ella)",
@@ -2230,11 +3078,13 @@ def _measured_scene_zone(manager, image, support, query, threshold=0.35,
     if not found.any():
         return None
     obj_px = int(found.sum())
-    person_px = int(support.sum())
-    whole_ratio = obj_px / max(1, person_px)
-    # Un objeto que ocupa más de la mitad de la persona es el cuerpo a full
-    # (no es local). Disparar al cuerpo entero es traición al change local.
-    if whole_ratio >= max_ratio:
+    # v5.1549 — la cuota se mide contra la foto, no contra la silueta: la
+    # máscara de persona puede terminar por encima de los pies (medido
+    # 2026-12-11: «The woman» y96–870, «shoes» y670–1279) y convertir el
+    # objetivo real en «más de media persona». El objeto sigue siendo local
+    # si no cubre media imagen.
+    photo_px = max(1, int(image.width) * int(image.height))
+    if obj_px >= max_ratio * photo_px:
         return None
     # Crecer ligeramente el objeto medido, nunca al cuerpo, para no dejar
     # restos (mismo razonamiento anterior).
@@ -2302,12 +3152,115 @@ def _blend_head_boundary(image, patch, effective, box):
     return Image.composite(candidate, image, effective)
 
 
+def edit_painted_qwen_region(
+    manager, image, prompt, mask, *, seed=None, progress_callback=None,
+    cancel_check=None, quality_mode=False, auto_upscale=False, enhance_tier="hd",
+    quality_preserve_faces=True, quality_steps=None, finish_only=False,
+):
+    """A real user-painted mask is authoritative, without fabricated selector IDs."""
+    def omitted(reason):
+        return image.copy(), f"Omitida: {reason}; se conserva la imagen", None
+
+    try:
+        if not isinstance(mask, Image.Image) or mask.size != image.size:
+            return omitted("la máscara pintada no corresponde a la foto")
+        effective = mask.convert("L")
+        box = effective.getbbox()
+        if box is None or (not prompt.strip() and not finish_only):
+            return omitted("la zona pintada o la instrucción está vacía")
+        if cancel_check and cancel_check():
+            return None, "Cancelado", None
+        if finish_only:
+            from roop.img_editor.top_tier_finish import run_top_tier_quality
+            steps = dict(quality_steps or {})
+            steps["upscale"] = False
+            result, note, quality = run_top_tier_quality(
+                image, enhance_tier=enhance_tier, use_generative=False,
+                preserve_faces=quality_preserve_faces, quality_steps=steps,
+                progress_callback=progress_callback, cancel_check=cancel_check,
+            )
+            if cancel_check and cancel_check():
+                return None, "Cancelado", None
+            if result is None:
+                return omitted("el acabado no produjo una imagen")
+            manager._last_quality_analysis = quality
+            result = Image.composite(
+                result.convert("RGB").resize(image.size, Image.Resampling.LANCZOS), image, effective,
+            )
+            manager._last_instruction_compliance = {
+                "compliant": None, "source": "regional_finish", "note": "solo acabado clásico",
+            }
+            return result, f"Solo acabado regional | exterior protegido | {note}", effective
+        if not manager._active_budget_left():
+            return None, "Presupuesto de pasadas agotado", None
+        settings = selection.load_settings()["edit"]
+        context = float(settings["crop_context_fraction"])
+        if not math.isfinite(context) or context < 0:
+            return omitted("el contexto de recorte no es válido")
+        box = _zone_crop_box(*box, image.width, image.height, context)
+        model, label = _regional_model("qwen_edit", settings)
+        allowed, note = allow_model(model["model_file"])
+        if not allowed:
+            return None, note, None
+        from ui.tabs.comfy_launcher import is_comfyui_running, start
+        if not is_comfyui_running():
+            ok, note, _ = start(directly_run=True)
+            if not ok:
+                return omitted(f"ComfyUI no disponible: {note}")
+        from roop.img_editor.prompt_translator import translate_prompt
+        from roop.img_editor.edit_execution import record_execution_scope
+        instruction = translate_prompt(prompt.strip())
+        record_execution_scope("zona pintada por el usuario; exterior protegido")
+        manager._release_local_gpu_before_comfy()
+        client, ok, note = _load_regional_client("qwen_edit", model)
+        if not ok:
+            return omitted(f"{label} no disponible: {note}")
+        generated, note = client.generate(
+            image=image.crop(box), prompt=instruction, seed=seed,
+            num_inference_steps=model["steps"], guidance_scale=model["cfg"],
+            denoise=model["denoise"], progress_callback=progress_callback,
+            cancel_check=cancel_check,
+        )
+        if cancel_check and cancel_check():
+            return None, "Cancelado", None
+        if generated is None or generated.image is None:
+            return omitted(f"{label} no produjo una imagen: {note}")
+        manager._spend_active_pass()
+        result = image.copy()
+        result.paste(generated.image.convert("RGB").resize(image.crop(box).size, Image.Resampling.LANCZOS), box)
+        result = Image.composite(result, image, effective)
+        finish_note = ""
+        if quality_mode or auto_upscale:
+            from roop.img_editor.top_tier_finish import run_top_tier_quality
+            steps = dict(quality_steps or {})
+            steps["upscale"] = False
+            result, finish_note, quality = run_top_tier_quality(
+                result, enhance_tier=enhance_tier, use_generative=False,
+                preserve_faces=quality_preserve_faces, quality_steps=steps,
+                progress_callback=progress_callback, cancel_check=cancel_check,
+            )
+            manager._last_quality_analysis = quality
+        if cancel_check and cancel_check():
+            return None, "Cancelado", None
+        if result is None:
+            return omitted("el acabado no produjo una imagen")
+        # Restore only the exterior: do not multiply a soft brush alpha twice.
+        keep = Image.fromarray((np.asarray(effective) > 0).astype(np.uint8) * 255, "L")
+        result = Image.composite(result.convert("RGB").resize(image.size, Image.Resampling.LANCZOS), image, keep)
+        manager._last_instruction_compliance = {
+            "compliant": None, "source": "painted_region", "note": "cumplimiento visual pendiente",
+        }
+        return result, f"{label}: {note} | zona pintada; exterior protegido {finish_note}", effective
+    except Exception as error:
+        return omitted(f"no se pudo editar la zona pintada ({error})")
+
+
 def edit_selected_region(
     manager, image, prompt, analysis, ids, *, engine, negative_prompt="",
     num_inference_steps=None, guidance_scale=None, seed=None,
     progress_callback=None, quality_mode=False, auto_upscale=False,
     enhance_tier="hd", quality_preserve_faces=True, quality_steps=None,
-    cancel_check=None,
+    cancel_check=None, finish_only=False,
 ):
     """Return a protected edit or the original with an explicit omission."""
     print(f"[ImgEditor] DEBUG edit_selected_region: ids={ids}, engine={engine}", flush=True)
@@ -2319,9 +3272,11 @@ def edit_selected_region(
         valid, reason = selection.validate_selection(image, analysis, ids)
         if not valid:
             return omitted(reason)
-        if engine not in ("kontext", "longcat"):
-            return omitted("la selección visual requiere Kontext o LongCat Turbo")
-        if not (prompt or "").strip():
+        if engine not in ("kontext", "longcat", "qwen_edit"):
+            return omitted("el motor elegido no admite selección visual")
+        if engine == "qwen_edit" and not finish_only and not manager._active_budget_left():
+            return None, "Presupuesto de pasadas agotado", None
+        if not (prompt or "").strip() and not finish_only:
             return omitted("escribe el cambio para las zonas seleccionadas")
 
         settings = selection.load_settings()["edit"]
@@ -2334,6 +3289,13 @@ def edit_selected_region(
             support &= np.asarray(protected) == 0
         if not support.any():
             return omitted("la región coincide completamente con cabezas protegidas")
+        if engine == "qwen_edit" and finish_only:
+            return edit_painted_qwen_region(
+                manager, image, prompt, Image.fromarray(support.astype(np.uint8) * 255, "L"),
+                quality_mode=quality_mode, auto_upscale=auto_upscale, enhance_tier=enhance_tier,
+                quality_preserve_faces=quality_preserve_faces, quality_steps=quality_steps,
+                progress_callback=progress_callback, cancel_check=cancel_check, finish_only=True,
+            )
         from roop.img_editor.edit_execution import record_execution_scope
         record_execution_scope(
             f"selección visual protegida ({float(support.mean()):.1%} del fotograma)"
@@ -2425,10 +3387,7 @@ def edit_selected_region(
 
         from roop.img_editor.prompt_translator import translate_prompt
         instruction = translate_prompt(prompt.strip())
-        model = (
-            get_longcat_model_config() if engine == "longcat"
-            else get_kontext_model_config()
-        )
+        model, engine_label = _regional_model(engine, settings)
         # v5.1227 — el régimen de la ruta regional se MIDE con el mismo
         # analizador de conceptos que la ruta global. Antes esta ruta usaba un
         # régimen fijo (EDIT + ancla 'offset'), y con tokens limpios el ancla
@@ -2656,7 +3615,7 @@ def edit_selected_region(
                     flush=True,
                 )
             vision_body = bool(
-                engine == "longcat" and regime["body"]
+                engine in ("longcat", "qwen_edit") and regime["body"]
                 and generation_zone is not None)
         # v5.1251 — la ruta regional se ejecuta siempre con el Kontext
         # configurado, así que el modelo planificado tiene que existir TAMBIÉN
@@ -2678,16 +3637,9 @@ def edit_selected_region(
             if not ok:
                 return omitted(f"ComfyUI no disponible: {note}")
         manager._release_local_gpu_before_comfy()
-        from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
-        client = get_flux_edit_comfy_client()
-        ok, note = client.load(
-            flux_version=model["model_file"],
-            allow_vision_engine=engine == "longcat",
-        )
+        client, ok, note = _load_regional_client(engine, model)
         if not ok:
-            label = "LongCat Turbo" if engine == "longcat" else "Kontext"
-            return omitted(f"{label} no disponible: {note}")
-        engine_label = "LongCat Turbo" if engine == "longcat" else "Kontext"
+            return omitted(f"{engine_label} no disponible: {note}")
         if cancel_check and cancel_check():
             return None, "Cancelado", None
         if vision_body:
@@ -2866,6 +3818,8 @@ def edit_selected_region(
             return None, "Cancelado", None
         if generated is None or generated.image is None:
             return omitted(f"{engine_label} no produjo una imagen: {note}")
+        if engine == "qwen_edit":
+            manager._spend_active_pass()
         patch = generated.image.convert("RGB").resize(reference.size, Image.Resampling.LANCZOS)
         radius = float(settings["feather_radius"])
         if not math.isfinite(radius) or radius < 0:
@@ -2989,6 +3943,13 @@ def edit_described_subject(
     passes and the direct route.
     """
 
+    # v5.1562 — pasadas extra de la división en componentes: las N
+    # pasadas iniciales de una zona dividida no son N rondas de mejora,
+    # son una. Sin este margen, con max_passes=2 una zona de 2
+    # componentes gastaba el presupuesto en la primera ronda y ningún
+    # componente fallido llegaba al reintento (log 2026-12-14).
+    _split_extra_passes = 0
+
     def _budget_left() -> bool:
         if not isinstance(pass_budget, dict):
             return True
@@ -2997,7 +3958,7 @@ def edit_described_subject(
             limit = int(pass_budget.get("max", 0))
         except (TypeError, ValueError):
             return True
-        return used < limit
+        return used < limit + int(_split_extra_passes)
 
     def _spend_pass() -> None:
         if isinstance(pass_budget, dict):
@@ -3006,7 +3967,7 @@ def edit_described_subject(
             except (TypeError, ValueError):
                 pass_budget["used"] = 1
     automatic_longcat = automatic and engine == "longcat"
-    if engine != "kontext" and not automatic_longcat:
+    if engine not in ("kontext", "qwen_edit") and not automatic_longcat:
         return None
     raw_prompt = (raw_prompt or "").strip()
     translated_prompt = (translated_prompt or "").strip()
@@ -3045,10 +4006,8 @@ def edit_described_subject(
     # This route writes the change on the measured zone of one person with
     # Kontext. If it cannot place the change on one person, it keeps the photo
     # and no model is loaded.
-    from roop.img_editor.gen_prompt_config import get_kontext_model_config, get_longcat_model_config
-    _km = (
-        get_longcat_model_config() if automatic_longcat
-        else get_kontext_model_config()
+    _km, regional_label = _regional_model(
+        "longcat" if automatic_longcat else engine, selection.load_settings()["edit"],
     )
     _km_file = _km["model_file"]
     if automatic:
@@ -3143,6 +4102,8 @@ def edit_described_subject(
             "aplica: se devuelve a la ruta por sujetos",
             flush=True,
         )
+        if engine == "qwen_edit":
+            return kept("el sujeto medido incluye varias personas; no hay una región inequívoca")
         return None
 
     regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
@@ -3170,6 +4131,14 @@ def edit_described_subject(
     target_query = ""
     lower_body_target = False
     initial_target_zone = None
+    local_target_confirmed = False
+    target_protection = np.zeros_like(subject, dtype=bool)
+    for protected_face in people:
+        protected_head = _head_ellipse(protected_face, target_protection.shape)
+        if protected_head is not None:
+            target_protection |= _head_with_hair(protected_head, subject)
+    local_target_settings = selection.load_settings()["edit"].get(
+        "local_target_refinement", {})
     # v5.1255 (2026-10-29): _requested_removal_target detecta el objeto local
     # a remover («sin zapatos», «sin gafas», …) usando el semantic analyzer
     # local (conceptos, sin hardcode de usuario). Antes la señal uncover
@@ -3183,6 +4152,12 @@ def edit_described_subject(
             target_zone = _measured_target_zone(
                 manager, image, subject, target_query, inside)
             if target_zone is not None:
+                from roop.img_editor.object_grounding import localize_target_mask
+
+                target_zone, local_target_confirmed = localize_target_mask(
+                    image, target_zone, target_query, manager._get_clipseg_masker(),
+                    local_target_settings, protected=target_protection,
+                )
                 zone = target_zone
                 zone_label = f"zona medida de «{target_query}»"
                 initial_target_zone = np.asarray(target_zone, dtype=bool).copy()
@@ -3276,8 +4251,9 @@ def edit_described_subject(
         elif target_zone is not None:
             # v5.1353 — «descalza y sin medias» mide objetivo Y estado: la zona
             # es la unión medida (pies + medias), no solo la prenda nombrada.
+            state_options = {"exclude_named_targets": True} if local_target_confirmed else {}
             _state_zone, _state_query, _state_part = _measured_state_zone(
-                manager, image, subject, raw_prompt, instruction)
+                manager, image, subject, raw_prompt, instruction, **state_options)
             if _state_zone is not None:
                 _union = np.asarray(target_zone, dtype=bool) | _state_zone
                 _person_px = max(1, int(np.asarray(subject, dtype=bool).sum()))
@@ -3339,9 +4315,34 @@ def edit_described_subject(
                     _band2[:_band2_top, :] = False
                     _base_zone = np.asarray(
                         zone if zone is not None else target_zone, dtype=bool)
+                    # v5.1550 — el objetivo medido ya llega al bajo de la
+                    # persona: no hay estado que la banda vaya a añadir, y la
+                    # banda inferior de una persona sentada incluye el regazo
+                    # y la falda. Medido 2026-12-11 con el selector en
+                    # «clothing» («la mujer debe ir sin zapatos», 850x1280):
+                    # el traductor devolvió «go barefoot» (sin objeto), la
+                    # compuerta de estado se abrió y la zona pasó de 94.095 px
+                    # (objeto) a 137.530 px (objeto + banda); el motor repintó
+                    # el vestido y dejó el calzado. La geometría medida decide:
+                    # si el objeto ya alcanza el bajo de la silueta, se queda.
+                    _base_ys = np.nonzero(_base_zone)[0]
+                    _person_ys = np.nonzero(np.asarray(subject, dtype=bool))[0]
+                    _reaches_bottom = bool(
+                        _base_ys.size and _person_ys.size
+                        and float(_base_ys.max())
+                        >= float(_person_ys.max())
+                        - 0.02 * float(_person_ys.max() - _person_ys.min())
+                    )
+                    if _reaches_bottom:
+                        print(
+                            "[ImgEditor] Sin selección: el objetivo medido ya "
+                            "alcanza el bajo de la persona; la banda inferior "
+                            "no se une (zona = objeto medido)",
+                            flush=True,
+                        )
                     _band_px = max(1, int(_band2.sum()))
                     _in_band = float((_base_zone & _band2).sum()) / _band_px
-                    if _in_band < 0.5:
+                    if _in_band < 0.5 and not _reaches_bottom:
                         zone = _base_zone | _band2
                         zone_label = (
                             "objetivo + banda inferior "
@@ -3531,9 +4532,10 @@ def edit_described_subject(
         if not ok:
             return kept(f"ComfyUI no disponible: {note}")
     manager._release_local_gpu_before_comfy()
-    from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
-    client = get_flux_edit_comfy_client()
-    _km = get_kontext_model_config()
+    if engine != "qwen_edit":
+        from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
+        client = get_flux_edit_comfy_client()
+        _km = get_kontext_model_config()
     # v5.1252 — el cambio corporal medido sobre la ZONA DE ROPA va al motor con
     # visión. Medido en la foto del usuario (9 renders, semilla 424242):
     # Kontext responde a esa zona con otra prenda (bañador) con denoise
@@ -3566,7 +4568,12 @@ def edit_described_subject(
     # zapatos) puede caer fuera de esa máscara de 352 px, así que se une a ella
     # para que la escritura no se recorte a sí misma. Las dos rutas lo comparten.
     compose_support = subject if target_zone is None else (subject | zone)
-    if vision_zone:
+    if engine == "qwen_edit":
+        vision_zone = True
+        client, ok, note = _load_regional_client(engine, _km)
+        if not ok:
+            return kept(f"{regional_label} no disponible: {note}")
+    elif vision_zone:
         vision_model = get_longcat_model_config()["model_file"]
         if automatic:
             permit_automatic_model(vision_model)
@@ -3591,13 +4598,40 @@ def edit_described_subject(
     )
     if regime["enforce_clause"] and regime["enforce_clause"] not in body_prompt:
         body_prompt += regime["enforce_clause"]
+    # v5.1560 — el prompt general se conserva para los componentes de la
+    # zona unida que no solapan el objetivo nombrado (ver
+    # _component_prompt_for): el local solo describe su propio recorte.
+    global_body_prompt = body_prompt
     if target_zone is not None:
         # Un objetivo local no se describe con el sujeto entero: el recorte
         # solo enseña la zona y nombrar a «la mujer» hacía que el motor
         # inventara una persona dentro del recorte. El prompt describe el
         # resultado medido en esa zona.
+        # v5.1571 — la cláusula de piel descubierta solo tiene sentido si lo
+        # que queda bajo el objetivo es cuerpo: zona SOBRE la persona
+        # (solape medido) y señal corporal medida suficiente (intensidad del
+        # régimen). Un casco en la mano (solape 0.72 pero intensidad 0.20)
+        # se reconstruye neutro; antes recibía «bare skin of the legs and
+        # feet» (medido 14/12). Zapatos (0.745) y medias (0.37) sí la llevan.
+        _tz = np.asarray(target_zone, dtype=bool)
+        _on_subject = (
+            int((_tz & np.asarray(subject, dtype=bool)).sum())
+            / max(1, int(_tz.sum()))
+        )
+        _skin_min = float(selection.load_settings()["edit"].get(
+            "local_target_skin_min_intensity", 0.3))
+        _intensity = float(regime.get("intensity", 0.0))
+        _skin_clause = _on_subject >= 0.5 and _intensity >= _skin_min
+        print(
+            "[ImgEditor] Prompt local: solape objetivo/persona "
+            f"{_on_subject:.2f}, intensidad corporal {_intensity:.2f} "
+            f"(mín piel {_skin_min}) → "
+            f"{'piel descubierta' if _skin_clause else 'reconstrucción neutra'}",
+            flush=True,
+        )
         body_prompt = manager._compose_local_target_prompt(
-            instruction, target_query, lower_body=lower_body_target)
+            instruction, target_query, lower_body=lower_body_target,
+            body_transform=_skin_clause)
     measured_negative = negative_prompt or regime["negative_prompt"]
     if measured_negative and not vision_zone and target_zone is None:
         # Con CFG=1 (motor con visión y Kontext) el negative no tiene efecto
@@ -3605,7 +4639,7 @@ def edit_described_subject(
         body_prompt += f" Avoid: {measured_negative}."
     print(
         "[ImgEditor] Sin selección: cambio corporal medido → "
-        f"{'motor con visión (LongCat)' if vision_zone else 'Kontext img2img puro'}, "
+        f"{regional_label if engine == 'qwen_edit' else 'motor con visión (LongCat)' if vision_zone else 'Kontext img2img puro'}, "
         f"zona={zone_label}, cuerpo={regime.get('body')}, dirección={regime.get('direction')}, "
         f"motor del desplegable={engine} (el resto de la foto se conserva)",
         flush=True,
@@ -3615,11 +4649,19 @@ def edit_described_subject(
     radius = max(2, min(6, int(min(image.size) * 0.006)))
     feathered = cv2.GaussianBlur(zone.astype(np.float32) * 255.0, (radius * 2 + 1, radius * 2 + 1), 0)
     feathered[~zone] = 0.0
+    regional_writes = []
     if vision_zone:
         # El recorte de la persona le da al muestreador la resolución que el
         # marco completo le niega (ver `_vision_zone_pass`). La escritura
         # sigue siendo solo la zona medida: el exterior no se toca.
         settings = selection.load_settings()["edit"]
+        if local_target_confirmed:
+            settings = dict(settings)
+            settings["crop_context_fraction"] = local_target_settings["generation_context_fraction"]
+            settings["target_write_margin_fraction"] = local_target_settings["write_margin_fraction"]
+            if local_target_settings["group_small_components"]:
+                settings["component_split_min_native_side"] = int(settings["minimum_reference_side"])
+            print("[ImgEditor] Objetivo local confirmado: contexto ampliado y referencia original", flush=True)
         # denoise=1.0 (full noise within mask): CLIPSeg residual 567px vs 24022px at
         # 0.95 — the 5% preserved latent at 0.95 keeps fabric structure. The "tono
         # de piel oscuro" documented for 1.0 was caused by ±40 harmonization (now ±30).
@@ -3634,8 +4676,19 @@ def edit_described_subject(
             "denoise": _vision_denoise,
             "no_kontext": True,
         }
+        if local_target_confirmed or engine == "qwen_edit":
+            model_recipe = _km if engine == "qwen_edit" else get_longcat_model_config()
+            vision_recipe["steps"] = int(model_recipe["steps"])
+            vision_recipe["guidance"] = float(model_recipe["cfg"])
+            if engine == "qwen_edit":
+                vision_recipe["denoise"] = float(model_recipe["denoise"])
+                vision_recipe["regional_reference"] = model_recipe["regional_reference"]
+                vision_recipe["regional_finish"] = model_recipe["regional_finish"]
+                vision_recipe["source_prompt"] = instruction
         print(
-            f"[ImgEditor] Sin selección: motor con visión (LongCat) denoise={_vision_denoise:.2f}, guidance=3.5",
+            f"[ImgEditor] Sin selección: {regional_label if engine == 'qwen_edit' else 'motor con visión (LongCat)'} "
+            f"pasos={vision_recipe['steps']}, denoise={_vision_denoise:.2f}, "
+            f"guidance={vision_recipe['guidance']}",
             flush=True,
         )
         # v5.1345c — la verificación de ropa residual también aplica a la
@@ -3664,17 +4717,157 @@ def edit_described_subject(
             target_on_body=_target_on_body,
             has_named_target=bool(target_query),
         )
-        result, note = _vision_zone_pass(
-            manager, client, image, zone, compose_support, body_prompt,
-            measured_negative, seed, settings, progress_callback, cancel_check,
-            recipe=vision_recipe, label="motor con visión (LongCat)",
-            is_vision_zone=True, target_query=target_query,
-            check_clothing_residual=_check_clothing,
-            check_state_skin=_check_state_skin,
-        )
-        _spend_pass()
+
+        def _run_zone_passes(base_image, zones_list, verify_base, write_base,
+                             seed_base, label, worst_first=False):
+            """Vision passes over a measured zone, one per separated part.
+
+            v5.1551 — when `_split_zone_components` finds separated
+            substantial parts, each part gets its own pass at its own
+            crop resolution (measured 2026-12-12: two feet in one
+            1903x2048 crop reduced to 720x768 never resolved the toes).
+            Each component pass starts from the previous component's
+            output, verifies against its own part of the measured
+            target (v5.1351) and writes only the measured part
+            (v5.1352). Every executed pass spends shared budget; on
+            retries the worst-measuring part goes first so a scarce
+            budget is spent where the residual actually remains.
+            Returns (image or None, combined note, passes executed, failed
+            zones); None only when no pass produced an image. The failed
+            zones are what a retry must reprocess: a part that already
+            passed is never regenerated (measured 2026-12-12: re-running
+            the clean foot spent the last pass and marked it
+            "sin presupuesto", poisoning an otherwise clean note).
+            """
+            zones = [
+                np.asarray(z, dtype=bool) for z in zones_list
+                if np.asarray(z, dtype=bool).any()
+            ]
+            if not zones:
+                return None, "sin zona medida para generar", 0, []
+            if len(zones) > 1:
+                print(
+                    "[ImgEditor] Sin selección: zona medida en "
+                    f"{len(zones)} componentes separados "
+                    f"({', '.join(str(int(z.sum())) for z in zones)} px); "
+                    "una pasada por componente a su resolución",
+                    flush=True,
+                )
+            if worst_first and target_query and len(zones) > 1:
+                def _part_residual(comp):
+                    try:
+                        value = _measured_residual(
+                            manager, base_image, comp, target_query)
+                    except Exception:
+                        value = None
+                    return -1 if value is None else int(value)
+
+                zones = sorted(zones, key=_part_residual, reverse=True)
+            current = base_image
+            notes = []
+            failed = []
+            executed = 0
+            succeeded = 0
+            for idx, comp in enumerate(zones):
+                if not _budget_left():
+                    # Lo que queda sin pasar son zonas por procesar de
+                    # ESTA lista: en un reintento la lista ya son solo
+                    # las que fallaron, asi que el marcador es exacto.
+                    failed.extend(zones[idx:])
+                    if target_query:
+                        notes.append(
+                            f"componente {idx + 1}/{len(zones)} sin "
+                            f"presupuesto de pasadas: {TARGET_RESIDUAL_FAIL}")
+                    break
+                verify_comp = comp if verify_base is None else (
+                    np.asarray(verify_base, dtype=bool) & comp)
+                write_comp = comp if write_base is None else (
+                    np.asarray(write_base, dtype=bool) & comp)
+                comp_label = label if len(zones) == 1 else (
+                    f"{label} {idx + 1}/{len(zones)}")
+                comp_seed = None if seed_base is None else int(seed_base) + idx
+                comp_prompt = _component_prompt_for(
+                    comp, target_zone, body_prompt, global_body_prompt)
+                if comp_prompt is global_body_prompt and body_prompt is not global_body_prompt:
+                    print(
+                        "[ImgEditor] Componente sin el objetivo nombrado: "
+                        "prompt general de la petición (no el local del "
+                        "objetivo)",
+                        flush=True,
+                    )
+                out, nt = _vision_zone_pass(
+                    manager, client, current, comp, compose_support,
+                    comp_prompt, measured_negative, comp_seed, settings,
+                    progress_callback, cancel_check,
+                    recipe=vision_recipe, label=comp_label,
+                    is_vision_zone=True, target_query=target_query,
+                    verify_zone=verify_comp, write_mask=write_comp,
+                    check_clothing_residual=_check_clothing,
+                    check_state_skin=_check_state_skin,
+                    auto_cover=not (local_target_confirmed and local_target_settings[
+                        "preserve_original_reference"]),
+                    protected_mask=target_protection if local_target_confirmed or engine == "qwen_edit" else None,
+                    subject_query=query,
+                    restore_background=local_target_confirmed and local_target_settings["restore_background"],
+                    **({"write_recorder": regional_writes.append} if engine == "qwen_edit" else {}),
+                )
+                executed += 1
+                _spend_pass()
+                if nt:
+                    notes.append(str(nt))
+                if out is not None:
+                    current = out
+                    succeeded += 1
+                    if _note_reports_residual_failure(nt):
+                        failed.append(comp)
+                else:
+                    failed.append(comp)
+                    if target_query:
+                        notes.append(
+                            f"el componente {idx + 1}/{len(zones)} no produjo "
+                            f"imagen: {TARGET_RESIDUAL_FAIL}")
+            if executed == 0 or succeeded == 0:
+                return None, " | ".join(notes), executed, failed
+            return current, " | ".join(notes), executed, failed
+
+        _failed_zones = []
+        _initial_zones = _split_zone_components(zone, settings)
+        if len(_initial_zones) > 1:
+            _split_extra_passes = len(_initial_zones) - 1
+            if isinstance(pass_budget, dict):
+                print(
+                    "[ImgEditor] Zona dividida en "
+                    f"{len(_initial_zones)} componentes: presupuesto "
+                    f"efectivo {int(pass_budget.get('max', 0)) + _split_extra_passes} "
+                    f"pasadas (max_passes + {_split_extra_passes} de la division)",
+                    flush=True,
+                )
+        result, note, _passes_used, _failed_zones = _run_zone_passes(
+            image, _initial_zones, None, None,
+            seed, regional_label if engine == "qwen_edit" else "motor con visión (LongCat)")
         if result is None:
             return kept(note)
+        # v5.1549 — los reintentos por residual se quedan con el MEJOR
+        # candidato medido, no con el último. Medido el 2026-12-11 (foto real
+        # 850x1280, «sin zapatos», zona 109.265 px): pasadas sucesivas dieron
+        # 51 % → 43 % → 51 % y la tercera, peor, sustituía a la segunda. La
+        # medida es la misma que decide el residual (`_measured_residual`
+        # sobre la zona del objetivo); si no hay objetivo nombrado o no se
+        # puede medir, se conserva el comportamiento anterior (último válido).
+        _residual_zone_for_best = (
+            initial_target_zone if initial_target_zone is not None else zone)
+
+        def _best_residual(candidate):
+            if candidate is None or not target_query:
+                return None
+            try:
+                value = _measured_residual(
+                    manager, candidate, _residual_zone_for_best, target_query)
+            except Exception:
+                return None
+            return None if value is None else int(value)
+
+        _best_px = _best_residual(result)
         # v5.1517: early-stop — si la piel medida no cumple y no hay zona de
         # objetivo más pequeña sobre la que reintentar, ampliar la zona
         # solo diluye (log 2026-12-10: 60%→53%→47% en 3 pasadas). Se para.
@@ -3740,30 +4933,58 @@ def edit_described_subject(
                     f"({int(zone.sum())} → {int(expanded.sum())} px)",
                     flush=True,
                 )
-                retry_seed = (int(seed) + 1) if seed is not None else None
-                result2, note2 = _vision_zone_pass(
-                    manager, client, image, expanded, compose_support,
-                    body_prompt, measured_negative, retry_seed, settings,
-                    progress_callback, cancel_check,
-                    recipe=vision_recipe, label="motor con visión (LongCat, residual)",
-                    is_vision_zone=True, target_query=target_query,
-                    # v5.1351 — el reintento también verifica: antes solo se
-                    # verificaba el primer pase (o nada si el chequeo era la
-                    # ropa medida, `target_query` vacío) y el reintento salía
-                    # como «Validación visual OK: cambio real» sin comprobar
-                    # el objetivo (log 2026-11-13 22:05 «descalza»).
-                    verify_zone=(initial_target_zone if initial_target_zone is not None else zone),
-                    # v5.1352 — el recorte ampliado solo da contexto: se escribe
-                    # lo MEDIDO (v5.1323). Antes, sin objetivo, el reintento
-                    # escribía la zona ampliada y rehacía pierna/torso.
-                    write_mask=(initial_target_zone if initial_target_zone is not None else zone),
-                    check_clothing_residual=_check_clothing,
-                    check_state_skin=_check_state_skin,
-                )
+                # v5.1551 — salto de semilla por ronda: con componentes, la
+                # semilla de un reintento no puede coincidir con la inicial
+                # de ese componente (medido 2026-12-12: peor-primero con
+                # seed+1 repitio exactamente la generacion rechazada).
+                retry_seed = (int(seed) + 100) if seed is not None else None
+                # v5.1549 — el reintento parte del CANDIDATO ya generado, no
+                # de la foto original. Medido el 2026-12-11 en la foto real de
+                # 850x1280 («sin zapatos», zona de 109.265 px): el primer pase
+                # dejó el pie izquierdo descalzo y el derecho con la sandalia
+                # translúcida; cada reintento volvía a empezar desde los dos
+                # zapatos y solo cambiaba la semilla, así que el residual
+                # oscilaba (51 % → 52 % → 50 %) sin limpiar lo que ya estaba
+                # bien. Generar sobre el resultado anterior es lo que puede
+                # terminar el trabajo que quedó a medias.
+                # v5.1351 — el reintento también verifica contra el objetivo
+                # medido; v5.1352 — la zona ampliada solo da contexto, se
+                # escribe lo MEDIDO (v5.1323). v5.1551 — por componente
+                # medido, peor residual primero (ver `_run_zone_passes`).
+                _verify_base = (
+                    initial_target_zone
+                    if initial_target_zone is not None else zone)
+                # v5.1551 — el reintento solo reprocesa los componentes
+                # que fallaron (medido 2026-12-12: reprocesar el limpio
+                # gastaba la ultima pasada y ensuciaba la nota).
+                _retry_zones = [
+                    np.asarray(fc, dtype=bool) & np.asarray(expanded, dtype=bool)
+                    for fc in _failed_zones
+                    if (np.asarray(fc, dtype=bool)
+                        & np.asarray(expanded, dtype=bool)).any()
+                ]
+                if not _retry_zones:
+                    _retry_zones = _split_zone_components(expanded, settings)
+                result2, note2, _used2, _failed2 = _run_zone_passes(
+                    result, _retry_zones, _verify_base, _verify_base,
+                    retry_seed, f"{regional_label} (residual)" if engine == "qwen_edit" else "motor con visión (LongCat, residual)",
+                    worst_first=True)
                 if result2 is not None:
-                    result, note = result2, note2
-                    effective = Image.fromarray(expanded.astype(np.uint8) * 255, "L")
-                _spend_pass()
+                    _new_px = _best_residual(result2)
+                    if (not target_query or _new_px is None
+                            or _best_px is None or _new_px <= _best_px):
+                        result, note = result2, note2
+                        _failed_zones = _failed2
+                        _best_px = _new_px
+                        effective = Image.fromarray(
+                            expanded.astype(np.uint8) * 255, "L")
+                    else:
+                        print(
+                            "[ImgEditor] Reintento descartado: residual "
+                            f"{_new_px} px frente a {_best_px} px del "
+                            "candidato vigente",
+                            flush=True,
+                        )
         # Segundo reintento con zona aún más amplia dentro del soporte medido.
         # v5.1336: este reintento se comparaba con `zone` (la zona ORIGINAL),
         # así que se disparaba aunque produjera EXACTAMENTE la misma máscara
@@ -3801,25 +5022,41 @@ def edit_described_subject(
                     f"la zona medida ({int(expanded.sum())} → {int(expanded2.sum())} px)",
                     flush=True,
                 )
-                retry_seed2 = (int(seed) + 2) if seed is not None else None
-                result3, note3 = _vision_zone_pass(
-                    manager, client, image, expanded2, compose_support,
-                    body_prompt, measured_negative, retry_seed2, settings,
-                    progress_callback, cancel_check,
-                    recipe=vision_recipe, label="motor con visión (LongCat, residual 2)",
-                    is_vision_zone=True, target_query=target_query,
-                    verify_zone=(initial_target_zone if initial_target_zone is not None else zone),
-                    # v5.1352 — el recorte ampliado solo da contexto: se escribe
-                    # lo MEDIDO (v5.1323). Antes, sin objetivo, el reintento
-                    # escribía la zona ampliada y rehacía pierna/torso.
-                    write_mask=(initial_target_zone if initial_target_zone is not None else zone),
-                    check_clothing_residual=_check_clothing,
-                    check_state_skin=_check_state_skin,
-                )
+                retry_seed2 = (int(seed) + 200) if seed is not None else None
+                # v5.1549 — tercer pase también sobre el candidato vigente.
+                # v5.1551 — tercer pase también por componente medido
+                # (v5.1351/v5.1352: verifica y escribe lo medido).
+                _verify_base3 = (
+                    initial_target_zone
+                    if initial_target_zone is not None else zone)
+                _retry_zones3 = [
+                    np.asarray(fc, dtype=bool) & np.asarray(expanded2, dtype=bool)
+                    for fc in _failed_zones
+                    if (np.asarray(fc, dtype=bool)
+                        & np.asarray(expanded2, dtype=bool)).any()
+                ]
+                if not _retry_zones3:
+                    _retry_zones3 = _split_zone_components(expanded2, settings)
+                result3, note3, _used3, _failed3 = _run_zone_passes(
+                    result, _retry_zones3, _verify_base3, _verify_base3,
+                    retry_seed2, f"{regional_label} (residual 2)" if engine == "qwen_edit" else "motor con visión (LongCat, residual 2)",
+                    worst_first=True)
                 if result3 is not None:
-                    result, note = result3, note3
-                    effective = Image.fromarray(expanded2.astype(np.uint8) * 255, "L")
-                _spend_pass()
+                    _new_px3 = _best_residual(result3)
+                    if (not target_query or _new_px3 is None
+                            or _best_px is None or _new_px3 <= _best_px):
+                        result, note = result3, note3
+                        _failed_zones = _failed3
+                        _best_px = _new_px3
+                        effective = Image.fromarray(
+                            expanded2.astype(np.uint8) * 255, "L")
+                    else:
+                        print(
+                            "[ImgEditor] Segundo reintento descartado: "
+                            f"residual {_new_px3} px frente a {_best_px} px "
+                            "del candidato vigente",
+                            flush=True,
+                        )
     else:
         # v5.1251 — SIN ancla: la receta medida para «quitar» es img2img puro
         # sobre el latente de la foto con el ruido acotado a la zona medida.
@@ -3883,9 +5120,18 @@ def edit_described_subject(
             )
     if cancel_check and cancel_check():
         return None, "Cancelado", None
+    if engine == "qwen_edit":
+        if result is None or not regional_writes:
+            return kept("el motor no entregó una región de escritura verificada")
+        allowed_write = np.logical_or.reduce(regional_writes) & ~target_protection
+        effective = Image.fromarray(allowed_write.astype(np.uint8) * 255, "L")
+        result = Image.composite(
+            result.convert("RGB").resize(image.size, Image.Resampling.LANCZOS), image, effective,
+        )
     manager._last_instruction_compliance = {
         "compliant": None, "source": "described_subject",
         "note": f"{zone_label}; el resto de la foto se conserva",
+        "local_target_confirmed": local_target_confirmed,
     }
     _state_note = (
         f" | aviso: sin zona medida para «{', '.join(_unmeasured_state_clauses)}» "

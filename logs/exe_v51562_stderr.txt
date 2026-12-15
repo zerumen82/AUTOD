@@ -1,0 +1,17 @@
+[pywebview] CUSTOM ICON LOADED: D:\PROJECTS\AUTOAUTO\assets\icon.ico (32x32)
+[2026-12-14 00:58:24,191] WARNING - CUSTOM ICON LOADED: D:\PROJECTS\AUTOAUTO\assets\icon.ico (32x32)
+[2026-12-14 00:58:25,041] INFO - HTTP Request: GET http://localhost:7861/gradio_api/startup-events "HTTP/1.1 200 OK"
+[2026-12-14 00:58:27,226] INFO - HTTP Request: HEAD http://localhost:7861/ "HTTP/1.1 200 OK"
+[2026-12-14 00:58:27,867] INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-launched-telemetry "HTTP/1.1 200 OK"
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+[2026-12-14 01:02:10,372] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 01:02:13,616] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cuda
+[2026-12-14 01:02:13,618] INFO - [ClothingSegmenter] Procesando 16 prompts localmente...
+[2026-12-14 01:02:14,251] INFO - [ClothingSegmenter] ✅ Máscara local generada
+[2026-12-14 01:02:15,082] INFO - [ClothingSegmenter] Modelo descargado
+[2026-12-14 01:02:30,106] INFO - Websocket connected
+[2026-12-14 01:06:02,835] INFO - Websocket connected
+[2026-12-14 01:07:07,416] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 01:07:10,292] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[2026-12-14 01:07:15,429] INFO - [ClothingSegmenter] Modelo descargado

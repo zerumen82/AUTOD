@@ -185,7 +185,7 @@ def noop(*args, **kwargs):
 def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
                   translated="The woman must go barefoot", masker=None,
                   pass_note="ok", pass_budget=None, clothing_rect=None,
-                  null_target_state=False, faces=None):
+                  null_target_state=False, faces=None, engine="longcat", automatic=True):
     image = build_image()
     client = FakeClient()
     clothing = _rect((H, W), clothing_rect or BLOCK_TORSO)
@@ -194,6 +194,8 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
         captured["zone"] = np.asarray(zone, dtype=bool).copy()
         captured["kwargs"] = kwargs
         captured["calls"] = captured.get("calls", 0) + 1
+        if kwargs.get("write_recorder") is not None:
+            kwargs["write_recorder"](np.asarray(zone, dtype=bool).copy())
         return img.copy(), pass_note
 
     _patches = [
@@ -226,7 +228,7 @@ def run_described(manager, captured, raw_prompt="la mujer debe ir descalza",
         _out = sre.edit_described_subject(
             manager, image, raw_prompt, translated,
             faces or [SimpleNamespace(bbox=np.array([170, 50, 230, 110], dtype=float))],
-            engine="longcat", automatic=True, pass_budget=pass_budget,
+            engine=engine, automatic=automatic, pass_budget=pass_budget,
         )
     if _out is None:
         captured["out_none"] = True

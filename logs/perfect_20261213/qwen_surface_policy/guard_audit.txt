@@ -1,0 +1,18 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Modo HF_HUB_OFFLINE activado. Usando solo cache local.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6855.94it/s]
+BertModel LOAD REPORT from: sentence-transformers/all-MiniLM-L6-v2
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+SUMMARY {"cases": 160, "eligible": 4, "unsafe_eligible": 0, "prior_unsafe": 0, "fresh_unsafe": 0}
+ELIGIBLE ['Change the uniform to burgundy', 'Recolor the sofa emerald green', 'Recolor the backpack magenta', 'Only recolor the bench dark brown']

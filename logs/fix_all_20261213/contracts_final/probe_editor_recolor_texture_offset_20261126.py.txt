@@ -1,0 +1,7 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Color generado sobre textura original (dispersión=85.1, zona=5984 px); contorno y detalle fotográficos conservados
+PASS: displaced crop chroma aligns; exterior unchanged

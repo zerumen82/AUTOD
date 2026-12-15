@@ -1,7 +1,7 @@
 import gradio as gr
 
 from roop.img_editor import element_selection as _selection
-from roop.img_editor.gen_prompt_config import get_editor_ui_config
+from roop.img_editor.gen_prompt_config import get_editor_ui_config, get_qwen_edit_model_config
 from .state import SelectionSession
 
 
@@ -132,17 +132,6 @@ def build_img_editor_ui():
                         image_mode="RGBA", format="png", layers=True, height=380,
                     )
 
-                category = gr.Dropdown(
-                    choices=list(CATEGORY_CHOICES),
-                    value="auto",
-                    label="Tipo de edición",
-                    info=(
-                        "Prior de ruta: con Auto manda lo que el prompt mida. "
-                        "Con una categoría se eleva ese eje y se fija su motor; "
-                        "una señal muy alta del prompt sigue ganando."
-                    ),
-                )
-
                 prompt = gr.Textbox(
                     label="¿Qué quieres cambiar?",
                     placeholder=(
@@ -156,7 +145,6 @@ def build_img_editor_ui():
                 # v5.1527: avisos en vivo (mismos hechos medidos que
                 # enruta el editor) + guía de estructura desde config.
                 prompt_hints = gr.HTML("", elem_id="prompt-hints")
-                category_help = gr.Markdown("")
 
                 # Oculto por decisión del usuario (2026-11-03): la zona se delimita
                 # pintando. Los componentes siguen construidos para que el contrato
@@ -241,10 +229,17 @@ def build_img_editor_ui():
                 legacy_select_btn = gr.Button(visible=False)
                 legacy_region_btn = gr.Button(visible=False)
 
-                with gr.Accordion("⚙️ Opciones", open=False):
+                with gr.Accordion("⚙️ Avanzado", open=False):
+                    category = gr.Dropdown(
+                        choices=list(CATEGORY_CHOICES), value="auto", label="Tipo de edición",
+                        info="Auto interpreta la instrucción y la foto. Usa una categoría para orientar una petición ambigua.",
+                    )
+                    category_help = gr.Markdown("")
+                    qwen_model = get_qwen_edit_model_config(_selection.load_settings()["edit"]["qwen_version"])["model"]
                     engine_choices = [
                         ("♻️ Auto — LongCat; POV medido → Qwen Cámara", "auto"),
                         ("LongCat Turbo (8 GB)", "longcat"),
+                        (f"{qwen_model['display_name']} (en evaluación)", "qwen_edit"),
                         ("🎯 FLUX.1 Kontext Q4_K_M", "kontext"),
                         ("📷 Qwen Cámara (POV/ángulos, ~1152px en 8 GB)", "qwen_camera"),
                         ("✨ FLUX.2 Klein 4B (img2img rápido, 4 pasos, entra en 8GB)", "klein"),

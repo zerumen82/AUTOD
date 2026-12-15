@@ -1,0 +1,27 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: f083267b-7333-4705-8dd7-0f83786cf06f
+[QwenEdit] ⏳ Procesando... 2.0 min transcurridos
+[QwenEdit] OK en 198.0s
+{"case": "features", "prompt": "Change the astronaut's hair to black", "seed": 424242, "seconds": 198.08, "note": "OK (198.0s)", "queue_before": {"queue_running": [], "queue_pending": []}, "delivered": true, "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\features.png", "size": [512, 512], "sha256": "d191331d2d95cea68eaba6a6d9fa34c813f246013eba7ea51b047dc32cf3bafd"}
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: 2c640499-36b3-4942-b76a-3c71dbfdcda2
+[QwenEdit] OK en 53.0s
+{"case": "material", "prompt": "Change the astronaut suit to blue velvet", "seed": 424242, "seconds": 53.05, "note": "OK (53.0s)", "queue_before": {"queue_running": [], "queue_pending": []}, "delivered": true, "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\material.png", "size": [512, 512], "sha256": "998a0771eb9eb3f407a4c68af3de0d4f098c1db1aebaecade3bbdcedf96b54e4"}
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: 67bf65bc-76dd-4f6c-ac65-d38548b517d5
+[QwenEdit] OK en 52.3s
+{"case": "remove", "prompt": "Remove the black helmet from the photo", "seed": 424242, "seconds": 52.39, "note": "OK (52.3s)", "queue_before": {"queue_running": [], "queue_pending": []}, "delivered": true, "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\remove.png", "size": [512, 512], "sha256": "24754fdf2e496895b348fd5b4534a186a2443c69086723e9ab343a2c4af8f69e"}

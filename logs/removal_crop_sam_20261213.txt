@@ -1,0 +1,13 @@
+You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 309/309 [00:00<00:00, 6738.52it/s]
+{'count': 1, 'index': 0, 'score': 0.4433874189853668, 'recall': 0.5082502578205569, 'pixels': 26365}
+{'count': 1, 'index': 1, 'score': 0.056011028587818146, 'recall': 0.021725678927466484, 'pixels': 632}
+{'count': 1, 'index': 2, 'score': 0.7000085115432739, 'recall': 0.2591955998624957, 'pixels': 7832}
+{'count': 3, 'index': 0, 'score': 0.7136335372924805, 'recall': 0.8875214850464077, 'pixels': 47182}
+{'count': 3, 'index': 1, 'score': 0.6092773079872131, 'recall': 0.45668614644207634, 'pixels': 14258}
+{'count': 3, 'index': 2, 'score': 0.7277889847755432, 'recall': 0.7696459264352011, 'pixels': 23946}
+{'count': 5, 'index': 0, 'score': 0.7109407186508179, 'recall': 0.8848401512547267, 'pixels': 46480}
+{'count': 5, 'index': 1, 'score': 0.6294282674789429, 'recall': 0.5344104503265728, 'pixels': 16684}
+{'count': 5, 'index': 2, 'score': 0.6923846006393433, 'recall': 0.7847026469577174, 'pixels': 24406}

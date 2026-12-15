@@ -1,0 +1,29 @@
+{
+  "status": "measured_rejected_hypotheses_2026-12-13",
+  "approval": "User answered the orchestrator question with 'Original safetensors 558 MB (Recommended)' after clarifying that the original MoritzLaurer model had never been tested and only the onnx-community derivative (fixed by Codex in the earlier plan) had failed. Scope: download the pinned original safetensors/tokenizer files and test them; no production routing change is authorized by this trial.",
+  "repo_id": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "revision": "b5113eb38ab63efdd7f280f8c144ea8b13f978ce",
+  "files": [
+    {"name": "added_tokens.json", "size": 23, "sha256": null},
+    {"name": "config.json", "size": 1093, "sha256": null},
+    {"name": "model.safetensors", "size": 557652046, "sha256": "7c8e29f1115986d032e92b0fbaa0bdef1062a46f658b08705f237c05014a8541"},
+    {"name": "special_tokens_map.json", "size": 173, "sha256": null},
+    {"name": "spm.model", "size": 4305025, "sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3"},
+    {"name": "tokenizer.json", "size": 16316151, "sha256": "e23095eb61ba944c7be3a5d3e8ec19e37ce7ced0daa03550bde03e83c21b3f8a"},
+    {"name": "tokenizer_config.json", "size": 467, "sha256": null}
+  ],
+  "total_download_bytes": 578274978,
+  "local_dir": "models/nli/mdeberta-v3-xnli-original",
+  "runtime": "Project venv already installed: transformers 5.5.4 + torch 2.8.0, CPU 4 threads, offline local files only; no packages installed or updated.",
+  "benchmark": "Same frozen hypotheses, splits and gate-selection rule as nli_benchmark_freeze.json (SHA256 d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876). Classic EN/ES sanity controls first; the full colour benchmark runs only if the original discriminates entailment from contradiction. Gate selected on development prior64 only, applied to validation types80/holdout24 without retuning. Adult12 coverage-only.",
+  "fallback": "Any failure keeps the habitual native RGB edit route and never blocks a request. Production integration would still require the separate integration plan, real renders, reviewer and build steps.",
+  "measured_2026_12_13": {
+    "download": "578274978 bytes in 63.266s; safetensors/spm/tokenizer SHA256 match the API lfs.oid values at pinned revision b5113eb3 (nli_original_download.json). Runtime: project venv transformers 5.5.4 + torch 2.8.0, CPU 4 threads, fp32; nothing installed.",
+    "sanity_controls": "Original discriminates: 9/10 argmax and 9/10 entailment-separation on classic EN/ES pairs (nli_original_sanity_controls/report.json), unlike the derivative int8 (3/10, ~0.50 everywhere).",
+    "development_prior64": "0 errors. Frozen gate (selected on dev: T_direct 0.6, T_non 0.3): 1/16 only-color accepted, 0 false-color. Amended exclusion gate (T_color 0.5, T_non 0.3; see nli_original_amendment.json): 2/16 accepted, 0 false-color. Median 1.672s/case for 12 hypothesis pairs. Cause measured in scores: for bare only-color imperatives the long material/geometry hypotheses are themselves entailed (medians 0.81/0.78 on true cases), and the direct 'only color' hypothesis is neutral (median entailment 0.03), so exclusion barely fires.",
+    "validation_types80": "Frozen gate: 2/32 accepted, 0 false-color, 30 missed. Amended gate: 5/32 accepted, 1 false-color ('La maleta debe quedar blanca con relieve de cocodrilo', pattern entailment 0.007), 27 missed. Per the amendment rule the amended gate is rejected on validation, not retuned.",
+    "extra_holdout24": "Frozen: 0/12 accepted, 0 false. Amended: 1/12, 0 false.",
+    "adult12_coverage": "Scores for 12/12 valid requests, 0 errors; 0 accepted as only-color under either gate.",
+    "decision": "REJECTED as automatic decider with these hypotheses: useful coverage is near zero and the amended gate already produces a false-color on untouched validation. This measures the hypothesis formulation, not the original model's classic NLI ability (controls pass). Any redesigned hypotheses would be a new experiment requiring fresh unseen validation; types80/holdout24 are now seen by the original model and must not be reused for tuning. No production routing changed."
+  }
+}

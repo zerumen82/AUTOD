@@ -1,0 +1,64 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Región medida a 622x826 con la foto alrededor (8.7% de máscara); fuera de esa ventana no entra
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[FluxClient] Resolución efectiva LongCat: 622x826 -> 896x1184 (1.06 MP)
+[FluxClient] LongCat Turbo CFG=1: omitida codificación negativa redundante
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=0.60, ref=index_timestep_zero, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '11', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/12 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[ComfyUI] Cargando modelos | 0% | paso 0/12 | transcurrido 0:01 | último evento WS hace 0.5s | HTTP máx 0.02s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/12 | transcurrido 0:09 | último evento WS hace 8.8s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/12 | transcurrido 0:11 | último evento WS hace 0.5s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/12 | transcurrido 0:12 | último evento WS hace 0.6s | HTTP máx 0.03s | callback máx 0.00s
+[FluxClient] Cargando modelos (15s)
+[ComfyUI] Cargando modelos | 0% | paso 0/12 | transcurrido 0:20 | último evento WS hace 9.0s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/12 | transcurrido 0:29 | último evento WS hace 17.3s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Cargando modelos (30s)
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:35 | último evento WS hace 0.3s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:43 | último evento WS hace 8.4s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Codificando texto+imagen (Qwen VL) (45s)
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:51 | último evento WS hace 16.6s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:59 | último evento WS hace 24.7s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Codificando texto+imagen (Qwen VL) (60s)
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 1:06 | último evento WS hace 0.2s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 1:15 | último evento WS hace 8.4s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando (75s)
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 1:23 | último evento WS hace 16.6s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando (90s)
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 1:31 | último evento WS hace 24.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 1:39 | último evento WS hace 33.0s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando (105s)
+[ComfyUI] Muestreando paso 1/12 | 8% | paso 1/12 | transcurrido 1:47 | último evento WS hace 0.3s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/12 | 17% | paso 2/12 | transcurrido 1:51 | último evento WS hace 0.1s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/12 | 25% | paso 3/12 | transcurrido 1:56 | último evento WS hace 0.9s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/12 | 33% | paso 4/12 | transcurrido 2:00 | último evento WS hace 0.0s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 4/12 (120s)
+[ComfyUI] Muestreando paso 5/12 | 42% | paso 5/12 | transcurrido 2:04 | último evento WS hace 0.2s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/12 | 50% | paso 6/12 | transcurrido 2:08 | último evento WS hace 0.3s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 7/12 | 58% | paso 7/12 | transcurrido 2:12 | último evento WS hace 0.7s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 8/12 | 67% | paso 8/12 | transcurrido 2:15 | último evento WS hace 0.1s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Muestreando paso 8/12 (135s)
+[ComfyUI] Muestreando paso 9/12 | 75% | paso 9/12 | transcurrido 2:19 | último evento WS hace 0.4s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/12 | 83% | paso 10/12 | transcurrido 2:23 | último evento WS hace 0.8s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Muestreando paso 11/12 | 92% | paso 11/12 | transcurrido 2:26 | último evento WS hace 0.1s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Decodificando VAE | 100% | paso 12/12 | transcurrido 2:30 | último evento WS hace 0.5s | HTTP máx 0.08s | callback máx 0.00s
+[FluxClient] Decodificando VAE (150s)
+[ComfyUI] Guardando imagen | 100% | paso 12/12 | transcurrido 2:32 | último evento WS hace 0.3s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 12/12 | transcurrido 2:33 | último evento WS hace 0.5s | HTTP máx 0.08s | callback máx 0.00s
+[ComfyUI] Fases: VAELoader 10s | ImageToMask 0s | VAEEncode 1s | CLIPLoader 23s | TextEncodeQwenImageEditPlus 31s | UnetLoaderGGUF 0s | KSampler 84s | VAEDecode 2s | SaveImage 1s | 3.9s/paso ×12
+[ComfyUI] Tiempos: cliente monotónico=153.891s | reloj pared=153.885s | servidor=153.034s | HTTP máx=0.078s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 5065MB de 8192MB)
+[FluxClient] Generación completa. std=57.70, mean=90.65
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_removal_reconstruction_20261213.py", line 38, in <module>
+    output=manager._composite_local_result(source,result.image,support,box or (0,0,*source.size),keep_measured_mask=True)
+AttributeError: 'ImgEditorManager' object has no attribute '_composite_local_result'

@@ -1,0 +1,28 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+PASS extract: the woman must go without shoes and in underwear got='shoes' expected='shoes'
+PASS extract: la mujer debe ir sin zapatos y en ropa interior got='zapatos' expected='zapatos'
+PASS extract: The woman must go without shoes got='shoes' expected='shoes'
+PASS extract: la mujer debe ir sin zapatos got='zapatos' expected='zapatos'
+PASS extract preserved: without shoes and without socks got='shoes and without socks'
+PASS extract preserved: sin zapatos y sin medias got='zapatos y sin medias'
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS cover clause EN 
+[ImgEditor] Prompt local sin estado de piel descubierta: otra cl├íusula mide cover (direcciones mezcladas)
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+PASS local prompt mixed: no bare-skin wording Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous backgroun
+PASS local prompt mixed: neutral reconstruction present 
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+PASS local prompt pure: bare-skin wording kept Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, a
+[ImgEditor] Sufijo de desnudez omitido: otra cl├íusula mide cover (direcciones mezcladas); manda el texto del usuario
+PASS global suffix mixed EN: omitted ''
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+PASS global suffix pure ES: local bare wording kept ' The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there.'
+PASS component clothing disjoint -> global prompt 
+PASS component shoes overlap -> local prompt 
+PASS component union majority clothing -> global prompt 
+PASS no target zone -> local prompt (unchanged) 
+TOTAL 16/16 PASS

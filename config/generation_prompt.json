@@ -29,7 +29,7 @@
     "default_route": "img2img"
   },
   "editor_ui": {
-    "default_engine": "auto",
+    "default_engine": "qwen_edit",
     "automatic_appearance_engine": "longcat"
   },
   "style_gate": {

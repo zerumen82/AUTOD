@@ -1,6 +1,5 @@
 import os
 import ctypes
-import sys
 
 # Try to add local project DLL directory to DLL search path as early as possible
 try:
@@ -22,4 +21,4 @@ try:
 except Exception:
 	pass
 
-from .types import Face, Frame
+from .types import Face as Face, Frame as Frame

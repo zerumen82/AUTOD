@@ -1,0 +1,27 @@
+DOWNLOADING Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 109051904 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 226492416 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 343932928 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 461373440 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 578813952 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 696254464 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 813694976 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 931135488 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1048576000 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1166016512 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1275068416 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1384120320 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1501560832 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1619001344 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1736441856 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1853882368 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 1971322880 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2088763392 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2206203904 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2323644416 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2441084928 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2558525440 / 2707513696
+PROGRESS Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf 2675965952 / 2707513696
+VERIFIED {"path": "models\\llm\\qwen3.5-4b-hauhau-uncensored\\Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf", "bytes": 2707513696, "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741", "valid": true, "seconds": 249.703}
+VERIFIED {"path": "diagnostics\\runtime\\llama-b12977-bin-win-cpu-x64.zip", "bytes": 25598865, "sha256": "1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8", "valid": true, "seconds": 0.078}
+COMPLETE D:\PROJECTS\AUTOAUTO\diagnostics\runtime\llama-b12977

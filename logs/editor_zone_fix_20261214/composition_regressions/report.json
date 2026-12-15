@@ -1,0 +1,32 @@
+[
+  {
+    "probe": "probe_editor_local_target_20261214.py",
+    "exit_code": 0,
+    "seconds": 3.42
+  },
+  {
+    "probe": "probe_editor_zone_delivery_budget_20261214.py",
+    "exit_code": 0,
+    "seconds": 8.42
+  },
+  {
+    "probe": "probe_editor_barefoot_state_20261113.py",
+    "exit_code": 0,
+    "seconds": 57.58
+  },
+  {
+    "probe": "probe_editor_component_split_20261212.py",
+    "exit_code": 0,
+    "seconds": 2.97
+  },
+  {
+    "probe": "probe_editor_direct_removal_gate_20261211.py",
+    "exit_code": 0,
+    "seconds": 33.8
+  },
+  {
+    "probe": "probe_editor_body_destruction_20261110.py",
+    "exit_code": 0,
+    "seconds": 3.09
+  }
+]

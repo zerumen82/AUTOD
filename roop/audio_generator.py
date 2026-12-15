@@ -237,7 +237,6 @@ def generate_sound(text, duration=5.0, steps=20, output_path=None):
         
         # Guardar con scipy
         import scipy.io.wavfile
-        sample_rate = pipe.unet.config.sample_size if hasattr(pipe.unet.config, 'sample_size') else 16000
         # AudioLDM usually outputs 16khz
         scipy.io.wavfile.write(output_path, rate=16000, data=audio)
         

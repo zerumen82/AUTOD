@@ -1,0 +1,312 @@
+{
+  "device": "cpu",
+  "max_analysis_side": 1024,
+  "runtime": {
+    "dll_directories": [
+      "%CUDA_PATH%/bin",
+      "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin",
+      "venv/Lib/site-packages/llama_cpp/lib"
+    ]
+  },
+  "vision_guard": {
+    "enabled": true,
+    "vram_margin_mb": 1024
+  },
+  "detector": {
+    "model_path": "models/buffalo_l/det_10g.onnx",
+    "input_size": 1024,
+    "threshold": 0.5,
+    "label": "Cabeza/rostro {index}"
+  },
+  "inventory": {
+    "model_path": "models/moondream/moondream2-text-model-f16.gguf",
+    "projector_path": "models/moondream/moondream2-mmproj-f16.gguf",
+    "context_size": 1024,
+    "threads": 4,
+    "max_tokens": 128,
+    "max_image_side": 768,
+    "max_items": 12,
+    "max_label_words": 10,
+    "temperature": 0.0,
+    "describe_prompt": "Describe the visible objects, people and things in this image in one short sentence."
+  },
+  "extractor": {
+    "model_path": "models/llm/qwen2.5-3b-instruct-q4_k_m.gguf",
+    "context_size": 2048,
+    "threads": 4,
+    "max_tokens": 128,
+    "max_items": 12,
+    "max_label_words": 4,
+    "system_prompt": "You extract the visible elements from an image description. Reply with a JSON object that has an \"objects\" array of short concrete noun phrases (2 to 4 words), each naming one clearly visible element. Do not include actions, relationships, locations or hidden items. Only elements the description mentions."
+  },
+  "segmenter": {
+    "subject_prompt_template": "a photo of {subject}",
+    "weights_path": "models/CLIP/rd64-uni-refined.pth",
+    "backbone_path": "~/.cache/clip/ViT-B-16.pt",
+    "probability_threshold": 0.4,
+    "min_coverage": 0.005,
+    "max_coverage": 0.9,
+    "min_component_coverage": 0.002,
+    "duplicate_iou": 0.85,
+    "face_coverage": 0.5,
+    "person_mask": {
+      "queries": [
+        "person",
+        "human body",
+        "full body person",
+        "people",
+        "man",
+        "woman",
+        "body",
+        "torso"
+      ],
+      "threshold": 0.3,
+      "dilation": 20,
+      "min_coverage": 0.05
+    }
+  },
+  "instruction_scope": {
+    "full_exposure_min_score": 0.3,
+    "full_exposure_local_ratio": 1.15,
+    "body_state_min_intensity": 0.3,
+    "body_detection_threshold": 0.45,
+    "region_growth_fraction": 0.7,
+    "multi_clause_uncover_enabled": false,
+    "multi_clause_uncover_min_clauses": 2,
+    "clothing_zone_min_ratio": 0.3
+  },
+  "preview": {
+    "outline_color": [
+      0,
+      190,
+      255
+    ],
+    "selected_color": [
+      255,
+      170,
+      0
+    ],
+    "outline_width_fraction": 0.003,
+    "min_outline_width": 1,
+    "selected_alpha": 0.22
+  },
+  "prompt_help": {
+    "guide": "**Estructura que funciona mejor:** `[sujeto concreto] + [acción o estado] + [con quién / dónde / qué lleva si aplica]`, una cláusula por cambio separadas por comas.\n\n- ✅ «la mujer debe ir descalza» · «la mujer de bikini negro debe besar a la otra mujer» · «pon a la mujer de la izquierda una falda roja»\n- ❌ Sin sujeto («se masturban», «hazla más joven»): el pronombre no dice a quién va. Con plural se usará a las personas medidas de la foto; en singular es ambiguo.\n- ❌ Mezclar cambios sin repetir el sujeto cuando hay varias personas («descalza y sin blusa» a secas): nombra el sujeto en cada cláusula.\n- ❌ Objeto sin ancla entre varias personas parecidas: distingue («la de la izquierda», «la del vestido rojo»).\n\nLos avisos bajo la caja miden tu texto con el mismo analizador que enruta la edición: no cambian nada, solo avisan antes de enviar.",
+    "axis_labels": {
+      "pose": "postura",
+      "body": "cuerpo/estado",
+      "local_appearance": "rasgo o parte",
+      "local_region": "región u objeto",
+      "surface_recolor": "color de superficie",
+      "structural_add": "añadir",
+      "structural_remove": "quitar",
+      "scenario": "escenario"
+    },
+    "messages": {
+      "empty": "Escribe qué quieres cambiar: sujeto + acción o estado.",
+      "subject_ok": "Sujeto detectado: «{subject}».",
+      "no_subject": "Sin sujeto concreto: nombra a la persona («la mujer de la izquierda») o el objeto.",
+      "plural_pronoun": "Pronombre plural: se editará a las personas medidas de la foto.",
+      "singular_pronoun": "Pronombre sin referente claro: nombra a quién va dirigido.",
+      "axis_measured": "Medido: {axes}.",
+      "no_axis": "Sin eje medido: se tratará como cambio general; nombra sujeto y acción o estado.",
+      "multi_clause": "Varias cláusulas: nombra el sujeto en cada una si son personas distintas."
+    },
+    "contexts": {
+      "generate": {
+        "guide": "**Estructura que funciona mejor:** `[sujeto concreto] + [acción, pose o estado] + [escena, ropa y estilo si aplica]`.\n\n- ✅ «una mujer con vestido rojo bailando en la playa al atardecer» · «dos hombres estrechándose la mano en una oficina»\n- ❌ Solo la acción («bailando»): sin sujeto no hay quién genere.\n- ❌ Pronombres sin referente («ellos bailan»): nombra a las personas; en Generate no hay foto de la que tomarlas.\n\nLos avisos bajo la caja miden tu texto con el mismo analizador del editor: no cambian nada, solo avisan antes de generar.",
+        "messages": {
+          "empty": "Describe la escena: sujeto + acción + lugar.",
+          "plural_pronoun": "Pronombre plural: nombra a las personas («dos mujeres…»); no hay foto de la que tomarlas.",
+          "no_axis": "Sin eje medido: describe sujeto, acción y escena."
+        }
+      },
+      "animate": {
+        "guide": "**Estructura que funciona mejor:** `[quién en la foto] + [qué hace o cómo se mueve] + [cámara o sonido si aplica]`.\n\n- ✅ «la mujer de la izquierda saluda a cámara» · «los dos niños corren hacia la cámara» · «el perro mueve la cola»\n- ❌ Solo el movimiento («se mueven»): nombra a quién se mueve en la foto.\n- ❌ Pronombre sin referente en foto con varias personas: distingue («la de la izquierda»).\n\nLos avisos bajo la caja miden tu texto con el mismo analizador del editor: no cambian nada, solo avisan antes de animar.",
+        "messages": {
+          "empty": "Escribe qué debe pasar: quién + movimiento.",
+          "plural_pronoun": "Pronombre plural: se animará a las personas de la foto.",
+          "no_axis": "Describe el movimiento: quién se mueve y cómo."
+        }
+      }
+    }
+  },
+  "edit": {
+    "removal_grounding": {
+      "enabled": true,
+      "context_fractions": [
+        1.0,
+        2.0
+      ],
+      "probability_threshold": 0.4,
+      "min_seed_retention": 0.5,
+      "max_growth_ratio": 8.0,
+      "max_photo_coverage": 0.5,
+      "min_component_share": 0.01
+    },
+    "removal_occlusion": {
+      "enabled": true,
+      "query": "person",
+      "context_fraction": 1.0,
+      "probability_threshold": 0.4,
+      "face_containment_fraction": 0.8,
+      "refine_edges": true,
+      "edge_fraction": 0.02,
+      "confident_probability": 0.8,
+      "occluder_core_quantile": 0.8,
+      "background_probability": 0.1,
+      "grabcut_iterations": 5
+    },
+    "removal_margin_fraction": 0.05,
+    "removal_margin_min_pixels": 8,
+    "removal_margin_max_pixels": 80,
+    "qwen_version": "nsfw",
+    "crop_max_area": 1.0,
+    "crop_context_fraction": 0.35,
+    "head_crop_context_fraction": 0.15,
+    "object_context_fraction": 2.0,
+    "blind_fill": [
+      127,
+      127,
+      127
+    ],
+    "blind_dilate_radius": 6,
+    "minimum_reference_side": 64,
+    "maximum_reference_side": 768,
+    "reference_canvas_multiple": 64,
+    "feather_radius": 6,
+    "head_blend_method": "normal_clone",
+    "head_hair_margin_ratio": 0.15,
+    "head_inclusion_coverage": 0.5,
+    "head_measurement": {
+      "face_query": "face",
+      "hair_query": "hair",
+      "min_face_seed_pixels": 48,
+      "request_seed_inside_fraction": 0.85,
+      "own_head_overlap_fraction": 0.55,
+      "paste_support_growth_fraction": 0.06,
+      "paste_edge_feather_fraction": 0.02,
+      "paste_upper_subject_fraction": 0.4,
+      "paste_upper_subject_growth_fraction": 0.035,
+      "paste_same_head_iou_fraction": 0.8
+    },
+    "measured_silhouette": {
+      "work_side": 768,
+      "reach_fraction": 0.02,
+      "seed_envelope_fraction": 0.05,
+      "seed_erosion_size": 3,
+      "grabcut_iterations": 5,
+      "edge_feather_sigma": 1.2
+    },
+    "max_passes": 3,
+    "local_appearance_min_steps": 20,
+    "local_appearance_max_work_side": 1536,
+    "native_local_focused_refine_enabled": false,
+    "recolor_growth_max_seed_color_spread": 35.0,
+    "recolor_seed_erosion_fraction": 0.06,
+    "recolor_heterogeneous_seed_erosion_fraction": 0.02,
+    "recolor_texture_feather_fraction": 0.004,
+    "recolor_texture_feather_min_px": 1.0,
+    "recolor_texture_feather_max_px": 3.0,
+    "recolor_texture_tile_px": 1024,
+    "_doc_recolor_growth_max_seed_color_spread": "La continuidad por color solo es fiable en una superficie de color coherente. Dispersión RGB p90 del núcleo: gato real 86,7 (no extender al fondo), pared parcial 3,5 y pared grande 12,1 (sí extender). No depende del tamaño ni del nombre del objeto.",
+    "_doc_local_appearance_quality": "v5.1445: local_appearance_min_steps vuelve a 20, el valor con el que se produjo el calvo del domingo 23/11 23:52 (edit_1795474328, cabeza casi pelada). El 24/11 con 28 pasos el mismo prompt entregó pelo visible en la coronilla (edit_1795521434) y la respuesta medida sobre el sujeto cayó de 40,5% a 2,9%/2,0% por pasada: LongCat Turbo es destilado y sobra pasos. local_appearance_max_work_side se queda en 1536 (guarda contra el stall de 5 min del codificador Qwen VL en recortes 3480x2901; el cliente ya muestrea a ~1 MP).",
+    "residual_failure_fraction": 0.05,
+    "target_global_max_remaining_fraction": 0.5,
+    "target_global_min_pixels": 400,
+    "covered_surface_max_person_share": 0.35,
+    "covered_surface_max_photo_share": 0.15,
+    "covered_surface_skin_fill_min_share": 0.5,
+    "covered_surface_for_uncover": true,
+    "_doc_covered_surface_for_uncover": "v5.1552: la vista cubierta (relleno LaMa del recorte, o mediana del anillo si LaMa no está) se aplica también a un uncover de cuerpo/ropa SIN objetivo nombrado, no solo a un objeto con nombre. Medido en logs/ui_start_20261212_012117.log («la mujer debe ir sin ropa», zona de ropa 626967 px): pasada de 24 pasos con 63 % de ropa residual y reintento con 62 %, sin cubierta en todo el log; con objetivo nombrado la misma cubierta dio 26 % frente a 74 % sin ella (2026-11-07). La condición es el flag medido check_clothing_residual, no una lista de prendas. false revierte al comportamiento anterior.",
+    "residual_retry_growth_fraction": 0.35,
+    "residual_retry_growth_fraction_2": 0.7,
+    "residual_retry_min_radius_pixels": 8,
+    "component_split_min_share": 0.1,
+    "component_split_max_components": 4,
+    "component_split_min_bbox_gain": 1.5,
+    "target_write_margin_fraction": 0.08,
+    "_doc_component_split": "v5.1551: la zona medida de un objetivo nombrado con varios componentes separados (medido el 2026-12-12 en la foto real 2608x4263 «sin zapatos»: dos pies a 1903x2048 de recorte unico reducido a 720x768, residual 64 %->51 % en 3 pasadas con la misma caja) se genera por componente conexo, cada uno con su recorte ajustado, si hay entre 2 y max_components componentes con al menos min_share de la zona y la bbox de la union gana al menos min_bbox_gain frente a la suma de bboxs; los fragmentos menores se asignan al componente sustancial mas cercano. Sin esa geometria medida, una sola pasada como hasta ahora. diagnostics/diag_shoes_big_20261212.py.",
+    "_doc_target_write_margin": "v5.1551: en una eliminacion con objetivo nombrado, la escritura puede salir de la mascara medida un anillo de round(fraction*sqrt(area_zona)) px (misma escala para la mascara de generacion), porque la mascara del segmentador deja fuera correas/suelas finas junto al borde (medido el 2026-12-12: restos oscuros de sandalia en dedos/talon fuera de la mascara sobre edit_1797028222.png). diagnostics/out/bigmask_shoes.png.",
+    "prompt_template": "Edit this exact image region: {instruction}. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph.",
+    "removal_reconstruction_prompt": "Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target.",
+    "background_template": "Instruction: {instruction}. Replace only the scenery behind the people. Keep every person exactly as in the photo: the same face, the same hair, the same clothes, the same pose, the same position and size. Keep the same framing and camera. Apply the requested change to the background as completely, strongly and obviously as possible.",
+    "_doc_residual": "v5.1445: residual_failure_fraction 0,15 -> 0,05. Medido el 2026-11-24 en el caso real «la mujer debe ir sin zapatos» (log 13:09, edit_1795522333): el segmentador midio 238686 px del objetivo antes y 28206 px despues (12 %), por debajo del 15 %, y la imagen entregada se declaro «Validacion visual OK» con las botas puestas. La medicion que fijo el 0,15 decia que una eliminacion CORRECTA deja 1,5 % y un objeto presente mide 91,8 %; un 12 % es 8x el residuo de una eliminacion correcta, asi que no puede aprobarse. 5 % sigue siendo 3,3x el residuo correcto y 18x por debajo del objeto presente. v5.1365 (P4): 0,40 -> 0,15. Medido el 2026-11-15 con fotos reales y el mismo segmentador del editor: una eliminacion CORRECTA (zapatos, 2026-11-07) deja 1,5 % de residuo y un caso donde el objeto sigue visible (casco con LaMa, 2026-11-14) mide 91,8 %. Con 40 % el umbral daba por bueno un objeto que seguia a la vista. v5.1483: el caso real «sin blusa» de 2026-12-03 tenia zona medida de instruccion y no activaba guards de ropa/piel; el residual podia aceptarse sin reintento. Se activa un guard general de uncover y se baja el residual de ropa medido a 25 %.",
+    "clothing_residual_failure_fraction": 0.25,
+    "regenerated_face_min_area_ratio": 0.45,
+    "regenerated_face_match_fraction": 1.0,
+    "regenerated_face_min_side_px": 20,
+    "_doc_regenerated_scale": "v5.1525: guarda contra el sujeto regenerado a otra escala en el recorte de la zona medida (log 2026-12-10 18:56, edit_1796925914 y edit_1796926441 declarados «Validación visual OK» con una persona en miniatura pegada en la zona: la piel medida pasaba porque la miniatura también es piel). Si una cara pegada dentro de la zona escrita no casa con ninguna cara de la foto (centro a más de match_fraction×su lado) o la cara casada mide menos de min_area_ratio×el área de la foto, la pasada se marca con TARGET_RESIDUAL_FAIL y recae en la ruta directa en vez de guardarse como OK. Caras con lado menor que min_side_px se ignoran (motas del detector). Sin detección no hay veredicto.",
+    "paste_sharpness": {
+      "minimum_scale": 1.5,
+      "mask_threshold": 96,
+      "minimum_region_pixels": 256,
+      "minimum_source_variance": 1.0,
+      "trigger_ratio": 0.8,
+      "target_ratio": 0.7,
+      "rounds": 2,
+      "bands": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          2.0,
+          0.6
+        ],
+        [
+          4.0,
+          0.5
+        ]
+      ],
+      "deficit_gain": 0.5,
+      "minimum_strength": 0.05,
+      "backtrack_steps": 10
+    },
+    "removal_fill_mode": "selected_engine",
+    "measured_sampling": {
+      "removal": {
+        "num_inference_steps": 12,
+        "denoise": 1.0,
+        "no_kontext": false,
+        "reference_latents_method": "index"
+      },
+      "background": {
+        "num_inference_steps": 8,
+        "denoise": 1.0,
+        "no_kontext": false,
+        "reference_latents_method": "index"
+      },
+      "surface": {
+        "num_inference_steps": 8,
+        "denoise": 1.0,
+        "no_kontext": false,
+        "reference_latents_method": "index"
+      }
+    },
+    "recolor_texture_min_luminance_shift": 24.0,
+    "recolor_texture_luminance_sigma_fraction": 0.04,
+    "body_geometry_min_seed_overlap": 0.1,
+    "_doc_measured_sampling": "v5.1554: edición del original con el motor elegido; eliminación con soporte completo evita el blur LaMa, fondo con referencia espacial evita duplicación de sujetos; superficies nativas sin agujero de ruido y pegado semántico. LaMa sigue disponible con removal_fill_mode=lama. Recetas configurables, sin nombres de objetos.",
+    "body_geometry_max_growth_ratio": 2.5,
+    "body_geometry_max_photo_coverage": 0.85,
+    "measured_contour": {
+      "enabled": true,
+      "model_path": "models/sam2/sam2.1-hiera-tiny",
+      "work_side": 768,
+      "positive_points": 3,
+      "core_probability": 0.5,
+      "support_probability": 0.25,
+      "min_core_pixels": 48,
+      "min_seed_overlap": 0.85,
+      "min_core_retention": 0.9,
+      "max_photo_coverage": 0.85,
+      "max_growth_ratio": 2.5,
+      "face_core_coverage": 0.5,
+      "min_model_score": 0.5,
+      "min_component_seed_overlap": 0.1,
+      "min_candidate_seed_overlap": 0.8,
+      "max_faces_without_instance_mask": 1
+    }
+  }
+}

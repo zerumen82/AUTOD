@@ -2,6 +2,11 @@ from typing import List
 import threading
 
 import sys
+import json as _json
+import os as _os
+import time as time
+import uuid as _uuid
+from settings import Settings
 
 # v5.1043: Consolas Windows (cp1252) crashean en print con caracteres Unicode
 # (→, —, í...). El error se propagaba hasta matar el swap en silencio
@@ -14,7 +19,6 @@ for _stream in (sys.stdout, sys.stderr):
         pass
 del _stream
 
-from settings import Settings
 
 # Configuración global
 CFG = Settings('config.yaml')
@@ -168,7 +172,7 @@ def apply_conservative_defaults():
             print(f"   [OK] Distance threshold: {distance_threshold} (similitud mínima para match facial)")
             print(f"   [OK] Face swap mode: {face_swap_mode}")
             print(f"   [OK] Execution providers: {execution_providers}")
-        except:
+        except Exception:
             blend_ratio = 1.0
             distance_threshold = 0.20
             face_swap_mode = "selected_faces"
@@ -204,11 +208,6 @@ def apply_config_from_file():
             face_swap_mode = getattr(CFG, 'face_swap_mode', 'selected_faces')
             
             # Optimización de Hardware (VRAM)
-            low_vram = getattr(CFG, 'low_vram', True)
-            enable_fp16 = getattr(CFG, 'enable_fp16', True)
-            batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
-            max_batch_threads = getattr(CFG, 'max_batch_threads', 4)
-            cuda_malloc_async = getattr(CFG, 'cuda_malloc_async', True)
 
             print("CONFIGURACION DESDE config.yaml APLICADA:")
             print(f"   - Blend ratio: {blend_ratio} ({(1-blend_ratio)*100:.0f}% cara original, {blend_ratio*100:.0f}% cara target)")
@@ -245,10 +244,6 @@ apply_conservative_defaults()
 # escribe un JSON por lote con nombre único; el consumidor (primario) lee y
 # borra los pendientes de su zona. Se conserva la cola en memoria para el caso
 # de un único proceso (y para los probes que la manipulan directamente).
-import json as _json
-import os as _os
-import time as time
-import uuid as _uuid
 
 NATIVE_DROP_LOCK = threading.Lock()
 NATIVE_DROP_QUEUES = {

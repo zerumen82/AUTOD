@@ -1,11 +1,10 @@
 import os  
-from tqdm import tqdm  
 import cv2  
 import insightface  
 import threading  
 import roop.globals  
 from roop.path_helper import get_root_path
-from roop.analyser import get_face_single, get_face_many  
+from roop.analyser import get_face_single
   
 FACE_SWAPPER = None  
 THREAD_LOCK = threading.Lock()  
@@ -47,7 +46,7 @@ def get_face_swapper():
                 try:
                     from insightface.model_zoo.inswapper import INSwapper
                     FACE_SWAPPER = INSwapper(model_file=model_path, providers=providers)
-                    print(f"[Swapper] Manual fallback successful")
+                    print("[Swapper] Manual fallback successful")
                 except Exception as e2:
                     print(f"[Swapper] Manual fallback failed: {e2}")
     return FACE_SWAPPER  

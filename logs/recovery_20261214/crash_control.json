@@ -1,0 +1,7 @@
+{
+  "CrashDumpEnabled": 3,
+  "AutoReboot": 0,
+  "DumpFile": "C:\\WINDOWS\\MEMORY.DMP",
+  "MinidumpDir": "C:\\WINDOWS\\Minidump",
+  "LogEvent": 1
+}

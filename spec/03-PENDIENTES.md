@@ -1,5 +1,111 @@
 # spec/03 — Pendientes y deudas declaradas
 
+## 2026-12-14 — v5.1569: contrato Qwen reparado; integración local pendiente
+
+Canvas, transporte, callbacks, deadlines, política/registro y gasto único de
+pasadas reparados; acuse perdido recuperado por client_id propio con búsqueda
+acotada. Receta/modelos en configuración; comparador aislado. 21 contratos CPU,
+regresiones, Ruff/build y APPROVE técnico acotado; cancelación real dirigida
+sin imagen ni ejecución registrada. Informe:
+[reparación Qwen](../docs/REPARACION_CLIENTE_QWEN_2026-12-14.md).
+
+Auto sigue LongCat; Qwen de producción sigue nsfw. Selección visual regional
+Qwen, conservación del exterior, diversidad/nueve categorías y PASS del usuario
+siguen pendientes. No se convierte 2511 al pipeline Plus ni se certifican renders
+Generate/Animate o APK por los contratos CPU/API. Entradas siguientes históricas.
+
+## 2026-12-14 — v5.1568: revisión global; sustitución de motor aún en evaluación
+
+ComfyUI 0.48.2/Qwen2.1 instalados y muestra real de pies mejorada; no se ha
+cambiado Auto ni hay PASS visual general. Cliente Qwen: corregir geometría y
+restitución de recortes, cancelación/progreso, deadlines HTTP, nombre retornado
+por upload y semilla cero; instrumentar política y registro de ejecución.
+Llevar receta/modelos a configuración. El tope
+universal de ocho pasos invalida extrapolar la prueba de 2511 a su calidad
+general; revisar también el encoder/pipeline de esa variante.
+
+El probe comparativo actual escribe el JSON compartido: aislarlo antes de usarlo
+con una UI concurrente. Validar conservación del exterior y las nueve categorías
+en varias fotos/semillas; las nuevas muestras directas no validan el manager.
+UI HTTP actual v5.1568 verificada con 175 endpoints y firmas 9/8/10;
+completar interacción gráfica y recorrido Editor/Generate/Animate tras la actualización,
+APK real, lotes FaceSwap representativos y aceptación de Enhance. No reutilizar
+el APPROVE acotado de v5.1565 como aprobación de v5.1568.
+
+Nueve probes CPU exit0, Ruff PASS, 140 AST y 25 JSON sin errores en esta revisión.
+Tres renders directos nuevos Qwen2.1: pelo negro convincente, traje azul sin
+terciopelo demostrado y casco eliminado con reconstrucción; una foto/semilla,
+sin PASS del usuario ni validación del manager. `git diff --check` sigue con
+82 avisos de espacios finales. Los contratos CPU no son pruebas generativas
+del backend nuevo. Informe y evidencia:
+[REVISION_GLOBAL_Y_MOTOR_2026-12-14.md](../docs/REVISION_GLOBAL_Y_MOTOR_2026-12-14.md).
+Las entradas siguientes conservan sus alcances y versiones históricos.
+
+## 2026-12-14 — v5.1566: tono de piel convergente; anillo del tobillo reducido
+
+El bucle de tono ya no para en el umbral de aviso (12 L): converge a
+`tone_converge_l` (5,0 en config) y `_match_edge_skin_tone` cierra la piel
+entregada contra la piel de la foto en el borde de la zona (caída de 24 px,
+tope 14 L, nada fuera de la zona). Regla medida y de configuración, sin listas
+de prendas ni fotos. Contratos CPU exit 0: objetivo local 30/30, zona 21/21,
+barefoot 33/33, split 10/10, Ruff PASS. Render real de la última foto: residual
+dentro de 6 L y escalón a 12 px dentro de la zona de +18 a +14 L. El volcado de
+etapas (`AUTOAUTO_EDITOR_DUMP_DIR`) muestra que la banda clara del tobillo ya
+está en el bruto del motor: no la dibuja el pegado. Subir los pasos del turbo
+(8 → 20) empeoró la forma (bordes duros, 99,84 s frente a 78,36 s). El anillo
+suave NO desaparece; siguen abiertos los seis dedos y el pie sin anatomía de la
+primera foto. Ninguna categoría se cierra y no hay PASS visual del usuario.
+
+## 2026-12-14 — v5.1565: zona medida correcta; anatomía de pies abierta
+
+Contratos finales del autor verdes (30/30, 10/10, 33/33, 17/17, Ruff) y render
+real con los hashes del reviewer aprobado. Los tacones se eliminan en las dos
+fotos reales sin óvalo de suelo ni manchas. Siguen abiertos: seis dedos y pies
+alargados en la foto del vestido (límite del motor a esa resolución), anillo de
+tono en los tobillos de esa misma entrega y pie adelantado sin anatomía en la
+primera foto. El gate global mide «shoes» en la entrega (62 % y 92 %) porque la
+piel ocupa la misma región; se entrega con compliant=False y aviso. Ninguna
+categoría se cierra. Informe:
+[CORRECCIÓN ZONA EDITOR](../docs/CORRECCION_ZONA_EDITOR_2026-12-14.md).
+Las entradas siguientes son históricas.
+
+## 2026-12-13 — v5.1557: cuerpo sin cortes; color automático pendiente
+
+El usuario autoriza fondo/encuadre flexible en cuerpo fuerte completo medido.
+Render real sin parches conserva guantes y elimina cortes de bandera/casco;
+no acredita altura exacta ni aceptación visual general. Política15/15,
+regresiones19/19, Ruff/build/UI HTTP y reviewer APPROVE técnico acotado.
+Qwen3B y consenso omiten materiales; guardas adicionales aceptan solo5/160.
+No se integran como decisor; interfaz sin controles nuevos por orden del usuario.
+Prueba de Qwen7B autorizada: descarga en curso y medición aún pendiente.
+Informe vigente: [CONTINUACIÓN](../docs/CONTINUACION_EDITOR_2026-12-13.md).
+Siguen abiertos diversidad, PASS visuales y lotes FaceSwap representativos.
+Las entradas siguientes son históricas, no describen todas el código actual.
+
+## 2026-12-13 — v5.1554: reparación técnica verificada; cierre visual abierto
+
+Callbacks foto/vídeo, lint, contratos y build verdes; reviewer APPROVE técnico.
+Informe con evidencia: [REPARACIONES](../docs/REPARACIONES_2026-12-13.md).
+Perro y casco eliminados en la ruta real; fondo conserva ROIs de cara/traje y
+pelo negro mejora. Cuerpo final sigue FAIL por costuras en bandera/casco y ropa
+es parcial por tiras naranja. Ninguna categoría obtiene PASS del usuario aún.
+Reserva compartida 2 GB autorizada y conservada tras completar el caso atascado;
+comparación observacional, caché no aislada y latencia fría aún abierta.
+Faltan diversidad, nueve PASS visuales y lotes FaceSwap representativos. La UI
+HTTP/firma Android no acredita interacción gráfica ni APK nueva; Animate usa
+fixture repetido, no continuación LTX nueva. Entradas siguientes son históricas.
+
+## 2026-12-13 — Image Editor v5.1553: versatilidad corregida en medición, relleno y categorías aún abiertos
+
+- Perro: el soporte medido ya cubre el animal entero y protege a las personas que lo tocan (diagnóstico `original_vision` inspeccionado: perro fuera, mano vecina intacta, sofá reconstruido). En producción (`protected`/`final_grounding`) el relleno sigue saliendo oscuro/borroso: la calidad de reconstrucción tras eliminar no está resuelta. Ensayos fuertes que inventaron contenido quedaron rechazados y fuera del código.
+- Matriz real por categorías (foto astronauta, inspección del agente; PASS del usuario pendiente en todas): `pose` cumple con reencuadre; `clothing` parcial (bordes naranja); `body` FAIL (mancha negra sobre la boca); `features` parcial (pelo gris moteado, no negro); `background` no entrega (la guarda conserva la foto original cuando el intento añade una persona: honesto, pero sin resultado); `camera` cumple el ángulo alto con artefacto de guante; `add` cumple con la bandera pegada al casco; `remove` elimina el casco pero deja borrón oscuro residual; `people` añade al segundo astronauta con reencuadre y artefacto de guante. Ninguna categoría se declara cerrada.
+- Detalle y evidencia: `docs/CORRECCION_VERSATILIDAD_2026-12-13.md`, salidas en `diagnostics/out/editor_categories_20261213/` y `diagnostics/out/removal_20261213/`.
+
+## 2026-12-13 — Image Editor v5.1552: eliminación parcial del perro
+
+- FAIL visual confirmado por el usuario: `elimina al perro` mide `al perro` (1,2 %) y aplica LaMa; desaparece la cabeza, quedan cuerpo/patas. CLIPSeg posterior vacío no detecta los restos. Antes/después: `img_editor/edit_1797112390.png` y `img_editor/edit_1797116025.png`; 15.547 píxeles modificados, bbox `[255,615,387,776)`, exterior idéntico. Pendiente diagnosticar máscara inicial frente a soporte final y extracción bilingüe, corregir cobertura completa de forma general y validar reconstrucción del sofá sin dañar personas. Informe: `docs/REVISION_EDITOR_2026-12-13.md`.
+- Zapatos mejorados en este caso; persiste discrepancia entre aceptación local por piel y gate global que provoca otra pasada. No se cierra ropa ni versatilidad general; esta sesión tampoco verifica uncover de cuerpo completo v5.1552. Revisión solo documental, sin cambios de procesamiento.
+
 ## 2026-12-08 — v5.1506: fallos silenciosos en recuperación facial Enhance
 
 - La rutina devolvía la imagen original tras cualquier error de detector o motor, y el pipeline aun anotaba `recover_faces` como aplicado. Ahora propaga el error al lote, informa ausencia real de caras y registra cuántas recibió el restaurador. La validación independiente y el PASS visual del usuario siguen pendientes.

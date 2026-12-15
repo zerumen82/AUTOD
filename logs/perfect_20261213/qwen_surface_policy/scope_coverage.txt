@@ -1,0 +1,14 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+{"prompt": "Change the uniform to burgundy", "scope": "Change the uniform to burgundy", "clauses": ["Change the uniform to burgundy"]}
+{"prompt": "Change the astronaut suit to blue", "scope": "Change the astronaut suit to blue", "clauses": ["Change the astronaut suit to blue"]}
+{"prompt": "Haz la ropa de cuadros azules", "scope": "Haz la ropa de cuadros azules", "clauses": ["Haz la ropa de cuadros azules"]}
+{"prompt": "Make the dress red silk", "scope": "Make the dress red silk", "clauses": ["Make the dress red silk"]}
+{"prompt": "Haz el traje azul y sin mangas", "scope": "Haz el traje azul y sin mangas", "clauses": ["Haz el traje azul y sin mangas"]}
+{"prompt": "Make the uniform pink corduroy", "scope": "Make the uniform pink corduroy", "clauses": ["Make the uniform pink corduroy"]}
+{"prompt": "Cambia el uniforme a burdeos", "scope": "Cambia el uniforme a burdeos", "clauses": ["Cambia el uniforme a burdeos"]}
+{"prompt": "Make the jacket cerulean", "scope": "Make the jacket cerulean", "clauses": ["Make the jacket cerulean"]}
+{"prompt": "Ponle el pelo rojo", "scope": "Ponle el pelo rojo", "clauses": ["Ponle el pelo rojo"]}

@@ -4,7 +4,6 @@ import torch
 import threading
 from torchvision import transforms
 from clip.clipseg import CLIPDensePredT
-import numpy as np
 
 from roop.types import Frame
 
@@ -27,7 +26,7 @@ class Mask_Clip2Seg():
         self.plugin_options = plugin_options
         if self.model_clip is None:
             self.model_clip = CLIPDensePredT(version='ViT-B/16', reduce_dim=64, complex_trans_conv=True)
-            self.model_clip.eval();
+            self.model_clip.eval()
             self.model_clip.load_state_dict(torch.load('models/CLIP/rd64-uni-refined.pth', map_location=torch.device('cpu')), strict=False)
 
         device = torch.device(self.plugin_options["devicename"])
@@ -42,7 +41,7 @@ class Mask_Clip2Seg():
         
         img_mask = np.full((source_image_small.shape[0],source_image_small.shape[1]), 0, dtype=np.float32)
         mask_border = 1
-        l = 0
+        left = 0
         t = 0
         r = 1
         b = 1
@@ -50,7 +49,7 @@ class Mask_Clip2Seg():
         mask_blur = 5
         clip_blur = 5
         
-        img_mask = cv2.rectangle(img_mask, (mask_border+int(l), mask_border+int(t)), 
+        img_mask = cv2.rectangle(img_mask, (mask_border+int(left), mask_border+int(t)),
                                 (256 - mask_border-int(r), 256-mask_border-int(b)), (255, 255, 255), -1)    
         img_mask = cv2.GaussianBlur(img_mask, (mask_blur*2+1,mask_blur*2+1), 0)    
         img_mask /= 255

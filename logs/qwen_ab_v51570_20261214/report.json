@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "category": "pose",
+      "prompt": "Raise the astronaut's right arm",
+      "scope_hint": "pose",
+      "variant": "prompt-patch",
+      "seconds": 187.25,
+      "note": "OK (144.6s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 141
+    },
+    {
+      "category": "body",
+      "prompt": "Make the astronaut taller",
+      "scope_hint": "body",
+      "variant": "prompt-patch",
+      "seconds": 97.36,
+      "note": "OK (60.3s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 60
+    },
+    {
+      "category": "remove",
+      "prompt": "la mujer debe ir sin el casco negro en la mano",
+      "scope_hint": "clothing",
+      "variant": "barefoot-style",
+      "seconds": 218.23,
+      "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «black helmet in her hand»; el resto de la foto se conserva | OK (105.8s) | el objetivo «black helmet in her hand» sigue medido en la zona (7505 px, 69 % de lo medido antes): el motor no lo quitó | Aviso: cumplimiento no confirmado; se conserva el exterior sin reintento global",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 154
+    },
+    {
+      "category": "background",
+      "prompt": "Change the background to a forest",
+      "scope_hint": "background",
+      "variant": "max_side1536",
+      "seconds": 89.16,
+      "note": "OK (52.1s) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 52
+    }
+  ],
+  "config_unchanged": true
+}

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "path": "models\\llm\\qwen3.5-4b\\Qwen3.5-4B-Q4_K_M.gguf",
+      "bytes": 3032091584,
+      "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "valid": true,
+      "seconds": 274.797
+    },
+    {
+      "path": "diagnostics\\runtime\\llama-b12977-bin-win-cpu-x64.zip",
+      "bytes": 25598865,
+      "sha256": "1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8",
+      "valid": true,
+      "seconds": 2.922
+    }
+  ],
+  "started": 1797196045.88504,
+  "passed": true,
+  "runtime_dir": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\runtime\\llama-b12977",
+  "finished": 1797196324.1385763
+}

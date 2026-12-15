@@ -1,0 +1,48 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] Selector «camera»: modelo qwen_camera (ruta longcat)
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selector «camera»: POV explícito forzado por la categoría
+[ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado
+[ImgEditor] Selector «camera»: resto del prompt sin eje medido; solo se aplica la pasada de cámara
+[ImgEditor] Cambio de cámara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera OK (<sks> back view eye-level shot medium shot) | tamaño original por interpolación | cambio de cámara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+PASS cámara + prompt genérico: POV forzado, sin edición generativa — Qwen Camera OK (<sks> back view eye-level shot medium shot) | tamaño original por interpol | pose=['<sks> back view eye-level shot medium shot. ']
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] Selector «camera»: modelo qwen_camera (ruta longcat)
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Selector ignorado: medición fuerte de «pose» frente a la categoría «camera»
+[ImgEditor] Qwen Cámara no aplica a esta solicitud; usando longcat
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: change the pose of the woman showing her ass to the camera. Keep the same room, objects and lighting. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Postura: Turbo ve la foto y la instrucción manda
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] postura/cuerpo sin ancla de latente | cumplimiento visual no verificado
+PASS cámara + postura medida fuerte: selector ignorado, sin pasada de cámara — camera_calls=0 | OK turbo | postura/cuerpo sin ancla de latente | cumplimiento visual no verifica
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] Selector «camera»: modelo qwen_camera (ruta longcat)
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo híbrido tier=hd — edit: «aplica la edición seleccionada» + mejora TOP después
+[ImgEditor] Selector «camera»: POV explícito forzado por la categoría
+[ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado
+[ImgEditor] Selector «camera»: resto del prompt sin eje medido; solo se aplica la pasada de cámara
+[ImgEditor] Cambio de cámara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera OK (<sks> back view eye-level shot medium shot) | calidad híbrida omitida en cambio de cámara | cambio de cámara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+PASS cámara + Modo Calidad sin eje medido: la red de acabado no se come el POV — camera_calls=1 | Qwen Camera OK (<sks> back view eye-level shot medium shot) | calidad híbrida om
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara VACÍA para 'a photo of it pretty' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara VACÍA para 'a photo of hazlo bonito' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[ImgEditor] Sujeto no medido; no se sustituye la foto por un fotograma vacío
+[CLIPSeg] Máscara VACÍA para 'a photo of it pretty' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara VACÍA para 'a photo of hazlo bonito' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+PASS auto: «hazlo bonito» no activa la pasada de cámara — camera_calls=0
+
+4/4 comprobaciones

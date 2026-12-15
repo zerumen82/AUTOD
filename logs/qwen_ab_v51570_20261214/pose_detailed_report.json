@@ -1,0 +1,20 @@
+{
+  "category": "pose",
+  "prompt": "The astronaut is raising her right arm high above her head in a friendly wave with an open palm, in a wide full-body studio photograph; her left hand rests on the black helmet beside her; she wears the orange flight suit; US flag and space shuttle model in the background; photorealistic",
+  "variant": "detailed-state+free-wrapper",
+  "seconds": 217.95,
+  "note": "Qwen Camera OK (202s, 512x512) (<sks> left side view high-angle shot wide shot) | instrucción mixta enviada en la pasada de cámara | tamaño original por interpolación | cambio de cámara NO medible (malla facial no disponible en la salida) | resultado visual no verificado",
+  "delivered": true,
+  "size": [
+    512,
+    512
+  ],
+  "models": [
+    {
+      "engine": "Qwen Cámara",
+      "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+    }
+  ],
+  "progress_events": 192,
+  "config_unchanged": true
+}

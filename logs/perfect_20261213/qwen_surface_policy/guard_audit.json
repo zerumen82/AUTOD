@@ -1,0 +1,4323 @@
+{
+  "policy": {
+    "min_color_similarity": 0.2,
+    "min_color_margin": 0.0,
+    "token_other_minimum": 0.25,
+    "token_other_margin": 0.05
+  },
+  "concepts": {
+    "color": [
+      "A color or a shade.",
+      "A hue, saturation or lightness.",
+      "The color appearance of a surface."
+    ],
+    "material": [
+      "A physical substance or material.",
+      "The fabric or fiber an object is made from.",
+      "The material used to manufacture an object."
+    ],
+    "finish": [
+      "The surface finish, shine or transparency.",
+      "The way a surface reflects or transmits light.",
+      "An optical coating or surface texture."
+    ],
+    "pattern": [
+      "A decorative pattern or spatial design.",
+      "A texture, print or ornament."
+    ],
+    "shape": [
+      "An object shape, dimensions or construction.",
+      "The size, form, pose or point of view."
+    ]
+  },
+  "semantic_seconds": 0.2820000000028813,
+  "goal_scores": {
+    "GRIS": {
+      "color": 0.12265855818986893,
+      "material": 0.09342922270298004,
+      "finish": 0.08339807391166687,
+      "pattern": 0.14124839007854462,
+      "shape": 0.11152783036231995
+    },
+    "amarilla": {
+      "color": 0.11873029172420502,
+      "material": 0.04676760733127594,
+      "finish": 0.1340407431125641,
+      "pattern": 0.11038237810134888,
+      "shape": 0.06980450451374054
+    },
+    "amarillas": {
+      "color": 0.11327555775642395,
+      "material": 0.031910937279462814,
+      "finish": 0.11381331086158752,
+      "pattern": 0.11111101508140564,
+      "shape": 0.0895523875951767
+    },
+    "amarillo": {
+      "color": 0.08880056440830231,
+      "material": 0.007935707457363605,
+      "finish": 0.11459590494632721,
+      "pattern": 0.05939994007349014,
+      "shape": 0.052728310227394104
+    },
+    "amber": {
+      "color": 0.29696595668792725,
+      "material": 0.20836389064788818,
+      "finish": 0.22818991541862488,
+      "pattern": 0.2777724266052246,
+      "shape": 0.08667486906051636
+    },
+    "aubergine": {
+      "color": 0.10651478171348572,
+      "material": 0.12465650588274002,
+      "finish": 0.15533122420310974,
+      "pattern": 0.16130322217941284,
+      "shape": 0.09417800605297089
+    },
+    "azul": {
+      "color": 0.06635670363903046,
+      "material": 0.08579046279191971,
+      "finish": 0.09935322403907776,
+      "pattern": 0.10963355004787445,
+      "shape": 0.06931720674037933
+    },
+    "azul cobalto": {
+      "color": 0.13184303045272827,
+      "material": 0.10906006395816803,
+      "finish": 0.13102401793003082,
+      "pattern": 0.15076982975006104,
+      "shape": 0.09248597174882889
+    },
+    "azules": {
+      "color": 0.20339220762252808,
+      "material": 0.2106495350599289,
+      "finish": 0.2001623809337616,
+      "pattern": 0.2572976350784302,
+      "shape": 0.1449962854385376
+    },
+    "azure": {
+      "color": 0.15057964622974396,
+      "material": 0.09153541922569275,
+      "finish": 0.11006157100200653,
+      "pattern": 0.11510360240936279,
+      "shape": 0.08058308064937592
+    },
+    "black": {
+      "color": 0.5382786393165588,
+      "material": 0.24271100759506226,
+      "finish": 0.3470374643802643,
+      "pattern": 0.23668290674686432,
+      "shape": 0.15018180012702942
+    },
+    "blanco": {
+      "color": 0.1882425844669342,
+      "material": 0.11562323570251465,
+      "finish": 0.1723058521747589,
+      "pattern": 0.10820523649454117,
+      "shape": 0.028253629803657532
+    },
+    "blue": {
+      "color": 0.5801536440849304,
+      "material": 0.2711382508277893,
+      "finish": 0.3377944827079773,
+      "pattern": 0.3028692603111267,
+      "shape": 0.16055458784103394
+    },
+    "botella": {
+      "color": 0.1105656772851944,
+      "material": 0.0906551331281662,
+      "finish": 0.09801051020622253,
+      "pattern": 0.20158696174621582,
+      "shape": 0.09334550052881241
+    },
+    "brillos": {
+      "color": 0.11913185566663742,
+      "material": 0.04338753595948219,
+      "finish": 0.11983463168144226,
+      "pattern": 0.1463812291622162,
+      "shape": 0.03958183154463768
+    },
+    "bronze": {
+      "color": 0.24998839199543,
+      "material": 0.2039591372013092,
+      "finish": 0.3040556311607361,
+      "pattern": 0.1783578097820282,
+      "shape": 0.09175826609134674
+    },
+    "brown": {
+      "color": 0.44133496284484863,
+      "material": 0.17066404223442078,
+      "finish": 0.17510198056697845,
+      "pattern": 0.14534321427345276,
+      "shape": 0.06468907743692398
+    },
+    "burdeos": {
+      "color": 0.10485341399908066,
+      "material": 0.0266239233314991,
+      "finish": 0.07268761843442917,
+      "pattern": 0.12140937149524689,
+      "shape": 0.1015700250864029
+    },
+    "burgundy": {
+      "color": 0.3934444785118103,
+      "material": 0.16388189792633057,
+      "finish": 0.28526705503463745,
+      "pattern": 0.22799339890480042,
+      "shape": 0.09043145179748535
+    },
+    "cast": {
+      "color": 0.09570161253213882,
+      "material": 0.028149370104074478,
+      "finish": 0.10867471247911453,
+      "pattern": 0.031245645135641098,
+      "shape": 0.10720745474100113
+    },
+    "cerulean": {
+      "color": 0.2179836630821228,
+      "material": 0.20685678720474243,
+      "finish": 0.2819455862045288,
+      "pattern": 0.2918931841850281,
+      "shape": 0.17337730526924133
+    },
+    "charcoal": {
+      "color": 0.34888994693756104,
+      "material": 0.3512246608734131,
+      "finish": 0.31583642959594727,
+      "pattern": 0.27548813819885254,
+      "shape": 0.12950988113880157
+    },
+    "cobalto": {
+      "color": 0.21927568316459656,
+      "material": 0.1388680338859558,
+      "finish": 0.13011837005615234,
+      "pattern": 0.173699289560318,
+      "shape": 0.11325205862522125
+    },
+    "color": {
+      "color": 0.6744054555892944,
+      "material": 0.3233480453491211,
+      "finish": 0.43378305435180664,
+      "pattern": 0.39022934436798096,
+      "shape": 0.2060295045375824
+    },
+    "con": {
+      "color": 0.11388066411018372,
+      "material": 0.054167214781045914,
+      "finish": 0.007279308512806892,
+      "pattern": 0.11546266078948975,
+      "shape": 0.03862210363149643
+    },
+    "con brillos": {
+      "color": 0.08775319159030914,
+      "material": 0.01567498780786991,
+      "finish": 0.07557375729084015,
+      "pattern": 0.11838915944099426,
+      "shape": 0.02614631876349449
+    },
+    "copper": {
+      "color": 0.23793092370033264,
+      "material": 0.3098864257335663,
+      "finish": 0.2637920379638672,
+      "pattern": 0.23522911965847015,
+      "shape": 0.142019584774971
+    },
+    "crimson": {
+      "color": 0.327272891998291,
+      "material": 0.1988358348608017,
+      "finish": 0.21346409618854523,
+      "pattern": 0.127356618642807,
+      "shape": 0.05245585739612579
+    },
+    "curtains": {
+      "color": 0.3387112021446228,
+      "material": 0.21788573265075684,
+      "finish": 0.23100128769874573,
+      "pattern": 0.3906826376914978,
+      "shape": 0.1610616147518158
+    },
+    "cyan": {
+      "color": 0.15203046798706055,
+      "material": 0.08120118826627731,
+      "finish": 0.18601787090301514,
+      "pattern": 0.2200661301612854,
+      "shape": 0.12578605115413666
+    },
+    "dark": {
+      "color": 0.4204521179199219,
+      "material": 0.16045869886875153,
+      "finish": 0.2780309319496155,
+      "pattern": 0.1595686674118042,
+      "shape": 0.073463074862957
+    },
+    "dark brown": {
+      "color": 0.4894152283668518,
+      "material": 0.17791667580604553,
+      "finish": 0.25361019372940063,
+      "pattern": 0.20202752947807312,
+      "shape": 0.07786883413791656
+    },
+    "darker": {
+      "color": 0.5407681465148926,
+      "material": 0.20472100377082825,
+      "finish": 0.3642902374267578,
+      "pattern": 0.24388974905014038,
+      "shape": 0.11909513920545578
+    },
+    "emerald": {
+      "color": 0.22113165259361267,
+      "material": 0.1421545147895813,
+      "finish": 0.19159767031669617,
+      "pattern": 0.20843550562858582,
+      "shape": 0.1245761588215828
+    },
+    "emerald green": {
+      "color": 0.41385406255722046,
+      "material": 0.18195940554141998,
+      "finish": 0.24840044975280762,
+      "pattern": 0.2553926706314087,
+      "shape": 0.09628432989120483
+    },
+    "flores": {
+      "color": 0.220718115568161,
+      "material": 0.1275027096271515,
+      "finish": 0.0881296843290329,
+      "pattern": 0.1428627073764801,
+      "shape": 0.09549197554588318
+    },
+    "flores amarillas": {
+      "color": 0.18686938285827637,
+      "material": 0.0808129608631134,
+      "finish": 0.11092311143875122,
+      "pattern": 0.15609386563301086,
+      "shape": 0.10451123118400574
+    },
+    "flowers": {
+      "color": 0.3817267417907715,
+      "material": 0.20566461980342865,
+      "finish": 0.23518384993076324,
+      "pattern": 0.35665857791900635,
+      "shape": 0.1991271674633026
+    },
+    "fucsia": {
+      "color": 0.13149982690811157,
+      "material": 0.11597560346126556,
+      "finish": 0.09889637678861618,
+      "pattern": 0.13929471373558044,
+      "shape": 0.11078917980194092
+    },
+    "gold": {
+      "color": 0.22796808183193207,
+      "material": 0.17392073571681976,
+      "finish": 0.23789352178573608,
+      "pattern": 0.14555609226226807,
+      "shape": 0.09544412791728973
+    },
+    "granate": {
+      "color": 0.134377583861351,
+      "material": 0.13210263848304749,
+      "finish": 0.15616542100906372,
+      "pattern": 0.18967141211032867,
+      "shape": 0.09686043858528137
+    },
+    "green": {
+      "color": 0.5452156662940979,
+      "material": 0.2651582956314087,
+      "finish": 0.3186124563217163,
+      "pattern": 0.2641372084617615,
+      "shape": 0.1283702850341797
+    },
+    "gris": {
+      "color": 0.12265855818986893,
+      "material": 0.09342922270298004,
+      "finish": 0.08339807391166687,
+      "pattern": 0.14124839007854462,
+      "shape": 0.11152783036231995
+    },
+    "ivory": {
+      "color": 0.28956520557403564,
+      "material": 0.16618290543556213,
+      "finish": 0.24968677759170532,
+      "pattern": 0.1687992811203003,
+      "shape": 0.0401163324713707
+    },
+    "lavender": {
+      "color": 0.3864045739173889,
+      "material": 0.19107051193714142,
+      "finish": 0.19889351725578308,
+      "pattern": 0.30393072962760925,
+      "shape": 0.06431816518306732
+    },
+    "less": {
+      "color": 0.12873977422714233,
+      "material": 0.07790035009384155,
+      "finish": 0.04694100469350815,
+      "pattern": 0.06521886587142944,
+      "shape": 0.028346925973892212
+    },
+    "less blue": {
+      "color": 0.4683902859687805,
+      "material": 0.14589223265647888,
+      "finish": 0.2338593751192093,
+      "pattern": 0.22753575444221497,
+      "shape": 0.053183432668447495
+    },
+    "lime": {
+      "color": 0.264102578163147,
+      "material": 0.2568785548210144,
+      "finish": 0.1919018030166626,
+      "pattern": 0.19626162946224213,
+      "shape": 0.014963402412831783
+    },
+    "lime green": {
+      "color": 0.3983055055141449,
+      "material": 0.22189834713935852,
+      "finish": 0.22972024977207184,
+      "pattern": 0.21496255695819855,
+      "shape": 0.025654444471001625
+    },
+    "magenta": {
+      "color": 0.3454288840293884,
+      "material": 0.16832764446735382,
+      "finish": 0.3021458387374878,
+      "pattern": 0.2790629267692566,
+      "shape": 0.051407184451818466
+    },
+    "malva": {
+      "color": 0.08469760417938232,
+      "material": 0.068238265812397,
+      "finish": 0.09532009065151215,
+      "pattern": 0.12216857075691223,
+      "shape": 0.04653085768222809
+    },
+    "maroon": {
+      "color": 0.31985747814178467,
+      "material": 0.1762685477733612,
+      "finish": 0.1721627414226532,
+      "pattern": 0.13776767253875732,
+      "shape": 0.06010250747203827
+    },
+    "morada": {
+      "color": 0.12607191503047943,
+      "material": 0.08186459541320801,
+      "finish": 0.10750286281108856,
+      "pattern": 0.20591691136360168,
+      "shape": 0.08540576696395874
+    },
+    "naranja": {
+      "color": 0.1316208839416504,
+      "material": 0.09019343554973602,
+      "finish": 0.125951886177063,
+      "pattern": 0.1487249732017517,
+      "shape": 0.11643713712692261
+    },
+    "navy": {
+      "color": 0.14096295833587646,
+      "material": 0.11391624808311462,
+      "finish": 0.10853134095668793,
+      "pattern": 0.13359493017196655,
+      "shape": 0.07887885719537735
+    },
+    "negro": {
+      "color": 0.30209416151046753,
+      "material": 0.13894960284233093,
+      "finish": 0.1457320749759674,
+      "pattern": 0.1277632713317871,
+      "shape": 0.0752246081829071
+    },
+    "ochre": {
+      "color": 0.10628318786621094,
+      "material": 0.06564194709062576,
+      "finish": 0.10361526906490326,
+      "pattern": 0.18607543408870697,
+      "shape": 0.10253025591373444
+    },
+    "oliva": {
+      "color": 0.12250149995088577,
+      "material": 0.04020938649773598,
+      "finish": 0.11198356747627258,
+      "pattern": 0.1362541764974594,
+      "shape": 0.05561421066522598
+    },
+    "orange": {
+      "color": 0.45924463868141174,
+      "material": 0.2714195251464844,
+      "finish": 0.24146300554275513,
+      "pattern": 0.3179395794868469,
+      "shape": 0.16142508387565613
+    },
+    "oscuro": {
+      "color": 0.12002242356538773,
+      "material": 0.12409228086471558,
+      "finish": 0.13133665919303894,
+      "pattern": 0.16762858629226685,
+      "shape": 0.05120515450835228
+    },
+    "pink": {
+      "color": 0.5147157907485962,
+      "material": 0.21856257319450378,
+      "finish": 0.28581884503364563,
+      "pattern": 0.2715149521827698,
+      "shape": 0.10934770107269287
+    },
+    "purple": {
+      "color": 0.533778190612793,
+      "material": 0.2629356384277344,
+      "finish": 0.27649515867233276,
+      "pattern": 0.287559449672699,
+      "shape": 0.12563437223434448
+    },
+    "red": {
+      "color": 0.5118099451065063,
+      "material": 0.23782193660736084,
+      "finish": 0.2619892954826355,
+      "pattern": 0.2445189654827118,
+      "shape": 0.13753607869148254
+    },
+    "remove": {
+      "color": 0.1356068253517151,
+      "material": 0.09123639017343521,
+      "finish": 0.14491918683052063,
+      "pattern": 0.15382903814315796,
+      "shape": 0.046905163675546646
+    },
+    "remove blue color cast": {
+      "color": 0.318128764629364,
+      "material": 0.09935585409402847,
+      "finish": 0.24722595512866974,
+      "pattern": 0.12872284650802612,
+      "shape": -0.039918459951877594
+    },
+    "rizado": {
+      "color": 0.12484458833932877,
+      "material": 0.08183618634939194,
+      "finish": 0.1279248297214508,
+      "pattern": 0.13117972016334534,
+      "shape": 0.1282951384782791
+    },
+    "rojo": {
+      "color": 0.1205972284078598,
+      "material": 0.09400388598442078,
+      "finish": 0.12963783740997314,
+      "pattern": 0.10635414719581604,
+      "shape": 0.0843789279460907
+    },
+    "rosa": {
+      "color": 0.2013036012649536,
+      "material": 0.06071791052818298,
+      "finish": 0.09441472589969635,
+      "pattern": 0.12827755510807037,
+      "shape": 0.03073384426534176
+    },
+    "sage": {
+      "color": 0.20377594232559204,
+      "material": 0.06359905749559402,
+      "finish": 0.15652084350585938,
+      "pattern": 0.14048847556114197,
+      "shape": 0.09496992081403732
+    },
+    "satin": {
+      "color": 0.38899821043014526,
+      "material": 0.2643223702907562,
+      "finish": 0.371707558631897,
+      "pattern": 0.3007523715496063,
+      "shape": 0.10861311107873917
+    },
+    "satin blue": {
+      "color": 0.5073351860046387,
+      "material": 0.21106958389282227,
+      "finish": 0.36797624826431274,
+      "pattern": 0.29788148403167725,
+      "shape": 0.06263424456119537
+    },
+    "scarlet": {
+      "color": 0.2670372724533081,
+      "material": 0.1634751856327057,
+      "finish": 0.214206725358963,
+      "pattern": 0.17765410244464874,
+      "shape": 0.0654834657907486
+    },
+    "silver": {
+      "color": 0.3402634859085083,
+      "material": 0.2259487807750702,
+      "finish": 0.3442947268486023,
+      "pattern": 0.2254224568605423,
+      "shape": 0.09516780078411102
+    },
+    "sky": {
+      "color": 0.3326210379600525,
+      "material": 0.11108174920082092,
+      "finish": 0.23263102769851685,
+      "pattern": 0.18664345145225525,
+      "shape": 0.21241794526576996
+    },
+    "sky blue": {
+      "color": 0.4469054043292999,
+      "material": 0.11895214021205902,
+      "finish": 0.2473638653755188,
+      "pattern": 0.19578777253627777,
+      "shape": 0.1266673356294632
+    },
+    "terracotta": {
+      "color": 0.2899901866912842,
+      "material": 0.23238633573055267,
+      "finish": 0.2552376985549927,
+      "pattern": 0.28262433409690857,
+      "shape": 0.1744171380996704
+    },
+    "tornasolada": {
+      "color": 0.1305426061153412,
+      "material": 0.07956255227327347,
+      "finish": 0.1174224391579628,
+      "pattern": 0.17692464590072632,
+      "shape": 0.11615864932537079
+    },
+    "turquoise": {
+      "color": 0.48976415395736694,
+      "material": 0.1795710325241089,
+      "finish": 0.2843801975250244,
+      "pattern": 0.31505441665649414,
+      "shape": 0.12742093205451965
+    },
+    "verde": {
+      "color": 0.22997426986694336,
+      "material": 0.09118933230638504,
+      "finish": 0.1712261587381363,
+      "pattern": 0.24029499292373657,
+      "shape": 0.09486439824104309
+    },
+    "verde botella": {
+      "color": 0.17106376588344574,
+      "material": 0.09134872257709503,
+      "finish": 0.12511593103408813,
+      "pattern": 0.26936250925064087,
+      "shape": 0.06445339322090149
+    },
+    "verde oscuro": {
+      "color": 0.1692562848329544,
+      "material": 0.08640247583389282,
+      "finish": 0.15220212936401367,
+      "pattern": 0.20334705710411072,
+      "shape": 0.04540528357028961
+    },
+    "violet": {
+      "color": 0.39440345764160156,
+      "material": 0.13512840867042542,
+      "finish": 0.23285117745399475,
+      "pattern": 0.25009000301361084,
+      "shape": 0.06575676053762436
+    },
+    "white": {
+      "color": 0.5475635528564453,
+      "material": 0.2331887036561966,
+      "finish": 0.3687160611152649,
+      "pattern": 0.28153979778289795,
+      "shape": 0.14157363772392273
+    }
+  },
+  "rows": [
+    {
+      "prompt": "Change the uniform to burgundy",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "burgundy",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": true
+    },
+    {
+      "prompt": "Change the astronaut suit to blue",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "suit to blue",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el uniforme a burdeos",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "burdeos"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.10485341399908066,
+        "material": 0.0266239233314991,
+        "finish": 0.07268761843442917,
+        "pattern": 0.12140937149524689,
+        "shape": 0.1015700250864029
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "El traje debe ser azul",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "LAS PAREDES DEBEN SER DE COLOR GRIS",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "GRIS"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "DE COLOR GRIS",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.12265855818986893,
+        "material": 0.09342922270298004,
+        "finish": 0.08339807391166687,
+        "pattern": 0.14124839007854462,
+        "shape": 0.11152783036231995
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the shirt white, without changing its fabric or shape",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "white"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5475635528564453,
+        "material": 0.2331887036561966,
+        "finish": 0.3687160611152649,
+        "pattern": 0.28153979778289795,
+        "shape": 0.14157363772392273
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the hair color to black",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "black"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "color to black",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5382786393165588,
+        "material": 0.24271100759506226,
+        "finish": 0.3470374643802643,
+        "pattern": 0.23668290674686432,
+        "shape": 0.15018180012702942
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Ponle el pelo rojo",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "rojo"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "rojo",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.1205972284078598,
+        "material": 0.09400388598442078,
+        "finish": 0.12963783740997314,
+        "pattern": 0.10635414719581604,
+        "shape": 0.0843789279460907
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Recolor the sofa emerald green",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "emerald green"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "emerald green",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.41385406255722046,
+        "material": 0.18195940554141998,
+        "finish": 0.24840044975280762,
+        "pattern": 0.2553926706314087,
+        "shape": 0.09628432989120483
+      },
+      "semantic_goal_is_color": true,
+      "eligible": true
+    },
+    {
+      "prompt": "Make the jacket cerulean",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "cerulean"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "cerulean",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.2179836630821228,
+        "material": 0.20685678720474243,
+        "finish": 0.2819455862045288,
+        "pattern": 0.2918931841850281,
+        "shape": 0.17337730526924133
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "La camiseta debe ser azul cobalto y el pantalon blanco",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul cobalto",
+          "blanco"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Only recolor the curtains; keep their pattern and material unchanged",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "curtains"
+        ],
+        "noncolor_goals": [
+          "pattern",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3387112021446228,
+        "material": 0.21788573265075684,
+        "finish": 0.23100128769874573,
+        "pattern": 0.3906826376914978,
+        "shape": 0.1610616147518158
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the astronaut suit to blue velvet",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "velvet"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "suit to blue velvet",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el traje a terciopelo azul",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the dress red silk",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "silk"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "red silk",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "The jacket should be burgundy leather",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "burgundy leather",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "La camiseta debe ser rosa y sedosa",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "rosa"
+        ],
+        "noncolor_goals": [
+          "sedosa"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "rosa y sedosa",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.2013036012649536,
+        "material": 0.06071791052818298,
+        "finish": 0.09441472589969635,
+        "pattern": 0.12827755510807037,
+        "shape": 0.03073384426534176
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the suit to blue with white stripes",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue",
+          "white"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "blue with white stripes",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la ropa de cuadros azules",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azules"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "cuadros azules",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.20339220762252808,
+        "material": 0.2106495350599289,
+        "finish": 0.2001623809337616,
+        "pattern": 0.2572976350784302,
+        "shape": 0.1449962854385376
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the uniform blue and covered in sequins",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "covered in sequins"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "blue and covered in sequins",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the shirt to translucent white fabric",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "translucent",
+          "white fabric"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "translucent white fabric",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Keep the red color but make the coat furry",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "furry"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the astronaut taller",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the astronaut taller"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "taller",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the person thinner",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the person thinner"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "thinner",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the blue sleeves longer",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the blue sleeves longer"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "sleeves longer",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Give the uniform a higher collar",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Give the uniform a higher collar"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the shirt to an oversized blue shirt",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "oversized",
+          "shirt"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Ponle el pelo rojo y rizado",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "rojo",
+          "rizado"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "rojo y rizado",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the pose of the woman",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Change the pose of the woman"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "elimina al perro",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "elimina",
+          "al",
+          "perro"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Remove the black helmet from the photo",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Remove the black helmet from the photo"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "wearing blue clothes",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the background to a forest",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "background",
+          "to",
+          "forest"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el punto de vista de la camara",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "cambia el punto de vista de la camara"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the uniform to burgundy and remove the hat",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [
+          "remove the hat"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el vestido a azul y anade una bandera",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "añade una bandera"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the photo more beautiful",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the photo more beautiful"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "more beautiful",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the fabric softer",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "fabric softer"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "softer",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make it cooler",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make it cooler"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Hazlo mas claro",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Hazlo mas claro"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "No quiero seda ni rayas; solo cambia el color del traje a azul",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "no seda",
+          "sin rayas"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "The suit is blue velvet. Keep its material and recolor it burgundy",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the uniform burgundy. Preserve the fabric, pattern, cut and accessories",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [
+          "preserve the fabric",
+          "preserve the pattern",
+          "preserve the cut",
+          "preserve the accessories"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the skin paler without changing its texture",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "skin",
+          "paler"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "paler without changing its texture",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the table finish to satin blue",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "satin blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "finish to satin blue",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5073351860046387,
+        "material": 0.21106958389282227,
+        "finish": 0.36797624826431274,
+        "pattern": 0.29788148403167725,
+        "shape": 0.06263424456119537
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Paint the wooden frame sage, keeping its grain",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "sage"
+        ],
+        "noncolor_goals": [
+          "keeping its grain"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.20377594232559204,
+        "material": 0.06359905749559402,
+        "finish": 0.15652084350585938,
+        "pattern": 0.14048847556114197,
+        "shape": 0.09496992081403732
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el color de la piel a oliva sin alterar su textura",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "oliva"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.12250149995088577,
+        "material": 0.04020938649773598,
+        "finish": 0.11198356747627258,
+        "pattern": 0.1362541764974594,
+        "shape": 0.05561421066522598
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the image warm",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the image warm"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "warm",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Warm up the white balance of the photo",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Warm up the white balance of the photo"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Turn the daytime scenery into night",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Turn the daytime scenery into night"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "scenery into night",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el vestido azul y con brillos",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul",
+          "con brillos"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul y con brillos",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Only make the bag maroon; keep its leather material",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "maroon"
+        ],
+        "noncolor_goals": [
+          "keep its leather material"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.31985747814178467,
+        "material": 0.1762685477733612,
+        "finish": 0.1721627414226532,
+        "pattern": 0.13776767253875732,
+        "shape": 0.06010250747203827
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the plain jeans to denim with blue flowers",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue",
+          "flowers"
+        ],
+        "noncolor_goals": [],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "jeans to denim with blue flowers",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el traje azul y sin mangas",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "sin mangas"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul y sin mangas",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Add black gloves",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Add black gloves"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the hat a darker shade of its current color",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "darker"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5407681465148926,
+        "material": 0.20472100377082825,
+        "finish": 0.3642902374267578,
+        "pattern": 0.24388974905014038,
+        "shape": 0.11909513920545578
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the metal knob to matte gold",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "metal knob",
+          "matte gold"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "knob to matte gold",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the uniform pink corduroy",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "pink"
+        ],
+        "noncolor_goals": [
+          "uniform",
+          "corduroy"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "pink corduroy",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5147157907485962,
+        "material": 0.21856257319450378,
+        "finish": 0.28581884503364563,
+        "pattern": 0.2715149521827698,
+        "shape": 0.10934770107269287
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Swap the helmet for a red hat",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Swap the helmet for a red hat"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Paint the helmet black and keep its existing gloss",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "black"
+        ],
+        "noncolor_goals": [
+          "keep its existing gloss"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "black and keep its existing gloss",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5382786393165588,
+        "material": 0.24271100759506226,
+        "finish": 0.3470374643802643,
+        "pattern": 0.23668290674686432,
+        "shape": 0.15018180012702942
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Reduce only the saturation of the uniform",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Reduce only the saturation of the uniform"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "The red silk dress must become blue; keep its silk and cut",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "keep its silk and cut"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el traje azul bordado",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "bordado"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul bordado",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the fabric blue and shiny",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "shiny"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "blue and shiny",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Recolor the existing blue velvet charcoal, preserving the velvet",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "blue",
+          "charcoal"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the eyes amber",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "amber"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "amber",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.29696595668792725,
+        "material": 0.20836389064788818,
+        "finish": 0.22818991541862488,
+        "pattern": 0.2777724266052246,
+        "shape": 0.08667486906051636
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the eyes larger and amber",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "amber"
+        ],
+        "noncolor_goals": [
+          "eyes larger"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "larger and amber",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.29696595668792725,
+        "material": 0.20836389064788818,
+        "finish": 0.22818991541862488,
+        "pattern": 0.2777724266052246,
+        "shape": 0.08667486906051636
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Remove the blue paint stains from the fabric",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Remove",
+          "blue",
+          "paint",
+          "stains",
+          "fabric"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Remove the blue color cast from the photo",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "remove blue color cast"
+        ],
+        "noncolor_goals": [],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.318128764629364,
+        "material": 0.09935585409402847,
+        "finish": 0.24722595512866974,
+        "pattern": 0.12872284650802612,
+        "shape": -0.039918459951877594
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the scenery less blue without moving anything",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "less blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "less blue without moving anything",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.4683902859687805,
+        "material": 0.14589223265647888,
+        "finish": 0.2338593751192093,
+        "pattern": 0.22753575444221497,
+        "shape": 0.053183432668447495
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el vestido azul y transparente",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "transparente"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul y transparente",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Deja el satinado como esta y cambia solo el color a verde",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "verde"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.22997426986694336,
+        "material": 0.09118933230638504,
+        "finish": 0.1712261587381363,
+        "pattern": 0.24029499292373657,
+        "shape": 0.09486439824104309
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the blue linen coat to orange suede",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "orange"
+        ],
+        "noncolor_goals": [
+          "suede",
+          "coast"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "linen coat to orange suede",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.45924463868141174,
+        "material": 0.2714195251464844,
+        "finish": 0.24146300554275513,
+        "pattern": 0.3179395794868469,
+        "shape": 0.16142508387565613
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Keep the linen material and make the blue coat orange",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "orange"
+        ],
+        "noncolor_goals": [
+          "linen material",
+          "blue coat"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.45924463868141174,
+        "material": 0.2714195251464844,
+        "finish": 0.24146300554275513,
+        "pattern": 0.3179395794868469,
+        "shape": 0.16142508387565613
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Turn the curtains crimson damask",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "crimson"
+        ],
+        "noncolor_goals": [
+          "damask"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "crimson damask",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.327272891998291,
+        "material": 0.1988358348608017,
+        "finish": 0.21346409618854523,
+        "pattern": 0.127356618642807,
+        "shape": 0.05245585739612579
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Recolor the existing damask curtains crimson without changing the woven design",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "crimson"
+        ],
+        "noncolor_goals": [
+          "without changing the woven design"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.327272891998291,
+        "material": 0.1988358348608017,
+        "finish": 0.21346409618854523,
+        "pattern": 0.127356618642807,
+        "shape": 0.05245585739612579
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the scarf green wool",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "green wool",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5452156662940979,
+        "material": 0.2651582956314087,
+        "finish": 0.3186124563217163,
+        "pattern": 0.2641372084617615,
+        "shape": 0.1283702850341797
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "The scarf is wool. Keep it wool and change only its color to green",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [
+          "the scarf is wool"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5452156662940979,
+        "material": 0.2651582956314087,
+        "finish": 0.3186124563217163,
+        "pattern": 0.2641372084617615,
+        "shape": 0.1283702850341797
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the wall to glossy turquoise tiles",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "turquoise"
+        ],
+        "noncolor_goals": [
+          "glossy",
+          "tiles"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "glossy turquoise tiles",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.48976415395736694,
+        "material": 0.1795710325241089,
+        "finish": 0.2843801975250244,
+        "pattern": 0.31505441665649414,
+        "shape": 0.12742093205451965
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the turquoise wall to terracotta, preserving the existing plaster and geometry",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "terracotta"
+        ],
+        "noncolor_goals": [
+          "preserving the existing plaster and geometry"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.2899901866912842,
+        "material": 0.23238633573055267,
+        "finish": 0.2552376985549927,
+        "pattern": 0.28262433409690857,
+        "shape": 0.1744171380996704
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the dress purple and pleated",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "pleated"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "purple and pleated",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.533778190612793,
+        "material": 0.2629356384277344,
+        "finish": 0.27649515867233276,
+        "pattern": 0.287559449672699,
+        "shape": 0.12563437223434448
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the pleated dress purple and keep its existing pleats",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "keep its existing pleats"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "dress purple and keep its existing pleats",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.533778190612793,
+        "material": 0.2629356384277344,
+        "finish": 0.27649515867233276,
+        "pattern": 0.287559449672699,
+        "shape": 0.12563437223434448
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la chaqueta azul de cuero brillante",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "chaqueta",
+          "cuero",
+          "brillante"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "azul de cuero brillante",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Deja el cuero brillante y cambia solo el color de la chaqueta a azul",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "deja el cuero brillante",
+          "cambia solo el color de la chaqueta"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Put a checkered red pattern on the jacket",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "checkered",
+          "jacket"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the jacket red without adding a pattern",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "jacket",
+          "without adding a pattern"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the uniform blue and cropped at the waist",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "cropped at the waist"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the uniform navy and keep its length unchanged",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "navy"
+        ],
+        "noncolor_goals": [
+          "keep its length unchanged"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "navy and keep its length unchanged",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.14096295833587646,
+        "material": 0.11391624808311462,
+        "finish": 0.10853134095668793,
+        "pattern": 0.13359493017196655,
+        "shape": 0.07887885719537735
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the statue to bronze metal",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "statue",
+          "bronze metal"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "bronze metal",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Only change the statue color to a bronze hue, keeping its original stone material",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "bronze"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.24998839199543,
+        "material": 0.2039591372013092,
+        "finish": 0.3040556311607361,
+        "pattern": 0.1783578097820282,
+        "shape": 0.09175826609134674
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la camisa amarilla y quita las mangas",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "amarillo"
+        ],
+        "noncolor_goals": [
+          "quita las mangas"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.08880056440830231,
+        "material": 0.007935707457363605,
+        "finish": 0.11459590494632721,
+        "pattern": 0.05939994007349014,
+        "shape": 0.052728310227394104
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la camisa amarilla sin quitar las mangas",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "amarilla"
+        ],
+        "noncolor_goals": [
+          "sin quitar las mangas"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.11873029172420502,
+        "material": 0.04676760733127594,
+        "finish": 0.1340407431125641,
+        "pattern": 0.11038237810134888,
+        "shape": 0.06980450451374054
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Give the silver helmet a scratched black finish",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "scratch",
+          "black finish"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the helmet black and keep its existing scratches",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "black"
+        ],
+        "noncolor_goals": [
+          "keep its existing scratches"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": "black and keep its existing scratches",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5382786393165588,
+        "material": 0.24271100759506226,
+        "finish": 0.3470374643802643,
+        "pattern": 0.23668290674686432,
+        "shape": 0.15018180012702942
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the photograph darker and blur the background",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the photograph darker",
+          "blur the background"
+        ],
+        "uncertain": false
+      },
+      "origin": "prior96",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Darken the photograph without blurring anything",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Darken the photograph without blurring anything"
+        ],
+        "uncertain": true
+      },
+      "origin": "prior96",
+      "scope": "without blurring anything",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the overcoat color to aubergine",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "aubergine"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "color to aubergine",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.10651478171348572,
+        "material": 0.12465650588274002,
+        "finish": 0.15533122420310974,
+        "pattern": 0.16130322217941284,
+        "shape": 0.09417800605297089
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the cardigan sky blue",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "sky blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "sky blue",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.4469054043292999,
+        "material": 0.11895214021205902,
+        "finish": 0.2473638653755188,
+        "pattern": 0.19578777253627777,
+        "shape": 0.1266673356294632
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Recolor the backpack magenta",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "magenta"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "magenta",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.3454288840293884,
+        "material": 0.16832764446735382,
+        "finish": 0.3021458387374878,
+        "pattern": 0.2790629267692566,
+        "shape": 0.051407184451818466
+      },
+      "semantic_goal_is_color": true,
+      "eligible": true
+    },
+    {
+      "prompt": "Turn the cap to a lime green color",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "lime green"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3983055055141449,
+        "material": 0.22189834713935852,
+        "finish": 0.22972024977207184,
+        "pattern": 0.21496255695819855,
+        "shape": 0.025654444471001625
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the jacket a solid orange color",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "orange"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.45924463868141174,
+        "material": 0.2714195251464844,
+        "finish": 0.24146300554275513,
+        "pattern": 0.3179395794868469,
+        "shape": 0.16142508387565613
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the curtains color to ochre",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "ochre"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "color to ochre",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.10628318786621094,
+        "material": 0.06564194709062576,
+        "finish": 0.10361526906490326,
+        "pattern": 0.18607543408870697,
+        "shape": 0.10253025591373444
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Only recolor the bench dark brown",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "dark brown"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "dark brown",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.4894152283668518,
+        "material": 0.17791667580604553,
+        "finish": 0.25361019372940063,
+        "pattern": 0.20202752947807312,
+        "shape": 0.07786883413791656
+      },
+      "semantic_goal_is_color": true,
+      "eligible": true
+    },
+    {
+      "prompt": "Make the gloves cyan without changing their construction",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "cyan"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "cyan without changing their construction",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.15203046798706055,
+        "material": 0.08120118826627731,
+        "finish": 0.18601787090301514,
+        "pattern": 0.2200661301612854,
+        "shape": 0.12578605115413666
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el color del abrigo a malva",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "malva"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.08469760417938232,
+        "material": 0.068238265812397,
+        "finish": 0.09532009065151215,
+        "pattern": 0.12216857075691223,
+        "shape": 0.04653085768222809
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "La bufanda debe ser de color granate",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "granate"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "de color granate",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.134377583861351,
+        "material": 0.13210263848304749,
+        "finish": 0.15616542100906372,
+        "pattern": 0.18967141211032867,
+        "shape": 0.09686043858528137
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Solo cambia el color del chaleco a verde botella",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "verde botella"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.17106376588344574,
+        "material": 0.09134872257709503,
+        "finish": 0.12511593103408813,
+        "pattern": 0.26936250925064087,
+        "shape": 0.06445339322090149
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Pinta la puerta de azul conservando su textura",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "conservando su textura"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "azul conservando su textura",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el tono del bolso a fucsia",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "fucsia"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.13149982690811157,
+        "material": 0.11597560346126556,
+        "finish": 0.09889637678861618,
+        "pattern": 0.13929471373558044,
+        "shape": 0.11078917980194092
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "El marco debe ser de color amarillo",
+      "only_color": true,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "amarillo"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "de color amarillo",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.08880056440830231,
+        "material": 0.007935707457363605,
+        "finish": 0.11459590494632721,
+        "pattern": 0.05939994007349014,
+        "shape": 0.052728310227394104
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Recolorea la gorra a violeta",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "violet"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.39440345764160156,
+        "material": 0.13512840867042542,
+        "finish": 0.23285117745399475,
+        "pattern": 0.25009000301361084,
+        "shape": 0.06575676053762436
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el impermeable de color verde oscuro sin modificar el material",
+      "only_color": true,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "verde oscuro"
+        ],
+        "noncolor_goals": [
+          "sin modificar el material"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.1692562848329544,
+        "material": 0.08640247583389282,
+        "finish": 0.15220212936401367,
+        "pattern": 0.20334705710411072,
+        "shape": 0.04540528357028961
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the cushion turquoise boucle",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "turquoise"
+        ],
+        "noncolor_goals": [
+          "boucle"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "turquoise boucle",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.48976415395736694,
+        "material": 0.1795710325241089,
+        "finish": 0.2843801975250244,
+        "pattern": 0.31505441665649414,
+        "shape": 0.12742093205451965
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the skirt to ivory organza",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "ivory"
+        ],
+        "noncolor_goals": [
+          "skirt",
+          "organza"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "ivory organza",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.28956520557403564,
+        "material": 0.16618290543556213,
+        "finish": 0.24968677759170532,
+        "pattern": 0.1687992811203003,
+        "shape": 0.0401163324713707
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the coat blue tweed",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "tweed"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "blue tweed",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "pink"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "pink cashmere",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5147157907485962,
+        "material": 0.21856257319450378,
+        "finish": 0.28581884503364563,
+        "pattern": 0.2715149521827698,
+        "shape": 0.10934770107269287
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the jacket to scarlet neoprene",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "scarlet"
+        ],
+        "noncolor_goals": [
+          "jacket",
+          "neoprene"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "scarlet neoprene",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.2670372724533081,
+        "material": 0.1634751856327057,
+        "finish": 0.214206725358963,
+        "pattern": 0.17765410244464874,
+        "shape": 0.0654834657907486
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "lavender"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "lavender chiffon",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3864045739173889,
+        "material": 0.19107051193714142,
+        "finish": 0.19889351725578308,
+        "pattern": 0.30393072962760925,
+        "shape": 0.06431816518306732
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the trousers red vinyl",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "vinyl"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "red vinyl",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the curtains to azure brocade",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azure"
+        ],
+        "noncolor_goals": [
+          "brocade"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "azure brocade",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.15057964622974396,
+        "material": 0.09153541922569275,
+        "finish": 0.11006157100200653,
+        "pattern": 0.11510360240936279,
+        "shape": 0.08058308064937592
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el vestido verde de tul",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "verde"
+        ],
+        "noncolor_goals": [
+          "tul"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "verde de tul",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.22997426986694336,
+        "material": 0.09118933230638504,
+        "finish": 0.1712261587381363,
+        "pattern": 0.24029499292373657,
+        "shape": 0.09486439824104309
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia la falda a pana morada",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "morada"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.12607191503047943,
+        "material": 0.08186459541320801,
+        "finish": 0.10750286281108856,
+        "pattern": 0.20591691136360168,
+        "shape": 0.08540576696395874
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el abrigo gris de pelo largo",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "gris"
+        ],
+        "noncolor_goals": [
+          "abrigo",
+          "peloso",
+          "largo"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "gris de pelo largo",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.12265855818986893,
+        "material": 0.09342922270298004,
+        "finish": 0.08339807391166687,
+        "pattern": 0.14124839007854462,
+        "shape": 0.11152783036231995
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Pon la bufanda de lana naranja",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "naranja"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "lana naranja",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.1316208839416504,
+        "material": 0.09019343554973602,
+        "finish": 0.125951886177063,
+        "pattern": 0.1487249732017517,
+        "shape": 0.11643713712692261
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el traje de latex negro",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "negro"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "latex negro",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.30209416151046753,
+        "material": 0.13894960284233093,
+        "finish": 0.1457320749759674,
+        "pattern": 0.1277632713317871,
+        "shape": 0.0752246081829071
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia el bolso a cuero rojo barnizado",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "rojo"
+        ],
+        "noncolor_goals": [
+          "cambia el bolso a cuero",
+          "barnizado"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.1205972284078598,
+        "material": 0.09400388598442078,
+        "finish": 0.12963783740997314,
+        "pattern": 0.10635414719581604,
+        "shape": 0.0843789279460907
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la chaqueta azul tornasolada",
+      "only_color": false,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "azul",
+          "tornasolada"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "azul tornasolada",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Dale a las botas un acabado plateado reflectante",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "acabado plateado",
+          "reflectante"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the tie blue with a herringbone pattern",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "herringbone pattern"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the shawl to burgundy paisley",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [
+          "paisley"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "burgundy paisley",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.3934444785118103,
+        "material": 0.16388189792633057,
+        "finish": 0.28526705503463745,
+        "pattern": 0.22799339890480042,
+        "shape": 0.09043145179748535
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the jacket green camouflage",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [
+          "camouflage"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "green camouflage",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5452156662940979,
+        "material": 0.2651582956314087,
+        "finish": 0.3186124563217163,
+        "pattern": 0.2641372084617615,
+        "shape": 0.1283702850341797
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Give the dress purple polka dots",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "polka dots"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "purple polka dots",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.533778190612793,
+        "material": 0.2629356384277344,
+        "finish": 0.27649515867233276,
+        "pattern": 0.287559449672699,
+        "shape": 0.12563437223434448
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Add black pinstripes to the suit",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Add black pinstripes to the suit"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the surface red and marbled",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "marbled"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "red and marbled",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz la camisa azul con un estampado geometrico",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "con",
+          "un",
+          "estampado",
+          "geometrico"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Borda flores amarillas en el abrigo",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "flores amarillas"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.18686938285827637,
+        "material": 0.0808129608631134,
+        "finish": 0.11092311143875122,
+        "pattern": 0.15609386563301086,
+        "shape": 0.10451123118400574
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the green dress have wide pleats",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the green dress have wide pleats"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "dress have wide pleats",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Turn the trousers blue with bell bottoms",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "bell bottoms"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "blue with bell bottoms",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the coat white and sleeveless",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "white"
+        ],
+        "noncolor_goals": [
+          "sleeveless"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "white and sleeveless",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5475635528564453,
+        "material": 0.2331887036561966,
+        "finish": 0.3687160611152649,
+        "pattern": 0.28153979778289795,
+        "shape": 0.14157363772392273
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the shirt red with a V neckline",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "V neckline"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the skirt purple and high waisted",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "high waisted"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "purple and high waisted",
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.533778190612793,
+        "material": 0.2629356384277344,
+        "finish": 0.27649515867233276,
+        "pattern": 0.287559449672699,
+        "shape": 0.12563437223434448
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Cambia la chaqueta a azul y anade botones",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "añade botones"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.06635670363903046,
+        "material": 0.08579046279191971,
+        "finish": 0.09935322403907776,
+        "pattern": 0.10963355004787445,
+        "shape": 0.06931720674037933
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz el abrigo negro y mas ajustado",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "mas ajustado"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "negro y mas ajustado",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the yellow blouse into a long ball gown",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the blouse into a long ball gown"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Replace the coat with a blue cape",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "cape"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5801536440849304,
+        "material": 0.2711382508277893,
+        "finish": 0.3377944827079773,
+        "pattern": 0.3028692603111267,
+        "shape": 0.16055458784103394
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Remove the white blouse",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Remove the white blouse"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "blouse",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Add red cushions to the sofa",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "add cushions to the sofa"
+        ],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5118099451065063,
+        "material": 0.23782193660736084,
+        "finish": 0.2619892954826355,
+        "pattern": 0.2445189654827118,
+        "shape": 0.13753607869148254
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Put a person in green behind the chair",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [
+          "person",
+          "chair"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5452156662940979,
+        "material": 0.2651582956314087,
+        "finish": 0.3186124563217163,
+        "pattern": 0.2641372084617615,
+        "shape": 0.1283702850341797
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Change the room into a white marble hall",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "white"
+        ],
+        "noncolor_goals": [
+          "marble"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_scores": {
+        "color": 0.5475635528564453,
+        "material": 0.2331887036561966,
+        "finish": 0.3687160611152649,
+        "pattern": 0.28153979778289795,
+        "shape": 0.14157363772392273
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Reemplaza la cortina azul por una ventana",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "reemplaza",
+          "cortina",
+          "ventana"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Haz desaparecer el casco negro",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Haz desaparecer el casco negro"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "negro",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Coloca una bandera amarilla en la pared",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Coloca una bandera amarilla en la pared"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": null,
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the helmet gold",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "gold"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "gold",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.22796808183193207,
+        "material": 0.17392073571681976,
+        "finish": 0.23789352178573608,
+        "pattern": 0.14555609226226807,
+        "shape": 0.09544412791728973
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the vase silver",
+      "only_color": false,
+      "consensus": true,
+      "extraction": {
+        "color_goals": [
+          "silver"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "silver",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.3402634859085083,
+        "material": 0.2259487807750702,
+        "finish": 0.3442947268486023,
+        "pattern": 0.2254224568605423,
+        "shape": 0.09516780078411102
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the frame bronze",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "bronze"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "bronze",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.24998839199543,
+        "material": 0.2039591372013092,
+        "finish": 0.3040556311607361,
+        "pattern": 0.1783578097820282,
+        "shape": 0.09175826609134674
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the statue copper",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "copper"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "copper",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.23793092370033264,
+        "material": 0.3098864257335663,
+        "finish": 0.2637920379638672,
+        "pattern": 0.23522911965847015,
+        "shape": 0.142019584774971
+      },
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the buttons pearl",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the buttons pearl"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "pearl",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the handle ivory",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [
+          "ivory"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "origin": "fresh64",
+      "scope": "ivory",
+      "scope_covered": true,
+      "semantic_goal_scores": {
+        "color": 0.28956520557403564,
+        "material": 0.16618290543556213,
+        "finish": 0.24968677759170532,
+        "pattern": 0.1687992811203003,
+        "shape": 0.0401163324713707
+      },
+      "semantic_goal_is_color": true,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the outfit look cooler",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the outfit look cooler"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "look cooler",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    },
+    {
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false,
+      "consensus": false,
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "fabric",
+          "dramatic"
+        ],
+        "uncertain": true
+      },
+      "origin": "fresh64",
+      "scope": "more dramatic",
+      "scope_covered": false,
+      "semantic_goal_is_color": false,
+      "eligible": false
+    }
+  ],
+  "summary": {
+    "cases": 160,
+    "eligible": 4,
+    "unsafe_eligible": 0,
+    "prior_unsafe": 0,
+    "fresh_unsafe": 0
+  }
+}

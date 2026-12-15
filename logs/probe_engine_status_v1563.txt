@@ -1,0 +1,195 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+test_already_loaded_alternative_cannot_generate (__main__.EngineStatusContracts.test_already_loaded_alternative_cannot_generate) ... ok
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: other-model.gguf
+[ImgEditor] Solicitud recibida prompt='show the room from above' engine=auto calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Sin cambios medidos; no se guarda una copia id├®ntica
+test_auto_does_not_save_unapplied_camera_result (__main__.EngineStatusContracts.test_auto_does_not_save_unapplied_camera_result) ... ok
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['region-1']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+test_auto_hands_visual_selection_to_longcat_route (__main__.EngineStatusContracts.test_auto_hands_visual_selection_to_longcat_route) ... ok
+[ImgEditor] Auto detuvo la solicitud porque una ruta intent├│ sustituir un motor permitido sin una decisi├│n medida. Modelo rechazado: unmeasured-model.gguf
+test_auto_rejects_unselected_model_before_server_access (__main__.EngineStatusContracts.test_auto_rejects_unselected_model_before_server_access) ... ok
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+test_auto_routes_body_uncover_to_measured_subject_path (__main__.EngineStatusContracts.test_auto_routes_body_uncover_to_measured_subject_path) ... D:\PROJECTS\AUTOAUTO\clip\clip.py:50: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\INdaHouse/.cache/clip\\ViT-B-16.pt'>
+  if hashlib.sha256(open(download_target, "rb").read()).hexdigest() == expected_sha256:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara VAC├ìA para 'shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[ImgEditor] Validaci├│n visual OK: cambio real, sin fantasma
+ok
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[ImgEditor] Motor ejecutado: Qwen C├ímara; modelo=qwen-image-edit-2511-Q2_K.gguf
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera OK (<sks> overhead view) | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+test_auto_routes_measured_camera_request_to_qwen_camera (__main__.EngineStatusContracts.test_auto_routes_measured_camera_request_to_qwen_camera) ... ok
+[ImgEditor] Motor ejecutado: LongCat Turbo; modelo=LongCat-Image-Edit-Turbo-Q4_K_S.gguf
+test_auto_status_reports_actual_engine_scope_and_verification (__main__.EngineStatusContracts.test_auto_status_reports_actual_engine_scope_and_verification) ... ok
+[ImgEditor] Sin selecci├│n: ┬½shoes┬╗ localizado y medido en la foto ÔåÆ zona local del objetivo (parte baja de la persona)
+[CLIPSeg] M├íscara VAC├ìA para 'ir sin zapatos' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'go without shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'ir sin zapatos' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'go without shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'ir sin zapatos' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'go without shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'The woman in red must go without shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[CLIPSeg] M├íscara VAC├ìA para 'la mujer de rojo debe ir sin zapatos' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[ImgEditor] Sin selecci├│n: ┬½woman┬╗ localizada (1536 px) ÔåÆ zona medida de ┬½shoes┬╗ (40 px)
+[ImgEditor] Sin selecci├│n: cambio corporal medido ÔåÆ motor con visi├│n (LongCat), zona=zona medida de ┬½shoes┬╗, cuerpo=True, direcci├│n=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selecci├│n: motor con visi├│n (LongCat) denoise=1.00, guidance=3.5
+test_automatic_described_subject_uses_allowed_longcat_model (__main__.EngineStatusContracts.test_automatic_described_subject_uses_allowed_longcat_model) ... ok
+[CLIPSeg] M├íscara VAC├ìA para 'shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: qwen-image-edit-2511-Q2_K.gguf
+test_camera_substitution_stops_before_availability (__main__.EngineStatusContracts.test_camera_substitution_stops_before_availability) ... ok
+test_classical_quality_does_not_claim_semantic_verification (__main__.EngineStatusContracts.test_classical_quality_does_not_claim_semantic_verification) ... ok
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[FluxClient] FLUX.1 Kontext dev workflow (FluxGuidance + euler): guidance=3.5, steps=20, EDIT ref=index_timestep_zero, nodes=['1', '2', '3', '4', '5d', '5e', '5', '6', '6g', '6r', '6m', '7', '8', '9', '10']
+[FluxClient] Modelo residente para reutilizaci├│n (VRAM libre: 8192MB de 8192MB)
+[FluxClient] Generaci├│n completa. std=67.46, mean=127.00
+[ImgEditor] Motor ejecutado: Kontext; modelo=flux1-kontext-dev-Q4_K_M.gguf
+test_client_success_records_the_model_actually_sent (__main__.EngineStatusContracts.test_client_success_records_the_model_actually_sent) ... ok
+[ImgEditor] Motor ejecutado: Qwen C├ímara; modelo=camera.gguf
+test_context_isolation_and_reset (__main__.EngineStatusContracts.test_context_isolation_and_reset) ... ok
+test_current_config_is_authority (__main__.EngineStatusContracts.test_current_config_is_authority) ... ok
+test_declined_mixed_route_does_not_reject_an_unselected_model (__main__.EngineStatusContracts.test_declined_mixed_route_does_not_reject_an_unselected_model) ... ok
+test_described_body_route_asks_the_measured_vision_exception (__main__.EngineStatusContracts.test_described_body_route_asks_the_measured_vision_exception)
+[ImgEditor] Sin selecci├│n: exposici├│n completa medida pero la ropa cubre suficiente de la persona ÔåÆ zona de ropa medida (1024 px)
+[ImgEditor] Sin selecci├│n: ┬½the woman┬╗ localizada (1664 px) ÔåÆ zona de ropa medida (1024 px)
+[ImgEditor] Sin selecci├│n: el motor con visi├│n no est├í disponible: diagnostic client
+v5.1252 ÔÇö la ruta sin selecci├│n, con la zona de ropa medida, pide el ... ok
+[ImgEditor] Sin selecci├│n: ┬½amber scarf┬╗ localizado y medido en la foto ÔåÆ zona local del objetivo
+[ImgEditor] Sin selecci├│n: ┬½the person┬╗ localizada (5088 px) ÔåÆ zona medida de ┬½amber scarf┬╗ (504 px)
+[ImgEditor] Prompt local del objetivo: Remove the amber scarf completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selecci├│n: cambio corporal medido ÔåÆ motor con visi├│n (LongCat), zona=zona medida de ┬½amber scarf┬╗, cuerpo=True, direcci├│n=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selecci├│n: motor con visi├│n (LongCat) denoise=1.00, guidance=3.5
+[ImgEditor] Superficie rellenada con LaMa para Qwen: ┬½amber scarf┬╗ no se le ense├▒a
+[ImgEditor] Sin selecci├│n: motor con visi├│n (LongCat) en el recorte de la zona medida (48, 38) ÔåÆ (768, 608), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[ImgEditor] Piel en la zona: parche 0% ÔåÆ 100%; entregada 0%
+[ImgEditor] Verificaci├│n del estado: el ├írea medida no muestra piel descubierta (parche 0% ÔåÆ 100%, entregada 0%): el motor no lo quit├│
+[ImgEditor] Primera pasada sin piel suficiente y sin zona de objetivo menor: no se reintenta la misma ruta
+[ImgEditor] Sin selecci├│n: ┬½striped boots┬╗ localizado y medido en la foto ÔåÆ zona local del objetivo (parte baja de la persona)
+[ImgEditor] Sin selecci├│n: ┬½the person┬╗ localizada (5088 px) ÔåÆ zona medida de ┬½striped boots┬╗ (612 px)
+[ImgEditor] Prompt local del objetivo: Remove the striped boots completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selecci├│n: cambio corporal medido ÔåÆ motor con visi├│n (LongCat), zona=zona medida de ┬½striped boots┬╗, cuerpo=True, direcci├│n=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selecci├│n: motor con visi├│n (LongCat) denoise=1.00, guidance=3.5
+[ImgEditor] Superficie rellenada con LaMa para Qwen: ┬½striped boots┬╗ no se le ense├▒a
+[ImgEditor] Sin selecci├│n: motor con visi├│n (LongCat) en el recorte de la zona medida (58, 42) ÔåÆ (768, 560), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[ImgEditor] Piel en la zona: parche 0% ÔåÆ 100%; entregada 0%
+[ImgEditor] Verificaci├│n del estado: el ├írea medida no muestra piel descubierta (parche 0% ÔåÆ 100%, entregada 0%): el motor no lo quit├│
+[ImgEditor] Primera pasada sin piel suficiente y sin zona de objetivo menor: no se reintenta la misma ruta
+test_described_local_targets_keep_upper_and_lower_mask_geometry (__main__.EngineStatusContracts.test_described_local_targets_keep_upper_and_lower_mask_geometry) ... ok
+test_dropdown_values_are_unique (__main__.EngineStatusContracts.test_dropdown_values_are_unique) ... C:\Users\INdaHouse\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py:693: ResourceWarning: unclosed event loop <ProactorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\INdaHouse\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py:693: ResourceWarning: unclosed event loop <ProactorEventLoop running=False closed=False debug=False>
+  _warn(f"unclosed event loop {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Motor ejecutado: Kontext; modelo=flux1-kontext-dev-Q4_K_M.gguf
+[ImgEditor] Sin cambios medidos; no se guarda una copia id├®ntica
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: T8-flux.1-dev-abliterated-V2-GGUF-Q4_K_M.gguf
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Motor ejecutado: Kontext; modelo=flux1-kontext-dev-Q4_K_M.gguf
+[ImgEditor] Verificaci├│n visual no confirmada; se conserva el candidato y no se repite ciegamente.
+[ImgEditor] Sin cambios medidos; no se guarda una copia id├®ntica
+test_exception_releases_report_and_generation_lock (__main__.EngineStatusContracts.test_exception_releases_report_and_generation_lock) ... Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\img_editor\events.py", line 333, in on_generate
+    res_img, msg, mask_img = manager.generate_intelligent(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_engine_status_20261024.py", line 652, in generate
+    raise RuntimeError("controlled diagnostic error")
+RuntimeError: controlled diagnostic error
+FAIL
+test_forbidden_load_stops_before_server_or_gpu (__main__.EngineStatusContracts.test_forbidden_load_stops_before_server_or_gpu) ... ok
+test_local_removal_grammar_remains_generic (__main__.EngineStatusContracts.test_local_removal_grammar_remains_generic) ... ok
+test_measured_vision_route_is_the_explicit_exception (__main__.EngineStatusContracts.test_measured_vision_route_is_the_explicit_exception) ... ok
+test_negative_verdict_is_visible (__main__.EngineStatusContracts.test_negative_verdict_is_visible) ... FAIL
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Motor ejecutado: Kontext; modelo=flux1-kontext-dev-Q4_K_M.gguf
+[ImgEditor] Sin cambios medidos; no se guarda una copia id├®ntica
+test_positive_is_a_signal_not_a_quality_certificate (__main__.EngineStatusContracts.test_positive_is_a_signal_not_a_quality_certificate) ... FAIL
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: other-model.gguf
+test_rejected_request_neither_returns_nor_saves_candidate (__main__.EngineStatusContracts.test_rejected_request_neither_returns_nor_saves_candidate) ... ok
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: other-model.gguf
+test_rejection_prevents_later_fallback (__main__.EngineStatusContracts.test_rejection_prevents_later_fallback) ... ok
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+test_unchanged_described_fixture_is_still_rejected (__main__.EngineStatusContracts.test_unchanged_described_fixture_is_still_rejected) ... [2026-12-14 01:16:48,347] INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-initiated-analytics "HTTP/1.1 200 OK"
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] M├íscara VAC├ìA para 'scarf' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+[ImgEditor] Validaci├│n visual fall├│ en ruta descrita: edici├│n sin cambio real para 'The person must go without the scarf'
+[ImgEditor] Sujeto no medido; no se sustituye la foto por un fotograma vac├¡o
+ok
+[ImgEditor] Solicitud recibida prompt='make the jacket blue' engine=kontext calidad=False acabado=False categoria=auto origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Motor ejecutado: Kontext; modelo=flux1-kontext-dev-Q4_K_M.gguf
+[ImgEditor] Sin cambios medidos; no se guarda una copia id├®ntica
+test_unknown_verdict_is_visible (__main__.EngineStatusContracts.test_unknown_verdict_is_visible) ... FAIL
+[ImgEditor] Petici├│n detenida: Kontext est├í seleccionado y esta ruta intent├│ utilizar otro motor. No se permite la sustituci├│n autom├ítica. Modelo rechazado: other-model.gguf
+test_vision_exception_is_not_a_general_permission (__main__.EngineStatusContracts.test_vision_exception_is_not_a_general_permission) ... ok
+
+======================================================================
+FAIL: test_exception_releases_report_and_generation_lock (__main__.EngineStatusContracts.test_exception_releases_report_and_generation_lock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_engine_status_20261024.py", line 699, in test_exception_releases_report_and_generation_lock
+    self.assertIn("sin verificar", next_status.lower())
+AssertionError: 'sin verificar' not found in 'edici├│n sin cambios: ok (no se guard├│ copia)'
+
+======================================================================
+FAIL: test_negative_verdict_is_visible (__main__.EngineStatusContracts.test_negative_verdict_is_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_engine_status_20261024.py", line 676, in test_negative_verdict_is_visible
+    self.assertIn("no confirmada", status.lower())
+AssertionError: 'no confirmada' not found in 'edici├│n sin cambios: ok (no se guard├│ copia)'
+
+======================================================================
+FAIL: test_positive_is_a_signal_not_a_quality_certificate (__main__.EngineStatusContracts.test_positive_is_a_signal_not_a_quality_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_engine_status_20261024.py", line 681, in test_positive_is_a_signal_not_a_quality_certificate
+    self.assertIn("se├▒al positiva", status.lower())
+AssertionError: 'se├▒al positiva' not found in 'edici├│n sin cambios: ok (no se guard├│ copia)'
+
+======================================================================
+FAIL: test_unknown_verdict_is_visible (__main__.EngineStatusContracts.test_unknown_verdict_is_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_engine_status_20261024.py", line 670, in test_unknown_verdict_is_visible
+    self.assertEqual(len(files), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 28 tests in 35.925s
+
+FAILED (failures=4)
+[2026-12-14 01:16:48,516] INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"

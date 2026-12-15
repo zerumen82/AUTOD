@@ -1,0 +1,132 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+PASS fingerprint_exact
+PASS validation_rejects_bad_state
+PASS masks_union_and_protection
+PASS point_selection_ambiguity
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS explicit_head
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right', 'small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right', 'small-object'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS explicit_multiple
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS explicit_object_includes_head
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS overlapping_heads_protected
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS explicit_after_finish
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: cambio de postura/ángulo medido → Kontext img2img puro, marco reinterpretado (el texto manda; las caras de las demás personas se conservan)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selección: cambio de postura/ángulo medido → Kontext img2img puro, marco reinterpretado (el texto manda; las caras de las demás personas se conservan)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS early_route_precedence
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['unknown']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['unknown'], engine=kontext
+[ImgEditor] DEBUG omitted: selección caducada: unknown
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=[]
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=[], engine=kontext
+[ImgEditor] DEBUG omitted: no hay regiones seleccionadas
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[ImgEditor] DEBUG omitted: la foto cambió; el análisis ya no corresponde
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[ImgEditor] DEBUG omitted: una región no tiene píxeles medidos
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[ImgEditor] DEBUG omitted: no hay análisis
+PASS invalid_never_global
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[ImgEditor] DEBUG omitted: escribe el cambio para las zonas seleccionadas
+PASS explicit_empty_prompt_never_global_quality
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG omitted: Kontext no disponible: CPU inference double
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG omitted: no se pudo editar la región (injected inference failure)
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG omitted: no se pudo editar la región (injected finish failure)
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=flux_klein
+[ImgEditor] DEBUG omitted: el motor elegido no admite selección visual
+PASS failures_never_global
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object'], engine=kontext
+[ImgEditor] DEBUG omitted: la foto no permite un recorte válido para Kontext
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object'], engine=kontext
+[ImgEditor] DEBUG omitted: el formato de la foto no permite un latente válido
+PASS narrow_references_have_usable_latents
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=kontext
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS object_context_keeps_identical_write_support
+H-EDIT-SELECT CPU: 15/15 PASS; failures=[]

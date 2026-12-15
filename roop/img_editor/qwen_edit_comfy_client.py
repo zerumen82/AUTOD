@@ -1,27 +1,32 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Qwen Image Edit ComfyUI Client
-Usa los nodos oficiales de ComfyUI-QwenImageEdit con VAE convertido
-"""
-
-import os
-import time
-import requests
-import io
-from typing import Optional, Tuple
-from PIL import Image
+"""Local Qwen editing adapter with reversible geometry and shared job handling."""
 from dataclasses import dataclass
+import io
+import math
+from pathlib import Path
+import time
+from typing import Optional, Tuple
 
-COMFY = "http://127.0.0.1:8188"
+from PIL import Image
+import requests
+
+from roop.comfy_workflows import get_comfyui_url
+from roop.img_editor.comfy_progress import (
+    new_client_id, stop_comfy_prompt, wait_for_comfy_image,
+)
+from roop.img_editor.edit_execution import allow_model, record_execution
+from roop.img_editor.gen_prompt_config import get_qwen_edit_model_config
+from roop.img_editor.reference_canvas import prepare_reference_canvas
+
 
 @dataclass
 class GenResult:
     image: Image.Image
     time_taken: float = 0.0
 
+
 def get_project_root():
-    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    return str(Path(__file__).resolve().parents[2])
+
 
 class QwenEditComfyClient:
     def __init__(self):
@@ -30,286 +35,266 @@ class QwenEditComfyClient:
 
     def is_available(self):
         try:
-            return requests.get(f"{COMFY}/system_stats", timeout=3).status_code == 200
-        except BaseException:
+            settings = get_qwen_edit_model_config(getattr(self, "_qwen_version", "q3"))
+            return requests.get(
+                f"{get_comfyui_url()}/system_stats",
+                timeout=float(settings["availability_timeout_seconds"]),
+            ).status_code == 200
+        except (OSError, ValueError, KeyError, requests.RequestException):
             return False
 
     def get_model_paths(self, qwen_version: str = "q3") -> dict:
-        """Rutas para Qwen Image Edit GGUF (optimizado para GPU 8GB)"""
-        base = os.path.join(get_project_root(), "ui", "tob", "ComfyUI", "models")
-
-        # Seleccionar modelo según versión
-        if qwen_version == "nsfw":
-            qwen_model = "Qwen-Rapid-NSFW-v23_Q2_K.gguf"  # Rapid AIO NSFW, ~7.5GB
-        elif qwen_version == "2511":
-            qwen_model = "qwen-image-edit-2511-Q2_K.gguf"  # Qwen 2511 mejorado, ~7.5GB
-        elif qwen_version == "q2":
-            qwen_model = "Qwen_Image_Edit-Q2_K.gguf"  # ~7GB VRAM, más rápido
-        else:
-            qwen_model = "Qwen_Image_Edit-Q3_K_M.gguf"  # ~10GB VRAM, mejor calidad
-
+        settings = get_qwen_edit_model_config(qwen_version)
+        base = Path(get_project_root()) / settings["models_dir"]
+        model = settings["model"]
         return {
-            "qwen_image": os.path.join(base, "diffusion_models", qwen_model),
-            "qwen_clip": os.path.join(base, "text_encoders", "qwen_2.5_vl_7b_fp8_scaled.safetensors"),
-            "vae": os.path.join(base, "vae", "qwen_image_vae.safetensors"),
-            "qwen_version": qwen_version
+            "qwen_image": str(base / model["model_file"]),
+            "qwen_clip": str(base / model["clip_file"]),
+            "vae": str(base / model["vae_file"]),
+            "qwen_version": qwen_version,
         }
-    
+
     def check_models(self, qwen_version: str = "q3") -> Tuple[bool, str]:
-        """Verifica que los modelos existan"""
         paths = self.get_model_paths(qwen_version)
-        missing = []
-        
-        for name, path in paths.items():
-            if name != "qwen_version" and not os.path.exists(path):
-                missing.append(f"{name}: {path}")
-        
+        missing = [f"{name}: {path}" for name, path in paths.items()
+                   if name != "qwen_version" and not Path(path).is_file()]
         if missing:
             return False, "Modelos faltantes:\n" + "\n".join(missing)
-        
         self._model_paths = paths
         self._qwen_version = qwen_version
         return True, "Modelos OK"
-    
+
     def load(self, progress_callback=None, qwen_version: str = "q3") -> Tuple[bool, str]:
-        """Carga los modelos y verifica disponibilidad"""
-        if self._loaded and getattr(self, '_qwen_version', None) == qwen_version:
-            return True, f"Qwen Image Edit ({qwen_version}) listo"
-        
-        # Reset si cambia versión
-        if self._loaded and getattr(self, '_qwen_version', None) != qwen_version:
-            self._loaded = False
-            self._model_paths = {}
-        
-        if not self.is_available():
-            return False, "ComfyUI no disponible en 127.0.0.1:8188"
-        
-        ok, msg = self.check_models(qwen_version)
-        if not ok:
-            return False, msg
-        
-        self._qwen_version = qwen_version
+        self._loaded = False
+        try:
+            ok, note = self.check_models(qwen_version)
+            if not ok:
+                return False, note
+            if not self.is_available():
+                return False, f"ComfyUI no disponible en {get_comfyui_url()}"
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            return False, f"Configuración Qwen no válida: {error}"
         self._loaded = True
         return True, f"Qwen Image Edit ({qwen_version}) listo"
-    
+
     def generate(
         self,
         image: Image.Image,
         prompt: str,
-        num_inference_steps: int = 25,
-        guidance_scale: float = 3.5,
-        seed: int = None,
-        denoise: float = 0.75,
-        **kwargs
+        num_inference_steps: Optional[int] = None,
+        guidance_scale: Optional[float] = None,
+        seed: Optional[int] = None,
+        denoise: Optional[float] = None,
+        progress_callback=None,
+        cancel_check=None,
+        **kwargs,
     ) -> Tuple[Optional[GenResult], str]:
-
         if not self._loaded:
             return None, "No cargado - llama a load() primero"
 
-        t0 = time.time()
-        qwen_version = getattr(self, '_qwen_version', 'q3')
-        
-        # Optimizado para máxima velocidad
-        # Q2 = ~8GB VRAM, más rápido
-        # Q3 = ~10GB VRAM, mejor calidad
-        if num_inference_steps > 8:
-            num_inference_steps = 8  # Máximo para velocidad (euler_ancestral + simple = más rápido)
-        
-        version_label = "NSFW (Rapid AIO, 8GB)" if qwen_version == "nsfw" else ("Qwen 2511 (mejorado, ~8GB)" if qwen_version == "2511" else ("Q2_K (8GB, rápido)" if qwen_version == "q2" else "Q3_K_M (10GB, calidad)"))
-        print(f"[QwenEdit] Generando ({num_inference_steps} pasos, denoise={denoise})...", flush=True)
-        print(f"[QwenEdit] ✅ Modelo GGUF {version_label} (autoregresivo)", flush=True)
-        print(f"[QwenEdit] ⏱️ Tiempo estimado: ~{num_inference_steps * 1.5:.0f} min", flush=True)
-        
+        started = time.monotonic()
+        prompt_id = None
+        prompt_done = False
+        submitted_client_id = None
+        settings = None
+        base_url = None
         try:
-            # 1. Redimensionar imagen a múltiplos de 64 (requerido por Qwen)
-            w, h = image.size
-            new_w = (w // 64) * 64
-            new_h = (h // 64) * 64
-            if new_w < 64:
-                new_w = 64
-            if new_h < 64:
-                new_h = 64
-            if new_w != w or new_h != h:
-                print(f"[QwenEdit] Redimensionando {w}x{h} → {new_w}x{new_h} (múltiplo de 64)", flush=True)
-                image = image.resize((new_w, new_h), Image.LANCZOS)
+            # Snapshot the selected variant, not the mutable upload name.
+            paths = dict(self._model_paths)
+            version = paths["qwen_version"]
+            settings = get_qwen_edit_model_config(version)
+            model = settings["model"]
+            names = {key: "/".join(Path(model[key]).parts[1:])
+                     for key in ("model_file", "clip_file", "vae_file")}
+            allowed, note = allow_model(names["model_file"])
+            if not allowed:
+                return None, note
+            deadline = started + float(settings["generation_timeout_seconds"])
 
-            # 2. Upload imagen
-            iname = f"qwen_input_{int(t0)}.png"
-            buf = io.BytesIO()
-            image.save(buf, "PNG")
-            buf.seek(0)
-            
-            r = requests.post(f"{COMFY}/upload/image", 
-                            files={"image": (iname, buf, "image/png")})
-            if r.status_code != 200:
-                raise Exception(f"Upload failed: {r.text}")
-            
-            # Nombres de archivos
-            qwen_name = os.path.basename(self._model_paths["qwen_image"])
-            qwen_clip_name = os.path.basename(self._model_paths["qwen_clip"])
-            vae_name = os.path.basename(self._model_paths["vae"])
+            def check_request():
+                if cancel_check and cancel_check():
+                    raise InterruptedError("Cancelado")
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Timeout de generación Qwen")
+                return remaining
 
-            qwen_label = "NSFW Rapid" if qwen_version == "nsfw" else ("Qwen 2511" if qwen_version == "2511" else ("Q2_K" if qwen_version == "q2" else "Q3_K_M"))
-            print(f"[QwenEdit] Modelos: qwen={qwen_name} (GGUF {qwen_label}), clip={qwen_clip_name}, vae={vae_name} (3D→2D)", flush=True)
+            def request(method, endpoint, **arguments):
+                nonlocal submitted_client_id
+                remaining = check_request()
+                if method == "post" and endpoint == "prompt":
+                    submitted_client_id = arguments["json"]["client_id"]
+                result = getattr(requests, method)(
+                    f"{base_url}/{endpoint}",
+                    timeout=min(float(settings["request_timeout_seconds"]), remaining),
+                    **arguments,
+                )
+                if endpoint == "prompt" and 400 <= result.status_code < 500:
+                    submitted_client_id = None  # The server explicitly rejected this request.
+                result.raise_for_status()
+                return result
 
-            # Workflow usando Qwen Image con VAE 2D de FLUX
-            workflow = {
-                # Load image
-                "1": {
-                    "class_type": "LoadImage",
-                    "inputs": {"image": iname, "upload": "image"}
-                },
-                # Load Qwen Image GGUF (UNET cuantizado)
-                "2": {
-                    "class_type": "UnetLoaderGGUF",
-                    "inputs": {"unet_name": qwen_name, "device": "default"}
-                },
-                # Load Qwen CLIP fp8 (text encoder)
-                "3": {
-                    "class_type": "CLIPLoader",
-                    "inputs": {"clip_name": qwen_clip_name, "type": "qwen_image"}
-                },
-                # Load Qwen VAE (maneja 3D->2D conversion)
-                "4": {
-                    "class_type": "QwenVAELoader",
-                    "inputs": {"vae_name": vae_name}
-                },
-                # Encode image - necesario para edición de imagen
-                "5": {
-                    "class_type": "VAEEncode",
-                    "inputs": {"pixels": ["1", 0], "vae": ["4", 0]}
-                },
-                # Text encode (positive) con nodo de Qwen Image Edit - pasa la imagen de referencia
-                "6": {
-                    "class_type": "TextEncodeQwenImageEdit",
-                    "inputs": {"clip": ["3", 0], "prompt": prompt, "vae": ["4", 0], "image": ["1", 0]}
-                },
-                # Negative prompt (sin imagen de referencia)
-                "7": {
-                    "class_type": "TextEncodeQwenImageEdit",
-                    "inputs": {
-                        "clip": ["3", 0],
-                        "prompt": "low quality, blurry, bad anatomy, deformed, ugly",
-                        "vae": ["4", 0],
-                        "image": None
-                    }
-                },
-                # KSampler
-                "8": {
-                    "class_type": "KSampler",
-                    "inputs": {
-                        "model": ["2", 0],
-                        "positive": ["6", 0],
-                        "negative": ["7", 0],
-                        "latent_image": ["5", 0],
-                        "seed": seed or int(t0) % 1000000,
-                        "steps": num_inference_steps,
-                        "cfg": guidance_scale,
-                        "sampler_name": "euler_ancestral",  # Más rápido para img2img
-                        "scheduler": "simple",  # Más rápido que "normal"
-                        "denoise": denoise  # img2img: 0.75 permite edición manteniendo estructura
-                    }
-                },
-                # VAE Decode (con --lowvram, ComfyUI usa tiled automático si hay OOM)
-                "9": {
-                    "class_type": "VAEDecode",
-                    "inputs": {"samples": ["8", 0], "vae": ["4", 0]}
-                },
-                # Save image
-                "10": {
-                    "class_type": "SaveImage",
-                    "inputs": {
-                        "images": ["9", 0],
-                        "filename_prefix": "QwenEdit_output"
-                    }
-                }
-            }
-            
-            # Queue workflow
-            r = requests.post(f"{COMFY}/prompt", json={"prompt": workflow})
-            if r.status_code != 200:
-                raise Exception(f"Queue failed: {r.text}")
-            
-            pid = r.json()["prompt_id"]
-            print(f"[QwenEdit] Prompt queued: {pid}", flush=True)
-            
-            # Wait for completion
-            # Optimizado: euler_ancestral + simple scheduler = más rápido
-            max_wait = 1800  # 30 minutos (reducido de 45 por optimización)
-            last_comfy_check = 0
-            
-            for i in range(max_wait):
-                time.sleep(1)
-                
-                # Mostrar progreso cada 2 minutos
-                if i > 0 and i % 120 == 0:
-                    elapsed_min = i / 60
-                    print(f"[QwenEdit] ⏳ Procesando... {elapsed_min:.1f} min transcurridos", flush=True)
-                
-                # Verificar que ComfyUI sigue vivo cada 10 segundos
-                if i - last_comfy_check >= 10:
-                    try:
-                        health = requests.get(f"{COMFY}/system_stats", timeout=15)
-                        if health.status_code != 200:
-                            raise Exception("ComfyUI process murió durante el procesamiento")
-                        last_comfy_check = i
-                    except requests.exceptions.ConnectionError:
-                        raise Exception("ComfyUI se cerró inesperadamente - posible error de VRAM")
-                    except requests.exceptions.ReadTimeout:
-                        pass
-                
+            check_request()
+            steps = model["steps"] if model["fixed_sampling"] or num_inference_steps is None else num_inference_steps
+            cfg = model["cfg"] if model["fixed_sampling"] or guidance_scale is None else guidance_scale
+            strength = model["denoise"] if model["fixed_sampling"] or denoise is None else denoise
+            if (type(steps) is not int or steps < 1
+                    or not math.isfinite(float(cfg)) or float(cfg) <= 0
+                    or not math.isfinite(float(strength)) or not 0 <= float(strength) <= 1):
+                raise ValueError("Parámetros Qwen no válidos")
+            actual_seed = seed if seed is not None else int(time.time()) % 1000000
+            reference, mapping = prepare_reference_canvas(image, **settings["reference_canvas"])
+            base_url = get_comfyui_url()
+            client_id = new_client_id()
+            input_name = f"{settings['upload_prefix']}_{client_id}.png"
+            buffer = io.BytesIO()
+            reference.save(buffer, "PNG")
+            buffer.seek(0)
+            uploaded = request(
+                "post", "upload/image", files={"image": (input_name, buffer, "image/png")},
+            ).json()
+            name, subfolder = uploaded.get("name"), uploaded.get("subfolder") or ""
+            if not isinstance(name, str) or not name or not isinstance(subfolder, str):
+                raise ValueError("ComfyUI devolvió un nombre de upload inválido")
+            input_name = "/".join(part for part in (subfolder.replace("\\", "/").strip("/"), name) if part)
+            workflow = self._build_workflow(
+                version, input_name, names, model, prompt, actual_seed,
+                steps, float(cfg), float(strength), settings["output_prefix"],
+            )
+            check_request()
+            queued = request(
+                "post", "prompt", json={"prompt": workflow, "client_id": client_id},
+            ).json()
+            prompt_id = queued.get("prompt_id")
+            if not isinstance(prompt_id, str) or not prompt_id:
+                raise ValueError("ComfyUI no devolvió prompt_id")
+            print(f"[QwenEdit] {version}: {steps} pasos, CFG {cfg}; prompt={prompt_id}", flush=True)
+            metadata, note = wait_for_comfy_image(
+                base_url, prompt_id,
+                timeout=check_request(),
+                poll_interval=float(settings["poll_interval_seconds"]),
+                steps_hint=steps,
+                progress_callback=progress_callback,
+                cancel_check=cancel_check,
+                node_names={key: node["class_type"] for key, node in workflow.items()},
+                client_id=client_id,
+            )
+            if metadata is None:
+                raise RuntimeError(note)
+            prompt_done = True
+            response = request("get", "view", params={
+                "filename": metadata["filename"],
+                "subfolder": metadata.get("subfolder", ""),
+                "type": metadata.get("type", "output"),
+            })
+            with Image.open(io.BytesIO(response.content)) as decoded:
+                output = decoded.convert("RGB")
+            # Qwen 2.1 chooses its own pixel budget; undo that scaling before padding.
+            if output.size != mapping.canvas_size:
+                output = output.resize(mapping.canvas_size, Image.Resampling.LANCZOS)
+            output = mapping.restore(output)
+            check_request()
+            elapsed = time.monotonic() - started
+            record_execution(f"Qwen Image Edit ({version})", names["model_file"])
+            return GenResult(output, elapsed), f"OK ({elapsed:.1f}s)"
+        except Exception as error:
+            note = str(error)
+            if submitted_client_id and not prompt_id:
                 try:
-                    r = requests.get(f"{COMFY}/history/{pid}", timeout=30)
-                except requests.exceptions.ConnectionError:
-                    raise Exception("Conexión con ComfyUI perdida durante el procesamiento")
-                except requests.exceptions.ReadTimeout:
-                    continue
-                
-                if r.status_code == 200:
-                    data = r.json()
-                    if pid in data:
-                        outputs = data[pid].get("outputs", {})
-                        
-                        # Verificar si hubo errores en el procesamiento
-                        status = data[pid].get("status", {})
-                        if status.get("status_str") == "error":
-                            error_msg = status.get("messages", ["Error desconocido en ComfyUI"])
-                            if isinstance(error_msg, list) and len(error_msg) > 0:
-                                if isinstance(error_msg[0], list):
-                                    error_msg = [str(m) for sublist in error_msg for m in sublist]
-                                else:
-                                    error_msg = [str(m) for m in error_msg]
-                            raise Exception(f"ComfyUI error: {'; '.join(error_msg)}")
+                    recovered = self._stop_unacknowledged_prompt(base_url, submitted_client_id, settings)
+                except Exception as cleanup_error:
+                    recovered = False
+                    note += f"; fallo recuperando el acuse: {cleanup_error}"
+                note += (
+                    "; tarea propia recuperada y detenida" if recovered else
+                    f"; no se pudo confirmar la retirada de la tarea client_id={submitted_client_id}"
+                )
+            if prompt_id and not prompt_done:
+                try:
+                    stopped = stop_comfy_prompt(
+                        base_url, prompt_id, timeout=float(settings["stop_timeout_seconds"]),
+                    )
+                    if not stopped:
+                        note += "; ComfyUI sigue ocupado por esta tarea"
+                except Exception as cleanup_error:
+                    note += f"; no se pudo liberar esta tarea: {cleanup_error}"
+            print(f"[QwenEdit] {note}", flush=True)
+            return None, note
 
-                        for node_id, node_out in outputs.items():
-                            if "images" in node_out:
-                                for im in node_out["images"]:
-                                    vr = requests.get(
-                                        f"{COMFY}/view?filename={im['filename']}&subfolder={im.get('subfolder', '')}"
-                                    )
-                                    if vr.status_code == 200:
-                                        elapsed = time.time() - t0
-                                        print(f"[QwenEdit] OK en {elapsed:.1f}s", flush=True)
-                                        return (
-                                            GenResult(
-                                                image=Image.open(io.BytesIO(vr.content)),
-                                                time_taken=elapsed
-                                            ),
-                                            f"OK ({elapsed:.1f}s)"
-                                        )
-            
-            raise Exception("Timeout (>30 min) — Qwen demasiado grande para 8GB VRAM. Usa LongCat o FLUX.")
-            
-        except Exception as e:
-            print(f"[QwenEdit] ERROR: {str(e)}", flush=True)
-            import traceback
-            traceback.print_exc()
-            return None, str(e)
-    
+    @staticmethod
+    def _stop_unacknowledged_prompt(base_url, client_id, settings):
+        """An accepted POST may lose its reply; search only our unique client_id."""
+        deadline = time.monotonic() + float(settings["stop_timeout_seconds"])
+        while time.monotonic() < deadline:
+            try:
+                response = requests.get(
+                    f"{base_url}/queue",
+                    timeout=min(float(settings["request_timeout_seconds"]), deadline - time.monotonic()),
+                )
+                response.raise_for_status()
+                queue = response.json()
+                for item in queue.get("queue_running", []) + queue.get("queue_pending", []):
+                    if len(item) > 3 and isinstance(item[3], dict) and item[3].get("client_id") == client_id:
+                        return stop_comfy_prompt(
+                            base_url, item[1], timeout=max(0, deadline - time.monotonic()),
+                        )
+            except (requests.RequestException, ValueError, TypeError) as error:
+                print(f"[QwenEdit] Recuperación del acuse: {error}", flush=True)
+            remaining = deadline - time.monotonic()
+            if remaining > 0:
+                time.sleep(min(float(settings["poll_interval_seconds"]), remaining))
+        return False
+
+    @staticmethod
+    def _build_workflow(version, input_name, names, model, prompt, seed,
+                        steps, cfg, denoise, output_prefix):
+        graph = {
+            "1": {"class_type": "LoadImage", "inputs": {"image": input_name, "upload": "image"}},
+            "2": {"class_type": "UnetLoaderGGUF", "inputs": {"unet_name": names["model_file"], "device": "default"}},
+            "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": names["clip_file"], "type": "qwen_image"}},
+            "4": {"class_type": "VAELoader" if version == "qwen21" else "QwenVAELoader",
+                  "inputs": {"vae_name": names["vae_file"]}},
+        }
+        if version == "qwen21":
+            graph.update({
+                "5": {"class_type": "TextEncodeQwenImage21", "inputs": {
+                    "clip": ["3", 0], "prompt": prompt,
+                    "negative_prompt": model["negative_prompt"], "vae": ["4", 0],
+                    "resolution": model["resolution"], "images.image_1": ["1", 0],
+                }},
+                "6": {"class_type": "KSampler", "inputs": {
+                    "model": ["2", 0], "positive": ["5", 0], "negative": ["5", 1],
+                    "latent_image": ["5", 2], "seed": seed, "steps": steps, "cfg": cfg,
+                    "sampler_name": model["sampler"], "scheduler": model["scheduler"], "denoise": denoise,
+                }},
+                "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["4", 0]}},
+                "8": {"class_type": "SaveImage", "inputs": {"images": ["7", 0], "filename_prefix": output_prefix}},
+            })
+        else:
+            graph.update({
+                "5": {"class_type": "VAEEncode", "inputs": {"pixels": ["1", 0], "vae": ["4", 0]}},
+                "6": {"class_type": "TextEncodeQwenImageEdit", "inputs": {
+                    "clip": ["3", 0], "prompt": prompt, "vae": ["4", 0], "image": ["1", 0],
+                }},
+                "7": {"class_type": "TextEncodeQwenImageEdit", "inputs": {
+                    "clip": ["3", 0], "prompt": model["negative_prompt"], "vae": ["4", 0], "image": None,
+                }},
+                "8": {"class_type": "KSampler", "inputs": {
+                    "model": ["2", 0], "positive": ["6", 0], "negative": ["7", 0],
+                    "latent_image": ["5", 0], "seed": seed, "steps": steps, "cfg": cfg,
+                    "sampler_name": model["sampler"], "scheduler": model["scheduler"], "denoise": denoise,
+                }},
+                "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["4", 0]}},
+                "10": {"class_type": "SaveImage", "inputs": {"images": ["9", 0], "filename_prefix": output_prefix}},
+            })
+        return graph
+
     def unload(self):
         self._loaded = False
 
+
 _client = None
+
 
 def get_qwen_edit_comfy_client() -> QwenEditComfyClient:
     global _client
@@ -317,6 +302,6 @@ def get_qwen_edit_comfy_client() -> QwenEditComfyClient:
         _client = QwenEditComfyClient()
     return _client
 
+
 def is_qwen_edit_available() -> bool:
-    c = get_qwen_edit_comfy_client()
-    return c.is_available()
+    return get_qwen_edit_comfy_client().is_available()

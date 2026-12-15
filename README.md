@@ -8,7 +8,7 @@
 
 <br>
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1497-2563eb?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-v5.1573-2563eb?style=for-the-badge)
 ![Procesamiento](https://img.shields.io/badge/procesamiento-local-16a34a?style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-64748b?style=for-the-badge)
 
@@ -57,6 +57,12 @@ flowchart TB
 Generate, Image Editor y Animate comparten ComfyUI; Face Swap y Mejorar fotos
 usan sus propios pipelines locales. Los modelos y motores disponibles dependen
 de lo instalado y de la configuración de cada equipo.
+
+El backend instalado es ComfyUI 0.48.2. Qwen Image 2.1 Turbo está en evaluación:
+Auto sigue configurado con LongCat. La [reparación del cliente Qwen](docs/REPARACION_CLIENTE_QWEN_2026-12-14.md)
+recoge los contratos corregidos y su verificación. La integración local y el
+cierre visual general siguen pendientes; la [revisión global](docs/REVISION_GLOBAL_Y_MOTOR_2026-12-14.md)
+conserva el diagnóstico anterior.
 
 ## 🪄 Mejorar fotos: manual o Autopilot
 
@@ -139,11 +145,16 @@ docs/                Guías e historial del proyecto
 | [Pendientes del proyecto](spec/03-PENDIENTES.md) | Deudas, límites y verificaciones abiertas. |
 | [Pendientes visuales](docs/PENDIENTES_2026-11-13.md) | Categorías que aún requieren evaluación visual. |
 | [App Android](android_app/README_APK.md) | Conexión, contratos y compilación local del APK. |
+| [Qwen regional y UI v5.1570](docs/QWEN_REGIONAL_UI_2026-12-14.md) | Qwen en selección/zona medida con exterior protegido, UI en Avanzado y verificación final. |
+| [Reparación actual v5.1569](docs/REPARACION_CLIENTE_QWEN_2026-12-14.md) | Contratos Qwen corregidos, pruebas y límites de integración. |
+| [Revisión global v5.1568](docs/REVISION_GLOBAL_Y_MOTOR_2026-12-14.md) | Diagnóstico del motor y estado de todas las funciones. |
+| [Continuación histórica v5.1557](docs/CONTINUACION_EDITOR_2026-12-13.md) | Cuerpo verificado; distinción automática color/material aún experimental. |
+| [Reparaciones v5.1554](docs/REPARACIONES_2026-12-13.md) | Auditoría, pruebas reales y fallos visuales de esa versión. |
 | [Bitácora](MEMORY.md) | Decisiones, cambios y resultados de pruebas. |
 
 ## ✅ Calidad y estado
 
-**Versión actual: v5.1497.** AutoAuto está en desarrollo activo. Los probes
+**Versión actual: v5.1573.** AutoAuto está en desarrollo activo. Los probes
 técnicos comprueban contratos, ejecución y regresiones; no prueban por sí solos
 que una edición o mejora sea visualmente correcta. Las funciones de imagen se
 consideran validadas visualmente solo después de revisar resultados reales y

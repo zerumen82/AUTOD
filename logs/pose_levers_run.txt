@@ -1,0 +1,724 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontr├│ NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+
+[ComfyLauncher] ========================================
+[ComfyLauncher] INICIANDO ComfyUI en puerto 8188
+[ComfyLauncher] ========================================
+
+[ComfyLauncher] Puerto establecido: 8188
+[ComfyLauncher] VRAM detectada: 8GB ÔåÆ usando normal (por defecto)
+[ComfyLauncher] Ejecutando: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe -u D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\main.py --port 8188 --reserve-vram 2.0 --temp-directory D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime --disable-async-offload --disable-dynamic-vram
+[ComfyLauncher] Directorio: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI
+[ComfyLauncher] Python: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ComfyLauncher] ---------------------------------------
+[ComfyLauncher] Proceso creado (PID: 19376)
+
+[ComfyLauncher] Esperando respuesta de ComfyUI...
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.tables
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.types
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[ComfyUI] [32m[INFO][0m setup plugin alembic.autogenerate.comments
+[ComfyUI] [1m[33m[WARNING][0m On windows we are currently forcing single GPU mode in ComfyUI due to a Nvidia related issue, if you want to disable this use: --cuda-device all
+[ComfyUI] [32m[INFO][0m Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] [32m[INFO][0m Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] [32m[INFO][0m Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+[ComfyUI] [32m[INFO][0m Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] Prestartup times for custom nodes:
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] [1m[33m[WARNING][0m WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[ComfyUI] WARNING WARNING WARNING
+[ComfyUI] If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+[ComfyUI] 
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'channel_scale', 'channel_scale_backward', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'loha_bypass', 'loha_bypass_backward', 'loha_merge', 'loha_merge_backward', 'lokr_bypass', 'lokr_bypass_backward', 'lokr_merge', 'lokr_merge_backward', 'lora_bypass', 'lora_bypass_backward', 'lora_merge', 'lora_merge_backward', 'na3d', 'oft_apply', 'oft_apply_backward', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'vsa2_attn', 'w4a8_int8_linear', 'w4a8_packed_linear', 'weight_decompose', 'weight_decompose_backward', 'window_attention']}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend tilelang: {'available': False, 'disabled': False, 'unavailable_reason': 'TileLang is not installed', 'capabilities': []}
+[ComfyUI] [32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_hit_on_mesh', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'vsa2_attn', 'w4a8_int8_linear', 'w4a8_packed_linear', 'window_attention']}
+[ComfyUI] [32m[INFO][0m Checkpoint files will always be loaded safely.
+[ComfyUI] [32m[INFO][0m Total VRAM 8192 MB, total RAM 32713 MB
+[ComfyUI] [32m[INFO][0m pytorch version: 2.8.0+cu128
+[ComfyUI] [32m[INFO][0m Set vram state to: NORMAL_VRAM
+[ComfyUI] [32m[INFO][0m Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+[ComfyUI] [32m[INFO][0m Enabled pinned memory 13085.0
+[ComfyUI] [32m[INFO][0m Using pytorch attention
+[ComfyUI] [32m[INFO][0m Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+[ComfyUI] [32m[INFO][0m ComfyUI version: 0.48.2
+[ComfyUI] [32m[INFO][0m comfy-aimdo version: 0.6.2
+[ComfyUI] [32m[INFO][0m comfy-kitchen version: 0.2.43
+[ComfyUI] [1m[33m[WARNING][0m WARNING: Python 3.10 will be EOL on October 31 2026, please consider upgrading to a newer version.
+[ComfyUI] [1m[33m[WARNING][0m Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon. If you use gguf we recommend keeping dynamic vram enabled and using native ComfyUI model formats instead. ComfyUI native formats like fp8, int8 and w4a8 will be faster even if they are larger than your memory.
+[ComfyUI] [32m[INFO][0m Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+[ComfyUI] [32m[INFO][0m comfyui-frontend-package version: 1.61.13
+[ComfyUI] [32m[INFO][0m comfyui-workflow-templates version: 0.11.132
+[ComfyUI] [32m[INFO][0m comfyui-embedded-docs version: 0.5.19
+[ComfyUI] [32m[INFO][0m comfy-aimdo version: 0.6.2
+[ComfyUI] [32m[INFO][0m comfy-kitchen version: 0.2.43
+[ComfyUI] [32m[INFO][0m [Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+[ComfyUI] [32m[INFO][0m Asset seeder disabled
+[ComfyUI] [32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[ComfyUI] W1214 23:53:07.260562 18716 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[ComfyUI] [32m[INFO][0m ComfyUI-GGUF: Allowing full torch compile
+[ComfyUI] [1m[33m[WARNING][0m Warning: Could not load sageattention: No module named 'triton'
+[ComfyUI] [1m[33m[WARNING][0m sageattention package is not installed, sageattention will not be available
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] Import times for custom nodes:
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+[ComfyUI] [32m[INFO][0m    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+[ComfyUI] [32m[INFO][0m    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+[ComfyUI] [32m[INFO][0m    2.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+[ComfyUI] [32m[INFO][0m    3.5 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+[ComfyUI] [32m[INFO][0m   17.8 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] [32m[INFO][0m
+[ComfyUI] [32m[INFO][0m Using RAM pressure cache.
+[ComfyUI] [32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[ComfyUI] [1m[33m[WARNING][0m [33m
+[ComfyUI] ========================================================================
+[ComfyUI] WARNING: PYTORCH CUDA VERSION BELOW 13.0
+[ComfyUI] Your GPU has compute capability 8.6 (Turing or newer).
+[ComfyUI] PyTorch is using CUDA 12.8.
+[ComfyUI] Performance will be terrible with PyTorch CUDA versions below 13.0.
+[ComfyUI] Please upgrade PyTorch to a CUDA 13.0 or newer build (cu130 or newer).
+[ComfyUI] Update your NVIDIA driver if needed to use that build.
+[ComfyUI] ========================================================================[0m
+[ComfyUI] [32m[INFO][0m Starting server
+[ComfyUI] 
+[ComfyUI] [32m[INFO][0m To see the GUI go to: http://127.0.0.1:8188
+
+[ComfyLauncher] OK ComfyUI INICIADO (tiempo: 81.3s)
+[ComfyLauncher] URL: http://127.0.0.1:8188
+[ComfyLauncher] ========================================
+
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+ [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 5 8 9 1 3 9 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 0 }   f o r   o u t p u t   5 0 0  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 0 0 3 3 7 8   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 4 }   f o r   o u t p u t   4 9 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 0 0 7 2 2 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 2 0 4 8 , 1 }   f o r   o u t p u t   4 9 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 0 8 0 4 2 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 0 }   f o r   o u t p u t   4 7 7  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 0 8 8 0 4 0   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 4 }   f o r   o u t p u t   4 7 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 0 9 4 6 7 6   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 3 2 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 8 1 9 2 , 1 }   f o r   o u t p u t   4 7 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 4 6 3 7 6 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 0 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 0 }   f o r   o u t p u t   4 5 4  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 6 7 9 2 3 5 4   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 4 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 4 }   f o r   o u t p u t   4 5 1  [ m 
+  [ 0 ; 9 3 m 2 0 2 6 - 1 2 - 1 4   2 3 : 5 3 : 3 1 . 7 1 0 4 6 0 5   [ W : o n n x r u n t i m e : ,   e x e c u t i o n _ f r a m e . c c : 8 7 4   o n n x r u n t i m e : : E x e c u t i o n F r a m e : : V e r i f y O u t p u t S i z e s ]   E x p e c t e d   s h a p e   f r o m   m o d e l   o f   { 1 2 8 0 0 , 1 }   d o e s   n o t   m a t c h   a c t u a l   s h a p e   o f   { 3 2 7 6 8 , 1 }   f o r   o u t p u t   4 4 8  [ m 
+ ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    yes
+ggml_cuda_init: GGML_CUDA_FORCE_CUBLAS: no
+ggml_cuda_init: found 1 CUDA devices:
+  Device 0: NVIDIA GeForce RTX 3060 Ti, compute capability 8.6, VMM: yes
+[ElementSelection] Moondream: proyector en GPU listo
+clip_model_load: loaded meta data with 19 key-value pairs and 457 tensors from D:\PROJECTS\AUTOAUTO\models\moondream\moondream2-mmproj-f16.gguf
+clip_model_load: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+clip_model_load: - kv   0:                       general.architecture str              = clip
+clip_model_load: - kv   1:                      clip.has_text_encoder bool             = false
+clip_model_load: - kv   2:                    clip.has_vision_encoder bool             = true
+clip_model_load: - kv   3:                   clip.has_llava_projector bool             = true
+clip_model_load: - kv   4:                          general.file_type u32              = 1
+clip_model_load: - kv   5:                               general.name str              = vikhyatk/moondream2
+clip_model_load: - kv   6:                        general.description str              = image encoder for vikhyatk/moondream2
+clip_model_load: - kv   7:                        clip.projector_type str              = mlp
+clip_model_load: - kv   8:                     clip.vision.image_size u32              = 378
+clip_model_load: - kv   9:                     clip.vision.patch_size u32              = 14
+clip_model_load: - kv  10:               clip.vision.embedding_length u32              = 1152
+clip_model_load: - kv  11:            clip.vision.feed_forward_length u32              = 4304
+clip_model_load: - kv  12:                 clip.vision.projection_dim u32              = 2048
+clip_model_load: - kv  13:           clip.vision.attention.head_count u32              = 16
+clip_model_load: - kv  14:   clip.vision.attention.layer_norm_epsilon f32              = 0.000001
+clip_model_load: - kv  15:                    clip.vision.block_count u32              = 28
+clip_model_load: - kv  16:                     clip.vision.image_mean arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+clip_model_load: - kv  17:                      clip.vision.image_std arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+clip_model_load: - kv  18:                              clip.use_gelu bool             = true
+clip_model_load: - type  f32:  285 tensors
+clip_model_load: - type  f16:  172 tensors
+clip_model_load: CLIP using CUDA backend
+clip_model_load: params backend buffer size =  867.61 MB (457 tensors)
+key clip.vision.image_grid_pinpoints not found in file
+key clip.vision.mm_patch_merge_type not found in file
+key clip.vision.image_crop_resolution not found in file
+clip_model_load: compute allocated memory: 50.10 MB
+llama_load_model_from_file: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) - 6220 MiB free
+llama_model_loader: loaded meta data with 19 key-value pairs and 245 tensors from D:\PROJECTS\AUTOAUTO\models\moondream\moondream2-text-model-f16.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = phi2
+llama_model_loader: - kv   1:                               general.name str              = moondream2
+llama_model_loader: - kv   2:                        phi2.context_length u32              = 2048
+llama_model_loader: - kv   3:                      phi2.embedding_length u32              = 2048
+llama_model_loader: - kv   4:                   phi2.feed_forward_length u32              = 8192
+llama_model_loader: - kv   5:                           phi2.block_count u32              = 24
+llama_model_loader: - kv   6:                  phi2.attention.head_count u32              = 32
+llama_model_loader: - kv   7:               phi2.attention.head_count_kv u32              = 32
+llama_model_loader: - kv   8:          phi2.attention.layer_norm_epsilon f32              = 0.000010
+llama_model_loader: - kv   9:                  phi2.rope.dimension_count u32              = 32
+llama_model_loader: - kv  10:                          general.file_type u32              = 1
+llama_model_loader: - kv  11:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  12:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  13:                      tokenizer.ggml.tokens arr[str,51200]   = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  14:                  tokenizer.ggml.token_type arr[i32,51200]   = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  15:                      tokenizer.ggml.merges arr[str,50000]   = ["─á t", "─á a", "h e", "i n", "r e",...
+llama_model_loader: - kv  16:                tokenizer.ggml.bos_token_id u32              = 50256
+llama_model_loader: - kv  17:                tokenizer.ggml.eos_token_id u32              = 50256
+llama_model_loader: - kv  18:            tokenizer.ggml.unknown_token_id u32              = 50256
+llama_model_loader: - type  f32:  147 tensors
+llama_model_loader: - type  f16:   98 tensors
+llm_load_vocab: missing pre-tokenizer type, using: 'default'
+llm_load_vocab:                                             
+llm_load_vocab: ************************************        
+llm_load_vocab: GENERATION QUALITY WILL BE DEGRADED!        
+llm_load_vocab: CONSIDER REGENERATING THE MODEL             
+llm_load_vocab: ************************************        
+llm_load_vocab:                                             
+llm_load_vocab: special tokens cache size = 944
+llm_load_vocab: token to piece cache size = 0.3151 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = phi2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 51200
+llm_load_print_meta: n_merges         = 50000
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 2048
+llm_load_print_meta: n_embd           = 2048
+llm_load_print_meta: n_layer          = 24
+llm_load_print_meta: n_head           = 32
+llm_load_print_meta: n_head_kv        = 32
+llm_load_print_meta: n_rot            = 32
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 64
+llm_load_print_meta: n_embd_head_v    = 64
+llm_load_print_meta: n_gqa            = 1
+llm_load_print_meta: n_embd_k_gqa     = 2048
+llm_load_print_meta: n_embd_v_gqa     = 2048
+llm_load_print_meta: f_norm_eps       = 1.0e-05
+llm_load_print_meta: f_norm_rms_eps   = 0.0e+00
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 8192
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 10000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 2048
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 1B
+llm_load_print_meta: model ftype      = F16
+llm_load_print_meta: model params     = 1.42 B
+llm_load_print_meta: model size       = 2.64 GiB (16.01 BPW) 
+llm_load_print_meta: general.name     = moondream2
+llm_load_print_meta: BOS token        = 50256 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 50256 '<|endoftext|>'
+llm_load_print_meta: EOT token        = 50256 '<|endoftext|>'
+llm_load_print_meta: UNK token        = 50256 '<|endoftext|>'
+llm_load_print_meta: LF token         = 128 '├ä'
+llm_load_print_meta: EOG token        = 50256 '<|endoftext|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: tensor 'token_embd.weight' (f16) (and 244 others) cannot be used with preferred buffer type CPU_AARCH64, using CPU instead
+llm_load_tensors: offloading 0 repeating layers to GPU
+llm_load_tensors: offloaded 0/25 layers to GPU
+llm_load_tensors:   CPU_Mapped model buffer size =  2706.27 MiB
+................................................................................
+llama_new_context_with_model: n_seq_max     = 1
+llama_new_context_with_model: n_ctx         = 1024
+llama_new_context_with_model: n_ctx_per_seq = 1024
+llama_new_context_with_model: n_batch       = 512
+llama_new_context_with_model: n_ubatch      = 512
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 10000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (1024) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+llama_kv_cache_init:        CPU KV buffer size =   192.00 MiB
+llama_new_context_with_model: KV self size  =  192.00 MiB, K (f16):   96.00 MiB, V (f16):   96.00 MiB
+llama_new_context_with_model:        CPU  output buffer size =     0.20 MiB
+llama_new_context_with_model:      CUDA0 compute buffer size =   304.00 MiB
+llama_new_context_with_model:  CUDA_Host compute buffer size =    10.01 MiB
+llama_new_context_with_model: graph nodes  = 921
+llama_new_context_with_model: graph splits = 294 (with bs=512), 1 (with bs=1)
+CUDA : ARCHS = 500,520,530,600,610,620,700,720,750,800,860,870,890,900 | FORCE_MMQ = 1 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | 
+Model metadata: {'general.architecture': 'phi2', 'phi2.context_length': '2048', 'general.name': 'moondream2', 'phi2.attention.head_count_kv': '32', 'phi2.embedding_length': '2048', 'tokenizer.ggml.add_bos_token': 'false', 'phi2.feed_forward_length': '8192', 'tokenizer.ggml.bos_token_id': '50256', 'phi2.block_count': '24', 'phi2.attention.head_count': '32', 'phi2.attention.layer_norm_epsilon': '0.000010', 'phi2.rope.dimension_count': '32', 'tokenizer.ggml.eos_token_id': '50256', 'general.file_type': '1', 'tokenizer.ggml.model': 'gpt2', 'tokenizer.ggml.unknown_token_id': '50256'}
+data:image/jpeg;base64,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
+
+Question: Describe the visible objects, people and things in this image in one short sentence.
+
+Answer:
+encode_image_with_clip: image embedding created: 729 tokens
+
+encode_image_with_clip: image encoded in   458.43 ms by CLIP (    0.63 ms per image patch)
+Llama.generate: 753 prefix-match hit, remaining 1 prompt tokens to eval
+llama_perf_context_print:        load time =     129.50 ms
+llama_perf_context_print: prompt eval time =       0.00 ms /   755 tokens (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /    30 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =    4399.56 ms /   785 tokens
+llama_load_model_from_file: using device CUDA0 (NVIDIA GeForce RTX 3060 Ti) - 7102 MiB free
+llama_model_loader: loaded meta data with 26 key-value pairs and 435 tensors from D:\PROJECTS\AUTOAUTO\models\llm\qwen2.5-3b-instruct-q4_k_m.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = qwen2.5-3b-instruct
+llama_model_loader: - kv   3:                            general.version str              = v0.1-v0.1
+llama_model_loader: - kv   4:                           general.finetune str              = qwen2.5-3b-instruct
+llama_model_loader: - kv   5:                         general.size_label str              = 3.4B
+llama_model_loader: - kv   6:                          qwen2.block_count u32              = 36
+llama_model_loader: - kv   7:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 2048
+llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 11008
+llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 16
+llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 2
+llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  14:                          general.file_type u32              = 15
+llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["─á ─á", "─á─á ─á─á", "i n", "─á t",...
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  181 tensors
+llama_model_loader: - type q4_K:  217 tensors
+llama_model_loader: - type q6_K:   37 tensors
+llm_load_vocab: control token: 151661 '<|fim_suffix|>' is not marked as EOG
+llm_load_vocab: control token: 151649 '<|box_end|>' is not marked as EOG
+llm_load_vocab: control token: 151647 '<|object_ref_end|>' is not marked as EOG
+llm_load_vocab: control token: 151654 '<|vision_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151659 '<|fim_prefix|>' is not marked as EOG
+llm_load_vocab: control token: 151648 '<|box_start|>' is not marked as EOG
+llm_load_vocab: control token: 151644 '<|im_start|>' is not marked as EOG
+llm_load_vocab: control token: 151646 '<|object_ref_start|>' is not marked as EOG
+llm_load_vocab: control token: 151650 '<|quad_start|>' is not marked as EOG
+llm_load_vocab: control token: 151651 '<|quad_end|>' is not marked as EOG
+llm_load_vocab: control token: 151652 '<|vision_start|>' is not marked as EOG
+llm_load_vocab: control token: 151653 '<|vision_end|>' is not marked as EOG
+llm_load_vocab: control token: 151655 '<|image_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151656 '<|video_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151660 '<|fim_middle|>' is not marked as EOG
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 151936
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 32768
+llm_load_print_meta: n_embd           = 2048
+llm_load_print_meta: n_layer          = 36
+llm_load_print_meta: n_head           = 16
+llm_load_print_meta: n_head_kv        = 2
+llm_load_print_meta: n_rot            = 128
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 128
+llm_load_print_meta: n_embd_head_v    = 128
+llm_load_print_meta: n_gqa            = 8
+llm_load_print_meta: n_embd_k_gqa     = 256
+llm_load_print_meta: n_embd_v_gqa     = 256
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 11008
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 1000000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 32768
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 3B
+llm_load_print_meta: model ftype      = Q4_K - Medium
+llm_load_print_meta: model params     = 3.40 B
+llm_load_print_meta: model size       = 1.95 GiB (4.94 BPW) 
+llm_load_print_meta: general.name     = qwen2.5-3b-instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 '├ä─¼'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: tensor 'token_embd.weight' (q4_K) (and 434 others) cannot be used with preferred buffer type CPU_AARCH64, using CPU instead
+llm_load_tensors: offloading 0 repeating layers to GPU
+llm_load_tensors: offloaded 0/37 layers to GPU
+llm_load_tensors:   CPU_Mapped model buffer size =  2001.74 MiB
+..................................................................................
+llama_new_context_with_model: n_seq_max     = 1
+llama_new_context_with_model: n_ctx         = 2048
+llama_new_context_with_model: n_ctx_per_seq = 2048
+llama_new_context_with_model: n_batch       = 512
+llama_new_context_with_model: n_ubatch      = 512
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 1000000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_kv_cache_init:        CPU KV buffer size =    72.00 MiB
+llama_new_context_with_model: KV self size  =   72.00 MiB, K (f16):   36.00 MiB, V (f16):   36.00 MiB
+llama_new_context_with_model:        CPU  output buffer size =     0.58 MiB
+llama_new_context_with_model:      CUDA0 compute buffer size =   548.18 MiB
+llama_new_context_with_model:  CUDA_Host compute buffer size =     8.01 MiB
+llama_new_context_with_model: graph nodes  = 1266
+llama_new_context_with_model: graph splits = 508 (with bs=512), 1 (with bs=1)
+CUDA : ARCHS = 500,520,530,600,610,620,700,720,750,800,860,870,890,900 | FORCE_MMQ = 1 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | CUDA : ARCHS = 500,520,530,600,610,620,700,720,750,800,860,870,890,900 | FORCE_MMQ = 1 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | 
+Model metadata: {'general.name': 'qwen2.5-3b-instruct', 'general.architecture': 'qwen2', 'general.type': 'model', 'general.finetune': 'qwen2.5-3b-instruct', 'general.version': 'v0.1-v0.1', 'qwen2.block_count': '36', 'general.size_label': '3.4B', 'qwen2.context_length': '32768', 'qwen2.embedding_length': '2048', 'general.quantization_version': '2', 'tokenizer.ggml.bos_token_id': '151643', 'qwen2.feed_forward_length': '11008', 'qwen2.attention.head_count': '16', 'qwen2.attention.head_count_kv': '2', 'tokenizer.ggml.padding_token_id': '151643', 'qwen2.rope.freq_base': '1000000.000000', 'qwen2.attention.layer_norm_rms_epsilon': '0.000001', 'tokenizer.ggml.eos_token_id': '151645', 'general.file_type': '15', 'tokenizer.ggml.model': 'gpt2', 'tokenizer.ggml.pre': 'qwen2', 'tokenizer.ggml.add_bos_token': 'false', 'tokenizer.chat_template': '{%- if tools %}\n    {{- \'<|im_start|>system\\n\' }}\n    {%- if messages[0][\'role\'] == \'system\' %}\n        {{- messages[0][\'content\'] }}\n    {%- else %}\n        {{- \'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.\' }}\n    {%- endif %}\n    {{- "\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>" }}\n    {%- for tool in tools %}\n        {{- "\\n" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- "\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\"name\\": <function-name>, \\"arguments\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n" }}\n{%- else %}\n    {%- if messages[0][\'role\'] == \'system\' %}\n        {{- \'<|im_start|>system\\n\' + messages[0][\'content\'] + \'<|im_end|>\\n\' }}\n    {%- else %}\n        {{- \'<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n\' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == "user") or (message.role == "system" and not loop.first) or (message.role == "assistant" and not message.tool_calls) %}\n        {{- \'<|im_start|>\' + message.role + \'\\n\' + message.content + \'<|im_end|>\' + \'\\n\' }}\n    {%- elif message.role == "assistant" %}\n        {{- \'<|im_start|>\' + message.role }}\n        {%- if message.content %}\n            {{- \'\\n\' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- \'\\n<tool_call>\\n{"name": "\' }}\n            {{- tool_call.name }}\n            {{- \'", "arguments": \' }}\n            {{- tool_call.arguments | tojson }}\n            {{- \'}\\n</tool_call>\' }}\n        {%- endfor %}\n        {{- \'<|im_end|>\\n\' }}\n    {%- elif message.role == "tool" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}\n            {{- \'<|im_start|>user\' }}\n        {%- endif %}\n        {{- \'\\n<tool_response>\\n\' }}\n        {{- message.content }}\n        {{- \'\\n</tool_response>\' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}\n            {{- \'<|im_end|>\\n\' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- \'<|im_start|>assistant\\n\' }}\n{%- endif %}\n'}
+Available chat formats from metadata: chat_template.default
+Using gguf chat template: {%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- messages[0]['content'] }}
+    {%- else %}
+        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}
+    {%- endif %}
+    {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{{\"name\": <function-name>, \"arguments\": <args-json-object>}}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' }}
+    {%- else %}
+        {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- for message in messages %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) or (message.role == "assistant" and not message.tool_calls) %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {{- '<|im_start|>' + message.role }}
+        {%- if message.content %}
+            {{- '\n' + message.content }}
+        {%- endif %}
+        {%- for tool_call in message.tool_calls %}
+            {%- if tool_call.function is defined %}
+                {%- set tool_call = tool_call.function %}
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+
+Using chat eos_token: <|im_end|>
+Using chat bos_token: <|endoftext|>
+llama_perf_context_print:        load time =    1954.26 ms
+llama_perf_context_print: prompt eval time =       0.00 ms /   102 tokens (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /    31 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =    6156.13 ms /   133 tokens
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 63 a├▒os (1 cara(s))
+[ImgEditor] Composici├│n: midshot (face_ratio=0.041, top=0.11)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selector ignorado: medici├│n fuerte de ┬½camera┬╗ frente a la categor├¡a ┬½pose┬╗
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[FACE] FaceAnalysis CUDA liberado
+[ImgEditor] VRAM antes de ComfyUI: libre=7068MB de 8192MB, reservada por PyTorch local=0MB
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ImgEditor] Selector ┬½pose┬╗: eje pose elevado
+[ImgEditor] VRAM antes de ComfyUI: libre=7068MB de 8192MB, reservada por PyTorch local=0MB
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ComfyUI] [32m[INFO][0m got prompt
+[QwenCamera] <sks> left side view high-angle shot medium shot. Apply the complete edit request: The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is. 512x512
+[ComfyUI] En cola ComfyUI | 0% | paso 0/4 | transcurrido 0:00 | sin eventos WS | HTTP m├íx 0.00s | callback m├íx 0.00s
+[2026-12-14 23:54:33,347] INFO - Websocket connected
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=['D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\vae\\qwen_image_vae.safetensors']
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] [32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] [32m[INFO][0m Requested to load WanVAE
+[ComfyUI] [32m[INFO][0m loaded completely; 2092.00 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:08 | sin eventos WS | HTTP m├íx 0.25s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m gguf qtypes: Q6_K (29), F32 (141), Q4_K (169)
+[ComfyUI] [1m[33m[WARNING][0m Dequantizing token_embd.weight to prevent runtime OOM.
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:17 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Attenpting to find mmproj file for text encoder...
+[ComfyUI] [32m[INFO][0m Using mmproj 'Qwen2.5-VL-7B-Instruct-mmproj-f16.gguf' for text encoder 'Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf'.
+[ComfyUI] [32m[INFO][0m gguf qtypes: F32 (291), F16 (228)
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:25 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[ComfyUI] [32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] [32m[INFO][0m Requested to load QwenImageTEModel_
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:34 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:42 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:50 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 0:59 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 1:07 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 4230.80 MB usable, 4048.69 MB loaded, 2026.31 MB offloaded, 182.11 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [32m[INFO][0m Attempting to release mmap (20)
+[ComfyUI] [32m[INFO][0m Requested to load WanVAE
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 1:15 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Unloaded partially: 2371.81 MB freed, 1676.88 MB remains loaded, 265.58 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [32m[INFO][0m loaded completely; 354.99 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] [32m[INFO][0m loaded partially; 4212.68 MB usable, 4030.57 MB loaded, 2044.36 MB offloaded, 182.11 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [32m[INFO][0m gguf qtypes: F32 (1088), BF16 (6), Q5_K (26), Q8_0 (3), Q4_K (23), Q6_K (9), Q2_K (668), Q3_K (111)
+[ComfyUI] [32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] [32m[INFO][0m model_type FLUX
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[ComfyUI] Cargando modelo | 0% | paso 0/4 | transcurrido 1:24 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 1:30 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Requested to load QwenImage
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 1:38 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 1:46 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 1:54 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:03 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:11 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:19 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 3852.23 MB usable, 3816.48 MB loaded, 3413.38 MB offloaded, 35.48 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:27 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [34m[ComfyUI-Easy-Use] server: [0mv1.3.7 [92mLoaded[0m
+[ComfyUI] [34m[ComfyUI-Easy-Use] web root: [0mD:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use\web_version/v2 [92mLoaded[0m
+[ComfyUI] 
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:36 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:44 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 2:53 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Preparando generaci├│n | 0% | paso 0/4 | transcurrido 3:01 | sin eventos WS | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI]   0%|          | 0/4 [00:00<?, ?it/s]
+[ComfyUI] Sampler 1/4 | 25% | paso 1/4 | transcurrido 3:09 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Sampler 1/4 | 25% | paso 1/4 | transcurrido 3:17 | ├║ltimo evento WS hace 8.7s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI]  25%|##5       | 1/4 [00:40<02:00, 40.20s/it]
+[ComfyUI] Sampler 2/4 | 50% | paso 2/4 | transcurrido 3:21 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Sampler 2/4 | 50% | paso 2/4 | transcurrido 3:29 | ├║ltimo evento WS hace 8.5s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI]  50%|#####     | 2/4 [00:51<00:46, 23.34s/it]
+[ComfyUI] Sampler 3/4 | 75% | paso 3/4 | transcurrido 3:33 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] Sampler 3/4 | 75% | paso 3/4 | transcurrido 3:41 | ├║ltimo evento WS hace 9.0s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI]  75%|#######5  | 3/4 [01:03<00:18, 18.06s/it]
+[ComfyUI] 100%|##########| 4/4 [01:15<00:00, 15.59s/it]
+[ComfyUI] 100%|##########| 4/4 [01:15<00:00, 18.83s/it]
+[ComfyUI] [32m[INFO][0m Requested to load WanVAE
+[ComfyUI] Decodificando VAE | 100% | paso 4/4 | transcurrido 3:44 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.38s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded completely; 631.88 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] [32m[INFO][0m [32mPrompt executed in 228.52 seconds[0m
+[ComfyUI] [32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii-job for more information.
+[ComfyUI] Completado | 100% | paso 4/4 | transcurrido 3:50 | ├║ltimo evento WS hace 6.5s | HTTP m├íx 1.89s | callback m├íx 0.00s
+[ComfyUI] Tiempos: cliente monot├│nico=230.890s | reloj pared=230.893s | servidor=228.515s | HTTP m├íx=1.890s | callback m├íx=0.000s
+[ImgEditor] Motor ejecutado: Qwen C├ímara; modelo=qwen-image-edit-2511-Q2_K.gguf
+[TopTier] Malla facial 468 puntos inicializada
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[ImgEditor] Cambio de encuadre medido: score=1.00 {'center_shift': 10.568, 'area_change': 3.111, 'forehead_change': 0.624, 'yaw_change': 0.234, 'roll_change': 0.303, 'landmark_shift': 1.547}
+[ImgEditor] Qwen Camera OK (232s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucci├│n mixta enviada en la pasada de c├ímara | tama├▒o original por interpolaci├│n | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tama├▒o=0.53) | resultado visual no verificado
+RESULT {"case": "detailed_no_camera", "prompt": "The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is.", "bigcanvas": false, "entrance": "global", "seconds": 242.3, "note": "Qwen Camera OK (232s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucci├│n mixta enviada en la pasada de c├ímara | tama├▒o original por interpolaci├│n | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tama├▒o=0.53) | resultado visual no verificado", "compliant": null, "delivered": true, "models": [{"engine": "Qwen C├ímara", "model_file": "qwen-image-edit-2511-Q2_K.gguf"}], "progress_events": 221}
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 63 a├▒os (1 cara(s))
+[ImgEditor] Composici├│n: midshot (face_ratio=0.041, top=0.11)
+[ImgEditor] Selector ignorado: medici├│n fuerte de ┬½camera┬╗ frente a la categor├¡a ┬½pose┬╗
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[FACE] FaceAnalysis CUDA liberado
+[ImgEditor] VRAM antes de ComfyUI: libre=7068MB de 8192MB, reservada por PyTorch local=0MB
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ImgEditor] Selector ┬½pose┬╗: eje pose elevado
+[ImgEditor] VRAM antes de ComfyUI: libre=7068MB de 8192MB, reservada por PyTorch local=0MB
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ComfyUI] [32m[INFO][0m got prompt
+[QwenCamera] <sks> left side view high-angle shot medium shot. Apply the complete edit request: The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is. 512x512
+[ComfyUI] En cola ComfyUI | 0% | paso 0/4 | transcurrido 0:00 | sin eventos WS | HTTP m├íx 0.00s | callback m├íx 0.00s
+[2026-12-14 23:58:43,854] INFO - Websocket connected
+[ComfyUI] [32m[INFO][0m [32mPrompt executed in 0.18 seconds[0m
+[ComfyUI] Completado | 100% | paso 0/4 | transcurrido 0:01 | sin eventos WS | HTTP m├íx 0.06s | callback m├íx 0.00s
+[ComfyUI] Tiempos: cliente monot├│nico=1.125s | reloj pared=1.111s | servidor=0.176s | HTTP m├íx=0.063s | callback m├íx=0.000s
+[ImgEditor] Motor ejecutado: Qwen C├ímara; modelo=qwen-image-edit-2511-Q2_K.gguf
+[ImgEditor] Cambio de encuadre medido: score=1.00 {'center_shift': 10.568, 'area_change': 3.111, 'forehead_change': 0.624, 'yaw_change': 0.234, 'roll_change': 0.303, 'landmark_shift': 1.547}
+[ImgEditor] Qwen Camera OK (6s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucci├│n mixta enviada en la pasada de c├ímara | tama├▒o original por interpolaci├│n | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tama├▒o=0.53) | resultado visual no verificado
+RESULT {"case": "detailed_1536", "prompt": "The astronaut waves with her right arm raised high above her head and an open palm; her left hand holds the black helmet. Everything else stays as it is.", "bigcanvas": true, "entrance": "global", "seconds": 16.02, "note": "Qwen Camera OK (6s, 512x512) (<sks> left side view high-angle shot medium shot) | instrucci├│n mixta enviada en la pasada de c├ímara | tama├▒o original por interpolaci├│n | cambio de encuadre medido (score=1.00, desplazamiento=0.127, tama├▒o=0.53) | resultado visual no verificado", "compliant": null, "delivered": true, "models": [{"engine": "Qwen C├ímara", "model_file": "qwen-image-edit-2511-Q2_K.gguf"}], "progress_events": 3}
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object-0']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object-0'], engine=qwen_edit
+[ImgEditor] Selector ┬½pose┬╗: eje pose elevado
+[ImgEditor] VRAM antes de ComfyUI: libre=7068MB de 8192MB, reservada por PyTorch local=0MB
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ImgEditor] Selecci├│n: cambio de postura/├íngulo medido ÔåÆ Kontext img2img puro, marco reinterpretado (el texto manda; las caras de las dem├ís personas se conservan)
+[ComfyUI] [32m[INFO][0m got prompt
+[QwenEdit] qwen21: 8 pasos, CFG 1.0; prompt=a42b7aea-5e26-43f8-89ca-e51186ea1c44
+[ComfyUI] En cola ComfyUI | 0% | paso 0/8 | transcurrido 0:00 | sin eventos WS | HTTP m├íx 0.00s | callback m├íx 0.00s
+[2026-12-14 23:58:46,733] INFO - Websocket connected
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=['D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\vae\\qwen_image_2.1_vae_bf16.safetensors']
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] [32m[INFO][0m Using pytorch attention in VAE
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 0:01 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.03s | callback m├íx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 0:09 | ├║ltimo evento WS hace 9.1s | HTTP m├íx 0.05s | callback m├íx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 0:17 | ├║ltimo evento WS hace 17.3s | HTTP m├íx 0.05s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] LoadImage | 0% | paso 0/8 | transcurrido 0:19 | ├║ltimo evento WS hace 0.0s | HTTP m├íx 0.05s | callback m├íx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 0:20 | ├║ltimo evento WS hace 0.6s | HTTP m├íx 0.05s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Found quantization metadata version 1
+[ComfyUI] [32m[INFO][0m Using MixedPrecisionOps for text encoder
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=['D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\text_encoders\\qwen3vl_8b_w4a8.safetensors']
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 0:29 | ├║ltimo evento WS hace 9.1s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] [32m[INFO][0m Requested to load WanVAE
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 0:35 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded completely; 3589.85 MB usable, 644.19 MB loaded, full load: True
+[ComfyUI] [32m[INFO][0m Requested to load QwenImage21TEModel_
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 0:43 | ├║ltimo evento WS hace 8.5s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 0:51 | ├║ltimo evento WS hace 16.8s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 1:00 | ├║ltimo evento WS hace 25.1s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 1:08 | ├║ltimo evento WS hace 33.4s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 4210.68 MB usable, 3991.66 MB loaded, 2027.55 MB offloaded, 219.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 1:16 | ├║ltimo evento WS hace 41.6s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 4210.43 MB usable, 3991.42 MB loaded, 2027.55 MB offloaded, 219.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] TextEncodeQwenImage21 | 0% | paso 0/8 | transcurrido 1:24 | ├║ltimo evento WS hace 49.7s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m gguf qtypes: BF16 (4), Q5_K (28), F32 (65), Q8_0 (4), Q4_K (163), Q6_K (1)
+[ComfyUI] [32m[INFO][0m model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] [32m[INFO][0m model_type FLUX
+[ComfyUI] [32m[INFO][0m Model storage policy: fast_disk=False paths=[]
+[ComfyUI] Cargando modelos | 0% | paso 0/8 | transcurrido 1:25 | ├║ltimo evento WS hace 0.6s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Requested to load QwenImage21
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 1:27 | ├║ltimo evento WS hace 0.5s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 1:36 | ├║ltimo evento WS hace 8.8s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 1:44 | ├║ltimo evento WS hace 17.2s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 1:52 | ├║ltimo evento WS hace 25.5s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 2:01 | ├║ltimo evento WS hace 33.7s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m loaded partially; 4046.58 MB usable, 4034.98 MB loaded, 162.00 MB offloaded, 9.00 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 2:09 | ├║ltimo evento WS hace 42.0s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/8 | 12% | paso 1/8 | transcurrido 2:14 | ├║ltimo evento WS hace 0.4s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  12%|#2        | 1/8 [00:10<01:12, 10.30s/it]
+[ComfyUI] Muestreando paso 2/8 | 25% | paso 2/8 | transcurrido 2:17 | ├║ltimo evento WS hace 0.1s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  25%|##5       | 2/8 [00:13<00:37,  6.25s/it]
+[ComfyUI] Muestreando paso 3/8 | 38% | paso 3/8 | transcurrido 2:21 | ├║ltimo evento WS hace 0.9s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  38%|###7      | 3/8 [00:17<00:24,  4.95s/it]
+[ComfyUI] Muestreando paso 4/8 | 50% | paso 4/8 | transcurrido 2:24 | ├║ltimo evento WS hace 0.5s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  50%|#####     | 4/8 [00:20<00:17,  4.34s/it]
+[ComfyUI] Muestreando paso 5/8 | 62% | paso 5/8 | transcurrido 2:27 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  62%|######2   | 5/8 [00:23<00:11,  3.99s/it]
+[ComfyUI] Muestreando paso 6/8 | 75% | paso 6/8 | transcurrido 2:31 | ├║ltimo evento WS hace 1.0s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  75%|#######5  | 6/8 [00:27<00:07,  3.78s/it]
+[ComfyUI] Muestreando paso 7/8 | 88% | paso 7/8 | transcurrido 2:35 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI]  88%|########7 | 7/8 [00:30<00:03,  3.63s/it]
+[ComfyUI] 100%|##########| 8/8 [00:33<00:00,  3.55s/it]
+[ComfyUI] 100%|##########| 8/8 [00:33<00:00,  4.24s/it]
+[ComfyUI] [32m[INFO][0m Requested to load WanVAE
+[ComfyUI] Decodificando VAE | 100% | paso 8/8 | transcurrido 2:38 | ├║ltimo evento WS hace 0.2s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m Unloaded partially: 2050.98 MB freed, 1984.00 MB remains loaded, 44.00 MB buffer reserved, lowvram patches: 0
+[ComfyUI] [32m[INFO][0m loaded completely; 1437.62 MB usable, 644.19 MB loaded, full load: True
+[ComfyUI] Guardando imagen | 100% | paso 8/8 | transcurrido 2:40 | ├║ltimo evento WS hace 0.0s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] [32m[INFO][0m [32mPrompt executed in 160.45 seconds[0m
+[ComfyUI] Completado | 100% | paso 8/8 | transcurrido 2:41 | ├║ltimo evento WS hace 0.8s | HTTP m├íx 0.36s | callback m├íx 0.00s
+[ComfyUI] Fases: VAELoader 19s | LoadImage 0s | CLIPLoader 15s | TextEncodeQwenImage21 50s | UnetLoaderGGUF 2s | KSampler 71s | VAEDecode 2s | SaveImage 0s | 3.4s/paso ├ù8
+[ComfyUI] Tiempos: cliente monot├│nico=161.266s | reloj pared=161.266s | servidor=160.445s | HTTP m├íx=0.360s | callback m├íx=0.000s
+[ImgEditor] Motor ejecutado: Qwen Image Edit (qwen21); modelo=qwen-image-2.1-turbo-Q4_K_M.gguf
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+RESULT {"case": "regional_person", "prompt": "Raise the astronaut's right arm", "bigcanvas": false, "entrance": "regional", "seconds": 163.16, "note": "Selecci├│n: woman spacesuit | Qwen Image Edit (qwen21): OK (161.9s) | marco reinterpretado (cambio de postura; las caras de las dem├ís personas se conservan)", "compliant": null, "delivered": true, "models": [{"engine": "Qwen Image Edit (qwen21)", "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"}], "progress_events": 157}
+
+[DEBUG] stop() llamado - COMFYUI_PORT=8188
+[DEBUG] stop() origen:
+File "D:\PROJECTS\AUTOAUTO\diagnostics\run_pose_levers_20261214.py", line 124, in <module>
+    main()
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\run_pose_levers_20261214.py", line 119, in main
+    comfy_launcher.stop()
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\comfy_launcher.py", line 602, in stop
+    _stop_origin = "".join(traceback.format_stack(limit=6)).strip()
+[DEBUG] Hay proceso tracked: 19376
+[ComfyLauncher] Terminando proceso tracked PID (tree): 19376
+[DEBUG] Puerto a liberar: 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188 ya no tiene LISTENING
+[ComfyLauncher] Acciones: ['tracked 19376 tree-killed']
+POSE LEVERS DONE config_unchanged= True

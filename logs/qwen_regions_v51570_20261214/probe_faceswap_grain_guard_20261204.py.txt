@@ -1,0 +1,12 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+
+======================================================================
+>>> [TRUE-INTEGRATION] FaceSwap automatic photo source selection and rotation <<<
+======================================================================
+
+flat detail 1.35 -> 1.89; edge contrast 51.66 -> 57.88; pegada 47 -> 329 (original 2553, 13% de fuente, 8 pasadas); grano plano 1.33->1.77 (propuesto 8.86, mezcla lisa 0.05)
+PASS: flat grain controlled, edge preserved, exterior unchanged

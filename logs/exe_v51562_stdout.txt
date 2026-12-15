@@ -1,0 +1,503 @@
+[INFO] CUDA v12.4 bin a�adido al PATH: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4\bin
+ (TEMP) Configurado en: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+[CLEANUP] Limpiando temporales antiguos de Gradio: C:\Users\INdaHouse\AppData\Local\Temp\gradio
+[INFO] Sesi�n de UI volcada a: D:\PROJECTS\AUTOAUTO\logs\ui_start_20261214_005758.log (PID 5064)[CLEANUP] Limpiando temporales del proyecto: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+
+
+======================================================================
+  AutoAuto v5.1562 (2026-12-14)
+[CLEANUP] No se encontraron temporales para limpiar======================================================================
+
+
+[INFO] Icono de AutoAuto aplicado a la ventana de consola
+
+[STEP 1] Preparando entorno NVIDIA/CUDA...
+CuDNN DLL cargada (PyTorch): cudnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_adv64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_cnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_ops64_9.dll
+
+[STEP 2] Cargando motores de Inteligencia Artificial...
+  - Verificando ONNX Runtime...
+    Proveedores disponibles: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+  - ONNX Runtime: TensorRT+CUDA+CPU
+  - PyTorch version: 2.8.0+cu128
+  - PyTorch CUDA: OK
+  - GPU: NVIDIA GeForce RTX 3060 Ti (8.0 GB)
+
+[STEP 3] Lanzando interfaz Gradio...
+==================================================
+AUTO-AUTO - ARRANQUE
+==================================================
+[INIT] Configurando asyncio...
+[OK] Patch asyncio aplicado
+[OK] Patch Gradio SSE aplicado
+[OK] Patch Gradio UTF-8 aplicado
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+
+[COMFYUI] Iniciando ComfyUI automáticamente...
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[ComfyLauncher] ComfyUI ya detectado en puerto 8188
+[OK] ComfyUI iniciado en puerto 8188
+[INIT] Buscando puerto...
+[OK] Puerto: 7861
+[SERVER] Iniciando servidor Gradio...
+[SERVER] Verificando que Gradio este ejecutando...
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenTab] Eventos conectados (modo modular, sin censura, máxima calidad)
+[GenTab] Pestaña Generate cargada en modo modular
+[ImgEditor] Eventos conectados (versátil: color/pose/add-remove, rewriter mag-driven)
+[ImgEditor] Pestaña Image Editor cargada en modo modular (autoregresivo, sin preservación)
+[TEST_CONSOLE] _write_console desde module-level de events.py OK
+[TEST_CONSOLE] wire_events() llamado - _write_console funciona desde aqui
+[FaceWarmup] Precargando FaceAnalysis...
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[FaceSwap] Pestaña cargada en modo modular v2.0 (Fix OnClick + Smart Tracking)
+[Enhance] Pestaña de mejora de fotos local cargada
+[UI] Iniciando servidor en 0.0.0.0:7861 (share=False)...
+* Running on local URL:  http://0.0.0.0:7861
+[OK] Gradio ejecutando en http://127.0.0.1:7861
+[UI] Abriendo pywebview...
+[SessionShutdown] Hook registrado con 4 módulos precargados
+[UI] AppUserModelID asignado
+[UI] Icono asignado
+* To create a public link, set `share=True` in `launch()`.
+[NATIVE-DROP] #autoauto_drop_enhance -> enhance
+[NATIVE-DROP] #autoauto_drop_faceswap_src -> faceswap_src
+[NATIVE-DROP] #autoauto_drop_faceswap_dest -> faceswap_dest
+[SessionShutdown] Cierre (ventana-cerrada): VRAM 3254/8192MB, ComfyUI=si (cola 0/0), batch local=no
+
+[DEBUG] stop() llamado - COMFYUI_PORT=8188
+[DEBUG] stop() origen:
+File "D:\PROJECTS\AUTOAUTO\run.py", line 526, in <module>
+    main()
+  File "D:\PROJECTS\AUTOAUTO\run.py", line 505, in main
+    reused_server = roop.core.run()
+  File "D:\PROJECTS\AUTOAUTO\roop\core.py", line 677, in run
+    report = shutdown_session("ventana-cerrada")
+  File "D:\PROJECTS\AUTOAUTO\roop\session_shutdown.py", line 372, in shutdown_session
+    stopped, message = stop_comfyui()
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\comfy_launcher.py", line 598, in stop
+    _stop_origin = "".join(traceback.format_stack(limit=6)).strip()
+[DEBUG] Puerto a liberar: 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] Puerto 8188 ocupado, intentando liberar (tree)...
+[ComfyLauncher] Verificando procesos en puerto 8188...
+[ComfyLauncher] netstat output:
+  TCP    127.0.0.1:8188         0.0.0.0:0              LISTENING       5156
+  TCP    127.0.0.1:50609        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:50610        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:50611        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:50612        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:50613        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:63190        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:63191        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:63202        127.0.0.1:8188         TIME_WAIT       0
+  TCP    127.0.0.1:63222        127.0.0.1:8188         TIME_WAIT       0
+
+[ComfyLauncher] PIDs listening en puerto 8188: ['5156']
+[ComfyLauncher] Matando PID (tree): 5156
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[ComfyLauncher] OK Puerto 8188 liberado exitosamente
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[ComfyLauncher] ✓ Puerto 8188 liberado
+[ComfyLauncher] Acciones: ['port 8188 freed']
+[SessionShutdown] ComfyUI: ComfyUI detenido: port 8188 freed
+[FACE] FaceAnalysis CUDA liberado
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[SessionShutdown] Listo en 14.03s: ComfyUI detenido=True, VRAM 3254->1392MB (delta -1862MB), ok=True
+[EXIT] Ventana cerrada; cierre ejecutado en 14.03s — ComfyUI detenido=True (ComfyUI detenido: port 8188 freed), VRAM -1862MB, ok=True
+
+======================================================================
+ MANTENIENDO CONSOLA POR SEGURIDAD
+======================================================================
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Solicitud recibida prompt='la mujer debe ir sin zapatos' engine=auto calidad=False acabado=False categoria=clothing origen=desktop
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] ComfyUI no estaba activo; arrancando backend para esta edición...
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+
+[ComfyLauncher] ========================================
+[ComfyLauncher] INICIANDO ComfyUI en puerto 8188
+[ComfyLauncher] ========================================
+
+[ComfyLauncher] Puerto establecido: 8188
+[ComfyLauncher] VRAM detectada: 8GB → usando --normalvram
+[ComfyLauncher] Ejecutando: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe -u D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\main.py --port 8188 --normalvram --reserve-vram 2.0 --temp-directory D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime --disable-async-offload --disable-dynamic-vram
+[ComfyLauncher] Directorio: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI
+[ComfyLauncher] Python: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ComfyLauncher] ---------------------------------------
+[ComfyLauncher] Proceso creado (PID: 24144)
+
+[ComfyLauncher] Esperando respuesta de ComfyUI...
+[ComfyUI] Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+[ComfyUI] Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+[ComfyUI] 
+[ComfyUI] Prestartup times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[ComfyUI] Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[ComfyUI] Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8']}
+[ComfyUI] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4']}
+[ComfyUI] Checkpoint files will always be loaded safely.
+[ComfyUI] Total VRAM 8192 MB, total RAM 32713 MB
+[ComfyUI] pytorch version: 2.8.0+cu128
+[ComfyUI] Set vram state to: NORMAL_VRAM
+[ComfyUI] Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+[ComfyUI] Enabled pinned memory 13085.0
+[ComfyUI] Using pytorch attention
+[ComfyUI] Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+[ComfyUI] ComfyUI version: 0.19.0
+[ComfyUI] comfy-aimdo version: 0.2.12
+[ComfyUI] comfy-kitchen version: 0.2.8
+[ComfyUI] Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon.
+[ComfyUI] Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+[ComfyUI] ComfyUI frontend version: 1.42.10
+[ComfyUI] [Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+[ComfyUI] Asset seeder disabled
+[ComfyUI] W1214 01:01:10.193082 14176 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[ComfyUI] ComfyUI-GGUF: Allowing full torch compile
+[ComfyUI] Warning: Could not load sageattention: No module named 'triton'
+[ComfyUI] sageattention package is not installed, sageattention will not be available
+[ComfyUI] 
+[ComfyUI] Import times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+[ComfyUI]    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+[ComfyUI]    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+[ComfyUI]    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+[ComfyUI]    1.5 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+[ComfyUI]    7.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+[ComfyUI]   22.5 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] Context impl SQLiteImpl.
+[ComfyUI] Will assume non-transactional DDL.
+[ComfyUI] Starting server
+[ComfyUI] 
+[ComfyUI] To see the GUI go to: http://127.0.0.1:8188
+
+[ComfyLauncher] OK ComfyUI INICIADO (tiempo: 56.2s)
+[ComfyLauncher] URL: http://127.0.0.1:8188
+[ComfyLauncher] ========================================
+
+[ImgEditor] ComfyUI listo para la edición
+[ImgEditor] Selector «clothing»: eje body elevado (medición fuerte de «body» coincide)
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 53 años (2 cara(s))
+[ImgEditor] Composición: fullbody (face_ratio=0.011, top=0.11)
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] 'la mujer debe ir sin zapatos...' -> 'The woman must go without shoes...'
+[ImgEditor] Selector «clothing»: eje body elevado
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'The woman': cobertura=21.2%
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Objetivo «shoes»: medido a foto completa (15108 px); la zona es el objeto medido
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Objetivo local «shoes» medido en la persona: 15108 px (6.9 % de ella)
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[CLIPSeg] Máscara VACÍA para 'ir sin zapatos' (cobertura=0.12%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara OK para 'go without shoes': cobertura=0.6%
+[ImgEditor] Sin selección: objetivo medido + estado «go without shoes» → zona unida (15108 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «The woman» localizada (217576 px) → zona medida de «shoes» (15108 px)
+[FACE] FaceAnalysis CUDA liberado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) denoise=1.00, guidance=3.5
+[ImgEditor] Zona dividida en 2 componentes: presupuesto efectivo 3 pasadas (max_passes + 1 de la division)
+[ImgEditor] Sin selección: zona medida en 2 componentes separados (8918, 6190 px); una pasada por componente a su resolución
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat) 1/2 en el recorte de la zona medida (155, 319) → (368, 768), denoise=1.00
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 368x768 -> 704x1472 (1.04 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] got prompt
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.7s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] loaded completely; 1599.41 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:08 | último evento WS hace 0.7s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:09 | último evento WS hace 0.6s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Found quantization metadata version 1
+[ComfyUI] Using MixedPrecisionOps for text encoder
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:18 | último evento WS hace 9.2s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:26 | último evento WS hace 17.4s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:32 | último evento WS hace 0.4s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:40 | último evento WS hace 8.8s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:49 | último evento WS hace 17.1s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:57 | último evento WS hace 25.5s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:05 | último evento WS hace 33.8s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:14 | último evento WS hace 42.1s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] loaded partially; 4230.80 MB usable, 3906.56 MB loaded, 4003.73 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:22 | último evento WS hace 50.4s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 1:25 | último evento WS hace 0.0s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] gguf qtypes: F32 (247), Q5_K (49), Q4_K (112), BF16 (6)
+[ComfyUI] model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] model_type FLUX
+[ComfyUI] unet unexpected: ['norm_out.linear.bias', 'norm_out.linear.weight']
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:26 | último evento WS hace 0.5s | HTTP máx 0.17s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:34 | último evento WS hace 8.7s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:43 | último evento WS hace 17.4s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:51 | último evento WS hace 25.8s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:00 | último evento WS hace 34.1s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:08 | último evento WS hace 42.4s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:16 | último evento WS hace 50.7s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] loaded completely; 4211.69 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] [34m[ComfyUI-Easy-Use] server: [0mv1.3.7 [92mLoaded[0m
+[ComfyUI] [34m[ComfyUI-Easy-Use] web root: [0mD:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use\web_version/v2 [92mLoaded[0m
+[ComfyUI] 
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:25 | último evento WS hace 59.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 2:27 | último evento WS hace 0.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]   4%|4         | 1/24 [00:04<01:49,  4.74s/it]
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 2:29 | último evento WS hace 0.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]   8%|8         | 2/24 [00:06<01:10,  3.19s/it]
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 2:32 | último evento WS hace 1.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  12%|#2        | 3/24 [00:08<00:56,  2.67s/it]
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 2:34 | último evento WS hace 1.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  17%|#6        | 4/24 [00:10<00:48,  2.41s/it]
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 2:35 | último evento WS hace 0.1s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  21%|##        | 5/24 [00:12<00:42,  2.26s/it]
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 2:37 | último evento WS hace 0.2s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  25%|##5       | 6/24 [00:14<00:38,  2.15s/it]
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 2:39 | último evento WS hace 0.2s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  29%|##9       | 7/24 [00:16<00:35,  2.10s/it]
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 2:41 | último evento WS hace 0.3s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  33%|###3      | 8/24 [00:18<00:32,  2.06s/it]
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 2:43 | último evento WS hace 0.5s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  38%|###7      | 9/24 [00:20<00:30,  2.02s/it]
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 2:45 | último evento WS hace 0.5s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  42%|####1     | 10/24 [00:22<00:28,  2.02s/it]
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 2:47 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  46%|####5     | 11/24 [00:24<00:26,  2.00s/it]
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 2:49 | último evento WS hace 0.7s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  50%|#####     | 12/24 [00:26<00:24,  2.00s/it]
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 2:51 | último evento WS hace 0.2s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  54%|#####4    | 13/24 [00:28<00:21,  1.99s/it]
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 2:53 | último evento WS hace 0.2s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  58%|#####8    | 14/24 [00:30<00:19,  1.99s/it]
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 2:55 | último evento WS hace 0.5s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  62%|######2   | 15/24 [00:32<00:17,  2.00s/it]
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 2:57 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  67%|######6   | 16/24 [00:34<00:16,  2.01s/it]
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 2:59 | último evento WS hace 0.5s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  71%|#######   | 17/24 [00:36<00:14,  2.02s/it]
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 3:01 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  75%|#######5  | 18/24 [00:38<00:12,  2.01s/it]
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 3:03 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  79%|#######9  | 19/24 [00:40<00:10,  2.02s/it]
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 3:06 | último evento WS hace 0.9s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  83%|########3 | 20/24 [00:42<00:08,  2.02s/it]
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 3:08 | último evento WS hace 1.0s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  88%|########7 | 21/24 [00:44<00:06,  2.03s/it]
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 3:09 | último evento WS hace 0.3s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  92%|#########1| 22/24 [00:46<00:04,  2.04s/it]
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 3:11 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI]  96%|#########5| 23/24 [00:48<00:02,  2.04s/it]
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 3:14 | último evento WS hace 0.4s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] 100%|##########| 24/24 [00:51<00:00,  2.09s/it]
+[ComfyUI] 100%|##########| 24/24 [00:51<00:00,  2.13s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3138.02 MB freed, 625.33 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.63 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 3:17 | último evento WS hace 0.1s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Prompt executed in 197.31 seconds
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 3:18 | último evento WS hace 0.6s | HTTP máx 0.76s | callback máx 0.00s
+[ComfyUI] Fases: VAELoader 7s | ImageToMask 0s | VAEEncode 1s | CLIPLoader 23s | TextEncodeQwenImageEditPlus 53s | UnetLoaderGGUF 1s | KSampler 107s | VAEDecode 4s | SaveImage 0s | 2.0s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=198.266s | reloj pared=198.267s | servidor=197.313s | HTTP máx=0.765s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6421MB de 8192MB)
+[FluxClient] Generación completa. std=38.10, mean=191.89
+[ImgEditor] Motor ejecutado: LongCat; modelo=LongCat-Image-Edit-Turbo-Q4_K_S.gguf
+[ImgEditor] Armonización de tono Lab shift=[-23.899999618530273, 6.0, -7.599999904632568]
+[ImgEditor] Armonización de fondo Lab shift=[21.5, -2.0, -2.700000047683716]
+[ImgEditor] Tono entregado: L=143.4 (referencia L=159.1, residual=+15.7)
+[ImgEditor] Armonización iterativa de tono (pasada 1): shift=[15.699999809265137, 0.5, -12.199999809265137] residual L=+15.7
+[ImgEditor] Borde del cuerpo armonizado con la foto
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.1%
+[ImgEditor] Verificación del objetivo: «shoes» residual 52% pero la piel entregada cumple (62%); se acepta por piel
+[ImgEditor] Piel en la zona: parche 52% → 64%; entregada 62%
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat) 2/2 en el recorte de la zona medida (95, 272) → (272, 768), denoise=1.00
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 272x768 -> 608x1536 (0.93 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] got prompt
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.3s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:02 | último evento WS hace 0.8s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:06 | último evento WS hace 0.6s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] loaded completely; 4211.78 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 0:14 | último evento WS hace 0.7s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI]   4%|4         | 1/24 [00:02<01:05,  2.84s/it]
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 0:16 | último evento WS hace 0.5s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI]   8%|8         | 2/24 [00:04<00:50,  2.28s/it]
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 0:18 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:43,  2.08s/it]
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 0:20 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:40,  2.01s/it]
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 0:21 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  21%|##        | 5/24 [00:10<00:37,  1.96s/it]
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 0:23 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  25%|##5       | 6/24 [00:12<00:34,  1.93s/it]
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 0:25 | último evento WS hace 0.4s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  29%|##9       | 7/24 [00:14<00:32,  1.91s/it]
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 0:27 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:30,  1.89s/it]
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 0:29 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:28,  1.90s/it]
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 0:31 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:26,  1.90s/it]
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 0:32 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:24,  1.88s/it]
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 0:34 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:22,  1.87s/it]
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 0:36 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:20,  1.86s/it]
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 0:38 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:18,  1.85s/it]
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 0:40 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  62%|######2   | 15/24 [00:28<00:16,  1.85s/it]
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 0:41 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  67%|######6   | 16/24 [00:30<00:14,  1.86s/it]
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 0:43 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  71%|#######   | 17/24 [00:32<00:13,  1.86s/it]
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 0:45 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  75%|#######5  | 18/24 [00:34<00:11,  1.86s/it]
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 0:48 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  79%|#######9  | 19/24 [00:36<00:09,  1.87s/it]
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 0:50 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  83%|########3 | 20/24 [00:38<00:07,  1.87s/it]
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 0:51 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  88%|########7 | 21/24 [00:40<00:05,  1.87s/it]
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 0:53 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  92%|#########1| 22/24 [00:42<00:03,  1.87s/it]
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 0:55 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI]  96%|#########5| 23/24 [00:43<00:01,  1.86s/it]
+[ComfyUI] 100%|##########| 24/24 [00:45<00:00,  1.86s/it]
+[ComfyUI] 100%|##########| 24/24 [00:45<00:00,  1.91s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 0:57 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI] Unloaded partially: 2711.79 MB freed, 1051.56 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 226.79 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.21 seconds
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 0:58 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.02s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 0:58 | último evento WS hace 0.3s | HTTP máx 0.22s | callback máx 0.02s
+[ComfyUI] Fases: ImageToMask 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 4s | KSampler 51s | VAEDecode 1s | SaveImage 0s | 1.9s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=58.547s | reloj pared=58.547s | servidor=58.21s | HTTP máx=0.219s | callback máx=0.016s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 5994MB de 8192MB)
+[FluxClient] Generación completa. std=36.02, mean=182.15
+[ImgEditor] Motor ejecutado: LongCat; modelo=LongCat-Image-Edit-Turbo-Q4_K_S.gguf
+[ImgEditor] Armonización de tono Lab shift=[-15.600000381469727, 8.899999618530273, -11.0]
+[ImgEditor] Armonización de fondo Lab shift=[36.400001525878906, -7.5, -5.5]
+[ImgEditor] Tono entregado: L=163.2 (referencia L=158.7, residual=-4.5)
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Verificación del objetivo: «shoes» residual 97% pero la piel entregada cumple (56%); se acepta por piel
+[ImgEditor] Piel en la zona: parche 75% → 68%; entregada 56%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=26.4% (una inferencia)
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Verificación del objetivo: «shoes» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] Objetivo residual tras ruta descrita (aceptación): se reintenta con la ruta directa
+[ImgEditor] Verificación visual no confirmada; se conserva el candidato y no se repite ciegamente.
+[ImgEditor] Imagen guardada: D:\PROJECTS\AUTOAUTO\img_editor\edit_1797206835.png
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU

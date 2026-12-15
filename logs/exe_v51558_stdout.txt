@@ -1,0 +1,89 @@
+[INFO] CUDA v12.4 bin a�adido al PATH: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4\bin
+ (TEMP) Configurado en: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+[CLEANUP] Limpiando temporales antiguos de Gradio: C:\Users\INdaHouse\AppData\Local\Temp\gradio
+[INFO] Sesi�n de UI volcada a: D:\PROJECTS\AUTOAUTO\logs\ui_start_20261213_234439.log (PID 10540)
+[CLEANUP] Limpiando temporales del proyecto: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+======================================================================
+
+  AutoAuto v5.1558 (2026-12-13)
+======================================================================
+
+[INFO] Icono de AutoAuto aplicado a la ventana de consola[CLEANUP] OK Limpiados 17 elementos temporales
+
+
+[STEP 1] Preparando entorno NVIDIA/CUDA...
+CuDNN DLL cargada (PyTorch): cudnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_adv64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_cnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_ops64_9.dll
+
+[STEP 2] Cargando motores de Inteligencia Artificial...
+  - Verificando ONNX Runtime...
+    Proveedores disponibles: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+  - ONNX Runtime: TensorRT+CUDA+CPU
+  - PyTorch version: 2.8.0+cu128
+  - PyTorch CUDA: OK
+  - GPU: NVIDIA GeForce RTX 3060 Ti (8.0 GB)
+
+[STEP 3] Lanzando interfaz Gradio...
+==================================================
+AUTO-AUTO - ARRANQUE
+==================================================
+[INIT] Configurando asyncio...
+[OK] Patch asyncio aplicado
+[OK] Patch Gradio SSE aplicado
+[OK] Patch Gradio UTF-8 aplicado
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+
+[COMFYUI] Iniciando ComfyUI automáticamente...
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[ComfyLauncher] ComfyUI ya detectado en puerto 8188
+[OK] ComfyUI iniciado en puerto 8188
+[INIT] Buscando puerto...
+[OK] Puerto: 7861
+[SERVER] Iniciando servidor Gradio...
+[SERVER] Verificando que Gradio este ejecutando...
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenTab] Eventos conectados (modo modular, sin censura, máxima calidad)
+[GenTab] Pestaña Generate cargada en modo modular
+[ImgEditor] Eventos conectados (versátil: color/pose/add-remove, rewriter mag-driven)
+[ImgEditor] Pestaña Image Editor cargada en modo modular (autoregresivo, sin preservación)
+[TEST_CONSOLE] _write_console desde module-level de events.py OK
+[TEST_CONSOLE] wire_events() llamado - _write_console funciona desde aqui
+[FaceWarmup] Precargando FaceAnalysis...
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[FaceSwap] Pestaña cargada en modo modular v2.0 (Fix OnClick + Smart Tracking)
+[Enhance] Pestaña de mejora de fotos local cargada
+[UI] Iniciando servidor en 0.0.0.0:7861 (share=False)...
+* Running on local URL:  http://0.0.0.0:7861
+[OK] Gradio ejecutando en http://127.0.0.1:7861
+[UI] Abriendo pywebview...
+[SessionShutdown] Hook registrado con 4 módulos precargados
+[UI] AppUserModelID asignado
+[UI] Icono asignado
+* To create a public link, set `share=True` in `launch()`.

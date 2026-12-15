@@ -1,0 +1,5 @@
+[pywebview] CUSTOM ICON LOADED: D:\PROJECTS\AUTOAUTO\assets\icon.ico (32x32)
+[2026-12-14 00:24:58,801] WARNING - CUSTOM ICON LOADED: D:\PROJECTS\AUTOAUTO\assets\icon.ico (32x32)
+[2026-12-14 00:24:59,423] INFO - HTTP Request: GET http://localhost:7861/gradio_api/startup-events "HTTP/1.1 200 OK"
+[2026-12-14 00:25:01,587] INFO - HTTP Request: HEAD http://localhost:7861/ "HTTP/1.1 200 OK"
+[2026-12-14 00:25:01,903] INFO - HTTP Request: HEAD https://huggingface.co/api/telemetry/https%3A/api.gradio.app/gradio-launched-telemetry "HTTP/1.1 200 OK"

@@ -1,0 +1,14 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: Make the measured person taller. Apply the requested change as completely and visibly as possible. The framing and surrounding background may adjust naturally to fit the body change. Keep the same people and scene elements. Do not introduce any person or object. Keep unrelated physical features unchanged. The face of the edited person may change. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: Change the measured surface. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.029s
+
+OK

@@ -1,0 +1,13 @@
+F401 `sys` imported but unused
+ --> roop\__init__.py:3:8
+  |
+1 | import os
+2 | import ctypes
+3 | import sys
+  |        ^^^
+4 |
+5 | # Try to add local project DLL directory to DLL search path as early as possible
+  |
+help: Remove unused import: `sys`
+
+Found 4 errors (3 fixed, 1 remaining).

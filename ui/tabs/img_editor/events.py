@@ -183,7 +183,7 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                 manual_editor_value=None, quality_only_finish=False,
                 scope_hint="auto"):
     scope_hint = (scope_hint or "auto").strip().lower()
-    if scope_hint != "auto":
+    if scope_hint != "auto" and engine_val != "qwen_edit":
         # La categoría fija el modelo; la ruta sigue siendo Auto para no perder
         # las rutas medidas (sujeto descrito, apariencia, cámara).
         engine_val = "auto"

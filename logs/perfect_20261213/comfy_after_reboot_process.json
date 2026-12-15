@@ -1,0 +1,18 @@
+{
+  "pid": 16640,
+  "command": [
+    "D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\venv\\Scripts\\python.exe",
+    "-u",
+    "D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\main.py",
+    "--port",
+    "8188",
+    "--normalvram",
+    "--temp-directory",
+    "D:\\PROJECTS\\AUTOAUTO\\.autodeep_temp\\comfyui_runtime",
+    "--disable-async-offload",
+    "--disable-dynamic-vram",
+    "--reserve-vram",
+    "2.0"
+  ],
+  "log": "D:\\PROJECTS\\AUTOAUTO\\logs\\perfect_20261213\\comfy_after_reboot.txt"
+}

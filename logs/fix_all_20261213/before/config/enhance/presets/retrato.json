@@ -1,0 +1,20 @@
+{
+  "name": "Retrato",
+  "description": "Preset de fábrica v5.1439 — retrato natural con poro visible y luz conservada",
+  "sliders": {
+    "denoise_strength": 16,
+    "sharpen_strength": 12,
+    "recover_faces_strength": 0.4,
+    "upscale_factor": 1,
+    "exposure": 1.01,
+    "shadow": 0.98,
+    "highlight": 1.01,
+    "temperature": 51,
+    "grain_strength": 5,
+    "grain_size": 2,
+    "deband_strength": 10,
+    "vibrance": 101,
+    "face_model": "GFPGAN"
+  },
+  "models": {}
+}

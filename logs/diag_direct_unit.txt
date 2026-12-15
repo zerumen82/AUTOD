@@ -1,0 +1,27 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'The woman': cobertura=25.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.9%
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); la edici├│n no se entrega
+REMAINS_ON_REAL_FALSE_PASS='stockings'
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+NO_REMOVAL_REQUEST=''
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] M├íscara VAC├ìA para 'shoes' (cobertura=0.00%) ÔÇö devuelvo None (evita inpaint gris)
+OTHER_TARGET_STILL_SIMPLE=''
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'without stockings': cobertura=10.7%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); la edici├│n no se entrega
+ORIGINAL_VS_ORIGINAL='stockings'

@@ -1,0 +1,1664 @@
+[INFO] CUDA v12.4 bin a�adido al PATH: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.4\bin
+ (TEMP) Configurado en: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+[CLEANUP] Limpiando temporales antiguos de Gradio: C:\Users\INdaHouse\AppData\Local\Temp\gradio
+[CLEANUP] Limpiando temporales del proyecto: D:\PROJECTS\AUTOAUTO\.autodeep_temp
+[INFO] Sesi�n de UI volcada a: D:\PROJECTS\AUTOAUTO\logs\ui_start_20261214_011735.log (PID 24416)
+
+======================================================================
+  AutoAuto v5.1563 (2026-12-14)
+======================================================================
+
+[INFO] Icono de AutoAuto aplicado a la ventana de consola
+
+[STEP 1] Preparando entorno NVIDIA/CUDA...
+CuDNN DLL cargada (PyTorch): cudnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_adv64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_cnn64_9.dll
+CuDNN DLL cargada (PyTorch): cudnn_ops64_9.dll
+
+[STEP 2] Cargando motores de Inteligencia Artificial...
+  - Verificando ONNX Runtime...
+    Proveedores disponibles: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+  - ONNX Runtime: TensorRT+CUDA+CPU
+  - PyTorch version: 2.8.0+cu128
+  - PyTorch CUDA: OK
+  - GPU: NVIDIA GeForce RTX 3060 Ti (8.0 GB)
+
+[STEP 3] Lanzando interfaz Gradio...
+==================================================
+AUTO-AUTO - ARRANQUE
+==================================================
+[INIT] Configurando asyncio...
+[OK] Patch asyncio aplicado
+[OK] Patch Gradio SSE aplicado
+[OK] Patch Gradio UTF-8 aplicado
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+
+[COMFYUI] Iniciando ComfyUI automáticamente...
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+
+[ComfyLauncher] ========================================
+[ComfyLauncher] INICIANDO ComfyUI en puerto 8188
+[ComfyLauncher] ========================================
+
+[ComfyLauncher] Puerto establecido: 8188
+[ComfyLauncher] VRAM detectada: 8GB → usando --normalvram
+[ComfyLauncher] Ejecutando: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe -u D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\main.py --port 8188 --normalvram --reserve-vram 2.0 --temp-directory D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime --disable-async-offload --disable-dynamic-vram
+[ComfyLauncher] Directorio: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI
+[ComfyLauncher] Python: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ComfyLauncher] ---------------------------------------
+[ComfyLauncher] Proceso creado (PID: 23200)
+
+[ComfyLauncher] Esperando respuesta de ComfyUI...
+[ComfyUI] Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+[ComfyUI] Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+[ComfyUI] 
+[ComfyUI] Prestartup times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[ComfyUI] Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8']}
+[ComfyUI] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4']}
+[ComfyUI] Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[ComfyUI] Checkpoint files will always be loaded safely.
+[ComfyUI] Total VRAM 8192 MB, total RAM 32713 MB
+[ComfyUI] pytorch version: 2.8.0+cu128
+[ComfyUI] Set vram state to: NORMAL_VRAM
+[ComfyUI] Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+[ComfyUI] Enabled pinned memory 13085.0
+[ComfyUI] Using pytorch attention
+[CLEANUP] No se encontraron temporales para limpiar
+[ComfyUI] Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+[ComfyUI] ComfyUI version: 0.19.0
+[ComfyUI] comfy-aimdo version: 0.2.12
+[ComfyUI] comfy-kitchen version: 0.2.8
+[ComfyUI] Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon.
+[ComfyUI] Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+[ComfyUI] ComfyUI frontend version: 1.42.10
+[ComfyUI] [Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+[ComfyUI] Asset seeder disabled
+[ComfyUI] W1214 01:19:25.263991 776 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[ComfyUI] ComfyUI-GGUF: Allowing full torch compile
+[ComfyUI] Warning: Could not load sageattention: No module named 'triton'
+[ComfyUI] sageattention package is not installed, sageattention will not be available
+[ComfyUI] 
+[ComfyUI] Import times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+[ComfyUI]    0.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+[ComfyUI]    0.2 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+[ComfyUI]    2.1 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+[ComfyUI]    6.7 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+[ComfyUI]   19.7 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] Context impl SQLiteImpl.
+[ComfyUI] Will assume non-transactional DDL.
+[ComfyUI] Starting server
+[ComfyUI] 
+[ComfyUI] To see the GUI go to: http://127.0.0.1:8188
+
+[ComfyLauncher] OK ComfyUI INICIADO (tiempo: 100.4s)
+[ComfyLauncher] URL: http://127.0.0.1:8188
+[ComfyLauncher] ========================================
+
+[OK] ComfyUI iniciado en puerto 8188
+[INIT] Buscando puerto...
+[OK] Puerto: 7862
+[SERVER] Iniciando servidor Gradio...
+[SERVER] Verificando que Gradio este ejecutando...
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenTab] Eventos conectados (modo modular, sin censura, máxima calidad)
+[GenTab] Pestaña Generate cargada en modo modular
+[ImgEditor] Eventos conectados (versátil: color/pose/add-remove, rewriter mag-driven)
+[ImgEditor] Pestaña Image Editor cargada en modo modular (autoregresivo, sin preservación)
+[TEST_CONSOLE] _write_console desde module-level de events.py OK
+[TEST_CONSOLE] wire_events() llamado - _write_console funciona desde aqui
+[FaceWarmup] Precargando FaceAnalysis...
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[FaceSwap] Pestaña cargada en modo modular v2.0 (Fix OnClick + Smart Tracking)
+[Enhance] Pestaña de mejora de fotos local cargada
+[UI] Iniciando servidor en 0.0.0.0:7862 (share=False)...
+* Running on local URL:  http://0.0.0.0:7862
+[OK] Gradio ejecutando en http://127.0.0.1:7862
+[UI] Abriendo pywebview...
+[SessionShutdown] Hook registrado con 4 módulos precargados
+[UI] AppUserModelID asignado
+[UI] Icono asignado
+* To create a public link, set `share=True` in `launch()`.
+[NATIVE-DROP] #autoauto_drop_enhance -> enhance
+[NATIVE-DROP] #autoauto_drop_faceswap_src -> faceswap_src
+[NATIVE-DROP] #autoauto_drop_faceswap_dest -> faceswap_dest
+[SessionShutdown] Cierre (ventana-cerrada): VRAM 2432/8192MB, ComfyUI=si (cola 0/0), batch local=no
+
+[DEBUG] stop() llamado - COMFYUI_PORT=8188
+[DEBUG] stop() origen:
+File "D:\PROJECTS\AUTOAUTO\run.py", line 526, in <module>
+    main()
+  File "D:\PROJECTS\AUTOAUTO\run.py", line 505, in main
+    reused_server = roop.core.run()
+  File "D:\PROJECTS\AUTOAUTO\roop\core.py", line 677, in run
+    report = shutdown_session("ventana-cerrada")
+  File "D:\PROJECTS\AUTOAUTO\roop\session_shutdown.py", line 372, in shutdown_session
+    stopped, message = stop_comfyui()
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\comfy_launcher.py", line 598, in stop
+    _stop_origin = "".join(traceback.format_stack(limit=6)).strip()
+[DEBUG] Hay proceso tracked: 23200
+[ComfyLauncher] Terminando proceso tracked PID (tree): 23200
+[DEBUG] Puerto a liberar: 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188 ya no tiene LISTENING
+[ComfyLauncher] Acciones: ['tracked 23200 tree-killed']
+[SessionShutdown] ComfyUI: ComfyUI detenido: tracked 23200 tree-killed
+[FACE] FaceAnalysis CUDA liberado
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[SessionShutdown] Listo en 6.61s: ComfyUI detenido=True, VRAM 2432->1750MB (delta -682MB), ok=True
+[EXIT] Ventana cerrada; cierre ejecutado en 6.61s — ComfyUI detenido=True (ComfyUI detenido: tracked 23200 tree-killed), VRAM -682MB, ok=True
+
+======================================================================
+ MANTENIENDO CONSOLA POR SEGURIDAD
+======================================================================
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Solicitud recibida prompt='la mujer debe ir sin zapatos' engine=auto calidad=False acabado=False categoria=clothing origen=desktop
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] ComfyUI no estaba activo; arrancando backend para esta edición...
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+
+[ComfyLauncher] ========================================
+[ComfyLauncher] INICIANDO ComfyUI en puerto 8188
+[ComfyLauncher] ========================================
+
+[ComfyLauncher] Puerto establecido: 8188
+[ComfyLauncher] VRAM detectada: 8GB → usando --normalvram
+[ComfyLauncher] Ejecutando: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe -u D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\main.py --port 8188 --normalvram --reserve-vram 2.0 --temp-directory D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime --disable-async-offload --disable-dynamic-vram
+[ComfyLauncher] Directorio: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI
+[ComfyLauncher] Python: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ComfyLauncher] ---------------------------------------
+[ComfyLauncher] Proceso creado (PID: 21672)
+
+[ComfyLauncher] Esperando respuesta de ComfyUI...
+[ComfyUI] Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+[ComfyUI] Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+[ComfyUI] Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+[ComfyUI] 
+[ComfyUI] Prestartup times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+[ComfyUI] Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8']}
+[ComfyUI] Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+[ComfyUI] Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4']}
+[ComfyUI] Checkpoint files will always be loaded safely.
+[ComfyUI] Total VRAM 8192 MB, total RAM 32713 MB
+[ComfyUI] pytorch version: 2.8.0+cu128
+[ComfyUI] Set vram state to: NORMAL_VRAM
+[ComfyUI] Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+[ComfyUI] Enabled pinned memory 13085.0
+[ComfyUI] Using pytorch attention
+[ComfyUI] Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+[ComfyUI] ComfyUI version: 0.19.0
+[ComfyUI] comfy-aimdo version: 0.2.12
+[ComfyUI] comfy-kitchen version: 0.2.8
+[ComfyUI] Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon.
+[ComfyUI] Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+[ComfyUI] ComfyUI frontend version: 1.42.10
+[ComfyUI] [Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+[ComfyUI] Asset seeder disabled
+[ComfyUI] W1214 01:29:52.071447 24476 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+[ComfyUI] ComfyUI-GGUF: Allowing full torch compile
+[ComfyUI] Warning: Could not load sageattention: No module named 'triton'
+[ComfyUI] sageattention package is not installed, sageattention will not be available
+[ComfyUI] 
+[ComfyUI] Import times for custom nodes:
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+[ComfyUI]    0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+[ComfyUI]    0.3 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+[ComfyUI]    1.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+[ComfyUI]    5.9 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+[ComfyUI] 
+[ComfyUI] Context impl SQLiteImpl.
+[ComfyUI] Will assume non-transactional DDL.
+[ComfyUI] Starting server
+[ComfyUI] 
+[ComfyUI] To see the GUI go to: http://127.0.0.1:8188
+
+[ComfyLauncher] OK ComfyUI INICIADO (tiempo: 21.6s)
+[ComfyLauncher] URL: http://127.0.0.1:8188
+[ComfyLauncher] ========================================
+
+[ImgEditor] ComfyUI listo para la edición
+[ImgEditor] Selector «clothing»: eje body elevado (medición fuerte de «body» coincide)
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 25 años (1 cara(s))
+[ImgEditor] Composición: fullbody (face_ratio=0.011, top=0.13)
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] 'la mujer debe ir sin zapatos...' -> 'The woman must go without shoes...'
+[ImgEditor] Selector «clothing»: eje body elevado
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'The woman': cobertura=14.3%
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Objetivo «shoes»: medido a foto completa (12235 px); la zona es el objeto medido
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Objetivo local «shoes» medido en la persona: 12235 px (8.3 % de ella)
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[CLIPSeg] Máscara OK para 'ir sin zapatos': cobertura=0.6%
+[CLIPSeg] Máscara OK para 'go without shoes': cobertura=1.0%
+[ImgEditor] Sin selección: objetivo medido + estado «ir sin zapatos + go without shoes» → zona unida (12570 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «The woman» localizada (146858 px) → zona medida de «shoes» (12570 px)
+[FACE] FaceAnalysis CUDA liberado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) denoise=1.00, guidance=3.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat) en el recorte de la zona medida (236, 212) → (768, 688), denoise=1.00
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 768x688 -> 1088x976 (1.06 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] got prompt
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.5s | HTTP máx 0.02s | callback máx 0.00s
+[ComfyUI] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] ImageToMask | 0% | paso 0/24 | transcurrido 0:08 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] loaded completely; 1513.13 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:09 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:10 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Found quantization metadata version 1
+[ComfyUI] Using MixedPrecisionOps for text encoder
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:19 | último evento WS hace 9.4s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 0:27 | último evento WS hace 17.6s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:34 | último evento WS hace 0.6s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:42 | último evento WS hace 8.8s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:51 | último evento WS hace 17.1s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:59 | último evento WS hace 25.4s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:07 | último evento WS hace 33.7s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:16 | último evento WS hace 42.0s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:24 | último evento WS hace 50.2s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] loaded partially; 4230.80 MB usable, 3906.56 MB loaded, 4003.73 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 1:32 | último evento WS hace 58.5s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] gguf qtypes: F32 (247), Q5_K (49), Q4_K (112), BF16 (6)
+[ComfyUI] model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] model_type FLUX
+[ComfyUI] Cargando modelos | 0% | paso 0/24 | transcurrido 1:36 | último evento WS hace 0.4s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] unet unexpected: ['norm_out.linear.bias', 'norm_out.linear.weight']
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:37 | último evento WS hace 0.9s | HTTP máx 0.27s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:46 | último evento WS hace 9.6s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 1:54 | último evento WS hace 17.8s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:02 | último evento WS hace 26.1s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:11 | último evento WS hace 34.4s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] loaded completely; 4201.26 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] [34m[ComfyUI-Easy-Use] server: [0mv1.3.7 [92mLoaded[0m
+[ComfyUI] [34m[ComfyUI-Easy-Use] web root: [0mD:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use\web_version/v2 [92mLoaded[0m
+[ComfyUI] 
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 2:19 | último evento WS hace 42.8s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 2:22 | último evento WS hace 0.7s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]   4%|4         | 1/24 [00:07<02:50,  7.42s/it]
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 2:24 | último evento WS hace 0.8s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]   8%|8         | 2/24 [00:09<01:33,  4.23s/it]
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 2:26 | último evento WS hace 0.9s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  12%|#2        | 3/24 [00:11<01:07,  3.22s/it]
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 2:28 | último evento WS hace 0.9s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  17%|#6        | 4/24 [00:13<00:54,  2.74s/it]
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 2:31 | último evento WS hace 1.0s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  21%|##        | 5/24 [00:15<00:46,  2.47s/it]
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 2:32 | último evento WS hace 0.1s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  25%|##5       | 6/24 [00:17<00:41,  2.30s/it]
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 2:34 | último evento WS hace 0.1s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  29%|##9       | 7/24 [00:19<00:37,  2.19s/it]
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 2:36 | último evento WS hace 0.2s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  33%|###3      | 8/24 [00:21<00:34,  2.13s/it]
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 2:38 | último evento WS hace 0.3s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  38%|###7      | 9/24 [00:23<00:31,  2.09s/it]
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 2:40 | último evento WS hace 0.3s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  42%|####1     | 10/24 [00:25<00:28,  2.07s/it]
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 2:42 | último evento WS hace 0.5s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  46%|####5     | 11/24 [00:27<00:26,  2.04s/it]
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 2:44 | último evento WS hace 0.5s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  50%|#####     | 12/24 [00:29<00:24,  2.02s/it]
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 2:46 | último evento WS hace 0.7s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  54%|#####4    | 13/24 [00:31<00:22,  2.01s/it]
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 2:48 | último evento WS hace 0.8s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  58%|#####8    | 14/24 [00:33<00:19,  2.00s/it]
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 2:50 | último evento WS hace 0.9s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  62%|######2   | 15/24 [00:35<00:17,  2.00s/it]
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 2:52 | último evento WS hace 0.9s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  67%|######6   | 16/24 [00:37<00:15,  1.99s/it]
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 2:53 | último evento WS hace 0.0s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  71%|#######   | 17/24 [00:39<00:13,  2.00s/it]
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 2:55 | último evento WS hace 0.0s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  75%|#######5  | 18/24 [00:41<00:12,  2.01s/it]
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 2:57 | último evento WS hace 0.1s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  79%|#######9  | 19/24 [00:43<00:10,  2.01s/it]
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 3:00 | último evento WS hace 0.1s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  83%|########3 | 20/24 [00:45<00:08,  2.01s/it]
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 3:02 | último evento WS hace 0.2s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  88%|########7 | 21/24 [00:47<00:05,  2.00s/it]
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 3:04 | último evento WS hace 0.3s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  92%|#########1| 22/24 [00:49<00:04,  2.00s/it]
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 3:06 | último evento WS hace 0.4s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI]  96%|#########5| 23/24 [00:51<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:53<00:00,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:53<00:00,  2.22s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 3:08 | último evento WS hace 0.5s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Unloaded partially: 3246.76 MB freed, 516.59 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 230.02 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 189.96 seconds
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 3:10 | último evento WS hace 0.4s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 3:10 | último evento WS hace 0.0s | HTTP máx 0.45s | callback máx 0.00s
+[ComfyUI] Fases: VAELoader 8s | ImageToMask 0s | VAEEncode 1s | CLIPLoader 24s | TextEncodeQwenImageEditPlus 62s | UnetLoaderGGUF 1s | KSampler 91s | VAEDecode 2s | SaveImage 0s | 2.0s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=190.594s | reloj pared=190.596s | servidor=189.962s | HTTP máx=0.453s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6529MB de 8192MB)
+[FluxClient] Generación completa. std=34.02, mean=119.90
+[ImgEditor] Motor ejecutado: LongCat; modelo=LongCat-Image-Edit-Turbo-Q4_K_S.gguf
+[ImgEditor] Armonización de tono Lab shift=[-65.80000305175781, 4.5, 0.8999999761581421]
+[ImgEditor] Armonización de fondo Lab shift=[-26.799999237060547, 2.0999999046325684, 0.800000011920929]
+[ImgEditor] Tono entregado: L=107.8 (referencia L=103.5, residual=-4.3)
+[ImgEditor] Borde del cuerpo armonizado con la foto
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.1%
+[ImgEditor] Piel en la zona (objetivo): parche 40% → 55%; entregada 52%
+[ImgEditor] Verificación del objetivo: el objetivo «shoes» sigue medido en la zona (10528 px, 84 % de lo medido antes): el motor no lo quitó
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.1%
+[ImgEditor] Objetivo residual: reintento con zona de generación ajustada dentro del soporte (12570 → 12570 px)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat, residual) en el recorte de la zona medida (236, 212) → (768, 688), denoise=1.00
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 768x688 -> 1088x976 (1.06 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] got prompt
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.3s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:02 | último evento WS hace 0.7s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:06 | último evento WS hace 1.0s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] loaded completely; 4201.26 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 0:13 | último evento WS hace 0.9s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI]   4%|4         | 1/24 [00:02<00:46,  2.01s/it]
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 0:15 | último evento WS hace 1.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]   8%|8         | 2/24 [00:04<00:44,  2.01s/it]
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 0:16 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:41,  2.00s/it]
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 0:18 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.99s/it]
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 0:20 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.99s/it]
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 0:22 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 0:24 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.98s/it]
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 0:26 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.98s/it]
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 0:28 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.98s/it]
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 0:31 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.98s/it]
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 0:33 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.97s/it]
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 0:35 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.97s/it]
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 0:37 | último evento WS hace 1.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.97s/it]
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 0:38 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.97s/it]
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 0:40 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.97s/it]
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 0:42 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.97s/it]
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 0:44 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.97s/it]
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 0:46 | último evento WS hace 0.4s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.97s/it]
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 0:48 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.97s/it]
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 0:50 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.97s/it]
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 0:52 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.97s/it]
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 0:54 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.97s/it]
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 0:56 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.97s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 0:58 | último evento WS hace 1.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Unloaded partially: 3246.76 MB freed, 516.59 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 230.02 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.82 seconds
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 0:59 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 1:00 | último evento WS hace 0.0s | HTTP máx 0.16s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 4s | KSampler 53s | VAEDecode 2s | SaveImage 0s | 2.0s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=60.140s | reloj pared=60.143s | servidor=59.823s | HTTP máx=0.156s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6529MB de 8192MB)
+[FluxClient] Generación completa. std=29.33, mean=114.24
+[ImgEditor] Motor ejecutado: LongCat; modelo=LongCat-Image-Edit-Turbo-Q4_K_S.gguf
+[ImgEditor] Armonización de tono Lab shift=[-67.4000015258789, 4.400000095367432, -5.300000190734863]
+[ImgEditor] Armonización de fondo Lab shift=[-6.800000190734863, 1.0, 1.7000000476837158]
+[ImgEditor] Tono entregado: L=106.7 (referencia L=101.6, residual=-5.1)
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=0.6%
+[ImgEditor] Piel en la zona (objetivo): parche 52% → 39%; entregada 40%
+[ImgEditor] Verificación del objetivo: el objetivo «shoes» sigue medido en la zona (5945 px, 49 % de lo medido antes): el motor no lo quitó
+[CLIPSeg] Máscara OK para 'shoes': cobertura=0.6%
+[ImgEditor] Objetivo residual tras ruta descrita: se reintenta con la ruta directa
+[ImgEditor] Verificación visual no confirmada; se conserva el candidato y no se repite ciegamente.
+[ImgEditor] Imagen guardada: D:\PROJECTS\AUTOAUTO\img_editor\edit_1797208507.png
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4201.26 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:02<00:49,  2.15s/it]
+[ComfyUI]   8%|8         | 2/24 [00:04<00:44,  2.03s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:41,  2.00s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:39,  1.98s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.97s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.96s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.96s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.96s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.96s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.96s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.95s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.95s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.95s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.95s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.95s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.95s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.95s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.95s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.95s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.95s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.96s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.96s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.96s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3246.76 MB freed, 516.59 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 230.02 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 72.26 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4201.26 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:44,  1.95s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:42,  1.95s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.95s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:38,  1.95s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.95s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.95s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.95s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.95s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.95s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.95s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.95s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.95s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.95s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.95s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.95s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.96s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.96s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.96s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.96s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.96s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.96s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:42<00:03,  1.96s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:44<00:01,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:46<00:00,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:46<00:00,  1.95s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3246.76 MB freed, 516.59 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 230.02 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.07 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:03<01:12,  3.15s/it]
+[ComfyUI]   8%|8         | 2/24 [00:05<00:53,  2.43s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:07<00:46,  2.21s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:42,  2.10s/it]
+[ComfyUI]  21%|##        | 5/24 [00:10<00:38,  2.04s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:12<00:36,  2.01s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:14<00:33,  1.99s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:16<00:31,  1.97s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:18<00:29,  1.96s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:20<00:27,  1.96s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:22<00:25,  1.96s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:24<00:23,  1.95s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:26<00:21,  1.96s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:28<00:19,  1.96s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:30<00:17,  1.96s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:32<00:15,  1.97s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:34<00:13,  1.97s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:36<00:11,  1.96s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:38<00:09,  1.96s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:40<00:07,  1.95s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:42<00:05,  1.95s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:44<00:03,  1.95s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:46<00:01,  1.95s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  1.95s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  2.00s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 221.67 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 60.72 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:44,  1.94s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:42,  1.93s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:40,  1.93s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:38,  1.94s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:36,  1.94s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:34,  1.94s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:32,  1.94s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:30,  1.94s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.94s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.94s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.94s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.94s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.94s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.94s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.95s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.94s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:32<00:13,  1.95s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:34<00:11,  1.94s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:36<00:09,  1.94s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:38<00:07,  1.94s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:40<00:05,  1.95s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:42<00:03,  1.95s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:44<00:01,  1.94s/it]
+[ComfyUI] 100%|##########| 24/24 [00:46<00:00,  1.95s/it]
+[ComfyUI] 100%|##########| 24/24 [00:46<00:00,  1.94s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 221.67 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 57.61 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:02<01:06,  2.91s/it]
+[ComfyUI]   8%|8         | 2/24 [00:04<00:51,  2.33s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:45,  2.15s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:41,  2.07s/it]
+[ComfyUI]  21%|##        | 5/24 [00:10<00:38,  2.02s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:12<00:35,  2.00s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:14<00:33,  1.98s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:16<00:31,  1.97s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:18<00:29,  1.96s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:20<00:27,  1.95s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:22<00:25,  1.95s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:24<00:23,  1.95s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:26<00:21,  1.95s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:28<00:19,  1.95s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:30<00:17,  1.95s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:32<00:15,  1.95s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.95s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.95s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.95s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.95s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.95s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.95s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.95s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 213.17 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.67 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:03<01:22,  3.58s/it]
+[ComfyUI]   8%|8         | 2/24 [00:05<00:57,  2.61s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:07<00:48,  2.31s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:09<00:43,  2.16s/it]
+[ComfyUI]  21%|##        | 5/24 [00:11<00:39,  2.08s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:13<00:36,  2.04s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:15<00:34,  2.01s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:17<00:31,  1.99s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:19<00:29,  1.97s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:21<00:27,  2.00s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:23<00:26,  2.02s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:25<00:24,  2.03s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:27<00:22,  2.07s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:29<00:20,  2.06s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:31<00:18,  2.06s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:33<00:16,  2.05s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:35<00:14,  2.04s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:37<00:12,  2.04s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:39<00:10,  2.03s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:41<00:08,  2.03s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:43<00:06,  2.03s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:45<00:04,  2.03s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:47<00:02,  2.03s/it]
+[ComfyUI] 100%|##########| 24/24 [00:49<00:00,  2.03s/it]
+[ComfyUI] 100%|##########| 24/24 [00:49<00:00,  2.08s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 216.36 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 61.04 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:02<00:48,  2.09s/it]
+[ComfyUI]   8%|8         | 2/24 [00:04<00:46,  2.12s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:47,  2.24s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:09<00:47,  2.39s/it]
+[ComfyUI]  21%|##        | 5/24 [00:11<00:45,  2.38s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:14<00:43,  2.39s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:16<00:41,  2.45s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:18<00:38,  2.43s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:21<00:34,  2.33s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:23<00:31,  2.28s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:25<00:28,  2.21s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:27<00:26,  2.17s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:29<00:23,  2.14s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:31<00:20,  2.09s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:33<00:18,  2.05s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:35<00:16,  2.03s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:37<00:14,  2.02s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:39<00:12,  2.00s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:41<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:43<00:07,  1.99s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:45<00:05,  1.97s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:47<00:03,  1.97s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:49<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:51<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:51<00:00,  2.13s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 213.17 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 67.50 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded partially; 3386.21 MB usable, 3369.79 MB loaded, 393.52 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/12 [00:00<?, ?it/s]
+[ComfyUI]   8%|8         | 1/12 [00:06<01:06,  6.03s/it]
+[ComfyUI]  17%|#6        | 2/12 [00:09<00:47,  4.78s/it]
+[ComfyUI]  25%|##5       | 3/12 [00:13<00:39,  4.39s/it]
+[ComfyUI]  33%|###3      | 4/12 [00:17<00:33,  4.17s/it]
+[ComfyUI]  42%|####1     | 5/12 [00:21<00:28,  4.04s/it]
+[ComfyUI]  50%|#####     | 6/12 [00:25<00:24,  4.01s/it]
+[ComfyUI]  58%|#####8    | 7/12 [00:29<00:19,  3.99s/it]
+[ComfyUI]  67%|######6   | 8/12 [00:33<00:15,  3.95s/it]
+[ComfyUI]  75%|#######5  | 9/12 [00:37<00:11,  3.91s/it]
+[ComfyUI]  83%|########3 | 10/12 [00:40<00:07,  3.88s/it]
+[ComfyUI]  92%|#########1| 11/12 [00:44<00:03,  3.84s/it]
+[ComfyUI] 100%|##########| 12/12 [00:48<00:00,  3.87s/it]
+[ComfyUI] 100%|##########| 12/12 [00:48<00:00,  4.05s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 2853.24 MB freed, 516.55 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 232.28 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 67.40 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4208.07 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:03<01:09,  3.01s/it]
+[ComfyUI]   8%|8         | 2/24 [00:05<00:54,  2.49s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:07<00:47,  2.28s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:09<00:43,  2.18s/it]
+[ComfyUI]  21%|##        | 5/24 [00:11<00:40,  2.11s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:13<00:37,  2.10s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:15<00:35,  2.08s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:17<00:32,  2.05s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:19<00:30,  2.04s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:21<00:28,  2.04s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:23<00:26,  2.04s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:25<00:24,  2.04s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:27<00:22,  2.05s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:29<00:20,  2.06s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:31<00:18,  2.06s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:33<00:16,  2.05s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:35<00:14,  2.07s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:37<00:12,  2.10s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:40<00:10,  2.10s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:42<00:08,  2.09s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:44<00:06,  2.08s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:46<00:04,  2.06s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:48<00:02,  2.05s/it]
+[ComfyUI] 100%|##########| 24/24 [00:50<00:00,  2.04s/it]
+[ComfyUI] 100%|##########| 24/24 [00:50<00:00,  2.09s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 237.62 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 64.17 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4208.87 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:05<02:07,  5.55s/it]
+[ComfyUI]   8%|8         | 2/24 [00:07<01:16,  3.48s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:09<00:59,  2.85s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:11<00:51,  2.55s/it]
+[ComfyUI]  21%|##        | 5/24 [00:13<00:45,  2.39s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:15<00:41,  2.28s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:18<00:37,  2.22s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:20<00:34,  2.17s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:22<00:31,  2.12s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:24<00:29,  2.09s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:26<00:26,  2.07s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:28<00:25,  2.09s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:30<00:23,  2.10s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:32<00:20,  2.09s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:34<00:18,  2.09s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:36<00:16,  2.08s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:38<00:14,  2.07s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:40<00:12,  2.06s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:42<00:10,  2.04s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:44<00:08,  2.03s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:46<00:06,  2.03s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:48<00:04,  2.03s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:50<00:02,  2.04s/it]
+[ComfyUI] 100%|##########| 24/24 [00:52<00:00,  2.05s/it]
+[ComfyUI] 100%|##########| 24/24 [00:52<00:00,  2.21s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 241.87 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 65.77 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.99s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  2.00s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  2.00s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  2.00s/it]
+[ComfyUI]  21%|##        | 5/24 [00:10<00:38,  2.01s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:12<00:36,  2.01s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:14<00:34,  2.01s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:16<00:32,  2.01s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:18<00:30,  2.01s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.99s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.97s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.97s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.96s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.96s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.96s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.96s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.97s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.97s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:10,  2.01s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:08,  2.00s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:06,  2.01s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:44<00:04,  2.10s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:46<00:02,  2.15s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  2.14s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  2.02s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 61.86 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.99s/it]
+[ComfyUI]   8%|8         | 2/24 [00:04<00:44,  2.01s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:06<00:42,  2.01s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:40,  2.01s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.99s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.97s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.96s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.95s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.95s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.95s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.96s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.96s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.96s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.96s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.97s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.97s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.96s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.96s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.97s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.96s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.96s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.97s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.97s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.97s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.97s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 214.36 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.07 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.97s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.97s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.95s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:38,  1.95s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:36,  1.95s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.95s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.95s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.95s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.95s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.96s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.96s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.97s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.99s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:14,  2.01s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  2.00s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:08,  2.03s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:06,  2.02s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  2.00s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  2.00s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.19 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded partially; 3384.21 MB usable, 3368.28 MB loaded, 395.03 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/12 [00:00<?, ?it/s]
+[ComfyUI]   8%|8         | 1/12 [00:03<00:41,  3.76s/it]
+[ComfyUI]  17%|#6        | 2/12 [00:07<00:37,  3.77s/it]
+[ComfyUI]  25%|##5       | 3/12 [00:11<00:33,  3.77s/it]
+[ComfyUI]  33%|###3      | 4/12 [00:15<00:30,  3.78s/it]
+[ComfyUI]  42%|####1     | 5/12 [00:18<00:26,  3.81s/it]
+[ComfyUI]  50%|#####     | 6/12 [00:22<00:23,  3.84s/it]
+[ComfyUI]  58%|#####8    | 7/12 [00:26<00:19,  3.87s/it]
+[ComfyUI]  67%|######6   | 8/12 [00:30<00:15,  3.87s/it]
+[ComfyUI]  75%|#######5  | 9/12 [00:34<00:11,  3.85s/it]
+[ComfyUI]  83%|########3 | 10/12 [00:38<00:07,  3.84s/it]
+[ComfyUI]  92%|#########1| 11/12 [00:42<00:03,  3.84s/it]
+[ComfyUI] 100%|##########| 12/12 [00:46<00:00,  3.89s/it]
+[ComfyUI] 100%|##########| 12/12 [00:46<00:00,  3.84s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 2851.73 MB freed, 516.55 MB remains loaded, 37.20 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 232.28 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.72 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded partially; 3390.47 MB usable, 3375.23 MB loaded, 388.08 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/12 [00:00<?, ?it/s]
+[ComfyUI]   8%|8         | 1/12 [00:06<01:09,  6.33s/it]
+[ComfyUI]  17%|#6        | 2/12 [00:10<00:48,  4.80s/it]
+[ComfyUI]  25%|##5       | 3/12 [00:13<00:38,  4.31s/it]
+[ComfyUI]  33%|###3      | 4/12 [00:17<00:32,  4.08s/it]
+[ComfyUI]  42%|####1     | 5/12 [00:21<00:27,  3.95s/it]
+[ComfyUI]  50%|#####     | 6/12 [00:24<00:23,  3.88s/it]
+[ComfyUI]  58%|#####8    | 7/12 [00:28<00:19,  3.83s/it]
+[ComfyUI]  67%|######6   | 8/12 [00:32<00:15,  3.81s/it]
+[ComfyUI]  75%|#######5  | 9/12 [00:36<00:11,  3.81s/it]
+[ComfyUI]  83%|########3 | 10/12 [00:40<00:07,  3.85s/it]
+[ComfyUI]  92%|#########1| 11/12 [00:43<00:03,  3.81s/it]
+[ComfyUI] 100%|##########| 12/12 [00:47<00:00,  3.80s/it]
+[ComfyUI] 100%|##########| 12/12 [00:47<00:00,  3.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 2785.46 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 210.11 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 61.28 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:02<00:46,  2.01s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.99s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.99s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.98s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.98s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.98s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.98s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.98s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.98s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.98s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.98s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.98s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.98s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.98s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.98s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.98s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 60.72 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.97s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.97s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.97s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.98s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.99s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.99s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.99s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:28,  2.01s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:26,  2.01s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:24,  2.00s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  2.00s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  2.00s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  2.00s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  2.00s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.99s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.99s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.99s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.99s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.99s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 214.36 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.68 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:02<00:46,  2.01s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  2.00s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  2.00s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:08<00:40,  2.01s/it]
+[ComfyUI]  21%|##        | 5/24 [00:10<00:38,  2.00s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:12<00:36,  2.00s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:14<00:34,  2.01s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:16<00:33,  2.08s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:18<00:31,  2.09s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:20<00:28,  2.06s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:22<00:26,  2.04s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:24<00:24,  2.03s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:26<00:23,  2.09s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:28<00:21,  2.12s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:30<00:18,  2.08s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:32<00:16,  2.06s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:34<00:14,  2.04s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:36<00:12,  2.03s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:38<00:10,  2.03s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:40<00:08,  2.03s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:43<00:06,  2.17s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:45<00:04,  2.22s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:48<00:02,  2.25s/it]
+[ComfyUI] 100%|##########| 24/24 [00:50<00:00,  2.33s/it]
+[ComfyUI] 100%|##########| 24/24 [00:50<00:00,  2.11s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 63.20 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.98s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.98s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.97s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.98s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.98s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.99s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.99s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.99s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.99s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.99s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.99s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.99s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.99s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.99s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.99s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.99s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.99s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  2.00s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  2.00s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  2.00s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.16 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.96s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.96s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.96s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.97s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.97s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.97s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.97s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.97s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.97s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.97s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.97s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.97s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.97s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.98s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.98s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.98s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.98s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.98s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 214.36 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.56 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.99s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.98s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.99s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.97s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.98s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.98s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.98s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.98s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.98s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.98s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.99s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.99s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.99s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.99s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.99s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.99s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 59.09 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:03<01:16,  3.34s/it]
+[ComfyUI]   8%|8         | 2/24 [00:05<00:55,  2.53s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:07<00:47,  2.27s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:09<00:43,  2.16s/it]
+[ComfyUI]  21%|##        | 5/24 [00:11<00:39,  2.09s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:13<00:36,  2.05s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:15<00:34,  2.02s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:17<00:32,  2.00s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:19<00:29,  2.00s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:21<00:27,  1.99s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:23<00:25,  1.99s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:25<00:23,  1.98s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:27<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:28<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:30<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:32<00:15,  1.98s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:34<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:36<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:38<00:09,  1.98s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:40<00:07,  1.98s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:42<00:05,  1.98s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:44<00:03,  1.98s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:46<00:01,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:48<00:00,  2.03s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 60.19 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.99s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.98s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.98s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.97s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.97s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.97s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.97s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.97s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.97s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.97s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.97s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.97s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.98s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.98s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.99s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.98s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.98s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.80 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.97s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.97s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.97s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.98s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.98s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.98s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.98s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.98s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.98s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.98s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.98s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.98s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.97s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.97s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.99s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.98s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.99s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.99s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.99s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.98s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.73 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/24 [00:00<?, ?it/s]
+[ComfyUI]   4%|4         | 1/24 [00:01<00:45,  1.97s/it]
+[ComfyUI]   8%|8         | 2/24 [00:03<00:43,  1.96s/it]
+[ComfyUI]  12%|#2        | 3/24 [00:05<00:41,  1.96s/it]
+[ComfyUI]  17%|#6        | 4/24 [00:07<00:39,  1.97s/it]
+[ComfyUI]  21%|##        | 5/24 [00:09<00:37,  1.97s/it]
+[ComfyUI]  25%|##5       | 6/24 [00:11<00:35,  1.97s/it]
+[ComfyUI]  29%|##9       | 7/24 [00:13<00:33,  1.98s/it]
+[ComfyUI]  33%|###3      | 8/24 [00:15<00:31,  1.97s/it]
+[ComfyUI]  38%|###7      | 9/24 [00:17<00:29,  1.97s/it]
+[ComfyUI]  42%|####1     | 10/24 [00:19<00:27,  1.97s/it]
+[ComfyUI]  46%|####5     | 11/24 [00:21<00:25,  1.97s/it]
+[ComfyUI]  50%|#####     | 12/24 [00:23<00:23,  1.98s/it]
+[ComfyUI]  54%|#####4    | 13/24 [00:25<00:21,  1.97s/it]
+[ComfyUI]  58%|#####8    | 14/24 [00:27<00:19,  1.98s/it]
+[ComfyUI]  62%|######2   | 15/24 [00:29<00:17,  1.98s/it]
+[ComfyUI]  67%|######6   | 16/24 [00:31<00:15,  1.98s/it]
+[ComfyUI]  71%|#######   | 17/24 [00:33<00:13,  1.98s/it]
+[ComfyUI]  75%|#######5  | 18/24 [00:35<00:11,  1.98s/it]
+[ComfyUI]  79%|#######9  | 19/24 [00:37<00:09,  1.98s/it]
+[ComfyUI]  83%|########3 | 20/24 [00:39<00:07,  1.98s/it]
+[ComfyUI]  88%|########7 | 21/24 [00:41<00:05,  1.98s/it]
+[ComfyUI]  92%|#########1| 22/24 [00:43<00:03,  1.98s/it]
+[ComfyUI]  96%|#########5| 23/24 [00:45<00:01,  1.97s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.96s/it]
+[ComfyUI] 100%|##########| 24/24 [00:47<00:00,  1.97s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 58.19 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.91s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.91s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.92s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.92s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.92s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.92s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.92s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 25.56 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.92s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.92s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.92s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.92s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.92s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.92s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.92s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 25.95 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.92s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.92s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.92s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.93s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.93s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.98s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:02,  2.03s/it]
+[ComfyUI] 100%|##########| 8/8 [00:16<00:00,  2.26s/it]
+[ComfyUI] 100%|##########| 8/8 [00:16<00:00,  2.07s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 27.80 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.91s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.92s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.92s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.92s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.93s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.93s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.93s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.92s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 227.12 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 26.00 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.92s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.92s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.92s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.92s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.93s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.93s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.93s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.93s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.93s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 25.80 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:02<00:15,  2.24s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:04<00:12,  2.08s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:06<00:10,  2.03s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:08<00:07,  2.00s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:10<00:05,  1.98s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:12<00:03,  1.97s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.96s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.96s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.99s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 36.29 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.94s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.95s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.96s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.95s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.96s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.96s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.99s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.99s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.97s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 27.61 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:01<00:13,  1.94s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:03<00:11,  1.95s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:05<00:09,  1.95s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:07<00:07,  1.95s/it]
+[ComfyUI]  62%|######2   | 5/8 [00:09<00:05,  1.96s/it]
+[ComfyUI]  75%|#######5  | 6/8 [00:11<00:03,  1.95s/it]
+[ComfyUI]  88%|########7 | 7/8 [00:13<00:01,  1.96s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.95s/it]
+[ComfyUI] 100%|##########| 8/8 [00:15<00:00,  1.95s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 26.92 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load LongCatImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load LongCatImage
+[ComfyUI] loaded completely; 4209.68 MB usable, 3763.31 MB loaded, full load: True
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/20 [00:00<?, ?it/s]
+[ComfyUI]   5%|5         | 1/20 [00:01<00:37,  1.95s/it]
+[ComfyUI]  10%|#         | 2/20 [00:03<00:34,  1.94s/it]
+[ComfyUI]  15%|#5        | 3/20 [00:05<00:33,  1.94s/it]
+[ComfyUI]  20%|##        | 4/20 [00:07<00:31,  1.94s/it]
+[ComfyUI]  25%|##5       | 5/20 [00:09<00:29,  1.95s/it]
+[ComfyUI]  30%|###       | 6/20 [00:11<00:27,  1.94s/it]
+[ComfyUI]  35%|###5      | 7/20 [00:13<00:25,  1.95s/it]
+[ComfyUI]  40%|####      | 8/20 [00:15<00:23,  1.95s/it]
+[ComfyUI]  45%|####5     | 9/20 [00:17<00:21,  1.95s/it]
+[ComfyUI]  50%|#####     | 10/20 [00:19<00:19,  1.95s/it]
+[ComfyUI]  55%|#####5    | 11/20 [00:21<00:17,  1.95s/it]
+[ComfyUI]  60%|######    | 12/20 [00:23<00:15,  1.95s/it]
+[ComfyUI]  65%|######5   | 13/20 [00:25<00:13,  1.95s/it]
+[ComfyUI]  70%|#######   | 14/20 [00:27<00:11,  1.95s/it]
+[ComfyUI]  75%|#######5  | 15/20 [00:29<00:09,  1.95s/it]
+[ComfyUI]  80%|########  | 16/20 [00:31<00:07,  1.95s/it]
+[ComfyUI]  85%|########5 | 17/20 [00:33<00:05,  1.95s/it]
+[ComfyUI]  90%|######### | 18/20 [00:35<00:03,  1.95s/it]
+[ComfyUI]  95%|#########5| 19/20 [00:37<00:01,  1.95s/it]
+[ComfyUI] 100%|##########| 20/20 [00:38<00:00,  1.95s/it]
+[ComfyUI] 100%|##########| 20/20 [00:38<00:00,  1.95s/it]
+[ComfyUI] Requested to load AutoencodingEngine
+[ComfyUI] Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 247.19 MB usable, 159.87 MB loaded, full load: True
+[ComfyUI] Prompt executed in 50.06 seconds
+[ComfyUI] got prompt
+[ComfyUI] [QwenVAE] Loading VAE from: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae\qwen_image_vae.safetensors
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] Using pytorch attention in VAE
+[ComfyUI] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[ComfyUI] [QwenVAE] VAE loaded successfully
+[ComfyUI] Requested to load WanVAE
+[ComfyUI] loaded completely; 2287.69 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] Found quantization metadata version 1
+[ComfyUI] Using MixedPrecisionOps for text encoder
+[ComfyUI] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[ComfyUI] Requested to load QwenImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load WanVAE
+[ComfyUI] Unloaded partially: 2135.17 MB freed, 1751.75 MB remains loaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 311.82 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] gguf qtypes: F32 (1088), BF16 (6), Q5_K (26), Q8_0 (3), Q4_K (23), Q6_K (9), Q2_K (668), Q3_K (111)
+[ComfyUI] model weight dtype torch.bfloat16, manual cast: None
+[ComfyUI] model_type FLUX
+[ComfyUI] Requested to load QwenImage
+[ComfyUI] loaded partially; 3907.54 MB usable, 3895.67 MB loaded, 3334.18 MB offloaded, 11.86 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:18<02:07, 18.25s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:32<01:34, 15.67s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:45<01:13, 14.71s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:59<00:57, 14.25s/it]
+[ComfyUI]  62%|######2   | 5/8 [01:12<00:42, 14.00s/it]
+[ComfyUI]  75%|#######5  | 6/8 [01:26<00:27, 13.88s/it]
+[ComfyUI]  88%|########7 | 7/8 [01:39<00:13, 13.77s/it]
+[ComfyUI] 100%|##########| 8/8 [01:53<00:00, 13.72s/it]
+[ComfyUI] 100%|##########| 8/8 [01:53<00:00, 14.20s/it]
+[ComfyUI] Requested to load WanVAE
+[ComfyUI] Unloaded partially: 3080.13 MB freed, 815.54 MB remains loaded, 24.76 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 300.46 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] Prompt executed in 294.36 seconds
+[ComfyUI] got prompt
+[ComfyUI] Requested to load QwenImageTEModel_
+[ComfyUI] loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+[ComfyUI] Requested to load QwenImage
+[ComfyUI] loaded partially; 3907.54 MB usable, 3895.67 MB loaded, 3334.18 MB offloaded, 11.86 MB buffer reserved, lowvram patches: 0
+[ComfyUI] 
+[ComfyUI]   0%|          | 0/8 [00:00<?, ?it/s]
+[ComfyUI]  12%|#2        | 1/8 [00:13<01:35, 13.58s/it]
+[ComfyUI]  25%|##5       | 2/8 [00:27<01:21, 13.55s/it]
+[ComfyUI]  38%|###7      | 3/8 [00:40<01:07, 13.55s/it]
+[ComfyUI]  50%|#####     | 4/8 [00:54<00:54, 13.56s/it]
+[ComfyUI]  62%|######2   | 5/8 [01:07<00:40, 13.56s/it]
+[ComfyUI]  75%|#######5  | 6/8 [01:21<00:27, 13.59s/it]
+[ComfyUI]  88%|########7 | 7/8 [01:35<00:13, 13.59s/it]
+[ComfyUI] 100%|##########| 8/8 [01:48<00:00, 13.60s/it]
+[ComfyUI] 100%|##########| 8/8 [01:48<00:00, 13.58s/it]
+[ComfyUI] Requested to load WanVAE
+[ComfyUI] Unloaded partially: 3080.13 MB freed, 815.54 MB remains loaded, 24.76 MB buffer reserved, lowvram patches: 0
+[ComfyUI] loaded completely; 300.46 MB usable, 242.03 MB loaded, full load: True
+[ComfyUI] Prompt executed in 122.62 seconds

@@ -21,8 +21,11 @@
     "max_outside_change": 0.12
   },
   "harmonization": {
-    "_doc": "P11: el tono entregado se mide después de armonizar. max_shift_l acota el shift de piel; max_skin_l_residual avisa cuando el tono final se aleja de la referencia.",
+    "_doc": "P11: el tono entregado se mide después de armonizar. max_shift_l acota el shift de piel; max_skin_l_residual avisa cuando el tono final se aleja de la referencia; tone_converge_l es el residual al que el bucle debe acercar la piel entregada (por defecto la mitad del aviso).",
     "max_shift_l": 80.0,
-    "max_skin_l_residual": 12.0
+    "max_skin_l_residual": 12.0,
+    "tone_converge_l": 5.0,
+    "edge_skin_falloff_px": 24.0,
+    "edge_skin_max_shift_l": 14.0
   }
 }

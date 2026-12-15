@@ -1,0 +1,7 @@
+{
+  "mad_scale": 1.4826,
+  "cluster_sigma_multiplier": 2.0,
+  "minimum_cluster_radius": 22.0,
+  "neutral_chroma_maximum": 22.0,
+  "mask_threshold": 96
+}

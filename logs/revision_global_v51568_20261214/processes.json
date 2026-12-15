@@ -1,0 +1,17 @@
+[
+  {
+    "ProcessId": 5064,
+    "CreationDate": "2026-12-14T00:57:56.009215+01:00",
+    "CommandLine": "\"C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\python.exe\" run.py"
+  },
+  {
+    "ProcessId": 24416,
+    "CreationDate": "2026-12-14T01:17:26.492926+01:00",
+    "CommandLine": "\"C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\python.exe\" run.py"
+  },
+  {
+    "ProcessId": 22944,
+    "CreationDate": "2026-12-14T14:42:05.211713+01:00",
+    "CommandLine": "\"C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python310\\python.exe\" -u main.py --port 8188 --reserve-vram 2.0 --disable-async-offload --disable-dynamic-vram --temp-directory D:/PROJECTS/AUTOAUTO/.autodeep_temp/comfyui_runtime"
+  }
+]

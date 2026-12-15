@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-13 18:22:19",
+  "python": 140,
+  "json": 8,
+  "errors": [],
+  "files": [
+    {
+      "path": "roop/img_editor/img_editor_manager.py",
+      "sha256": "be2d238d1ba31279f67b02935a55c08e40ba5f850abe3aa9c41d6af15a836415",
+      "bytes": 883558
+    },
+    {
+      "path": "roop/img_editor/measured_contour.py",
+      "sha256": "f38838387d294b1d016394d9889e477baf47f60dfd0123e2eddb913ddd9f9014",
+      "bytes": 7675
+    },
+    {
+      "path": "config/editor_selection.json",
+      "sha256": "2ee7f1e4ed3ada29114e08c86759205b2f31fb08f2bbc81c58a9d358a1cca622",
+      "bytes": 18283
+    },
+    {
+      "path": "diagnostics/probe_editor_body_frame_policy_20261213.py",
+      "sha256": "dd9f43cbdf12f46b36cc71df2fb958c78d86901c3985cb5fb384f229964787cf",
+      "bytes": 5909
+    },
+    {
+      "path": "diagnostics/probe_editor_contour_contracts_20261213.py",
+      "sha256": "bd2146e6a6bf203f0da6dd382c5b47ed2765c4751d067d776a5daaca16f671c2",
+      "bytes": 5642
+    },
+    {
+      "path": "run.py",
+      "sha256": "f746388d198f9ca565d07cb95512d678ce972949c9052898c8b3879e5d62a161",
+      "bytes": 21120
+    },
+    {
+      "path": "roop/core.py",
+      "sha256": "bd7ef62c0817202253bc3063ee411959a6dca0a866ae80f8b3475cea49b58f3f",
+      "bytes": 44952
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "635b6e3214a2c2af6e11906a594a12b69bea4ff307cc29cee09388d9cf0c52ee",
+      "bytes": 3818
+    },
+    {
+      "path": "spec/00-PRINCIPIOS.md",
+      "sha256": "6e96f9755085412bd8defc115c1319b229c4fefd6dc37a8402f0514b76c07185",
+      "bytes": 3631
+    },
+    {
+      "path": "dist/AutoAuto.exe",
+      "sha256": "109fc12d5dabe498ab7c656917a378dced7b5bfc3245cafaa002171fc7acfcf8",
+      "bytes": 6448077
+    }
+  ]
+}

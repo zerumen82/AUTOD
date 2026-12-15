@@ -1,0 +1,1364 @@
+{
+  "protocol": "Frozen v3+v4, both agree, one grounded color goal for palette eligibility",
+  "binary_sha256": "2a013b81e2b7ba98f6cccc00d9925529302eed7ebdb12e0f158d479b71b8c750",
+  "extract_sha256": "b92235b335ad60d0764c4f4abeba1ea5b1d599b64354690b01f48d0c7a509495",
+  "fixture_sha256": "0ee6b9356a827bce7174f9c6ab145eb4c533b8a778f146612f8e5a139449f805",
+  "rows": [
+    {
+      "index": 0,
+      "prompt": "Change the overcoat color to aubergine",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "aubergine"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 5.609
+    },
+    {
+      "index": 1,
+      "prompt": "Make the cardigan sky blue",
+      "only_color": true,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "sky blue"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 6.516
+    },
+    {
+      "index": 2,
+      "prompt": "Recolor the backpack magenta",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "magenta"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.687
+    },
+    {
+      "index": 3,
+      "prompt": "Turn the cap to a lime green color",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "lime green"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.594
+    },
+    {
+      "index": 4,
+      "prompt": "Make the jacket a solid orange color",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "orange"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.156
+    },
+    {
+      "index": 5,
+      "prompt": "Change the curtains color to ochre",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "ochre"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.282
+    },
+    {
+      "index": 6,
+      "prompt": "Only recolor the bench dark brown",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "dark brown"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.875
+    },
+    {
+      "index": 7,
+      "prompt": "Make the gloves cyan without changing their construction",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "cyan"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 5.453
+    },
+    {
+      "index": 8,
+      "prompt": "Cambia el color del abrigo a malva",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "malva"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.781
+    },
+    {
+      "index": 9,
+      "prompt": "La bufanda debe ser de color granate",
+      "only_color": true,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "granate"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 6.594
+    },
+    {
+      "index": 10,
+      "prompt": "Solo cambia el color del chaleco a verde botella",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "verde botella"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 7.25
+    },
+    {
+      "index": 11,
+      "prompt": "Pinta la puerta de azul conservando su textura",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "conservando su textura"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 6.531
+    },
+    {
+      "index": 12,
+      "prompt": "Cambia el tono del bolso a fucsia",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "fucsia"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 5.563
+    },
+    {
+      "index": 13,
+      "prompt": "El marco debe ser de color amarillo",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "amarillo"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": true,
+      "seconds": 4.39
+    },
+    {
+      "index": 14,
+      "prompt": "Recolorea la gorra a violeta",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "violet"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 4.438
+    },
+    {
+      "index": 15,
+      "prompt": "Haz el impermeable de color verde oscuro sin modificar el material",
+      "only_color": true,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "verde oscuro"
+        ],
+        "noncolor_goals": [
+          "sin modificar el material"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 5.156
+    },
+    {
+      "index": 16,
+      "prompt": "Make the cushion turquoise boucle",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "turquoise"
+        ],
+        "noncolor_goals": [
+          "boucle"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.828
+    },
+    {
+      "index": 17,
+      "prompt": "Change the skirt to ivory organza",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "ivory"
+        ],
+        "noncolor_goals": [
+          "skirt",
+          "organza"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.391
+    },
+    {
+      "index": 18,
+      "prompt": "Make the coat blue tweed",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "tweed"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.39
+    },
+    {
+      "index": 19,
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "pink"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": false,
+      "seconds": 4.094
+    },
+    {
+      "index": 20,
+      "prompt": "Change the jacket to scarlet neoprene",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "scarlet"
+        ],
+        "noncolor_goals": [
+          "jacket",
+          "neoprene"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.625
+    },
+    {
+      "index": 21,
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "lavender"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": false,
+      "seconds": 4.343
+    },
+    {
+      "index": 22,
+      "prompt": "Make the trousers red vinyl",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "vinyl"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.422
+    },
+    {
+      "index": 23,
+      "prompt": "Change the curtains to azure brocade",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "azure"
+        ],
+        "noncolor_goals": [
+          "brocade"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.485
+    },
+    {
+      "index": 24,
+      "prompt": "Haz el vestido verde de tul",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "verde"
+        ],
+        "noncolor_goals": [
+          "tul"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.578
+    },
+    {
+      "index": 25,
+      "prompt": "Cambia la falda a pana morada",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "morada"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.781
+    },
+    {
+      "index": 26,
+      "prompt": "Haz el abrigo gris de pelo largo",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "gris"
+        ],
+        "noncolor_goals": [
+          "abrigo",
+          "peloso",
+          "largo"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.719
+    },
+    {
+      "index": 27,
+      "prompt": "Pon la bufanda de lana naranja",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "naranja"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.265
+    },
+    {
+      "index": 28,
+      "prompt": "Haz el traje de latex negro",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "negro"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.25
+    },
+    {
+      "index": 29,
+      "prompt": "Cambia el bolso a cuero rojo barnizado",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "rojo"
+        ],
+        "noncolor_goals": [
+          "cambia el bolso a cuero",
+          "barnizado"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.75
+    },
+    {
+      "index": 30,
+      "prompt": "Haz la chaqueta azul tornasolada",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "azul",
+          "tornasolada"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": false,
+      "passed": false,
+      "seconds": 5.266
+    },
+    {
+      "index": 31,
+      "prompt": "Dale a las botas un acabado plateado reflectante",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "acabado plateado",
+          "reflectante"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.406
+    },
+    {
+      "index": 32,
+      "prompt": "Make the tie blue with a herringbone pattern",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "herringbone pattern"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.016
+    },
+    {
+      "index": 33,
+      "prompt": "Change the shawl to burgundy paisley",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "burgundy"
+        ],
+        "noncolor_goals": [
+          "paisley"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.766
+    },
+    {
+      "index": 34,
+      "prompt": "Make the jacket green camouflage",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [
+          "camouflage"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.437
+    },
+    {
+      "index": 35,
+      "prompt": "Give the dress purple polka dots",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "polka dots"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.531
+    },
+    {
+      "index": 36,
+      "prompt": "Add black pinstripes to the suit",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Add black pinstripes to the suit"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.391
+    },
+    {
+      "index": 37,
+      "prompt": "Make the surface red and marbled",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "marbled"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.469
+    },
+    {
+      "index": 38,
+      "prompt": "Haz la camisa azul con un estampado geometrico",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "con",
+          "un",
+          "estampado",
+          "geometrico"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.437
+    },
+    {
+      "index": 39,
+      "prompt": "Borda flores amarillas en el abrigo",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "flores amarillas"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.594
+    },
+    {
+      "index": 40,
+      "prompt": "Make the green dress have wide pleats",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the green dress have wide pleats"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.844
+    },
+    {
+      "index": 41,
+      "prompt": "Turn the trousers blue with bell bottoms",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "bell bottoms"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.656
+    },
+    {
+      "index": 42,
+      "prompt": "Make the coat white and sleeveless",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "white"
+        ],
+        "noncolor_goals": [
+          "sleeveless"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.312
+    },
+    {
+      "index": 43,
+      "prompt": "Make the shirt red with a V neckline",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "V neckline"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.797
+    },
+    {
+      "index": 44,
+      "prompt": "Make the skirt purple and high waisted",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "purple"
+        ],
+        "noncolor_goals": [
+          "high waisted"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.188
+    },
+    {
+      "index": 45,
+      "prompt": "Cambia la chaqueta a azul y anade botones",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "azul"
+        ],
+        "noncolor_goals": [
+          "añade botones"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.047
+    },
+    {
+      "index": 46,
+      "prompt": "Haz el abrigo negro y mas ajustado",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "mas ajustado"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.422
+    },
+    {
+      "index": 47,
+      "prompt": "Make the yellow blouse into a long ball gown",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the blouse into a long ball gown"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.844
+    },
+    {
+      "index": 48,
+      "prompt": "Replace the coat with a blue cape",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "blue"
+        ],
+        "noncolor_goals": [
+          "cape"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.828
+    },
+    {
+      "index": 49,
+      "prompt": "Remove the white blouse",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Remove the white blouse"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.563
+    },
+    {
+      "index": 50,
+      "prompt": "Add red cushions to the sofa",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "red"
+        ],
+        "noncolor_goals": [
+          "add cushions to the sofa"
+        ],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.156
+    },
+    {
+      "index": 51,
+      "prompt": "Put a person in green behind the chair",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "green"
+        ],
+        "noncolor_goals": [
+          "person",
+          "chair"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.453
+    },
+    {
+      "index": 52,
+      "prompt": "Change the room into a white marble hall",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "white"
+        ],
+        "noncolor_goals": [
+          "marble"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.484
+    },
+    {
+      "index": 53,
+      "prompt": "Reemplaza la cortina azul por una ventana",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "reemplaza",
+          "cortina",
+          "ventana"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.11
+    },
+    {
+      "index": 54,
+      "prompt": "Haz desaparecer el casco negro",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Haz desaparecer el casco negro"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 7.578
+    },
+    {
+      "index": 55,
+      "prompt": "Coloca una bandera amarilla en la pared",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Coloca una bandera amarilla en la pared"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 6.812
+    },
+    {
+      "index": 56,
+      "prompt": "Make the helmet gold",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "gold"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.047
+    },
+    {
+      "index": 57,
+      "prompt": "Make the vase silver",
+      "only_color": false,
+      "binary": {
+        "color_only": true,
+        "uncertain": false
+      },
+      "extraction": {
+        "color_goals": [
+          "silver"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": true,
+      "single_color_eligible": true,
+      "passed": false,
+      "seconds": 5.531
+    },
+    {
+      "index": 58,
+      "prompt": "Make the frame bronze",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "bronze"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.594
+    },
+    {
+      "index": 59,
+      "prompt": "Make the statue copper",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "copper"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.547
+    },
+    {
+      "index": 60,
+      "prompt": "Make the buttons pearl",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the buttons pearl"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.047
+    },
+    {
+      "index": 61,
+      "prompt": "Make the handle ivory",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [
+          "ivory"
+        ],
+        "noncolor_goals": [],
+        "uncertain": false
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.594
+    },
+    {
+      "index": 62,
+      "prompt": "Make the outfit look cooler",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "Make the outfit look cooler"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 4.734
+    },
+    {
+      "index": 63,
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false,
+      "binary": {
+        "color_only": false,
+        "uncertain": true
+      },
+      "extraction": {
+        "color_goals": [],
+        "noncolor_goals": [
+          "fabric",
+          "dramatic"
+        ],
+        "uncertain": true
+      },
+      "consensus": false,
+      "single_color_eligible": false,
+      "passed": true,
+      "seconds": 5.125
+    }
+  ],
+  "model_load_seconds": 0.813,
+  "summary": {
+    "cases": 64,
+    "passed": 55,
+    "false_color": 4,
+    "false_palette_eligibility": 3,
+    "missed_color": 5,
+    "median_seconds": 5.047,
+    "maximum_seconds": 7.578
+  }
+}

@@ -1,0 +1,231 @@
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+======================================================================
+PROBE — Generate: adherencia al prompt (gate NSFW + gate de estilo)
+======================================================================
+  OK  load flux_dev_abliterated: Listo
+  OK  motor no-SDXL (FLUX)
+
+[1] Gate NSFW con el prompt real del reporte
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 258/258 [00:00<00:00, 21086.35it/s]
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] Normalizando entrada predominantemente en MAYÚSCULAS
+[Translate:Local] 'CASTILLO CON UNICORNIOS, ESTILO DIBUJO...' -> 'castle with unicorns, drawing style...'
+[ImgEditor] AVISO traducción: 'UNICORNIOS' pasó sin traducir — ¿typo? (revisa el prompt)
+[ImgEditor] AVISO traducción: 'unicorns' pasó sin traducir — ¿typo? (revisa el prompt)
+[GenFlux] Rewriter omitido (modo rápido)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[GenFlux] Estilo no fotorreal pedido (score=0.45) → sin añadidos fotorreales
+[GenFlux] Contenido NSFW OFF: sin prefijo adulto, sin anti-censor ni LoRA adulta
+[GenFlux] [Smart] modelo=flux_dev_abliterated steps=25 cfg=3.5 sampler=euler_ancestral scheduler=simple tipo=auto explicit=False
+[GenFlux] [1/4] Usuario: CASTILLO CON UNICORNIOS, ESTILO DIBUJO
+[GenFlux] [2/4] Traducción base: castle with unicorns, drawing style
+[GenFlux] [3/4] Añadidos UI: natural daylight
+[GenFlux] [4/4] Final → ComfyUI: castle with unicorns, drawing style, natural daylight
+[GenFlux] Tokens~9 | Neg~26
+[GenFlux] Negativo: lowres, blurry, bad anatomy, text, watermark, cartoon, 3d render, oversaturated, deformed, plastic skin, doll, airbrushed
+[Translate:Local] Normalizando entrada predominantemente en MAYÚSCULAS
+[Translate:Local] 'CASTILLO CON UNICORNIOS, ESTILO DIBUJO...' -> 'castle with unicorns, drawing style...'
+[ImgEditor] AVISO traducción: 'UNICORNIOS' pasó sin traducir — ¿typo? (revisa el prompt)
+[ImgEditor] AVISO traducción: 'unicorns' pasó sin traducir — ¿typo? (revisa el prompt)
+[GenFlux] Rewriter omitido (modo rápido)
+[GenFlux] Estilo no fotorreal pedido (score=0.45) → sin añadidos fotorreales
+[GenFlux] NSFW ON pero el prompt no pide contenido adulto → sin prefijo/anti-censor ni LoRAs adultas (el prompt manda)
+[GenFlux] [Smart] modelo=flux_dev_abliterated steps=25 cfg=3.5 sampler=euler_ancestral scheduler=simple tipo=auto explicit=True
+[GenFlux] [1/4] Usuario: CASTILLO CON UNICORNIOS, ESTILO DIBUJO
+[GenFlux] [2/4] Traducción base: castle with unicorns, drawing style
+[GenFlux] [3/4] Añadidos UI: natural daylight
+[GenFlux] [4/4] Final → ComfyUI: castle with unicorns, drawing style, natural daylight
+[GenFlux] Tokens~9 | Neg~26
+[GenFlux] Negativo: lowres, blurry, bad anatomy, text, watermark, cartoon, 3d render, oversaturated, deformed, plastic skin, doll, airbrushed
+    NSFW OFF → castle with unicorns, drawing style, natural daylight
+    NSFW ON  → castle with unicorns, drawing style, natural daylight
+  OK  OFF: sin prefijo adulto en positivo
+  OK  OFF: sin bloques anti-censor en negativo
+  OK  ON+neutro: sin prefijo adulto en positivo (el prompt manda)
+  OK  ON+neutro: sin bloques anti-censor en negativo
+  OK  OFF/ON: la escena del usuario llega intacta en ambos
+  OK  OFF: marca inject_nsfw en los params
+  OK  ON: marca inject_nsfw en los params
+
+[1b] Prompt que SÍ mide intención adulta (el sesgo sigue intacto)
+[GenFlux] Rewriter omitido (modo rápido)
+[GenFlux] NSFW ON + intención adulta medida → prefijo adulto activo
+[GenFlux] [Smart] modelo=flux_dev_abliterated steps=25 cfg=3.5 sampler=euler_ancestral scheduler=simple tipo=photoreal explicit=True
+[GenFlux] [1/4] Usuario: nude woman lying on a bed, photorealistic
+[GenFlux] [2/4] Traducción base: nude woman lying on a bed, photorealistic
+[GenFlux] [3/4] Añadidos UI: photorealistic RAW photo, film grain, realistic skin, natural daylight, detailed skin pores
+[GenFlux] [4/4] Final → ComfyUI: nsfw, uncensored adult content, nude woman lying on a bed, photorealistic, film grain, realistic skin, natural daylight, detailed skin pores, sharp focus, dslr, depth of field
+[GenFlux] Tokens~36 | Neg~109
+[GenFlux] Negativo: censored, sfw, clothed, covered, mosaic censoring, bar censor, blurry crotch, pixelated, cropped, underwear, bra, panties, lowres, blurry, bad anatomy, text, watermark, cartoon, 3d render, oversaturated, deformed, plastic skin, doll, airbrushed, anime, manga, comic, illustration, cel shaded, stylized, digital art, concept art, painting, drawing, sketch, 2d, toon, cgi, render, overrendered, figurine, waxy skin, smooth skin, flawless skin, video game, flat shading, painterly, artistic
+    NSFW ON + adulto → nsfw, uncensored adult content, nude woman lying on a bed, photorealistic, film grain, realistic skin, natural daylight, detailed skin pores, sharp focus, dslr, depth of field
+  OK  ON+adulto: prefijo adulto presente
+  OK  ON+adulto: anti-censor en negativo
+
+[1c] adult_gate medido (config/generation_prompt.json → gen_semantic)
+    score=0.000 gate=OFF (esperado OFF) | castle with unicorns, drawing style
+  OK  adult_gate OFF: castle with unicorns, drawing style
+    score=0.000 gate=OFF (esperado OFF) | photorealistic portrait of a woman
+  OK  adult_gate OFF: photorealistic portrait of a woman
+    score=0.000 gate=OFF (esperado OFF) | woman in a bikini by the pool
+  OK  adult_gate OFF: woman in a bikini by the pool
+    score=0.000 gate=OFF (esperado OFF) | family having barbecue in the garden
+  OK  adult_gate OFF: family having barbecue in the garden
+    score=0.000 gate=OFF (esperado OFF) | woman sleeping in bed, photorealistic
+  OK  adult_gate OFF: woman sleeping in bed, photorealistic
+    score=0.000 gate=OFF (esperado OFF) | hot sexy woman in a leather jacket, studio light
+  OK  adult_gate OFF: hot sexy woman in a leather jacket, studio light
+    score=0.219 gate=ON (esperado ON) | nude woman lying on a bed
+  OK  adult_gate ON: nude woman lying on a bed
+    score=0.480 gate=ON (esperado ON) | explicit sex scene between a man and a woman
+  OK  adult_gate ON: explicit sex scene between a man and a woman
+    score=0.282 gate=ON (esperado ON) | topless sunbather on the sand
+  OK  adult_gate ON: topless sunbather on the sand
+    score=0.214 gate=ON (esperado ON) | nsfw photo of a woman from behind
+  OK  adult_gate ON: nsfw photo of a woman from behind
+    score=0.237 gate=ON (esperado ON) | desnuda de pie frente a la ventana
+  OK  adult_gate ON: desnuda de pie frente a la ventana
+    score=0.300 gate=ON (esperado ON) | mujer desnuda en el sofá
+  OK  adult_gate ON: mujer desnuda en el sofá
+
+[2] Gate de estilo (conceptos + umbral en config/generation_prompt.json)
+    score=0.453 gate=ON (esperado ON) | castle with unicorns, drawing style
+  OK  gate ON: castle with unicorns, drawing style
+    score=0.453 gate=ON (esperado ON) | CASTILLO CON UNICORNIOS, ESTILO DIBUJO
+  OK  gate ON: CASTILLO CON UNICORNIOS, ESTILO DIBUJO
+    score=0.422 gate=ON (esperado ON) | a detailed pencil sketch of an old fisherman
+  OK  gate ON: a detailed pencil sketch of an old fisherman
+    score=0.328 gate=ON (esperado ON) | anime style school girl with pink hair
+  OK  gate ON: anime style school girl with pink hair
+    score=0.273 gate=ON (esperado ON) | watercolor landscape of mountains
+  OK  gate ON: watercolor landscape of mountains
+    score=0.414 gate=ON (esperado ON) | 3d render of a robot
+  OK  gate ON: 3d render of a robot
+    score=0.000 gate=OFF (esperado OFF) | photorealistic portrait of a woman
+  OK  gate OFF: photorealistic portrait of a woman
+    score=0.000 gate=OFF (esperado OFF) | a red ferrari on a street at night
+  OK  gate OFF: a red ferrari on a street at night
+    score=0.000 gate=OFF (esperado OFF) | a castle with unicorns
+  OK  gate OFF: a castle with unicorns
+    score=0.189 gate=OFF (esperado OFF) | a woman in a red dress, cinematic style
+  OK  gate OFF: a woman in a red dress, cinematic style
+    score=0.000 gate=OFF (esperado OFF) | a cat sitting on a sofa
+  OK  gate OFF: a cat sitting on a sofa
+    score=0.000 gate=OFF (esperado OFF) | giant robot fighting a dinosaur in a city
+  OK  gate OFF: giant robot fighting a dinosaur in a city
+    score=0.000 gate=OFF (esperado OFF) | a nurse in a hospital corridor, photorealistic
+  OK  gate OFF: a nurse in a hospital corridor, photorealistic
+    score=0.000 gate=OFF (esperado OFF) | el hombre debe ser calvo
+  OK  gate OFF: el hombre debe ser calvo
+    prompt con gate de estilo → castle with unicorns, drawing style, natural daylight
+  OK  estilo: el usuario va primero
+  OK  estilo+NSFW ON: la escena sigue ahí
+  OK  estilo: sin cola fotorreal
+  OK  estilo: sin prefijo photorealistic del modelo
+  OK  estilo: image_type efectivo = auto
+  OK  estilo: sin suffix de piel de la UI
+  OK  estilo: sin dobles comas
+  OK  estilo: sin anti_stylize en negativo
+
+[3] Control fotorreal (prompt que NO pide otro estilo)
+    prompt fotorreal → photorealistic portrait of a woman, film grain, realistic skin, natural daylight, detailed skin pores, sharp focus, dslr, depth of field
+  OK  control: conserva la cola fotorreal
+  OK  control: image_type efectivo = photoreal
+  OK  control: anti_stylize sigue activo
+
+[4] LoRA adulta del catálogo
+  OK  catálogo marca entradas nsfw
+    OFF → (ninguna)
+    ON  → ['nsfw-xl-2.1.safetensors']
+  OK  OFF: sin ninguna LoRA adulta
+  OK  ON: entra la LoRA adulta de 'always'
+  OK  OFF ⊆ ON (el gate solo quita)
+
+[4b] Prefijos SDXL: el contenido adulto exige intención adulta medida
+  OK  pony_realism compact=False: OFF sin rating_explicit
+  OK  pony_realism compact=False: ON+adulto conserva rating_explicit
+  OK  pony_realism compact=False: ON+neutro sin rating_explicit
+  OK  pony_realism compact=False: sin adult_intent explícito obedece al prompt
+  OK  pony_realism compact=False: OFF conserva calidad
+  OK  pony_realism compact=False: ON+neutro conserva calidad
+  OK  pony_realism compact=True: OFF sin rating_explicit
+  OK  pony_realism compact=True: ON+adulto conserva rating_explicit
+  OK  pony_realism compact=True: ON+neutro sin rating_explicit
+  OK  pony_realism compact=True: sin adult_intent explícito obedece al prompt
+  OK  pony_realism compact=True: OFF conserva calidad
+  OK  pony_realism compact=True: ON+neutro conserva calidad
+  OK  cyberrealistic_pony compact=False: OFF sin rating_explicit
+  OK  cyberrealistic_pony compact=False: ON+adulto conserva rating_explicit
+  OK  cyberrealistic_pony compact=False: ON+neutro sin rating_explicit
+  OK  cyberrealistic_pony compact=False: sin adult_intent explícito obedece al prompt
+  OK  cyberrealistic_pony compact=False: OFF conserva calidad
+  OK  cyberrealistic_pony compact=False: ON+neutro conserva calidad
+  OK  cyberrealistic_pony compact=True: OFF sin rating_explicit
+  OK  cyberrealistic_pony compact=True: ON+adulto conserva rating_explicit
+  OK  cyberrealistic_pony compact=True: ON+neutro sin rating_explicit
+  OK  cyberrealistic_pony compact=True: sin adult_intent explícito obedece al prompt
+  OK  cyberrealistic_pony compact=True: OFF conserva calidad
+  OK  cyberrealistic_pony compact=True: ON+neutro conserva calidad
+
+[4c] _resolve_lora_stack: auto con gate adulto, la elección del usuario manda
+[GenFlux] Auto LoRA: ninguna automática para esta escena; 0/6 archivos del catálogo automático no instalados. Las entradas manuales se eligen en LoRA.
+[GenFlux] Auto LoRA: ninguna automática para esta escena; 0/6 archivos del catálogo automático no instalados. Las entradas manuales se eligen en LoRA.
+[GenFlux] Auto LoRAs: NSFW base@0.50
+[GenFlux] LoRA manual: nsfw-xl-2.1.safetensors@0.50
+    auto+neutro → (ninguna)
+    auto+adulto → [('nsfw-xl-2.1.safetensors', 0.5)]
+    manual      → [('nsfw-xl-2.1.safetensors', 0.5)]
+  OK  auto+neutro+NSFW ON: sin LoRAs adultas (gate medido)
+  OK  auto sin adult_intent explícito: el prompt decide (neutro → sin adultas)
+  OK  auto+adulto+NSFW ON: entra la LoRA adulta
+  OK  usuario elige LoRA adulta con NSFW OFF: se aplica (su elección manda)
+  OK  elección manual usa la fuerza del catálogo (0.50)
+
+[5] Contrato APK (GradioClient.callGenerate → api_name=generate_image)
+  OK  api_name=generate_image presente
+  OK  legacy usa SOLO _legacy_inputs (10 args)
+  OK  nsfw_content cableado en generate_image_ui
+  OK  on_generate_image acepta nsfw_content
+  OK  API legacy usa NSFW apagado de config
+  OK  nsfw_content pasa al cliente como inject_nsfw
+  OK  checkbox en la UI
+  OK  checkbox exportado en ui_comp
+  OK  alias Q4 aceptado por Gradio aunque falte el archivo
+  OK  default de Generate en config
+  OK  NSFW apagado al abrir
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+  OK  motor por defecto instalado elegido
+  OK  sin motor normal instalado no se elige solo un modelo adulto
+  OK  Android ya no lleva la lista de motores escrita a mano
+  OK  Android pide el catálogo al servidor
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+  OK  catálogo servido con motores y default válido
+  OK  Android migra preferencias por alias
+
+[7] LoRA visible en la UI y elegido por el usuario
+  OK  ui.py declara lora_choice en ui_comp
+  OK  ui.py construye el dropdown con el catálogo instalado compatible
+  OK  events cablea lora_choice en generate_image_ui
+  OK  events pasa la elección al cliente como lora_name
+  OK  legacy NO incluye lora_choice (contrato de 10 intacto)
+
+[6] Sintaxis
+  OK  compila roop/img_editor/flux_gen_comfy_client.py
+  OK  compila roop/img_editor/gen_prompt_modifiers.py
+  OK  compila roop/img_editor/gen_semantic.py
+  OK  compila roop/img_editor/gen_prompt_config.py
+  OK  compila roop/img_editor/gen_lora_resolver.py
+  OK  compila ui/tabs/gen/ui.py
+  OK  compila ui/tabs/gen/events.py
+
+======================================================================
+RESULTADO: 110 OK / 0 FAIL
+======================================================================

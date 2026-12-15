@@ -1,0 +1,58 @@
+[
+  {
+    "path": "run.py",
+    "before": "cbecf014e30c591787c9f91c7221f617224f469124446a2497701e92426b9d79"
+  },
+  {
+    "path": "roop/core.py",
+    "before": "2d0017bddc0a24b8ef6eec9098c0d1f4c1d8b1421351f305d5ab693178139f02"
+  },
+  {
+    "path": "AGENTS.md",
+    "before": "3fd4ba0cd0fbce6a11ab09ab4189ba5a2c4aa99e535c33a09878d040afc5becb"
+  },
+  {
+    "path": "spec/00-PRINCIPIOS.md",
+    "before": "754e4a169d630a1821fbad45f5a4b3e08765988706287be1cd29e5e203791683"
+  },
+  {
+    "path": "README.md",
+    "before": "f13706385cc1d6f6e80a04b425f22e815346594dfddd43f625bf491bfce3e6ce"
+  },
+  {
+    "path": "spec/01-ARQUITECTURA.md",
+    "before": "a29b8b899a0d93508f8d4dac60f601eb6c25df863c1efe4a7bf794c200db991c"
+  },
+  {
+    "path": "docs/IMGEDITOR_README.md",
+    "before": "088134c7271d5228d34694ea35c55bcd4882019c20596c76fe9a0536a0231f2e"
+  },
+  {
+    "path": "docs/PENDIENTES_2026-11-13.md",
+    "before": "4fafcd80038e32e243a261aa5cdf16062e4d188dad998286a8211099ed9910f7"
+  },
+  {
+    "path": "docs/REPARACIONES_2026-12-13.md",
+    "before": null
+  },
+  {
+    "path": "spec/03-PENDIENTES.md",
+    "before": "03c36cfdcac17979d4fa0de3d32f9557ee1ac663364573926a5b030bd2f2eb8f"
+  },
+  {
+    "path": "MEMORY.md",
+    "before": "d49f0721bf9eccd730a0103ce2ab44bcce64a36064e0f4bed55a019dd81366db"
+  },
+  {
+    "path": "docs/REVISION_ESTADO_2026-12-13.md",
+    "before": "25e8d11dd07866bcc581d048e4762cb845eefa5e895336008e98f86f2147dc8f"
+  },
+  {
+    "path": "config/model_configs.json",
+    "before": "a0c2a955d289acfa89b22feae1f0b26403da6a34824250aee69715506dcbef01"
+  },
+  {
+    "path": "ui/tabs/comfy_launcher.py",
+    "before": "a0c9b680847d64f6594004b3a1ae49ec0092092ec58cae3906001e4552071378"
+  }
+]

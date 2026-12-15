@@ -163,12 +163,17 @@ class RemovalContracts(CPUContracts):
             patch.object(self.manager, "_region_proposals", return_value=["spoon"]) as planner,
             patch.object(self.manager, "_measured_region_passes", side_effect=observe_measure),
             patch.object(self.manager, "_continue_measured_region", return_value=target),
+            # Isolate the paste contract from the configurable edge/shadow
+            # margin (v5.1522); margin geometry has its own focused probes.
+            patch.object(self.manager, "_dilated_removal_mask", side_effect=lambda mask: mask),
+            patch.object(self.manager, "_appearance_work_region", return_value=(source, target, None)),
             patch.object(self.manager, "_second_focused_pass", return_value=None),
             patch.object(self.manager, "_edit_is_nearly_unchanged", return_value=False),
             patch.object(self.manager, "_edit_leaves_a_ghost", return_value=False),
             patch.object(self.manager, "_added_face_mask", return_value=None),
             patch.object(self.manager, "_validate_visual_edit", return_value=(True, "CPU validation double")),
             patch("roop.img_editor.flux_edit_comfy_client.get_flux_edit_comfy_client", return_value=client),
+            patch("roop.img_editor.lama_inpaint.is_available", return_value=False),
         ):
             output, message, _ = self.manager.generate_intelligent(
                 source, "Remove the spoon beside the cup", engine="auto",
@@ -178,7 +183,8 @@ class RemovalContracts(CPUContracts):
         self.assertEqual(len(client.generations), 1, message)
         if proposal:
             planner.assert_called_once()
-            self.assertEqual(spoon_queries, ["spoon", "spoon"])
+            self.assertEqual(spoon_queries[:2], ["spoon", "spoon"])
+            self.assertTrue(all(query == "spoon" for query in spoon_queries))
         else:
             planner.assert_not_called()
         before = np.asarray(source, dtype=np.int16)
@@ -187,10 +193,19 @@ class RemovalContracts(CPUContracts):
         high = np.zeros_like(support, dtype=bool)
         high[60:80, 100:140] = True
         subtle = (support > 0) & ~high
-        self.assertTrue(np.all(delta[high] == 100), "strongly changed target pixels were lost")
-        self.assertTrue(np.all(delta[subtle] == 2),
+        # The production one-pixel feather attenuates the boundary, and RGB
+        # quantization can lose one level. The interior must retain even a
+        # two-level change; changing only the high-contrast part still fails.
+        high_core = np.zeros_like(high)
+        high_core[62:78, 102:138] = True
+        subtle_core = np.zeros_like(subtle)
+        subtle_core[82:98, 102:138] = True
+        self.assertTrue(np.all(delta[high_core] >= 99), "strong target interior was lost")
+        self.assertTrue(np.all((delta[subtle_core] >= 1) & (delta[subtle_core] <= 3)),
                         "source was reintroduced inside the measured target by delta filtering; "
                         f"measured_request={[item.get('measured_request') for item in measured_results]}")
+        self.assertTrue(np.all(np.any(delta[support > 0] != 0, axis=1)),
+                        "measured target pixels were restored from the source")
         self.assertTrue(np.all(delta[support == 0] == 0), "unrequested context escaped the measured removal support")
         self.assertEqual(len(measured_results), 1)
         self.assertTrue(measured_results[0].get("measured_request"),
@@ -447,7 +462,7 @@ class RecordingDiffusion:
 
 
 class AdditionContracts(CPUContracts):
-    def test_addition_vetoes_unmeasured_clause_even_without_local_facts(self):
+    def test_partial_addition_reports_unmeasured_clause_even_without_local_facts(self):
         source = Image.new("RGB", (240, 160), (92, 114, 136))
         first_clause = "Make the cup blue"
         addition = "Add a small red sugar packet on the table beside the cup"
@@ -475,11 +490,17 @@ class AdditionContracts(CPUContracts):
         self.assertIsNotNone(output, message)
         self.assertTrue(any(call.args[2] == addition for call in measurement.call_args_list),
                         "the addition support was not measured")
-        self.assertEqual(client.generations, [],
-                         "an unmeasured non-global clause must veto the complete addition compound")
-        self.assertEqual(output.tobytes(), source.tobytes())
+        # v5.1515 deliberately applies measured clauses instead of aborting
+        # the entire request. The omitted clause must never be reported as OK.
+        self.assertEqual(len(client.generations), 1)
+        self.assertNotIn(first_clause, client.generations[0]["prompt"])
+        self.assertFalse(self.manager._last_instruction_compliance["compliant"])
+        self.assertNotIn("validación visual aprobada", message)
+        changed = np.any(np.asarray(output) != np.asarray(source), axis=2)
+        self.assertTrue(changed.any())
+        self.assertFalse(changed[np.asarray(support) == 0].any())
         self.assertIn(first_clause, message)
-        self.assertIn("no medida", message.lower())
+        self.assertIn("no aplicado", message.lower())
 
     def dispatch(self, support, prompt=None, first_region_clause=None):
         source = Image.new("RGB", (240, 160), (92, 114, 136))
@@ -509,7 +530,8 @@ class AdditionContracts(CPUContracts):
                 use_rewriter=False, enhance_faces=False,
             )
         return SimpleNamespace(source=source, output=output, message=message,
-                               client=client, head=head_pixels, measurement=measurement)
+                               client=client, head=head_pixels, measurement=measurement,
+                               compliance=self.manager._last_instruction_compliance)
 
     def test_missing_addition_after_imperative_preserves_every_clause(self):
         for clauses in (
@@ -520,17 +542,27 @@ class AdditionContracts(CPUContracts):
                 with self.subTest(clauses=clauses, separator=separator):
                     run = self.dispatch(None, separator.join(clauses), clauses[0])
                     self.assertIsNotNone(run.output, run.message)
-                    self.assertEqual(run.output.tobytes(), run.source.tobytes())
-                    self.assertEqual(run.client.generations, [], run.message)
+                    self.assertEqual(len(run.client.generations), 1, run.message)
+                    self.assertNotIn(clauses[1], run.client.generations[0]["prompt"])
+                    self.assertFalse(run.compliance["compliant"])
+                    self.assertNotIn("validación visual aprobada", run.message)
+                    changed = np.any(np.asarray(run.output) != np.asarray(run.source), axis=2)
+                    self.assertTrue(changed[run.head > 0].any())
+                    self.assertFalse(changed[run.head == 0].any())
                     self.assertIn(clauses[1], run.message)
-                    self.assertIn("no medida", run.message.lower())
+                    self.assertIn("no aplicado", run.message.lower())
 
     def test_missing_addition_support_preserves_photo_and_reports_clause(self):
         run = self.dispatch(None)
         self.assertIsNotNone(run.output, run.message)
-        self.assertEqual(run.output.tobytes(), run.source.tobytes())
-        self.assertEqual(run.client.generations, [])
-        self.assertIn("no medida", run.message.lower())
+        self.assertEqual(len(run.client.generations), 1)
+        self.assertFalse(run.compliance["compliant"])
+        self.assertNotIn("validación visual aprobada", run.message)
+        self.assertNotIn("Add a person near the door", run.client.generations[0]["prompt"])
+        changed = np.any(np.asarray(run.output) != np.asarray(run.source), axis=2)
+        self.assertTrue(changed[run.head > 0].any())
+        self.assertFalse(changed[run.head == 0].any())
+        self.assertIn("no aplicado", run.message.lower())
         self.assertIn("Add a person near the door", run.message)
         run.measurement.assert_called_once()
 

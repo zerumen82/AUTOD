@@ -1,0 +1,8 @@
+{
+  "roop/img_editor/object_grounding.py": "bfdc81b442b1d60e5b9ef28789ed8a5e79c50da410ba0389d19b06170c33b011",
+  "roop/img_editor/selected_region_edit.py": "f418db763a26a6baec79581830bdacfbde7141394a3f0e1f02322321fb8f5f69",
+  "roop/img_editor/img_editor_manager.py": "d23220ad969540465b0ed6d43abd517eb9b807d8e32672ca830b32f327dc3b20",
+  "config/editor_selection.json": "22f7574cda8aef5be5e7865aa219b7112f7bf533462ed496567a9b0af42b2ee9",
+  "diagnostics/probe_editor_local_target_20261214.py": "e36968b4edb8ecee2d41c7c9eec0f2c05346a6d5d155f3e37db14fb31901222f",
+  "diagnostics/verify_editor_zone_fix_real_20261214.py": "a7008cf632c3d8c986ebc940a087b26c13739321610dce9ec411c21ef6753080"
+}

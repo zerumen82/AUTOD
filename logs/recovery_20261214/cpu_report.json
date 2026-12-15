@@ -1,0 +1,62 @@
+[
+  {
+    "probe": "probe_editor_barefoot_state_20261113.py",
+    "exit_code": 0,
+    "seconds": 72.59
+  },
+  {
+    "probe": "probe_editor_local_target_20261214.py",
+    "exit_code": 0,
+    "seconds": 4.33
+  },
+  {
+    "probe": "probe_editor_zone_delivery_budget_20261214.py",
+    "exit_code": 0,
+    "seconds": 6.53
+  },
+  {
+    "probe": "probe_editor_versatility_integrity_20261105.py",
+    "exit_code": 0,
+    "seconds": 21.83
+  },
+  {
+    "probe": "probe_editor_uncover_cover_20261212.py",
+    "exit_code": 0,
+    "seconds": 2.74
+  },
+  {
+    "probe": "probe_faceswap_preview_callbacks_20261213.py",
+    "exit_code": 0,
+    "seconds": 13.22
+  },
+  {
+    "probe": "probe_faceswap_grain_guard_20261204.py",
+    "exit_code": 0,
+    "seconds": 2.53
+  },
+  {
+    "probe": "probe_gen_default_engine_20261018.py",
+    "exit_code": 0,
+    "seconds": 3.38
+  },
+  {
+    "probe": "probe_animate_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 6.47
+  },
+  {
+    "probe": "probe_ltx2_audio_contract_20261110.py",
+    "exit_code": 0,
+    "seconds": 0.34
+  },
+  {
+    "probe": "probe_enhance_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 8.25
+  },
+  {
+    "probe": "probe_comfy_memory_config_20261213.py",
+    "exit_code": 0,
+    "seconds": 2.41
+  }
+]

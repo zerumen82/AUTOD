@@ -1,0 +1,34 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[ImgEditor] DEBUG omitted: Qwen Image Edit (nsfw) no produjo una imagen: inference failed
+test_generation_failure_keeps_original_without_another_engine (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=qwen_edit
+[ImgEditor] Selección: cambio de apariencia medido sobre la cabeza seleccionada → recorte con contexto y texto medido (la zona marcada es lo que se escribe)
+[ImgEditor] Borde de cabeza armonizado con la foto
+test_head_clone_and_destructive_finish_restore_exterior (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+test_precancel_never_generates (__main__.RegionalContracts) ... ok
+test_qwen_model_and_recipe_follow_settings (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+test_selected_object_uses_qwen_and_preserves_exterior (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] DEBUG omitted: la foto cambió; el análisis ya no corresponde
+test_stale_selection_never_loads_or_generates (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right', 'small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+test_two_selected_regions_and_other_person_stay_protected (__main__.RegionalContracts) ... ok
+[ImgEditor] Sin selección: motor con visión en el recorte de la zona medida (136, 106) → (768, 592), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+test_vision_pass_returns_measured_write_support_and_protects_heads (__main__.RegionalContracts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.521s
+
+OK

@@ -1,0 +1,16 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Pegado con borde suave: 1px de feather (35.0% del recorte); transición mínima en el contorno
+[ImgEditor] Superficie generada completa sobre contorno medido; material y patron conservados
+[ImgEditor] Contorno local medido: 'surface', 4800 px, score=0.950
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.469s
+
+OK

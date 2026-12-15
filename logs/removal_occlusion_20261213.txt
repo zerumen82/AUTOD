@@ -1,0 +1,11 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+dog hand ROI 0.43977251648902893 dog ROI 0.9453874230384827
+person hand ROI 0.49702736735343933 dog ROI 0.128427654504776
+hand hand ROI 0.5987111926078796 dog ROI 0.025603942573070526
+man hand ROI 0.4637102782726288 dog ROI 0.05912395194172859
+woman hand ROI 0.07529639452695847 dog ROI 0.027293147519230843

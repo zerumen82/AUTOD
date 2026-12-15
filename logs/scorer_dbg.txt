@@ -1,0 +1,31 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+TEXT: ir sin medias
+REMOVE= 0.0
+BODY= 0.41388888888888886 UNCOVER= 0.43333333333333335
+DIRECTION= uncover
+INTENSITY= 0.3725
+TEXT: la mujer debe ir sin medias
+REMOVE= 0.0
+BODY= 0.2263888888888889 UNCOVER= 0.24583333333333332
+DIRECTION= uncover
+INTENSITY= 0.20375000000000001
+TEXT: sin medias
+REMOVE= 0.0
+BODY= 0.41388888888888886 UNCOVER= 0.43333333333333335
+DIRECTION= uncover
+INTENSITY= 0.3725
+TEXT: without stockings
+REMOVE= 0.0
+BODY= 0.0 UNCOVER= 0.43333333333333335
+DIRECTION= uncover
+INTENSITY= 0.0
+TEXT: The woman must go without stockings
+REMOVE= 0.0
+BODY= 0.0 UNCOVER= 0.24583333333333332
+DIRECTION= uncover
+INTENSITY= 0.0

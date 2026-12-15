@@ -1,0 +1,295 @@
+Adding extra search path checkpoints D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+Adding extra search path unet D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\diffusion_models
+Adding extra search path text_encoders D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\text_encoders
+Adding extra search path vae D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\models\vae
+
+Prestartup times for custom nodes:
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+
+WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4']}
+Found comfy_kitchen backend triton: {'available': False, 'disabled': True, 'unavailable_reason': "ImportError: No module named 'triton'", 'capabilities': []}
+Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['apply_rope', 'apply_rope1', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8']}
+Checkpoint files will always be loaded safely.
+Total VRAM 8192 MB, total RAM 32713 MB
+pytorch version: 2.8.0+cu128
+Set vram state to: NORMAL_VRAM
+Device: cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync
+Enabled pinned memory 13085.0
+Using pytorch attention
+Python version: 3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]
+ComfyUI version: 0.19.0
+comfy-aimdo version: 0.2.12
+comfy-kitchen version: 0.2.8
+Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon.
+Setting temp directory to: D:\PROJECTS\AUTOAUTO\.autodeep_temp\comfyui_runtime\temp
+ComfyUI frontend version: 1.42.10
+[Prompt Server] web root: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\lib\site-packages\comfyui_frontend_package\static
+Asset seeder disabled
+W1213 17:20:22.019560 5156 D:\PROJECTS\AUTOAUTO\venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+ComfyUI-GGUF: Allowing full torch compile
+Warning: Could not load sageattention: No module named 'triton'
+sageattention package is not installed, sageattention will not be available
+
+Import times for custom nodes:
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\autoauto_unload.py
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\websocket_image_save.py
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-QwenImageEdit
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-Boogu
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\hart
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ICEdit-ComfyUI-official
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-GGUF
+   0.0 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-FramePackWrapper
+   0.3 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-WanVideoWrapper
+   0.9 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\ComfyUI-MMAudio
+   5.7 seconds: D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use
+
+Context impl SQLiteImpl.
+Will assume non-transactional DDL.
+Starting server
+
+To see the GUI go to: http://127.0.0.1:8188
+got prompt
+Using pytorch attention in VAE
+Using pytorch attention in VAE
+VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+Requested to load AutoencodingEngine
+loaded completely; 1558.00 MB usable, 159.87 MB loaded, full load: True
+Found quantization metadata version 1
+Using MixedPrecisionOps for text encoder
+CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+Requested to load LongCatImageTEModel_
+loaded partially; 4230.80 MB usable, 3906.56 MB loaded, 4003.73 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+gguf qtypes: F32 (247), Q5_K (49), Q4_K (112), BF16 (6)
+model weight dtype torch.bfloat16, manual cast: None
+model_type FLUX
+unet unexpected: ['norm_out.linear.bias', 'norm_out.linear.weight']
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+[34m[ComfyUI-Easy-Use] server: [0mv1.3.7 [92mLoaded[0m
+[34m[ComfyUI-Easy-Use] web root: [0mD:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\custom_nodes\comfyui-easy-use\web_version/v2 [92mLoaded[0m
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:07<00:53,  7.61s/it] 25%|##5       | 2/8 [00:11<00:31,  5.31s/it] 38%|###7      | 3/8 [00:15<00:22,  4.58s/it] 50%|#####     | 4/8 [00:18<00:16,  4.23s/it] 62%|######2   | 5/8 [00:22<00:12,  4.05s/it] 75%|#######5  | 6/8 [00:26<00:07,  3.94s/it] 88%|########7 | 7/8 [00:29<00:03,  3.87s/it]100%|##########| 8/8 [00:33<00:00,  3.83s/it]100%|##########| 8/8 [00:33<00:00,  4.20s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 372.84 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3403.47 MB usable, 3388.20 MB loaded, 375.11 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:04<00:34,  4.91s/it] 25%|##5       | 2/8 [00:08<00:25,  4.19s/it] 38%|###7      | 3/8 [00:12<00:19,  3.96s/it] 50%|#####     | 4/8 [00:16<00:15,  3.90s/it] 62%|######2   | 5/8 [00:19<00:11,  3.86s/it] 75%|#######5  | 6/8 [00:23<00:07,  3.81s/it] 88%|########7 | 7/8 [00:27<00:03,  3.77s/it]100%|##########| 8/8 [00:31<00:00,  3.76s/it]100%|##########| 8/8 [00:31<00:00,  3.88s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2762.91 MB freed, 625.29 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 203.17 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 43.42 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:03<00:26,  3.72s/it] 25%|##5       | 2/8 [00:07<00:22,  3.82s/it] 38%|###7      | 3/8 [00:11<00:18,  3.78s/it] 50%|#####     | 4/8 [00:15<00:15,  3.82s/it] 62%|######2   | 5/8 [00:19<00:11,  3.82s/it] 75%|#######5  | 6/8 [00:22<00:07,  3.82s/it] 88%|########7 | 7/8 [00:26<00:03,  3.81s/it]100%|##########| 8/8 [00:30<00:00,  3.79s/it]100%|##########| 8/8 [00:30<00:00,  3.80s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 44.20 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:04<00:33,  4.76s/it] 25%|##5       | 2/8 [00:08<00:24,  4.13s/it] 38%|###7      | 3/8 [00:12<00:19,  3.93s/it] 50%|#####     | 4/8 [00:15<00:15,  3.84s/it] 62%|######2   | 5/8 [00:19<00:11,  3.79s/it] 75%|#######5  | 6/8 [00:23<00:07,  3.76s/it] 88%|########7 | 7/8 [00:26<00:03,  3.74s/it]100%|##########| 8/8 [00:30<00:00,  3.73s/it]100%|##########| 8/8 [00:30<00:00,  3.83s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 43.35 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:03<00:26,  3.72s/it] 25%|##5       | 2/8 [00:07<00:22,  3.71s/it] 38%|###7      | 3/8 [00:11<00:18,  3.70s/it] 50%|#####     | 4/8 [00:14<00:14,  3.71s/it] 62%|######2   | 5/8 [00:18<00:11,  3.71s/it] 75%|#######5  | 6/8 [00:22<00:07,  3.71s/it] 88%|########7 | 7/8 [00:25<00:03,  3.72s/it]100%|##########| 8/8 [00:29<00:00,  3.72s/it]100%|##########| 8/8 [00:29<00:00,  3.71s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 40.95 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:03<00:25,  3.71s/it] 25%|##5       | 2/8 [00:07<00:22,  3.71s/it] 38%|###7      | 3/8 [00:11<00:18,  3.70s/it] 50%|#####     | 4/8 [00:14<00:14,  3.69s/it] 62%|######2   | 5/8 [00:18<00:11,  3.69s/it] 75%|#######5  | 6/8 [00:22<00:07,  3.69s/it] 88%|########7 | 7/8 [00:25<00:03,  3.69s/it]100%|##########| 8/8 [00:29<00:00,  3.69s/it]100%|##########| 8/8 [00:29<00:00,  3.70s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 40.82 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:03<00:26,  3.78s/it] 25%|##5       | 2/8 [00:07<00:22,  3.78s/it] 38%|###7      | 3/8 [00:11<00:18,  3.77s/it] 50%|#####     | 4/8 [00:15<00:15,  3.78s/it] 62%|######2   | 5/8 [00:18<00:11,  3.78s/it] 75%|#######5  | 6/8 [00:22<00:07,  3.78s/it] 88%|########7 | 7/8 [00:26<00:03,  3.77s/it]100%|##########| 8/8 [00:30<00:00,  3.77s/it]100%|##########| 8/8 [00:30<00:00,  3.77s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 49.09 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3393.47 MB usable, 3378.05 MB loaded, 385.25 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|#2        | 1/8 [00:04<00:28,  4.11s/it] 25%|##5       | 2/8 [00:07<00:23,  3.88s/it] 38%|###7      | 3/8 [00:11<00:19,  3.80s/it] 50%|#####     | 4/8 [00:15<00:15,  3.76s/it] 62%|######2   | 5/8 [00:18<00:11,  3.74s/it] 75%|#######5  | 6/8 [00:22<00:07,  3.74s/it] 88%|########7 | 7/8 [00:26<00:03,  3.73s/it]100%|##########| 8/8 [00:30<00:00,  3.72s/it]100%|##########| 8/8 [00:30<00:00,  3.76s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2788.29 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 212.11 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 48.74 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:03<01:21,  3.56s/it]  8%|8         | 2/24 [00:05<00:59,  2.69s/it] 12%|#2        | 3/24 [00:07<00:50,  2.39s/it] 17%|#6        | 4/24 [00:09<00:44,  2.23s/it] 21%|##        | 5/24 [00:11<00:40,  2.15s/it] 25%|##5       | 6/24 [00:13<00:37,  2.10s/it] 29%|##9       | 7/24 [00:15<00:35,  2.07s/it] 33%|###3      | 8/24 [00:17<00:32,  2.05s/it] 38%|###7      | 9/24 [00:19<00:30,  2.03s/it] 42%|####1     | 10/24 [00:21<00:28,  2.02s/it] 46%|####5     | 11/24 [00:23<00:26,  2.01s/it] 50%|#####     | 12/24 [00:25<00:24,  2.01s/it] 54%|#####4    | 13/24 [00:27<00:22,  2.00s/it] 58%|#####8    | 14/24 [00:29<00:20,  2.00s/it] 62%|######2   | 15/24 [00:31<00:18,  2.00s/it] 67%|######6   | 16/24 [00:33<00:15,  2.00s/it] 71%|#######   | 17/24 [00:35<00:13,  2.00s/it] 75%|#######5  | 18/24 [00:37<00:11,  2.00s/it] 79%|#######9  | 19/24 [00:39<00:09,  2.00s/it] 83%|########3 | 20/24 [00:41<00:07,  1.99s/it] 88%|########7 | 21/24 [00:43<00:05,  2.00s/it] 92%|#########1| 22/24 [00:45<00:03,  2.00s/it] 96%|#########5| 23/24 [00:47<00:01,  2.00s/it]100%|##########| 24/24 [00:49<00:00,  2.00s/it]100%|##########| 24/24 [00:49<00:00,  2.07s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 70.87 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4210.87 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<00:46,  2.04s/it]  8%|8         | 2/24 [00:04<00:44,  2.03s/it] 12%|#2        | 3/24 [00:06<00:42,  2.04s/it] 17%|#6        | 4/24 [00:08<00:40,  2.04s/it] 21%|##        | 5/24 [00:10<00:39,  2.06s/it] 25%|##5       | 6/24 [00:12<00:37,  2.07s/it] 29%|##9       | 7/24 [00:14<00:35,  2.07s/it] 33%|###3      | 8/24 [00:16<00:32,  2.06s/it] 38%|###7      | 9/24 [00:18<00:30,  2.06s/it] 42%|####1     | 10/24 [00:20<00:28,  2.05s/it] 46%|####5     | 11/24 [00:22<00:26,  2.05s/it] 50%|#####     | 12/24 [00:24<00:24,  2.06s/it] 54%|#####4    | 13/24 [00:26<00:22,  2.04s/it] 58%|#####8    | 14/24 [00:28<00:20,  2.04s/it] 62%|######2   | 15/24 [00:30<00:18,  2.04s/it] 67%|######6   | 16/24 [00:32<00:16,  2.03s/it] 71%|#######   | 17/24 [00:34<00:14,  2.03s/it] 75%|#######5  | 18/24 [00:36<00:12,  2.03s/it] 79%|#######9  | 19/24 [00:38<00:10,  2.04s/it] 83%|########3 | 20/24 [00:40<00:08,  2.05s/it] 88%|########7 | 21/24 [00:42<00:06,  2.05s/it] 92%|#########1| 22/24 [00:45<00:04,  2.05s/it] 96%|#########5| 23/24 [00:47<00:02,  2.05s/it]100%|##########| 24/24 [00:49<00:00,  2.05s/it]100%|##########| 24/24 [00:49<00:00,  2.05s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 243.87 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 60.99 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4211.68 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:03<01:12,  3.16s/it]  8%|8         | 2/24 [00:05<00:55,  2.52s/it] 12%|#2        | 3/24 [00:07<00:48,  2.31s/it] 17%|#6        | 4/24 [00:09<00:44,  2.22s/it] 21%|##        | 5/24 [00:11<00:41,  2.16s/it] 25%|##5       | 6/24 [00:13<00:38,  2.13s/it] 29%|##9       | 7/24 [00:15<00:35,  2.10s/it] 33%|###3      | 8/24 [00:17<00:33,  2.09s/it] 38%|###7      | 9/24 [00:19<00:31,  2.09s/it] 42%|####1     | 10/24 [00:21<00:29,  2.08s/it] 46%|####5     | 11/24 [00:23<00:26,  2.07s/it] 50%|#####     | 12/24 [00:25<00:24,  2.07s/it] 54%|#####4    | 13/24 [00:27<00:22,  2.07s/it] 58%|#####8    | 14/24 [00:30<00:20,  2.07s/it] 62%|######2   | 15/24 [00:32<00:18,  2.07s/it] 67%|######6   | 16/24 [00:34<00:16,  2.07s/it] 71%|#######   | 17/24 [00:36<00:14,  2.07s/it] 75%|#######5  | 18/24 [00:38<00:12,  2.07s/it] 79%|#######9  | 19/24 [00:40<00:10,  2.07s/it] 83%|########3 | 20/24 [00:42<00:08,  2.07s/it] 88%|########7 | 21/24 [00:44<00:06,  2.07s/it] 92%|#########1| 22/24 [00:46<00:04,  2.08s/it] 96%|#########5| 23/24 [00:48<00:02,  2.07s/it]100%|##########| 24/24 [00:50<00:00,  2.07s/it]100%|##########| 24/24 [00:50<00:00,  2.11s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3173.54 MB freed, 589.81 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 238.69 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 63.28 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4205.87 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:03<01:11,  3.13s/it]  8%|8         | 2/24 [00:05<00:55,  2.51s/it] 12%|#2        | 3/24 [00:07<00:48,  2.31s/it] 17%|#6        | 4/24 [00:09<00:44,  2.22s/it] 21%|##        | 5/24 [00:11<00:41,  2.17s/it] 25%|##5       | 6/24 [00:13<00:38,  2.14s/it] 29%|##9       | 7/24 [00:15<00:36,  2.12s/it] 33%|###3      | 8/24 [00:17<00:33,  2.11s/it] 38%|###7      | 9/24 [00:19<00:31,  2.10s/it] 42%|####1     | 10/24 [00:21<00:29,  2.09s/it] 46%|####5     | 11/24 [00:23<00:27,  2.09s/it] 50%|#####     | 12/24 [00:26<00:25,  2.09s/it] 54%|#####4    | 13/24 [00:28<00:22,  2.09s/it] 58%|#####8    | 14/24 [00:30<00:20,  2.09s/it] 62%|######2   | 15/24 [00:32<00:18,  2.08s/it] 67%|######6   | 16/24 [00:34<00:16,  2.09s/it] 71%|#######   | 17/24 [00:36<00:14,  2.08s/it] 75%|#######5  | 18/24 [00:38<00:12,  2.08s/it] 79%|#######9  | 19/24 [00:40<00:10,  2.09s/it] 83%|########3 | 20/24 [00:42<00:08,  2.08s/it] 88%|########7 | 21/24 [00:44<00:06,  2.08s/it] 92%|#########1| 22/24 [00:46<00:04,  2.09s/it] 96%|#########5| 23/24 [00:48<00:02,  2.09s/it]100%|##########| 24/24 [00:51<00:00,  2.09s/it]100%|##########| 24/24 [00:51<00:00,  2.13s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 217.28 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 63.07 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:01<00:45,  1.98s/it]  8%|8         | 2/24 [00:03<00:43,  1.97s/it] 12%|#2        | 3/24 [00:05<00:41,  1.97s/it] 17%|#6        | 4/24 [00:07<00:39,  1.96s/it] 21%|##        | 5/24 [00:09<00:37,  1.97s/it] 25%|##5       | 6/24 [00:11<00:35,  1.97s/it] 29%|##9       | 7/24 [00:13<00:33,  1.97s/it] 33%|###3      | 8/24 [00:15<00:31,  1.97s/it] 38%|###7      | 9/24 [00:17<00:29,  1.96s/it] 42%|####1     | 10/24 [00:19<00:27,  1.96s/it] 46%|####5     | 11/24 [00:21<00:25,  1.96s/it] 50%|#####     | 12/24 [00:23<00:23,  1.96s/it] 54%|#####4    | 13/24 [00:25<00:21,  1.96s/it] 58%|#####8    | 14/24 [00:27<00:19,  1.96s/it] 62%|######2   | 15/24 [00:29<00:17,  1.96s/it] 67%|######6   | 16/24 [00:31<00:15,  1.96s/it] 71%|#######   | 17/24 [00:33<00:13,  1.96s/it] 75%|#######5  | 18/24 [00:35<00:11,  1.96s/it] 79%|#######9  | 19/24 [00:37<00:09,  1.97s/it] 83%|########3 | 20/24 [00:39<00:07,  1.97s/it] 88%|########7 | 21/24 [00:41<00:05,  1.97s/it] 92%|#########1| 22/24 [00:43<00:03,  1.97s/it] 96%|#########5| 23/24 [00:45<00:01,  1.97s/it]100%|##########| 24/24 [00:47<00:00,  1.97s/it]100%|##########| 24/24 [00:47<00:00,  1.96s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 58.71 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:01<00:44,  1.95s/it]  8%|8         | 2/24 [00:03<00:42,  1.95s/it] 12%|#2        | 3/24 [00:05<00:40,  1.95s/it] 17%|#6        | 4/24 [00:07<00:38,  1.95s/it] 21%|##        | 5/24 [00:09<00:37,  1.95s/it] 25%|##5       | 6/24 [00:11<00:35,  1.96s/it] 29%|##9       | 7/24 [00:13<00:33,  1.96s/it] 33%|###3      | 8/24 [00:15<00:31,  1.96s/it] 38%|###7      | 9/24 [00:17<00:29,  1.96s/it] 42%|####1     | 10/24 [00:19<00:27,  1.96s/it] 46%|####5     | 11/24 [00:21<00:25,  1.96s/it] 50%|#####     | 12/24 [00:23<00:23,  1.95s/it] 54%|#####4    | 13/24 [00:25<00:21,  1.96s/it] 58%|#####8    | 14/24 [00:27<00:19,  1.96s/it] 62%|######2   | 15/24 [00:29<00:17,  1.96s/it] 67%|######6   | 16/24 [00:31<00:15,  1.96s/it] 71%|#######   | 17/24 [00:33<00:13,  1.96s/it] 75%|#######5  | 18/24 [00:35<00:11,  1.96s/it] 79%|#######9  | 19/24 [00:37<00:09,  1.96s/it] 83%|########3 | 20/24 [00:39<00:07,  1.96s/it] 88%|########7 | 21/24 [00:41<00:05,  1.96s/it] 92%|#########1| 22/24 [00:43<00:03,  1.96s/it] 96%|#########5| 23/24 [00:45<00:01,  1.96s/it]100%|##########| 24/24 [00:46<00:00,  1.96s/it]100%|##########| 24/24 [00:46<00:00,  1.96s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 57.71 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:01<00:44,  1.94s/it]  8%|8         | 2/24 [00:03<00:42,  1.95s/it] 12%|#2        | 3/24 [00:05<00:40,  1.95s/it] 17%|#6        | 4/24 [00:07<00:38,  1.95s/it] 21%|##        | 5/24 [00:09<00:37,  1.95s/it] 25%|##5       | 6/24 [00:11<00:35,  1.95s/it] 29%|##9       | 7/24 [00:13<00:33,  1.95s/it] 33%|###3      | 8/24 [00:15<00:31,  1.95s/it] 38%|###7      | 9/24 [00:17<00:29,  1.95s/it] 42%|####1     | 10/24 [00:19<00:27,  1.95s/it] 46%|####5     | 11/24 [00:21<00:25,  1.95s/it] 50%|#####     | 12/24 [00:23<00:23,  1.95s/it] 54%|#####4    | 13/24 [00:25<00:21,  1.96s/it] 58%|#####8    | 14/24 [00:27<00:19,  1.96s/it] 62%|######2   | 15/24 [00:29<00:17,  1.96s/it] 67%|######6   | 16/24 [00:31<00:15,  1.96s/it] 71%|#######   | 17/24 [00:33<00:13,  1.96s/it] 75%|#######5  | 18/24 [00:35<00:11,  1.96s/it] 79%|#######9  | 19/24 [00:37<00:09,  1.96s/it] 83%|########3 | 20/24 [00:39<00:07,  1.96s/it] 88%|########7 | 21/24 [00:41<00:05,  1.96s/it] 92%|#########1| 22/24 [00:43<00:03,  1.96s/it] 96%|#########5| 23/24 [00:44<00:01,  1.96s/it]100%|##########| 24/24 [00:46<00:00,  1.96s/it]100%|##########| 24/24 [00:46<00:00,  1.96s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 57.71 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4210.87 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<00:47,  2.06s/it]  8%|8         | 2/24 [00:04<00:45,  2.05s/it] 12%|#2        | 3/24 [00:06<00:42,  2.04s/it] 17%|#6        | 4/24 [00:08<00:40,  2.03s/it] 21%|##        | 5/24 [00:10<00:38,  2.03s/it] 25%|##5       | 6/24 [00:12<00:36,  2.03s/it] 29%|##9       | 7/24 [00:14<00:34,  2.03s/it] 33%|###3      | 8/24 [00:16<00:32,  2.03s/it] 38%|###7      | 9/24 [00:18<00:30,  2.03s/it] 42%|####1     | 10/24 [00:20<00:28,  2.03s/it] 46%|####5     | 11/24 [00:22<00:26,  2.04s/it] 50%|#####     | 12/24 [00:24<00:24,  2.04s/it] 54%|#####4    | 13/24 [00:26<00:22,  2.03s/it] 58%|#####8    | 14/24 [00:28<00:20,  2.04s/it] 62%|######2   | 15/24 [00:30<00:18,  2.04s/it] 67%|######6   | 16/24 [00:32<00:16,  2.04s/it] 71%|#######   | 17/24 [00:34<00:14,  2.05s/it] 75%|#######5  | 18/24 [00:36<00:12,  2.06s/it] 79%|#######9  | 19/24 [00:38<00:10,  2.09s/it] 83%|########3 | 20/24 [00:40<00:08,  2.08s/it] 88%|########7 | 21/24 [00:43<00:06,  2.07s/it] 92%|#########1| 22/24 [00:45<00:04,  2.07s/it] 96%|#########5| 23/24 [00:47<00:02,  2.07s/it]100%|##########| 24/24 [00:49<00:00,  2.06s/it]100%|##########| 24/24 [00:49<00:00,  2.05s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 243.87 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 60.93 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<00:49,  2.14s/it]  8%|8         | 2/24 [00:04<00:45,  2.09s/it] 12%|#2        | 3/24 [00:06<00:43,  2.07s/it] 17%|#6        | 4/24 [00:08<00:41,  2.06s/it] 21%|##        | 5/24 [00:10<00:39,  2.06s/it] 25%|##5       | 6/24 [00:12<00:37,  2.07s/it] 29%|##9       | 7/24 [00:14<00:35,  2.07s/it] 33%|###3      | 8/24 [00:16<00:33,  2.07s/it] 38%|###7      | 9/24 [00:18<00:30,  2.06s/it] 42%|####1     | 10/24 [00:20<00:29,  2.08s/it] 46%|####5     | 11/24 [00:22<00:27,  2.08s/it] 50%|#####     | 12/24 [00:25<00:25,  2.11s/it] 54%|#####4    | 13/24 [00:27<00:23,  2.10s/it] 58%|#####8    | 14/24 [00:29<00:21,  2.10s/it] 62%|######2   | 15/24 [00:31<00:19,  2.12s/it] 67%|######6   | 16/24 [00:33<00:16,  2.12s/it] 71%|#######   | 17/24 [00:35<00:14,  2.13s/it] 75%|#######5  | 18/24 [00:37<00:12,  2.14s/it] 79%|#######9  | 19/24 [00:39<00:10,  2.15s/it] 83%|########3 | 20/24 [00:42<00:08,  2.18s/it] 88%|########7 | 21/24 [00:44<00:06,  2.17s/it] 92%|#########1| 22/24 [00:46<00:04,  2.17s/it] 96%|#########5| 23/24 [00:48<00:02,  2.16s/it]100%|##########| 24/24 [00:50<00:00,  2.15s/it]100%|##########| 24/24 [00:50<00:00,  2.12s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 62.62 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4207.27 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<00:49,  2.14s/it]  8%|8         | 2/24 [00:04<00:47,  2.14s/it] 12%|#2        | 3/24 [00:06<00:44,  2.14s/it] 17%|#6        | 4/24 [00:08<00:42,  2.11s/it] 21%|##        | 5/24 [00:10<00:39,  2.10s/it] 25%|##5       | 6/24 [00:12<00:37,  2.09s/it] 29%|##9       | 7/24 [00:14<00:35,  2.09s/it] 33%|###3      | 8/24 [00:16<00:33,  2.08s/it] 38%|###7      | 9/24 [00:18<00:31,  2.08s/it] 42%|####1     | 10/24 [00:20<00:29,  2.08s/it] 46%|####5     | 11/24 [00:23<00:26,  2.08s/it] 50%|#####     | 12/24 [00:25<00:24,  2.08s/it] 54%|#####4    | 13/24 [00:27<00:22,  2.08s/it] 58%|#####8    | 14/24 [00:29<00:20,  2.07s/it] 62%|######2   | 15/24 [00:31<00:18,  2.07s/it] 67%|######6   | 16/24 [00:33<00:16,  2.07s/it] 71%|#######   | 17/24 [00:35<00:14,  2.07s/it] 75%|#######5  | 18/24 [00:37<00:12,  2.07s/it] 79%|#######9  | 19/24 [00:39<00:10,  2.10s/it] 83%|########3 | 20/24 [00:41<00:08,  2.09s/it] 88%|########7 | 21/24 [00:43<00:06,  2.08s/it] 92%|#########1| 22/24 [00:45<00:04,  2.07s/it] 96%|#########5| 23/24 [00:47<00:02,  2.07s/it]100%|##########| 24/24 [00:50<00:00,  2.08s/it]100%|##########| 24/24 [00:50<00:00,  2.08s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3209.56 MB freed, 553.78 MB remains loaded, 36.02 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.73 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 62.20 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4212.68 MB usable, 3888.92 MB loaded, 4021.23 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4211.69 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:03<01:12,  3.17s/it]  8%|8         | 2/24 [00:05<00:55,  2.53s/it] 12%|#2        | 3/24 [00:07<00:49,  2.34s/it] 17%|#6        | 4/24 [00:09<00:44,  2.25s/it] 21%|##        | 5/24 [00:11<00:41,  2.19s/it] 25%|##5       | 6/24 [00:13<00:38,  2.16s/it] 29%|##9       | 7/24 [00:15<00:36,  2.14s/it] 33%|###3      | 8/24 [00:17<00:34,  2.13s/it] 38%|###7      | 9/24 [00:19<00:31,  2.12s/it] 42%|####1     | 10/24 [00:22<00:29,  2.12s/it] 46%|####5     | 11/24 [00:24<00:27,  2.11s/it] 50%|#####     | 12/24 [00:26<00:25,  2.12s/it] 54%|#####4    | 13/24 [00:28<00:23,  2.11s/it] 58%|#####8    | 14/24 [00:30<00:21,  2.10s/it] 62%|######2   | 15/24 [00:32<00:18,  2.11s/it] 67%|######6   | 16/24 [00:34<00:16,  2.11s/it] 71%|#######   | 17/24 [00:36<00:14,  2.10s/it] 75%|#######5  | 18/24 [00:38<00:12,  2.10s/it] 79%|#######9  | 19/24 [00:41<00:10,  2.10s/it] 83%|########3 | 20/24 [00:43<00:08,  2.10s/it] 88%|########7 | 21/24 [00:45<00:06,  2.10s/it] 92%|#########1| 22/24 [00:47<00:04,  2.11s/it] 96%|#########5| 23/24 [00:49<00:02,  2.10s/it]100%|##########| 24/24 [00:51<00:00,  2.11s/it]100%|##########| 24/24 [00:51<00:00,  2.15s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3138.02 MB freed, 625.33 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 227.63 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 63.97 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4209.78 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<01:07,  2.96s/it]  8%|8         | 2/24 [00:04<00:51,  2.35s/it] 12%|#2        | 3/24 [00:06<00:45,  2.15s/it] 17%|#6        | 4/24 [00:08<00:41,  2.06s/it] 21%|##        | 5/24 [00:10<00:38,  2.02s/it] 25%|##5       | 6/24 [00:12<00:35,  1.99s/it] 29%|##9       | 7/24 [00:14<00:33,  1.96s/it] 33%|###3      | 8/24 [00:16<00:31,  1.95s/it] 38%|###7      | 9/24 [00:18<00:29,  1.94s/it] 42%|####1     | 10/24 [00:20<00:27,  1.94s/it] 46%|####5     | 11/24 [00:22<00:25,  1.93s/it] 50%|#####     | 12/24 [00:24<00:23,  1.93s/it] 54%|#####4    | 13/24 [00:26<00:21,  1.93s/it] 58%|#####8    | 14/24 [00:27<00:19,  1.93s/it] 62%|######2   | 15/24 [00:29<00:17,  1.92s/it] 67%|######6   | 16/24 [00:31<00:15,  1.92s/it] 71%|#######   | 17/24 [00:33<00:13,  1.92s/it] 75%|#######5  | 18/24 [00:35<00:11,  1.92s/it] 79%|#######9  | 19/24 [00:37<00:09,  1.92s/it] 83%|########3 | 20/24 [00:39<00:07,  1.93s/it] 88%|########7 | 21/24 [00:41<00:05,  1.92s/it] 92%|#########1| 22/24 [00:43<00:03,  1.92s/it] 96%|#########5| 23/24 [00:45<00:01,  1.92s/it]100%|##########| 24/24 [00:47<00:00,  1.92s/it]100%|##########| 24/24 [00:47<00:00,  1.97s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2711.79 MB freed, 1051.56 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.79 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 58.84 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded partially; 3385.67 MB usable, 3369.79 MB loaded, 393.52 MB offloaded, 15.22 MB buffer reserved, lowvram patches: 0
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|8         | 1/12 [00:05<00:55,  5.09s/it] 17%|#6        | 2/12 [00:08<00:43,  4.37s/it] 25%|##5       | 3/12 [00:12<00:37,  4.15s/it] 33%|###3      | 4/12 [00:16<00:32,  4.04s/it] 42%|####1     | 5/12 [00:20<00:28,  4.04s/it] 50%|#####     | 6/12 [00:24<00:23,  4.00s/it] 58%|#####8    | 7/12 [00:28<00:19,  3.97s/it] 67%|######6   | 8/12 [00:32<00:15,  3.94s/it] 75%|#######5  | 9/12 [00:36<00:11,  3.92s/it] 83%|########3 | 10/12 [00:40<00:07,  3.91s/it] 92%|#########1| 11/12 [00:44<00:03,  3.90s/it]100%|##########| 12/12 [00:47<00:00,  3.90s/it]100%|##########| 12/12 [00:47<00:00,  4.00s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2780.02 MB freed, 589.77 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 197.34 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 59.63 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4209.69 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:02<00:46,  2.01s/it]  8%|8         | 2/24 [00:04<00:44,  2.01s/it] 12%|#2        | 3/24 [00:06<00:42,  2.01s/it] 17%|#6        | 4/24 [00:08<00:40,  2.01s/it] 21%|##        | 5/24 [00:10<00:38,  2.02s/it] 25%|##5       | 6/24 [00:12<00:36,  2.02s/it] 29%|##9       | 7/24 [00:14<00:34,  2.02s/it] 33%|###3      | 8/24 [00:16<00:32,  2.01s/it] 38%|###7      | 9/24 [00:18<00:30,  2.02s/it] 42%|####1     | 10/24 [00:20<00:28,  2.03s/it] 46%|####5     | 11/24 [00:22<00:26,  2.06s/it] 50%|#####     | 12/24 [00:24<00:24,  2.08s/it] 54%|#####4    | 13/24 [00:26<00:22,  2.09s/it] 58%|#####8    | 14/24 [00:28<00:21,  2.10s/it] 62%|######2   | 15/24 [00:30<00:18,  2.11s/it] 67%|######6   | 16/24 [00:32<00:16,  2.10s/it] 71%|#######   | 17/24 [00:35<00:14,  2.11s/it] 75%|#######5  | 18/24 [00:37<00:12,  2.11s/it] 79%|#######9  | 19/24 [00:39<00:10,  2.11s/it] 83%|########3 | 20/24 [00:41<00:08,  2.11s/it] 88%|########7 | 21/24 [00:43<00:06,  2.10s/it] 92%|#########1| 22/24 [00:45<00:04,  2.11s/it] 96%|#########5| 23/24 [00:47<00:02,  2.10s/it]100%|##########| 24/24 [00:49<00:00,  2.10s/it]100%|##########| 24/24 [00:49<00:00,  2.07s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 3138.02 MB freed, 625.33 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 225.63 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 61.71 seconds
+got prompt
+Requested to load LongCatImageTEModel_
+loaded partially; 4210.68 MB usable, 3886.92 MB loaded, 4023.01 MB offloaded, 323.75 MB buffer reserved, lowvram patches: 0
+Requested to load LongCatImage
+loaded completely; 4209.78 MB usable, 3763.31 MB loaded, full load: True
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|4         | 1/24 [00:01<00:45,  1.96s/it]  8%|8         | 2/24 [00:03<00:42,  1.95s/it] 12%|#2        | 3/24 [00:05<00:40,  1.93s/it] 17%|#6        | 4/24 [00:07<00:38,  1.92s/it] 21%|##        | 5/24 [00:09<00:36,  1.91s/it] 25%|##5       | 6/24 [00:11<00:34,  1.91s/it] 29%|##9       | 7/24 [00:13<00:32,  1.91s/it] 33%|###3      | 8/24 [00:15<00:30,  1.91s/it] 38%|###7      | 9/24 [00:17<00:28,  1.91s/it] 42%|####1     | 10/24 [00:19<00:27,  1.93s/it] 46%|####5     | 11/24 [00:21<00:25,  1.93s/it] 50%|#####     | 12/24 [00:23<00:23,  1.93s/it] 54%|#####4    | 13/24 [00:25<00:21,  1.93s/it] 58%|#####8    | 14/24 [00:26<00:19,  1.93s/it] 62%|######2   | 15/24 [00:28<00:17,  1.93s/it] 67%|######6   | 16/24 [00:30<00:15,  1.93s/it] 71%|#######   | 17/24 [00:32<00:13,  1.93s/it] 75%|#######5  | 18/24 [00:34<00:11,  1.93s/it] 79%|#######9  | 19/24 [00:36<00:09,  1.93s/it] 83%|########3 | 20/24 [00:38<00:07,  1.93s/it] 88%|########7 | 21/24 [00:40<00:05,  1.93s/it] 92%|#########1| 22/24 [00:42<00:03,  1.93s/it] 96%|#########5| 23/24 [00:44<00:01,  1.93s/it]100%|##########| 24/24 [00:46<00:00,  1.93s/it]100%|##########| 24/24 [00:46<00:00,  1.93s/it]
+Requested to load AutoencodingEngine
+Unloaded partially: 2711.79 MB freed, 1051.56 MB remains loaded, 35.52 MB buffer reserved, lowvram patches: 0
+loaded completely; 224.79 MB usable, 159.87 MB loaded, full load: True
+Prompt executed in 58.48 seconds

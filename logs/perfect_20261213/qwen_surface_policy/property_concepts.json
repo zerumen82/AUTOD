@@ -1,0 +1,25 @@
+{
+  "color": [
+    "A color or a shade.",
+    "A hue, saturation or lightness.",
+    "The color appearance of a surface."
+  ],
+  "material": [
+    "A physical substance or material.",
+    "The fabric or fiber an object is made from.",
+    "The material used to manufacture an object."
+  ],
+  "finish": [
+    "The surface finish, shine or transparency.",
+    "The way a surface reflects or transmits light.",
+    "An optical coating or surface texture."
+  ],
+  "pattern": [
+    "A decorative pattern or spatial design.",
+    "A texture, print or ornament."
+  ],
+  "shape": [
+    "An object shape, dimensions or construction.",
+    "The size, form, pose or point of view."
+  ]
+}

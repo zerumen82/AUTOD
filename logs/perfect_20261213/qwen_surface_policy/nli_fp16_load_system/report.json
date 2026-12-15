@@ -1,0 +1,24 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-fp16\\onnx\\model_fp16.onnx",
+  "model_bytes": 558876618,
+  "model_sha256": "270f13492e854826361b5cba565941f34318e9a0f55ffa021728b54eaa72db9c",
+  "python_executable": "C:\\Users\\INdaHouse\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "python_version": "3.11.9",
+  "onnxruntime_version": "1.25.1",
+  "available_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "attempts": [
+    {
+      "providers_requested": [
+        "CPUExecutionProvider"
+      ],
+      "providers_active": null,
+      "loaded": false,
+      "error": "Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-fp16\\onnx\\model_fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/deberta/embeddings/Cast_output_0) of node (/deberta/embeddings/Cast) does not match expected type (tensor(float))."
+    }
+  ],
+  "loaded_any": false,
+  "probe_sha256": "6bb99d8f3e5202aa7bc2677c610a989019ee98a227bbb619be12c7f33e456ec1"
+}

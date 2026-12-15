@@ -1,0 +1,135 @@
+{
+  "scope": "real direct client inference; no editor integration or user visual PASS",
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_camera_neutral_20261110\\before.png",
+  "source_sha256": "74d3ec6cca600b36965c09e909769cea633b52668a183f36ad32f45187784441",
+  "client_sha256": "40cff5759eaa60a446ec99e884cff94fc523412d533fd101b70781e4f210642e",
+  "config_sha256_before": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "model_files": {
+    "qwen_image": "D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\diffusion_models\\qwen-image-2.1-turbo-Q4_K_M.gguf",
+    "qwen_clip": "D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\text_encoders\\qwen3vl_8b_w4a8.safetensors",
+    "vae": "D:\\PROJECTS\\AUTOAUTO\\ui\\tob\\ComfyUI\\models\\vae\\qwen_image_2.1_vae_bf16.safetensors",
+    "qwen_version": "qwen21"
+  },
+  "system_stats": {
+    "system": {
+      "os": "win32",
+      "ram_total": 34302353408,
+      "ram_free": 23295913984,
+      "comfyui_version": "0.48.2",
+      "required_frontend_version": "1.61.13",
+      "installed_templates_version": "0.11.132",
+      "required_templates_version": "0.11.132",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.61.13",
+          "required": "1.61.13"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": "0.11.132",
+          "required": "0.11.132"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.19",
+          "required": "0.5.19"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.2",
+          "required": "0.6.2"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.43",
+          "required": "0.2.43"
+        }
+      ],
+      "python_version": "3.10.6 (tags/v3.10.6:9c7b4bd, Aug  1 2022, 21:53:49) [MSC v.1932 64 bit (AMD64)]",
+      "pytorch_version": "2.8.0+cu128",
+      "embedded_python": false,
+      "deploy_environment": "local-git",
+      "argv": [
+        "main.py",
+        "--port",
+        "8188",
+        "--reserve-vram",
+        "2.0",
+        "--disable-async-offload",
+        "--disable-dynamic-vram",
+        "--temp-directory",
+        "D:/PROJECTS/AUTOAUTO/.autodeep_temp/comfyui_runtime"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 3060 Ti : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 8589410304,
+        "vram_free": 7486832640,
+        "torch_vram_total": 0,
+        "torch_vram_free": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "features",
+      "prompt": "Change the astronaut's hair to black",
+      "seed": 424242,
+      "seconds": 198.08,
+      "note": "OK (198.0s)",
+      "queue_before": {
+        "queue_running": [],
+        "queue_pending": []
+      },
+      "delivered": true,
+      "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\features.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d191331d2d95cea68eaba6a6d9fa34c813f246013eba7ea51b047dc32cf3bafd"
+    },
+    {
+      "case": "material",
+      "prompt": "Change the astronaut suit to blue velvet",
+      "seed": 424242,
+      "seconds": 53.05,
+      "note": "OK (53.0s)",
+      "queue_before": {
+        "queue_running": [],
+        "queue_pending": []
+      },
+      "delivered": true,
+      "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\material.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "998a0771eb9eb3f407a4c68af3de0d4f098c1db1aebaecade3bbdcedf96b54e4"
+    },
+    {
+      "case": "remove",
+      "prompt": "Remove the black helmet from the photo",
+      "seed": 424242,
+      "seconds": 52.39,
+      "note": "OK (52.3s)",
+      "queue_before": {
+        "queue_running": [],
+        "queue_pending": []
+      },
+      "delivered": true,
+      "output": "D:\\PROJECTS\\AUTOAUTO\\logs\\revision_global_v51568_20261214\\qwen21_additional_real\\remove.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "24754fdf2e496895b348fd5b4534a186a2443c69086723e9ab343a2c4af8f69e"
+    }
+  ],
+  "config_sha256_after": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "config_unchanged": true
+}

@@ -1,0 +1,10 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[CLIPSeg] Máscara OK para 'dog': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'black helmet': cobertura=11.9%
+[{"case": "transparent_shoes", "query": "shoes", "full_pixels": 15108, "local_pixels": 7835, "full_retention": 0.4289780248874768}, {"case": "dog", "query": "dog", "full_pixels": 12816, "local_pixels": 21516, "full_retention": 0.9623907615480649}, {"case": "helmet", "query": "black helmet", "full_pixels": 31252, "local_pixels": 5709, "full_retention": 0.0}]

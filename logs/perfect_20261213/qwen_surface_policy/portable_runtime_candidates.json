@@ -1,0 +1,67 @@
+{
+  "stable_tag": "v1.1.1",
+  "tag": "b12977",
+  "date": "2026-12-04T07:46:23Z",
+  "assets": [
+    {
+      "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "bytes": 391443627,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "digest": "sha256:8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+    },
+    {
+      "name": "cudart-llama-bin-win-cuda-13.5-x64.zip",
+      "bytes": 426314199,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/cudart-llama-bin-win-cuda-13.5-x64.zip",
+      "digest": "sha256:c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba"
+    },
+    {
+      "name": "llama-b12977-bin-win-cpu-arm64.zip",
+      "bytes": 13533655,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-arm64.zip",
+      "digest": "sha256:623c2062368a14660c16d837c6b9c71e36981f21ed0bb80e226ac631552f0782"
+    },
+    {
+      "name": "llama-b12977-bin-win-cpu-x64.zip",
+      "bytes": 25598865,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-x64.zip",
+      "digest": "sha256:1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8"
+    },
+    {
+      "name": "llama-b12977-bin-win-cuda-12.4-x64.zip",
+      "bytes": 375547503,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cuda-12.4-x64.zip",
+      "digest": "sha256:0a95aeee1a1289fb88b982f40885d9a404a5d924d127c8f8b75e6242a24a9591"
+    },
+    {
+      "name": "llama-b12977-bin-win-cuda-13.5-x64.zip",
+      "bytes": 234761095,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cuda-13.5-x64.zip",
+      "digest": "sha256:9498ee96fc0f1864422d0d9cc82edb0d5e604e3dc1b4dc80560d356a5d623a6e"
+    },
+    {
+      "name": "llama-b12977-bin-win-openvino-2026.5-x64.zip",
+      "bytes": 107598979,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-openvino-2026.5-x64.zip",
+      "digest": "sha256:d19d678c9717ef5f4e8039896cd9d3d9d1cd9b95997f1c92ba2a529ce7aaf780"
+    },
+    {
+      "name": "llama-b12977-bin-win-rocm-10.0-x64.zip",
+      "bytes": 314779399,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-rocm-10.0-x64.zip",
+      "digest": "sha256:b9db5b399f73743623151d88bd246588b733423e8fedc1566228ba08a78d3d9e"
+    },
+    {
+      "name": "llama-b12977-bin-win-sycl-x64.zip",
+      "bytes": 174577407,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-sycl-x64.zip",
+      "digest": "sha256:4719923265119e7cf0ac75db245bcc69878657f5ea33eb0e10d399a3d8a32dd3"
+    },
+    {
+      "name": "llama-b12977-bin-win-vulkan-x64.zip",
+      "bytes": 38599391,
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip",
+      "digest": "sha256:7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "probe": "probe_qwen_regions_20261214.py",
+    "exit_code": 0,
+    "seconds": 21.03
+  },
+  {
+    "probe": "probe_qwen_client_contracts_20261214.py",
+    "exit_code": 0,
+    "seconds": 4.24
+  },
+  {
+    "probe": "probe_editor_selection_contract_20261019.py",
+    "exit_code": 0,
+    "seconds": 13.01
+  },
+  {
+    "probe": "probe_editor_selection_body_regime_20261021.py",
+    "exit_code": 0,
+    "seconds": 14.61
+  },
+  {
+    "probe": "probe_editor_selection_ui_contract_20261019.py",
+    "exit_code": 0,
+    "seconds": 10.16
+  },
+  {
+    "probe": "probe_editor_barefoot_state_20261113.py",
+    "exit_code": 0,
+    "seconds": 48.88
+  },
+  {
+    "probe": "probe_editor_local_target_20261214.py",
+    "exit_code": 0,
+    "seconds": 4.73
+  },
+  {
+    "probe": "probe_editor_zone_delivery_budget_20261214.py",
+    "exit_code": 0,
+    "seconds": 8.53
+  },
+  {
+    "probe": "probe_editor_versatility_integrity_20261105.py",
+    "exit_code": 0,
+    "seconds": 25.0
+  },
+  {
+    "probe": "probe_editor_uncover_cover_20261212.py",
+    "exit_code": 0,
+    "seconds": 4.49
+  },
+  {
+    "probe": "probe_faceswap_preview_callbacks_20261213.py",
+    "exit_code": 0,
+    "seconds": 4.98
+  },
+  {
+    "probe": "probe_faceswap_grain_guard_20261204.py",
+    "exit_code": 0,
+    "seconds": 3.25
+  },
+  {
+    "probe": "probe_gen_default_engine_20261018.py",
+    "exit_code": 0,
+    "seconds": 3.86
+  },
+  {
+    "probe": "probe_animate_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 8.33
+  },
+  {
+    "probe": "probe_ltx2_audio_contract_20261110.py",
+    "exit_code": 0,
+    "seconds": 0.47
+  },
+  {
+    "probe": "probe_enhance_audit_20261202.py",
+    "exit_code": 0,
+    "seconds": 9.72
+  },
+  {
+    "probe": "probe_comfy_memory_config_20261213.py",
+    "exit_code": 0,
+    "seconds": 2.73
+  }
+]

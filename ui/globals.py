@@ -1,6 +1,5 @@
 import os
 import subprocess
-import sys
 import builtins
 from datetime import datetime
 
@@ -42,7 +41,7 @@ def custom_print(*args, **kwargs):
         # Limit buffer size
         if len(console_buffer) > console_buffer_max_size:
             console_buffer.pop(0)
-    except:
+    except Exception:
         pass
 
 def start_capturing_prints():

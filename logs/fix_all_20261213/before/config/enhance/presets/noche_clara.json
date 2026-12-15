@@ -1,0 +1,19 @@
+{
+  "name": "Noche clara",
+  "description": "Levanta sombras nocturnas y protege altas luces",
+  "sliders": {
+    "denoise_strength": 55,
+    "sharpen_strength": 18,
+    "recover_faces_strength": 0.35,
+    "upscale_factor": 2,
+    "exposure": 1.15,
+    "shadow": 1.22,
+    "highlight": 0.82,
+    "temperature": 50,
+    "grain_strength": 8,
+    "grain_size": 3,
+    "deband_strength": 40,
+    "vibrance": 102,
+    "face_model": "GFPGAN"
+  }
+}

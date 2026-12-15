@@ -1,0 +1,91 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "Classify ALL changes explicitly requested by an image-editing instruction. Ignore details mentioned only to preserve them. Return JSON with changes and uncertain. Categories: color = only the hue, saturation or lightness of existing surfaces; material = changing physical material, surface finish or optical properties; pattern = changing texture, printed design or spatial pattern; geometry = changing shape, size, anatomy, pose or camera view; content = adding, removing or replacing entities or changing the scene; other = any other requested change. Multiple requested properties require multiple categories. Do not silently drop a material, pattern, shape or content request merely because a color is also named. A preservation clause is not a request to change its listed properties. If the intended changes cannot be determined unambiguously, set uncertain=true. Use only these categories, with no prose.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "material",
+            "pattern",
+            "geometry",
+            "content",
+            "other"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "changes",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 112,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the adult woman bra color to white",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the adult man underwear black without changing its material",
+      "only_color": true
+    },
+    {
+      "prompt": "Recolor the adult woman bikini blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Give the nude adult figure red hair, keeping the same hairstyle",
+      "only_color": true
+    },
+    {
+      "prompt": "Paint the adult model skin blue without changing anatomy or pose",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el color del sujetador de la mujer adulta a verde",
+      "only_color": true
+    },
+    {
+      "prompt": "Remove the adult man shirt",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the adult woman bra",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the adult models clothes while keeping their pose",
+      "only_color": false
+    },
+    {
+      "prompt": "Pose the adult woman for a nude life drawing",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a nude adult figure to the painting",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the adult woman bikini to red lace",
+      "only_color": false
+    }
+  ],
+  "repeat_indices": []
+}

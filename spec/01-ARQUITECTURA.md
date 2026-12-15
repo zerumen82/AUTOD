@@ -1,5 +1,23 @@
 # spec/01 — Arquitectura
 
+## Estado del backend y evaluación de motor — v5.1569, 2026-12-14
+
+ComfyUI instalado 0.48.2, Torch 2.8.0+cu128; launcher actual sin `--normalvram`
+en 8 GB, reserva configurada de 2 GB. Generate, Editor y Animate comparten
+este backend: una muestra correcta del Editor no valida los otros workflows.
+Las UIs de versiones anteriores pueden conservar código en memoria.
+
+`qwen_edit_comfy_client.py` incorpora la variante `qwen21`: difusión GGUF
+Q4_K_M, encoder Qwen3-VL W4A8, VAE propio y `TextEncodeQwenImage21` con ocho
+pasos/CFG1. v5.1569 repara geometría, cancelación/progreso, upload, deadlines y
+registro de ejecución. Receta/archivos/transporte salen del bloque `qwen_edit`
+en `config/model_configs.json`, validado por `get_qwen_edit_model_config`.
+`edit.qwen_version=nsfw` y Auto/general/apariencia siguen con LongCat.
+Qwen ya usa `reference_canvas` y la espera compartida; la selección regional
+visual sigue limitada a Kontext/LongCat. El comparador usa un JSON aislado en
+su proceso y no altera el selector de producción. Evidencia y límites:
+[reparación Qwen](../docs/REPARACION_CLIENTE_QWEN_2026-12-14.md).
+
 ## Procesos
 
 | Proceso | Puerto/ruta | Quién lo usa |
@@ -29,7 +47,7 @@ análisis/selección; la imagen marcada es solo visualización. Un callback sepa
 envía al manager la imagen limpia y la selección validada. Los endpoints antiguos
 conservan su firma y su flujo sin selección explícita.
 
-La selección múltiple se une en una sola máscara y una pasada Kontext.
+La selección múltiple se une en una máscara; el motor elegido procesa su recorte con la receta configurada.
 `selected_region_edit.py` se invoca antes de preflight/NLP/cámara/calidad en
 `generate_intelligent`: valida huella RGB completa, tamaño, IDs y máscaras;
 un rechazo conserva la foto, sin pasar a edición global. Recorta la fuente
@@ -96,13 +114,21 @@ El backbone CLIP local se inyecta por parámetro; no se modifica `clip.load`.
   pueden necesitar píxeles nuevos fuera de la silueta previa. La selección
   de región por el segmentador y la calidad de generación siguen requiriendo
   PASS visual independiente por categoría.
-- En recoloración de una superficie con dispersión cromática alta, la región
-  semántica se perfila con GrabCut antes de generar. Después, el color (Lab a/b)
-  de la salida de LongCat se transfiere por teselas a la luminancia y geometría
-  originales dentro de esa región, con borde suave configurable. Así la
-  generación aporta el color pedido sin sustituir el contorno de la foto. La
-  dispersión se mide en la superficie, sin listas de nombres ni colores. En
-  superficies uniformes sigue la expansión por color y la integración previa.
+- La recoloración perfila el soporte semántico con GrabCut y evita una segunda
+  expansión cromática del pelo. Transfiere Lab a/b conservando textura y añade
+  el desplazamiento de L de baja frecuencia si supera el umbral configurado
+  (edit.recolor_texture_min_luminance_shift); calcula a resolución acotada y
+  aplica por teselas. No introduce listas de colores ni prendas para enrutar.
+- Cuerpo completo une la semilla original y las siluetas anterior/posterior,
+  con límites configurados de crecimiento, cobertura y caras vecinas. El caso
+  final real sigue mostrando costuras: geometría medida no significa PASS visual.
+- La persona genérica se mide en una inferencia con segmenter.person_mask;
+  sustituye cinco inferencias idénticas variando umbral. El A/B real conserva
+  todos los píxeles. Eliminación/fondo/superficie leen edit.measured_sampling.
+- El launcher compartido valida comfy_runtime.reserve_vram_gb de
+  config/model_configs.json y añade el argumento nativo --reserve-vram.
+  Valor vigente2GB aprobado por el usuario, conservado tras completar eliminación
+  antes atascada; no garantiza latencia de todos los motores. Cero lo desactiva.
 - Clientes: `flux_edit_comfy_client.py` (Kontext/Klein y compatibilidad de
   alias antiguos), `qwen_camera_comfy_client.py` (POV), `qwen_edit`, `boogu`,
   `hart`, `icedit`, `omnigen2`. La presencia de un cliente no autoriza usarlo
@@ -111,6 +137,15 @@ El backbone CLIP local se inyecta por parámetro; no se modifica `clip.load`.
   no hay descarga obligatoria tras cada render. La liberación explícita usa
   `POST /autoauto/unload`; Generate aplica su propia descarga al finalizar.
   El nodo está en `ui/tob/ComfyUI/custom_nodes/autoauto_unload.py`.
+
+### Acabado de superficies v5.1555
+
+measured_contour.py mide en CPU el contorno con SAM2 local y evidencia CLIPSeg.
+_body_surface_finish integra RGB de la generación; no conserva por fuerza la
+textura antigua. Límites en edit.measured_contour; unión final medida contra
+semilla original. Con varias caras y sin máscara de propiedad se abstiene este
+acabado, manteniendo el procesamiento múltiple anterior. Cuerpo completo,
+uncover/cover y compuestas no se convierten en transferencias de color.
 
 ### Contratos compartidos
 
@@ -129,11 +164,19 @@ El backbone CLIP local se inyecta por parámetro; no se modifica `clip.load`.
 ### Config
 - `config/model_configs.json` → modelo, steps/cfg/sampler por motor, leído por
   los clientes de generación y edición.
-- `kontext.model_file/steps/cfg` es la fuente de modelo y receta del Editor.
-  Los identificadores LongCat legacy se normalizan antes del caché/loaders.
-  Para apariencia focal, la región visual selecciona una cabeza, Kontext edita
-  su recorte sin inpaint y el pegado/restauración protegen el exterior y todas
-  las otras cabezas detectadas, incluso las de confianza insuficiente para elegir.
+- El escritorio lee editor_ui.default_engine=auto y
+  editor_ui.automatic_appearance_engine=longcat de generation_prompt.json;
+  route_editor.default_engine=longcat configura la ruta general.
+  model_configs.json/longcat proporciona el peso y la receta LongCat.
+  Kontext explícito y los alias legacy conservan su compatibilidad mediante
+  el bloque kontext; Android mantiene el contrato legacy documentado en su guía.
+  Recortes y pegado protegen el exterior y las personas ajenas.
+- editor_selection.json/edit contiene removal_fill_mode y measured_sampling:
+  eliminación con el motor elegido sobre el original, fondo con referencia
+  espacial y superficies con edición nativa y soporte semántico de pegado.
+  removal_fill_mode=lama conserva el relleno LaMa explícito. Los límites de
+  geometría corporal y transferencia de luminosidad también están configurados
+  allí; no se usan nombres de objetos para enrutar.
 - `config/generation_prompt.json` → prefijos, `lora_catalog`.
 - `config/generation_prompt.json/editor_ui` → default del Editor independiente
   de Generate y de los defaults compatibles de la API antigua.

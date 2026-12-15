@@ -1,0 +1,20 @@
+{
+  "name": "Restauración extrema",
+  "description": "Posterización severa y franjas persistentes; protege bordes y textura",
+  "sliders": {
+    "denoise_strength": 24,
+    "sharpen_strength": 8,
+    "recover_faces_strength": 0.2,
+    "upscale_factor": 1,
+    "exposure": 1.0,
+    "shadow": 1.0,
+    "highlight": 1.0,
+    "temperature": 50,
+    "grain_strength": 3,
+    "grain_size": 2,
+    "deband_strength": 90,
+    "vibrance": 100,
+    "face_model": "GFPGAN"
+  },
+  "models": {}
+}

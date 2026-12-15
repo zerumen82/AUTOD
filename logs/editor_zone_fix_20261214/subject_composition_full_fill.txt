@@ -1,0 +1,10 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[ImgEditor] Armonización de tono Lab shift=[-45.70000076293945, 3.700000047683716, 5.599999904632568]
+[ImgEditor] Armonización de fondo Lab shift=[-5.699999809265137, -0.8999999761581421, -3.0]
+[ImgEditor] Tono entregado: L=129.9 (referencia L=141.4, residual=+11.5)
+RESULT {"mode": "real local segmentation and LaMa recomposition of recorded engine output, not fresh generation", "box": [223, 738, 643, 1137], "foreground_pixels": 9401, "fill_pixels": 6324}

@@ -1,0 +1,62 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS auto: prompt neutro sin ejes — {'pose': False, 'body': False, 'scenario': False}
+[ImgEditor] Selector «clothing»: eje body elevado
+PASS clothing: body=True sin inventar dirección (neutro → change) — change 0.45
+[ImgEditor] Selector «background»: eje scenario elevado
+PASS background: scenario=True — True
+[ImgEditor] Selector «pose»: eje pose elevado
+PASS pose: pose=True
+[ImgEditor] Selector «features»: eje local_appearance elevado
+PASS features: local_appearance=True
+[ImgEditor] Selector «add»: eje structural_add elevado
+PASS add: structural_add=True
+[ImgEditor] Selector «remove»: eje structural_remove elevado
+PASS remove: structural_remove=True
+[ImgEditor] Selector «people»: eje people elevado
+PASS people: sin add/remove medido → scenario
+[ImgEditor] Selector «body»: eje body elevado
+PASS body: body=True dirección medida o change — change
+[ImgEditor] Selector «clothing»: eje body elevado (medición fuerte de «body» coincide)
+PASS clothing + «quita la ropa»: medición fuerte manda (sin cambio de eje) — 0.7863888888888889 vs 0.7863888888888889
+PASS pose + «mostrando el culo a la cámara»: POV False
+PASS «cambia el pov» sigue siendo POV
+PASS camera: no altera hechos (el POV se fuerza en la ruta)
+PASS solo «camera» fija motor; el resto lo decide la ruta medida — {'camera': 'qwen_camera'}
+[ImgEditor] Selector ignorado: medición fuerte de «body» frente a la categoría «pose»
+PASS selector pose cede ante cuerpo medido fuerte (no inventa postura) — {'pose': False, 'body': True}
+[ImgEditor] Selector «features»: eje local_appearance elevado
+PASS features manda sobre un cuerpo medido débil (no se borra el eje) — {'body': False, 'local_appearance': True}
+[ImgEditor] Selector «background»: eje scenario elevado
+PASS background manda sobre un cuerpo medido débil (no se borra el eje) — {'body': False, 'scenario': True}
+PASS señal fuerte: «cambia el POV» mide eje camera (no pose)
+PASS señal fuerte: postura real gana a cámara — {'pose': True, 'body': False}
+[ImgEditor] Selector «clothing»: eje body elevado
+PASS clothing no invierte una dirección medida (cover se conserva) — cover
+[ImgEditor] Selector «clothing»: eje body elevado
+PASS clothing no fuerza uncover cuando el prompt ya mide cuerpo — change
+[ImgEditor] Selector «pose»: eje pose elevado
+PASS opción «pose»: eleva solo ['pose'] — elevado=['pose'] esperado=['pose']
+[ImgEditor] Selector «clothing»: eje body elevado
+PASS opción «clothing»: eleva solo ['body'] — elevado=['body'] esperado=['body']
+[ImgEditor] Selector «body»: eje body elevado
+PASS opción «body»: eleva solo ['body'] — elevado=['body'] esperado=['body']
+[ImgEditor] Selector «features»: eje local_appearance elevado
+PASS opción «features»: eleva solo ['local_appearance'] — elevado=['local_appearance'] esperado=['local_appearance']
+[ImgEditor] Selector «background»: eje scenario elevado
+PASS opción «background»: eleva solo ['scenario'] — elevado=['scenario'] esperado=['scenario']
+PASS opción «camera»: eleva solo [] — elevado=[] esperado=[]
+[ImgEditor] Selector «add»: eje structural_add elevado
+PASS opción «add»: eleva solo ['structural_add'] — elevado=['structural_add'] esperado=['structural_add']
+[ImgEditor] Selector «remove»: eje structural_remove elevado
+PASS opción «remove»: eleva solo ['structural_remove'] — elevado=['structural_remove'] esperado=['structural_remove']
+[ImgEditor] Selector «people»: eje people elevado
+PASS opción «people»: eleva solo ['scenario'] — elevado=['scenario'] esperado=['scenario']
+PASS ContextVar restaurada a auto
+
+31/31 comprobaciones

@@ -1,0 +1,75 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Análisis de zonas solicitado
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: no hay proceso escuchando - retornar False
+[DEBUG] Puerto 8188: no hay LISTENING, saltando
+[DEBUG] No se encontró NUESTRO ComfyUI en puerto 8188
+PASS session_isolation
+[ImgEditor] Análisis de zonas solicitado
+PASS list_and_clean_input
+[ImgEditor] Análisis de zonas solicitado
+PASS point_toggle_and_ambiguity
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS replacement_and_reuse
+[ImgEditor] Análisis de zonas solicitado
+PASS numpy_result_reuse_preserves_pixels_and_binding
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\ui\tabs\img_editor\selection_events.py", line 78, in on_analyze
+    analysis = es.analyze_elements(image)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1104, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1108, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1163, in _execute_mock_call
+    raise effect
+RuntimeError: CPU injected analysis failure
+PASS failed_analysis_clears_previous
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS active_jobs_block_analysis
+[ImgEditor] Análisis de zonas solicitado
+PASS late_analysis_discarded
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS delayed_request_after_replacement
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS delayed_request_after_clear
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS delayed_request_after_reuse
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Análisis de zonas solicitado
+PASS concurrent_analysis_is_rejected
+[ImgEditor] Análisis de zonas solicitado
+[ImgEditor] Solicitud recibida prompt='Make selected elements silver' engine=kontext calidad=False acabado=False categoria=auto origen=desktop
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Imagen guardada: C:\Users\INdaHouse\AppData\Local\Temp\editor_selector_nll6i6d8\edit_1797290990.png
+[ImgEditor] Solicitud recibida prompt='Make the wall blue' engine=kontext calidad=False acabado=False categoria=auto origen=desktop
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Imagen guardada: C:\Users\INdaHouse\AppData\Local\Temp\editor_selector_nll6i6d8\edit_1797290990.png
+PASS desktop_forwards_clean_selection
+[ImgEditor] Solicitud recibida prompt='Remove the spoon inside the painted area' engine=auto calidad=False acabado=False categoria=auto origen=desktop
+[ImgEditor] Selección manual recibida (cobertura=6.9%)
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Imagen guardada: C:\Users\INdaHouse\AppData\Local\Temp\editor_manual_mask_nr7dbf9z\edit_1797290990.png
+PASS painted_mask_keeps_prompt_and_limits_region
+[ImgEditor] Solicitud recibida prompt='Remove the spoon' engine=auto calidad=False acabado=False categoria=auto origen=desktop
+[ImgEditor] Selección manual recibida (cobertura=0.1%)
+[ImgEditor] Lienzo manual rechazado: la foto del lienzo difiere en 93.6% de la imagen sin pintar
+PASS painted_mask_rejects_stale_canvas
+PASS incompatible_engine_rejects_manual_mask
+[ImgEditor] Eventos conectados (versátil: color/pose/add-remove, rewriter mag-driven)
+PASS ui_endpoint_contract
+H-EDIT-SELECT UI: 17/17 PASS; failures=[]

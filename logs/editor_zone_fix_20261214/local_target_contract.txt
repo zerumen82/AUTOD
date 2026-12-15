@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 4800 px
+[ImgEditor] Medición local no disponible: measured failure
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 3000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.067s
+
+OK

@@ -1,0 +1,22 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[INFO] Inicializando FaceAnalysis con CPU (fallback)...
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\albumentations\check_version.py:147: UserWarning: Error fetching version info <urlopen error timed out>
+  data = fetch_version_info()
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
+{"path": "diagnostics/out/editor_repairs_20261213/body_frame_v51556/body_source.png", "faces": [{"bbox": [180.84976196289062, 56.990970611572266, 269.68218994140625, 178.71206665039062], "score": 0.8670089244842529}]}
+{"path": "ui/tob/ComfyUI/output/FastEdit_01707_.png", "faces": [{"bbox": [211.8551025390625, 41.1591796875, 274.1488037109375, 124.69552612304688], "score": 0.7751898765563965}, {"bbox": [296.2937316894531, 280.0216369628906, 311.5029296875, 297.9194641113281], "score": 0.24698391556739807}]}

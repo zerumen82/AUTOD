@@ -1,0 +1,22 @@
+{
+  "status": "measured_rejected_fp16_unloadable_2026-12-13",
+  "approval": "User answered the orchestrator question with 'Sí, fp16 559 MB (Recommended)' after the int8 artifact measured input-invariant. Scope: download only the pinned fp16 ONNX file and repeat the frozen benchmark; no production routing change is authorized by this trial.",
+  "repo_id": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+  "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+  "file": {
+    "name": "onnx/model_fp16.onnx",
+    "size": 558876618,
+    "sha256": "270f13492e854826361b5cba565941f34318e9a0f55ffa021728b54eaa72db9c"
+  },
+  "sha_correction": "2026-12-13: the first transcription of this SHA in this plan was wrong and the download script correctly refused the file. The HF tree API at the pinned revision reports lfs.oid (the LFS SHA256) 270f13492e854826361b5cba565941f34318e9a0f55ffa021728b54eaa72db9c for onnx/model_fp16.onnx at exactly 558876618 bytes, and the downloaded bytes hash to that value. The plan now pins the API value; no other parameter changed.",
+  "local_path": "models/nli/mdeberta-v3-xnli-fp16/onnx/model_fp16.onnx",
+  "tokenizer_and_config": "Reuse the already downloaded and SHA-verified tokenizer.json/config.json from the same pinned revision in models/nli/mdeberta-v3-xnli-int8; no additional downloads.",
+  "benchmark": "Same frozen hypotheses, splits and gate-selection rule as nli_benchmark_freeze.json (SHA256 d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876). Classic EN/ES sanity controls run first on system Python ORT 1.25.1 and project venv ORT 1.23.2; the full benchmark runs only if the fp16 artifact actually discriminates entailment from contradiction. Gate is selected on development prior64 only and applied to validation types80/holdout24 without retuning. Adult12 remains coverage-only.",
+  "fallback": "Any failure, doubt or non-discrimination keeps the habitual native RGB edit route and never blocks a request. Integration into production would still require the separate integration plan, real renders, reviewer and build steps.",
+  "measured_2026_12_13": {
+    "download": "558876618 bytes; SHA256 270f13492e854826361b5cba565941f34318e9a0f55ffa021728b54eaa72db9c matches the HF tree API lfs.oid at pinned revision cdc8277b (see sha_correction). Evidence: nli_fp16_download.json.",
+    "load_result": "UNLOADABLE in ONNXRuntime Python: graph type validation fails with 'Type (tensor(float16)) of output arg (/deberta/embeddings/Cast_output_0) of node (/deberta/embeddings/Cast) does not match expected type (tensor(float))' on system ORT 1.25.1 CPU and on project venv ORT 1.23.2 with both CPU and CUDA providers (nli_fp16_load_system/report.json, nli_fp16_load_venv/report.json; probe diagnostics/probe_nli_fp16_load_20261213.py).",
+    "benchmark": "Not run: a model that cannot be loaded produces no scores to measure. Running the frozen colour benchmark on it is impossible without modifying/converting the artifact, which would no longer be the pinned file.",
+    "decision": "REJECTED as executed here (export graph type error, not a semantic measurement). No production routing changed. The remaining pinned full-precision artifact in the same repo is onnx/model.onnx (fp32, 1116156872 bytes); downloading it is a new authorization decision for the user."
+  }
+}

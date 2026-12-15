@@ -1,0 +1,297 @@
+{
+  "scope": "real HTTP submission and directed cancellation; not visual quality",
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_camera_neutral_20261110\\before.png",
+  "seconds": 23.422000000005937,
+  "prompt_id": "9cab073e-1022-4b48-ba02-091867d71820",
+  "delivered": false,
+  "note": "Cancelado",
+  "queue_before": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "queue_during": [
+    {
+      "queue_running": [
+        [
+          4,
+          "9cab073e-1022-4b48-ba02-091867d71820",
+          {
+            "1": {
+              "class_type": "LoadImage",
+              "inputs": {
+                "image": "qwen_input_autoauto-dcd2777d5e5a4eff.png",
+                "upload": "image"
+              }
+            },
+            "2": {
+              "class_type": "UnetLoaderGGUF",
+              "inputs": {
+                "unet_name": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+                "device": "default"
+              }
+            },
+            "3": {
+              "class_type": "CLIPLoader",
+              "inputs": {
+                "clip_name": "qwen3vl_8b_w4a8.safetensors",
+                "type": "qwen_image"
+              }
+            },
+            "4": {
+              "class_type": "VAELoader",
+              "inputs": {
+                "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+              }
+            },
+            "5": {
+              "class_type": "TextEncodeQwenImage21",
+              "inputs": {
+                "clip": [
+                  "3",
+                  0
+                ],
+                "prompt": "Change the astronaut's hair to black",
+                "negative_prompt": "",
+                "vae": [
+                  "4",
+                  0
+                ],
+                "resolution": 1024,
+                "images.image_1": [
+                  "1",
+                  0
+                ]
+              }
+            },
+            "6": {
+              "class_type": "KSampler",
+              "inputs": {
+                "model": [
+                  "2",
+                  0
+                ],
+                "positive": [
+                  "5",
+                  0
+                ],
+                "negative": [
+                  "5",
+                  1
+                ],
+                "latent_image": [
+                  "5",
+                  2
+                ],
+                "seed": 424242,
+                "steps": 8,
+                "cfg": 1.0,
+                "sampler_name": "euler",
+                "scheduler": "simple",
+                "denoise": 1.0
+              }
+            },
+            "7": {
+              "class_type": "VAEDecode",
+              "inputs": {
+                "samples": [
+                  "6",
+                  0
+                ],
+                "vae": [
+                  "4",
+                  0
+                ]
+              }
+            },
+            "8": {
+              "class_type": "SaveImage",
+              "inputs": {
+                "images": [
+                  "7",
+                  0
+                ],
+                "filename_prefix": "QwenEdit_output"
+              }
+            }
+          },
+          {
+            "client_id": "autoauto-dcd2777d5e5a4eff",
+            "create_time": 1797257928542
+          },
+          [
+            "8"
+          ]
+        ]
+      ],
+      "queue_pending": []
+    }
+  ],
+  "queue_after": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "history": {
+    "9cab073e-1022-4b48-ba02-091867d71820": {
+      "prompt": [
+        4,
+        "9cab073e-1022-4b48-ba02-091867d71820",
+        {
+          "1": {
+            "class_type": "LoadImage",
+            "inputs": {
+              "image": "qwen_input_autoauto-dcd2777d5e5a4eff.png",
+              "upload": "image"
+            }
+          },
+          "2": {
+            "class_type": "UnetLoaderGGUF",
+            "inputs": {
+              "unet_name": "qwen-image-2.1-turbo-Q4_K_M.gguf",
+              "device": "default"
+            }
+          },
+          "3": {
+            "class_type": "CLIPLoader",
+            "inputs": {
+              "clip_name": "qwen3vl_8b_w4a8.safetensors",
+              "type": "qwen_image"
+            }
+          },
+          "4": {
+            "class_type": "VAELoader",
+            "inputs": {
+              "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+            }
+          },
+          "5": {
+            "class_type": "TextEncodeQwenImage21",
+            "inputs": {
+              "clip": [
+                "3",
+                0
+              ],
+              "prompt": "Change the astronaut's hair to black",
+              "negative_prompt": "",
+              "vae": [
+                "4",
+                0
+              ],
+              "resolution": 1024,
+              "images.image_1": [
+                "1",
+                0
+              ]
+            }
+          },
+          "6": {
+            "class_type": "KSampler",
+            "inputs": {
+              "model": [
+                "2",
+                0
+              ],
+              "positive": [
+                "5",
+                0
+              ],
+              "negative": [
+                "5",
+                1
+              ],
+              "latent_image": [
+                "5",
+                2
+              ],
+              "seed": 424242,
+              "steps": 8,
+              "cfg": 1.0,
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "denoise": 1.0
+            }
+          },
+          "7": {
+            "class_type": "VAEDecode",
+            "inputs": {
+              "samples": [
+                "6",
+                0
+              ],
+              "vae": [
+                "4",
+                0
+              ]
+            }
+          },
+          "8": {
+            "class_type": "SaveImage",
+            "inputs": {
+              "images": [
+                "7",
+                0
+              ],
+              "filename_prefix": "QwenEdit_output"
+            }
+          }
+        },
+        {
+          "client_id": "autoauto-dcd2777d5e5a4eff",
+          "create_time": 1797257928542
+        },
+        [
+          "8"
+        ]
+      ],
+      "outputs": {},
+      "status": {
+        "status_str": "error",
+        "completed": false,
+        "messages": [
+          [
+            "execution_start",
+            {
+              "prompt_id": "9cab073e-1022-4b48-ba02-091867d71820",
+              "timestamp": 1797257928542
+            }
+          ],
+          [
+            "execution_cached",
+            {
+              "nodes": [],
+              "prompt_id": "9cab073e-1022-4b48-ba02-091867d71820",
+              "timestamp": 1797257928718
+            }
+          ],
+          [
+            "execution_interrupted",
+            {
+              "prompt_id": "9cab073e-1022-4b48-ba02-091867d71820",
+              "node_id": "1",
+              "node_type": "LoadImage",
+              "executed": [
+                "4"
+              ],
+              "timestamp": 1797257951137
+            }
+          ]
+        ]
+      },
+      "meta": {}
+    }
+  },
+  "progress_events": [
+    {
+      "progress": 0,
+      "elapsed": 0.0,
+      "timing": {
+        "http_max_seconds": 0.0,
+        "callback_max_seconds": 0.0
+      },
+      "ws_event_age_seconds": null,
+      "ws_connected": false,
+      "phase": "En cola ComfyUI"
+    }
+  ],
+  "models": [],
+  "code_sha256": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f"
+}

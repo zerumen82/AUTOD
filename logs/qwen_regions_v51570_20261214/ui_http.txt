@@ -1,0 +1,50 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[GenTab] Eventos conectados (modo modular, sin censura, máxima calidad)
+[GenTab] Pestaña Generate cargada en modo modular
+[ImgEditor] Eventos conectados (versátil: color/pose/add-remove, rewriter mag-driven)
+[ImgEditor] Pestaña Image Editor cargada en modo modular (autoregresivo, sin preservación)
+[TEST_CONSOLE] _write_console desde module-level de events.py OK
+[TEST_CONSOLE] wire_events() llamado - _write_console funciona desde aqui
+[FaceWarmup] Precargando FaceAnalysis...
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[FaceSwap] Pestaña cargada en modo modular v2.0 (Fix OnClick + Smart Tracking)
+[Enhance] Pestaña de mejora de fotos local cargada
+[2026-12-14 16:03:30,507] INFO - HTTP Request: GET http://127.0.0.1:61441/gradio_api/startup-events "HTTP/1.1 200 OK"
+[2026-12-14 16:03:30,923] INFO - HTTP Request: HEAD http://127.0.0.1:61441/ "HTTP/1.1 200 OK"
+[2026-12-14 16:03:31,143] INFO - HTTP Request: GET http://127.0.0.1:61441/config "HTTP/1.1 200 OK"
+[2026-12-14 16:03:31,264] INFO - HTTP Request: GET http://127.0.0.1:61441/gradio_api/info?serialize=False "HTTP/1.1 200 OK"
+[2026-12-14 16:03:31,395] INFO - HTTP Request: POST http://127.0.0.1:61441/gradio_api/queue/join "HTTP/1.1 200 OK"
+[2026-12-14 16:03:31,396] INFO - HTTP Request: GET http://127.0.0.1:61441/gradio_api/heartbeat/7bd874a7-459e-4704-8491-d69f86510be5 "HTTP/1.1 200 OK"
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+[2026-12-14 16:03:31,666] INFO - HTTP Request: GET http://127.0.0.1:61441/gradio_api/queue/data?session_hash=7bd874a7-459e-4704-8491-d69f86510be5 "HTTP/1.1 200 OK"
+[GenFlux] Omitido en UI (no SDXL completo): realismEngineReprise4_50Fp8.safetensors
+PASS UI HTTP {"title": "AutoAuto - AI Editor v5.1570 (2026-12-14)", "tabs": ["🚀 Generate", "🎨 Image Editor", "🖼️ RESULTADO", "🎭 MÁSCARA", "Face Swap", "Animate Image", "Mejorar fotos", "Settings", "⚙ Settings"], "editor_advanced_controls": ["Motor", "Tipo de edición"], "editor_engine_choices": [["♻️ Auto — LongCat; POV medido → Qwen Cámara", "auto"], ["LongCat Turbo (8 GB)", "longcat"], ["Qwen Image 2.1 Turbo (en evaluación)", "qwen_edit"], ["🎯 FLUX.1 Kontext Q4_K_M", "kontext"], ["📷 Qwen Cámara (POV/ángulos, ~1152px en 8 GB)", "qwen_camera"], ["✨ FLUX.2 Klein 4B (img2img rápido, 4 pasos, entra en 8GB)", "klein"], ["⚠️ FLUX.2 Klein 9B (NO entra en 8GB, usar solo con 12GB+)", "klein_9b"]], "editor_advanced_open": false, "dependency_count": 189, "named_endpoints": 175, "generation_engine_response": "{\"default\": \"flux_dev_q4\", \"engines\": [{\"alias\": \"flux_dev_q4\", \"label\": \"FLUX Dev Q4 (seguro, por defecto)\"}, {\"alias\": \"flux_dev_abliterated\", \"label\": \"FLUX Abliterated (ultra realista, NSFW)\"}, {\"alias\": \"schnell\", \"label\": \"FLUX Schnell (rápido ~8 pasos)\"}, {\"alias\": \"chroma\", \"label\": \"Chroma1-HD (sin censura, NSFW)\"}, {\"alias\": \"flux_q2\", \"label\": \"FLUX Dev Q2 (ligero)\"}, {\"alias\": \"pony_realism\", \"label\": \"SDXL · PonyRealism (recomendado)\"}, {\"alias\": \"juggernaut_xl\", \"label\": \"SDXL · Juggernaut Ragnarok\"}, {\"alias\": \"cyberrealistic_pony\", \"label\": \"SDXL · CyberRealistic Pony v1.8\"}, {\"alias\": \"lustify4\", \"label\": \"SDXL · LUSTIFY v4 (fotorreal)\"}, {\"alias\": \"biglove_xl4\", \"label\": \"SDXL · Big Love XL4 (fotorreal)\"}, {\"alias\": \"wai_illustrious_v17\", \"label\": \"SDXL · WAI Illustrious v17 (ilustracion)\"}, {\"alias\": \"noobai_vpred\", \"label\": \"SDXL · NoobAI-XL V-Pred 1.0 (ilustracion)\"}, {\"alias\": \"illustrious_xl_v2\", \"label\": \"SDXL · Illustrious XL v2.0 (ilustracion base)\"}]}", "android_generate_arguments": 10, "android_edit_options_arguments": 9, "android_legacy_edit_arguments": 8}
+[2026-12-14 16:03:32,730] INFO - HTTP Request: GET http://127.0.0.1:61441/gradio_api/heartbeat/7bd874a7-459e-4704-8491-d69f86510be5 "HTTP/1.1 200 OK"
+Closing server running on port: 61441

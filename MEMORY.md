@@ -1,3 +1,1323 @@
+# AutoAuto — estado vigente v5.1577 (2026-12-15)
+
+## 2026-12-15 — v5.1577: «añade …, de rodillas un hombre calvo» ya no se parte en dos; revisión de la sesión 11:29
+
+El usuario: «MUY BIEN…, HASTA LO DE AÑADIR PERSONAS. REVÍSALO». Revisadas las
+4 entregas de la sesión (logs/ui_start_20261215_112956.log):
+
+- **«sin medias» (edit_1797331426): bien.** Piernas desnudas (una mota negra
+  residual en el muslo). La reconciliación v5.1576 funcionó en producción:
+  `sigue segmentado (17553 px) pero la máscara residual cae sobre piel
+  entregada (94%; antes 26%)`.
+- **«cambia el ángulo más de perfil» (edit_1797331697): aceptable.** Qwen
+  Cámara cambió el punto de vista (plano más alto, ella mirando abajo); la
+  malla facial no existe en la salida (cara del hombre recortada), así que el
+  cambio queda «no medible», honesto.
+- **«sin zapatos» (edit_1797331269): la imagen es correcta pero el veredicto
+  no.** Los pies quedan con la media negra puesta y sin zapatos, pero la
+  evidencia de piel no existe (zona 19 % de piel: el pie está cubierto por la
+  media), así que v5.1576 no puede aceptar y gastó 3 pasadas + reintento.
+  Pendiente una medida por cambio de color de la prenda retirada (no de piel)
+  para limbs cubiertos por otra prenda.
+- **Añadir persona (edit_1797332288): FALLA la petición.** No se añade a
+  nadie (siguen 2 personas): el hombre existente aparece afeitado (calvo) con
+  un fantasma translúcido a su derecha. Causa raíz medida en el splitter
+  compuesto: «adds behind the man watching the scene, on his knees a bald
+  man» se partía por la coma en dos subediciones porque la cláusula 2 medía
+  attribute 0.29 > pose 0.28 («cambio independiente»). La 1ª subedición
+  (sin objeto: «adds behind…») no añadió a nadie (caras 2→2, evidencia nueva
+  0,0000 %); la 2ª («on his knees a bald man», sujeto a una máscara focal de
+  cabeza existente, solape 0,77) afeitó al hombre que ya estaba. El rewriter
+  sobre el fragmento suelto además alucinó «add a doggy style position, deep
+  wrinkles…» (su texto se descarta en subediciones, pero el daño de ruta ya
+  estaba hecho). El VLM local dijo PASS: no es evidencia.
+
+Corrección (solo splitter, `img_editor_manager.py`): en la rama de comas, un
+fragmento sin predicado ni sesgo propio se fusiona con la cláusula anterior
+cuando esta es una adición que aún no nombra su objeto (ningún NP indefinido
+tras el verbo de adición). El sesgo se exige por cláusula: el del texto
+completo en inglés se diluye a neutral (medido). Conservan su separación los
+casos con predicado («la mujer debe…, el hombre debe…»), las elípticas
+completas («pon a la mujer una falda roja, al hombre una camisa azul»), los
+límites de frase (`;`) y los objetos coordinados en español. Probe
+`diagnostics/probe_editor_compound_add_fragment_20261215.py` **11/11 PASS**;
+gate **14/14 exit 0** (logs/regressions_v51577_20261215.txt); Ruff/py_compile
+PASS. Sin generación real de prueba: pendiente que el usuario reinicie
+(la UI sigue en v5.1576 en memoria) y repita el añadido con la misma instrucción.
+
+## 2026-12-15 — v5.1576: el residual segmentado sobre piel entregada ya no fuerza reintento («sin zapatos»)
+
+El verificador de objetivo nombrado gastaba un reintento completo (~50 s)
+porque la máscara CLIPSeg «shoes» sigue midiendo el pie desnudo tras una
+eliminación correcta (sesión 09:37-09:45: residual 66 % y 95 %, «cumplimiento
+visual no verificado» sobre entregas correctas). Medido con CLIPSeg en CPU y
+la piel de producción (`_skin_pixels`): sobre las entregas descalzas la
+máscara «shoes» cae **68-78 % sobre piel** (75,1 % en «shoes»∩«bare feet»,
+diagnostics/probe_residual_skin_share_20261215.py y
+probe_residual_intersection_20261215.py); control con prenda presente
+(«skirt», edit_1797028222) = **6,4 %**. La reconciliación por piel existente
+no veía el caso porque medía la zona entera (44 % sin mejora: la zona del
+calzado incluye suelo) en vez de la máscara residual∩zona.
+
+- Nuevo `_residual_skin_accepts` en selected_region_edit.py: acepta el
+  residual si la piel dentro de mascara∩zona entregada ≥
+  `residual_skin_accept_fraction` (0,55) Y mejora ≥
+  `residual_skin_improvement_fraction` (0,25) sobre la misma medida antes.
+  Umbrales en config/editor_selection.json, validados con `_residual_fraction`.
+  Aplicado en la zona (`_vision_zone_pass`) y dentro de
+  `_target_globally_remains` (cubre también el veredicto final del manager
+  vía `_measured_removal_left`).
+- `_measured_residual` se refactoriza sobre `_target_mask_bool` (misma
+  medida; probe sintético 12/12 PASS: retirada acepta, presente no acepta,
+  sin mejora no acepta, residual vacío no acepta).
+- Integración real CPU: `_target_globally_remains` sobre la falda presente
+  devuelve True (sin falso positivo). Gate de regresiones **14/14 exit 0**
+  (logs/regressions_v51576_20261215.txt). Ruff y py_compile PASS.
+- Limitación medida, sin tocar: «pants» sobre piernas desnudas dispara sobre
+  la sombra entre piernas (1,6 % de piel en «pants»∩«legs»), así que el
+  combinado «sin zapatos y sin pantalones» conserva reintento y veredicto no
+  verificado aunque la imagen sea correcta. Pendiente de una medida mejor
+  (color de la prenda retirada), no de un umbral más laxo.
+- **Revisión CUDA del log de la sesión (pedida por el usuario): sin errores
+  CUDA.** Cero líneas ERROR/Traceback/OOM/illegal-memory en
+  logs/ui_start_20261215_093429.log; PyTorch 2.8.0+cu128 con
+  `is_available=True` sobre la RTX 3060 Ti (driver 621.47, sin Xid, 49 °C);
+  ambas pasadas Qwen completaron (~50 s) con 7060/8192 MB libres antes de
+  ComfyUI. Avisos reales, ninguno bloqueante: (1) ComfyUI 0.48.2 exige
+  cu130+ («Performance will be terrible», líneas 84-86 y 138-144) — las
+  pasadas corrieron en eager a ritmo normal; subir torch a cu130 es un
+  cambio mayor (venv compartido + nodos GGUF) y NO se ha hecho sin
+  aprobación; (2) sin triton/sageattention (fallback eager, líneas 90/118);
+  (3) GPU única forzada por ComfyUI en Windows (línea 75, inofensivo con una
+  GPU); (4) DynamicVRAM desactivado por argumento de arranque deliberado
+  (líneas 62/106); (5) la línea `CLIPSeg cargado en cpu` de los reintentos es
+  la medición de persona forzada a CPU en img_editor_manager.py:9558 y se
+  restaura después — no es un fallback por error; (6) el `UserWarning:
+  Recommended: pip install sacremoses` de transformers/marian (líneas
+  206-207) es solo un aviso: el traductor ES→EN cargó y tradujo bien las dos
+  ediciones. No se instaló nada.
+- Sin commit (los cambios v5.1574-v5.1576 siguen sin commitear). La UI en
+  marcha sigue en v5.1575 en memoria: el cambio entra al reiniciar.
+  Pendiente el PASS visual del usuario en «LA MUJER ESTA A CUATRO PATAS» con
+  el realineado de color de v5.1575 (sin repetir todavía).
+
+## 2026-12-15 — v5.1575: el color de las superficies intactas se devuelve en ediciones globales
+
+Antes de repetir la prueba de postura, el usuario pidió revisar el
+color. Medido sobre las tres imágenes de la sesión: **la piel de las
+ediciones regionales es correcta** (muslo, antebrazo y espinilla de
+«sin ropa» coinciden con la misma piel del original dentro de ±3
+unidades RGB; la diferencia cara/torso es la luz de la escalera, no
+una deriva). El problema real está en la **regeneración global**: el
+log imprimió `Color OK vs original (sat ratio 0.82, color
+equilibrado)` y, sobre el 37,6 % del cuadro que no cambió, la entrega
+había perdido 10 % de saturación (42,1 → 38,2), 2,4 de L y ganado 1,0
+de b (paredes y alfombra hacia gris-verde). El vigilante no podía
+disparar: exige desvío uniforme por baldosas (≤0,18) y un cambio de
+postura mueve el cuerpo de baldosa (dispersión medida 0,53-1,20), así
+que **ninguna edición global recibe corrección de color**.
+
+Cambios: (1) `_realign_global_surfaces` — mide solo la superficie
+intacta (diferencia por píxel <10, erosión 5×5, peso difuminado) y
+devuelve L, b y saturación con límites estrechos (±6 L, ±4 b,
+saturación 0,80-1,25, fuerza 0,8); el sujeto editado queda fuera por
+construcción. En la foto medida: saturación de lo intacto 38,2 → 42,2
+(original 41,6) y tinte frío b +1,01 → +0,01, sin costura visible
+(`docs/assets/color_postura_superficie_20261215.png`). Se omite con
+<15 % de superficie intacta, tamaños distintos, resultado casi
+monocromo o color ya fiel, y **solo corre en ediciones globales sin
+máscara** (las regionales no la invocan). (2) Los dos wrappers que
+regeneran el marco nombran ahora el color: «Keep the colours of the
+room, walls and floor exactly as they are.»
+
+Verificación: `probe_editor_pose_phrase_signal_20261215` **31/31**
+(incluye el realineado con imagen sintética: devuelve el color de lo
+intacto, no revierte el sujeto y se omite en los cuatro casos
+límite), **regresiones del editor 14/14 exit 0**
+(`logs/regressions_v51575_20261215.txt`), Ruff y `py_compile` PASS. Comprobado además sobre las
+regionales reales: aplicado contra «sin ropa» o «sin zapatos» el
+método responde «omitido: color ya fiel» y no cambia ni un píxel
+(diferencia media 0,000), así que un fallo de ruta no puede estropear
+esas ediciones. Hallazgo menor: la UI no guarda la imagen de entrada,
+solo las salidas; auditar color exige conservarla.
+
+## 2026-12-15 — v5.1574: postura medida (a cuatro patas) y prompt de foto entera cuando no hay máscara
+
+Revisión de la sesión Qwen del usuario (v5.1573, log
+`ui_start_20261215_074930.log`): tres ediciones reales, veredicto
+«HA MEJORADO MUCHÍSIMO». La última («LA MUJER ESTA A CUATRO
+PATAS») fue buena aunque el prompt iba mal puesto. Cadena medida:
+el analizador ligero puntuó **0,00 en todos los ejes** para «a
+cuatro patas» y «on all fours» → «Señal semántica CERO» → mag
+0,90 global sin ancla → el texto seguía siendo la plantilla de
+región («Edit this exact image region … selected element»)
+aunque se regeneraba la foto entera. El plan de regiones del
+rewriter devolvió la acción `['all fours']` (el grounding la
+sustituyó por `the woman` antes del prompt). El CFG 4,0 del log
+no llegó al motor: `[QwenEdit]` forzó CFG 1,0 nativo de Turbo.
+
+Cambios: (1) `CONCEPTS["pose"]` incluye el nombre de la postura
+en EN/ES; medido en CPU, «A CUATRO PATAS» pasa de 0,00 a **0,82**
+de pose y entra por la ruta de postura (mag ≥0,85, global,
+wrapper libre de v5.1571); «AÑADE CUATRO PERSONAS» (0,32
+structural > 0,30 pose) y «QUITA LAS PATAS DE LA MESA» (0,32/0,29)
+siguen fuera de pose, así que las anclas no roban cláusulas.
+(2) `_compose_generation_prompt(global_edit=...)`: con edición
+global sin máscara y no estructural, el wrapper dice «Edit this
+exact photo … keep the same room, objects, lighting and
+composition»; la plantilla de región se conserva para toda zona
+medida (calvo, quitar, ropa regional) y el wrapper body/pose
+mantiene prioridad.
+
+Verificación: `probe_editor_pose_phrase_signal_20261215` **21/21**,
+**regresiones del editor 14/14 exit 0** (`logs/regressions_v51574_20261215.txt`,
+`editor_regressions_20261213.json`), Ruff y `py_compile` PASS. Detalle y
+comparativa Qwen vs LongCat en
+`docs/REVISION_EDICION_QWEN_2026-12-15.md`. **Pendiente PASS visual
+del usuario**: su UI conserva v5.1573; debe reiniciar y repetir la
+misma foto e instrucción. Abierto: el contador de «shoes» sigue
+midiendo 50–52 % con los pies descalzos (máscara CLIPSeg del pie
+completo + correa fina en el tobillo) y gasta un reintento de 50 s.
+
+## 2026-12-15 — v5.1573: Qwen por defecto en el Editor por decisión expresa del usuario
+
+El usuario ordena «ponlo por defecto» tras dos FAIL absolutos de
+LongCat en su foto (pies fantasma y rectángulo de suelo) y de
+confirmar que Qwen no estaba promovido. Cambio único de
+configuración: `editor_ui.default_engine` de `auto` a `qwen_edit`
+en `config/generation_prompt.json`; la variante ya era
+`edit.qwen_version=qwen21`. Auto sigue siendo LongCat
+(`route_editor.default_engine=longcat`) como opción del desplegable;
+Generate no cambia. Es reversible con una línea.
+
+Verificación: JSON válido, valor dentro de las opciones del
+desplegable, contrato UI 17/17 PASS, build PASS. La UI en marcha del
+usuario conserva el valor anterior en memoria: el nuevo defecto
+aplica al reiniciar AutoAuto. Sin PASS visual de Qwen todavía en
+esta foto: la promoción es decisión del usuario, no evidencia nueva;
+pose/clothing/remove de Qwen conservan sus límites documentados
+(pose global abierta, clothing regional y remove regional débiles).
+
+## 2026-12-15 — v5.1572: uncover por estado mide la prenda por componentes; armonización acotada
+
+## 2026-12-15 — v5.1572: uncover por estado mide la prenda por componentes; armonización acotada
+
+Causa del FAIL visual del primer ejemplo del usuario («debe ir
+descalza», pies fantasma con zapato residual): la ruta de estado
+medía la piel ya descubierta, no la prenda; el segmentador de ropa
+no veía estos zapatos dentro de la zona, así que no hubo cubierta
+LaMa y las puntas quedaron fuera de la zona de escritura por
+contrato. Cambios en `selected_region_edit.py`: (1) nueva medición
+`_uncover_garment_components` — componentes no-piel de la silueta
+cubiertos al menos al 50 % por la zona medida entran enteros en
+cubierta, generación y escritura (un pantalón que solo toca la zona
+por el bajo queda fuera; probado sintético: pantalón 0 px, zapatos
+enteros); (2) armonización de fondo con tope propio
+`background_max_shift_l` (30 por defecto, antes ±80 de piel) y
+referencia de tono desde el anillo de piel cercano dentro de la
+silueta, con la media de la persona como reserva; (3) verificación
+de componentes: residual no-piel sobre la prenda medida ≥60 % añade
+`TARGET_RESIDUAL_FAIL` sin depender del segmentador ciego.
+
+Verificación: Ruff PASS, regresiones 17/17 exit0 (incluidos barefoot,
+uncover_cover, zone_delivery_budget), build PASS. **Pendiente de
+re-verificación visual por el usuario**: su UI en marcha conserva el
+código anterior en memoria; debe reiniciar AutoAuto y repetir la
+misma foto e instrucción. En el nuevo log deben aparecer «Cubierta
+de uncover por componentes medidas» y «Verificación de componentes».
+Sin PASS visual todavía; Auto sigue LongCat.
+
+Re-prueba del usuario (15/12, «la mujer debe ir sin zapatos»,
+`edit_1797291621.png`): **mejoría clara, aún FAIL visual de agente**
+(pendiente veredicto del usuario). Ruta de objetivo nombrado (no se
+activó el fallback por componentes, que es para la ruta de estado):
+pies descalzos con forma correcta y zapatos eliminados, sin las
+rayas azules ni el shift de fondo de −80; tono local residual
++6,3/+3,0. Quedan un rectángulo de suelo con borde visible abajo a
+la derecha, punta negra residual en el borde inferior (zona local
+confirmada 48 299 de 93 158 px medidos) y mancha translúcida lila en
+el empeine delantero. El verificador fue honesto esta vez:
+«Verificación visual no confirmada», residual de calzado 23 %.
+**Veredicto del usuario: FAIL absoluto («en absoluto… es una
+auténtica mierda»).** La categoría sigue sin PASS; la ruta LongCat
+Turbo no entrega en esta foto ni con la medición corregida.
+
+## 2026-12-15 — cierre documental: palancas de pose probadas y vuelta al plan de Codex (sin cambio de versión)
+
+Las tres palancas posteriores a v5.1571 quedaron probadas con render
+real y **no integradas** (`logs/pose_levers_v51571_20261214/report.json`):
+descripción detallada de estado sí levanta el brazo pero entra por
+Qwen Cámara recreando la escena; canvas 1536 reutilizó la salida
+anterior (6 s, mismos píxeles); regional sobre la persona entera no
+levanta el brazo limpiamente. Documentado en
+`docs/MEJORA_QWEN_2026-12-14.md` y cabecera de PENDIENTES actualizada
+a v5.1571. A petición del usuario se retoma el plan de Codex
+(`docs/REVISION_GLOBAL_Y_MOTOR_2026-12-14.md`): contratos e
+integración regional ya cerrados (v5.1569/v5.1570); quedan diversidad
+de fotos/semillas en la matriz de nueve categorías, recorrido real
+Editor→Generate→Animate con Comfy 0.48.2, aceptación propia de
+FaceSwap/Enhance/Android y el PASS visual del usuario antes de
+promover Qwen a Auto. Sin descargas; Auto sigue LongCat.
+
+Avance del mismo plan (15/12): **alternancia real parcial** — primer
+render real de Generate con Comfy 0.48.2 (`flux_dev_q4`, faro rojo al
+atardecer, 768², semilla 424242, 255 s con arranque/carga incluidos,
+cola limpia y config intacta; `logs/alternancia_v51571_20261215/`).
+Queda el vídeo real de Animate en el mismo backend. Inspección del
+agente, sin PASS visual del usuario.
+
+**Primer ejemplo real del usuario en Image Editor (15/12, UI actual
+v5.1571): FAIL visual en «la mujer debe ir descalza».** Ruta Auto →
+LongCat regional sobre zona medida (recorte 594,622→736,768,
+denoise 1,00, 251 s): el parche de pies sale translúcido con manchas
+azules, pies desproporcionados y puntas de zapato residuales; el
+resto de la foto se conserva. El verificador automático aprobó
+(«sin fantasma», piel 83 %→75 %) pese al fallo visible, y la
+armonización quedó en residual L +7,0 (objetivo 6,0) tras partir de
++22,8. Evidencia: `img_editor/edit_1797290566.png` y log de sesión
+`logs/ui_start_20261215_001532.log`. Categoría ropa/descalzo queda
+**FAIL con juicio del usuario** en el P1; no se toca la UI en marcha.
+
+## 2026-12-14 — v5.1571: prompts de pose/body en qwen_edit sin wrapper de preservación ni envejecimiento
+
+Integración aprobada de las tres correcciones del A/B
+(`docs/MEJORA_QWEN_2026-12-14.md`). En `img_editor_manager.py`: el
+wrapper libre de pose/ángulo gana a la preservación por magnitud baja;
+la ruta semántica principal recibe los ejes pose/body medidos o
+elevados por la categoría (`_prompt_authority_facts`) también para
+qwen_edit, con la cláusula de enforcement; `age_hint` solo en régimen
+anclado (< 0.62). En `selected_region_edit.py`: la cláusula de piel
+del prompt local exige solape zona/persona ≥ 0.5 e intensidad
+corporal ≥ `edit.local_target_skin_min_intensity` (0.3, en config).
+
+Verificación: 17/17 contratos + mixtas 16/16 + medición 17/17 (el
+probe kontext_people_protection queda 11/20 igual que el baseline sin
+estos cambios: deriva preexistente, comprobada revirtiendo). Ruff y
+build PASS; UI temporal v5.1571 PASS (175 endpoints). Renders reales
+sin parches y con semántico activado: **body resuelto** (plano
+completo, sin envejecer); pose recibe ya el prompt libre y sin
+sufijo de edad pero el brazo no se levanta a 512 px en global (la
+descripción detallada vía cámara sí lo logró en el A/B: siguiente
+palanca); remove regional sigue sin retirar el casco (residual 69 %
+avisado) y la guarda de piel no muerde ahí (intensidad pipeline
+0,45) — no se sube el umbral sin más muestras para no romper
+«medias». Sin PASS visual del usuario; Auto sigue LongCat.
+
+## 2026-12-14 — v5.1570: Qwen regional conectado y UI en Avanzado; cierre tras interrupción de Codex/AGY
+
+Reanudado donde quedó la sesión anterior (interrumpida con las
+regresiones finales en 5/17, ~20:19): se completó lo que faltaba del
+plan `plans/qwen_regions_ui_20261214.md` sin tocar código de producto
+(los 15 hashes del snapshot del reviewer siguen coincidiendo).
+Informe: `docs/QWEN_REGIONAL_UI_2026-12-14.md`.
+
+Qwen explícito entra en selección visual y persona/objetivo medidos
+compartiendo la ruta regional; el exterior se restituye tras el
+acabado y una petición localizada no cae a marco completo. «Motor» y
+«Tipo de edición» quedaron en «Avanzado» (cerrado), con API intacta.
+Auto sigue LongCat.
+
+Verificación final propia: regresiones 17/17 exit0 (rerun completo),
+Ruff PASS, build PyInstaller PASS previo con los mismos hashes (shim
+reutilizado: dist y raíz coinciden), UI temporal real v5.1570 PASS
+(175 endpoints, firmas 9/8/10, cerrada al terminar). Inferencias con
+hashes aprobados ya existentes: pintada 162,23 s / detectada 53,73 s y
+descrita de pies 113,61 s entregada; exterior recomputado por el
+recopilador final: 0 px fuera de máscara en los tres casos (39.678 /
+40.085 / 21.102 dentro). Cancelación REAL regional nueva
+(`diagnostics/probe_qwen_regions_cancel_real_20261214.py`): prompt
+observado en cola y cancelado a los 17,23 s, sin registro ni imagen,
+cola limpia, ComfyUI propio apagado. Recopilador:
+`logs/qwen_regions_v51570_20261214/final_checks.json` (`all_ok=true`).
+
+Límites: sin PASS visual del usuario ni cierre de las nueve
+categorías; Qwen no promovido a Auto; latencia fría/caliente distinta
+(162 s vs 53 s); rutas globales Qwen fuera de las tres entradas
+regionales sin acreditar. Árbol sin commitear (decisión del usuario).
+Siguiente frente autorizado por el usuario: diagnóstico del reinicio
+del PC (ver entrada posterior).
+
+## 2026-12-14 — Matriz visual Qwen2.1 vs Auto(LongCat) ejecutada; juicio del usuario pendiente
+
+El usuario eligió la matriz visual comparativa. Runner nuevo
+`diagnostics/run_visual_matrix_qwen_vs_longcat_20261214.py` (foto
+astronauta, semilla 424242, settings aislados por proceso; 18/18
+renders entregados, config de producción intacta). Evidencia y hojas
+de contacto en `logs/visual_matrix_v51570_20261214/`; observaciones en
+`agent_observations_20261214.md`.
+
+Inspección del agente (sin PASS del usuario): empate en clothing,
+features, remove y people; Auto cumple pose y body por reencuadre
+donde Qwen no cambia el objetivo (verificador False en ambos) y tiende
+a envejecer la cara en rutas globales; `camera` no compara motores
+(la ruta sobrescribe a Qwen Cámara en ambos lados). Qwen tarda
+198–244 s frente a 118–206 s de Auto. Sin cambios de producto ni de
+versión: la promoción de Qwen (total, híbrida por ruta o ninguna) es
+decisión del usuario tras juzgar las hojas.
+
+Corrección tras revisión pedida por el usuario: la matriz NO siguió
+el método de Codex en las categorías locales. Qwen entró siempre por
+ruta global directa (sin máscara, 90–95 % de píxeles cambiados, 0
+entradas a `selected_region_edit` en los logs) mientras Auto usaba
+sus rutas medidas; el plan v5.1570 exigía entradas regionales medidas
+con exterior verificado contra máscara. Los resultados locales
+describen a Qwen global, no al Qwen regional verificado en v5.1570.
+Las categorías globales sí comparan igual. Queda decidir repetir el
+lado Qwen por ruta regional en features/clothing/remove.
+
+Rehacer regional ejecutado (`regional_qwen/`): features por selección
+detectada cumple con exterior 0 (134 s); clothing por detección del
+traje NO cumple (solo manchas azules en el cuello, traje naranja,
+con aviso de «sin señal medida»); remove descrita se enrutó a Qwen
+Cámara (2511 Q2, 318 s): casco fuera pero con ángulo cambiado e
+insignia inventada — hallazgo de enrutado a documentar. Conclusión
+corregida: Qwen cumple regional en features, no en clothing, y remove
+descrito no llega a regional en esta foto.
+
+Reinicios del PC (diagnóstico en
+`docs/DIAGNOSTICO_REINICIOS_2026-12-14.md`): tres cortes duros nuevos
+13/12 ×2 y 14/12 19:47 (el último cortó la sesión de Codex/AGY), el
+tope de 170 W no los evita, la caja USB F: desapareció sola y el
+usuario no conoce el modelo de fuente. Pidió quitar el tope de GPU:
+no aplicable desde shell sin administrador (la tarea de reaplicación
+no se localiza sin elevar); queda pendiente con elevación.
+
+## 2026-12-14 — v5.1569: contrato Qwen reparado y verificado con inferencia/cancelación reales
+
+El usuario autoriza continuar con «SIGUE» tras la revisión global. Plan:
+`plans/qwen_client_repair_20261214.md`. Skill fix aplicada; sin instalaciones
+ni cambio de Auto. Informe: `docs/REPARACION_CLIENTE_QWEN_2026-12-14.md`.
+
+Cliente Qwen: usa reference_canvas (escala isotrópica/padding y restitución del
+tamaño original), upload con identificador único y nombre/subcarpeta retornados,
+requests acotadas y deadline monotónico. Espera/progreso/cancelación mediante
+comfy_progress, limpieza solo de prompt_id propio. Configuración de archivos,
+recetas, canvas y tiempos en model_configs.json/qwen_edit; semilla cero y pasos
+solicitados preservados en variantes no fijas. Qwen2.1 mantiene ocho pasos/CFG1.
+Política antes de upload y registro del modelo solo tras imagen entregada;
+manager transmite callbacks. Se preserva el pipeline legacy2511: Plus pendiente.
+
+Reviewer detectó dos fallos adicionales: acuse de POST perdido dejaba trabajo
+huérfano y Qwen gastaba dos pasadas por éxito. Reparados: recuperación por
+client_id único en cola, incluyendo aceptación tardía y búsqueda acotada; si
+no se confirma se informa incertidumbre, sin parar tareas ajenas. Solo se
+elimina el gasto específico Qwen; el bloque común cuenta éxito=1/fallo=0.
+Comparador aislado por archivo y _SETTINGS_PATH local al proceso: no vuelve
+a escribir/restaurar el JSON compartido.
+
+Verificación en `logs/qwen_client_repair_v51569_20261214/`: antes 14 fallos de
+15 contratos; después 21/21 PASS, incluidos AST real de rama+gasto del manager,
+cancelación, política, geometría, metadata y acuses perdidos/tardíos. Son
+contratos CPU con transporte simulado, sin presentarlos como inferencias.
+Diez probes CPU (incluido Qwen) exit0, Ruff de producto PASS, build PyInstaller
+PASS. El build es el launcher externo, no empaqueta editor/modelos.
+Reviewer independiente APPROVE técnico acotado: informe y hashes en
+`logs/reviewer_qwen_client_20261214.md` y `_snapshot_20261214.json`.
+
+Inferencia real final integrada con los hashes aprobados: misma fuente
+880×1168 e instrucción «la mujer debe ir sin zapatos», seed424242, variante
+qwen21 en JSON aislado. Entrega 174,67 s (motor114,6 s), 111 callbacks, modelo
+registrado y `compliant=True` automático. Tacones retirados y pies descalzos
+visibles; variación del exterior sigue abierta. `integrated_final/report.json`
+y `latest.png`. Ensayo intermedio139,34 s, previo a los dos arreglos del
+reviewer, conservado aparte sin atribuirlo al snapshot final. No prometer
+latencia constante ni PASS visual a partir de estos resultados.
+
+Cancelación REAL del cliente final:23,42 s, prompt
+`9cab073e-1022-4b48-ba02-091867d71820` observado en cola y retirado, sin imagen
+ni registro exitoso. Cola inicial vacía; no se interrumpe trabajo ajeno.
+`cancel_real/report.json` y log. Acuse perdido se valida por contrato CPU,
+no provocando una caída real del servidor.
+
+UI temporal REAL v5.1569 PASS:175 endpoints, Generate13 motores, firmas Android
+9/8/10; cerrada al terminar. UIs7861/PID5064 y7862/PID24416 preservadas y siguen
+con código previo; reabrir una sesión requiere comprobar primero su actividad.
+Se mantienen Auto/general/apariencia LongCat y qwen_version=nsfw; hash del
+selector de producción intacto durante los renders. AST/JSON, enlaces,
+correspondencia de hashes y deuda de espacios finales en `final_checks.json`.
+Resultado del recopilador final:140 AST/25 JSON válidos,11 MD sin enlaces
+rotos, hashes de reviewer/render/cancelación coincidentes y cola vacía.
+Con la semilla de pies dilatada20px:132.561px exteriores cambian RGBmáx>8
+(45.662 en filas0–699); con>16 son20.933/8.148. No mide daño visual, sí impide
+afirmar exterior idéntico. `git diff --check` mantiene82 avisos previos.
+El primer recopilador falló por read_text sin encoding en Windows; corregido
+el artefacto con UTF-8 explícito y ejecutado después con exit0.
+
+Límites: selección visual Qwen aún omitida (solo Kontext/LongCat), integración
+local/exterior, diversidad y nueve categorías pendientes. No hay PASS visual
+del usuario ni cierre de otras funciones por contratos CPU/API. Versión subida
+en run/core/AGENTS/spec00/README. Se actualiza continuidad en D:/super-brain.
+
+## 2026-12-14 — v5.1568: revisión global contrastada y ampliación real de Qwen2.1
+
+Petición: «REVISA LOS MD Y LO AVANZADO. DAME TU OPINION Y CONTINUA»;
+aclaraciones: cambio de motor y revisión «EN TODO». Se revisan documentación,
+código afectado, configuración, procesos y evidencia de Editor/Generate/
+FaceSwap/Animate/Enhance/Android. Informe:
+`docs/REVISION_GLOBAL_Y_MOTOR_2026-12-14.md`. No se modifica código/config de
+producto ni se promueve otro motor: versión v5.1568 conservada; artefactos
+diagnósticos en `logs/revision_global_v51568_20261214/`.
+
+Opinión sustentada: máscaras/protecciones/presupuesto han mejorado casos reales;
+Qwen2.1 merece continuar en evaluación, pero su integración no está lista para
+sustituir Auto. El cliente de producción deforma entradas no alineadas
+(101×77→64×64), devuelve el tamaño ya alineado, ignora cancel_check/progreso,
+ignora nombre/subcarpeta retornados por upload, deja peticiones sin timeout,
+limita TODAS las variantes a ocho pasos, pierde seed0 fuera de 2.1 y no registra
+ejecución en edit_execution. Reproducción CPU explícitamente con HTTP simulado:
+`probe_qwen_client_contracts.py`, `qwen_client_contract_findings.json`/`.txt`.
+No son inferencias ni arreglos: reproducen defectos del método real.
+
+La reproducción pide40pasos a2511 y observa8; el render histórico ya usaba la
+receta limitada. También usa TextEncodeQwenImageEdit, no el pipeline Plus
+ilustrado por la ficha oficial con40pasos. Se corrige la atribución no demostrada
+de su fallo a Q2/8GB. Tampoco se validan cifras previas de rechazos de encoders
+alternativos ni se declara «sin censura». Comparación existente de pies:
+Qwen2.1 mejora anatomía, pero hay80.279px con diferencia RGBmáxima>8 fuera de
+semilla dilatada20px;26.603 están en filas0–699. Métrica de cambio, no de daño
+visual. `qwen_existing_evidence_metrics.json`/comparaciónPNG.
+
+Se comprueba8188apagado y se inicia SOLO el ComfyUI0.48.2 instalado con flags
+actuales, oculto; UIs7861/PID5064 y7862/PID24416 preservadas. Registro de7862
+sigue declarando v5.1563: no confundir código en disco con UI en memoria.
+No se ejecuta descarga/instalación. Tres renders nuevos del cliente real2.1,
+foto astronauta512×512, seed424242,8pasos/CFG1: pelo negro198,08s primera carga
+(convincente, cambia detalle facial); traje azul53,05s (terciopelo no demostrado);
+casco eliminado52,39s (reconstruye brazo/traje/fondo). Imágenes y hashes en
+`qwen21_additional_real/report.json`, comparador `qwen21_additional_comparison.png`.
+Sin manager/selección local ni PASS del usuario. Cola vacía antes de cada caso;
+hash de config/editor_selection.json idéntico antes/después. El probe antiguo
+`probe_engine_compare_20261214.py` sí escribe ese JSON temporalmente: aislarlo
+antes de reutilizarlo con una UI concurrente.
+
+Verificación nueva: nueve probes CPU sinHTTP exit0 (local30/30,zona21/21,
+FaceSwap preview/grano,Animate/audioLTX,Enhance,Generate,memoriaComfy), Ruff
+productoPASS, AST140Python/25JSON sinerrores. UI real temporal v5.1568 servida
+y cerrada en57887:175endpoints,Generate13motores,firmasAndroid9/8/10PASS;
+`ui_http.json`/`.txt`. No es renderGenerate/Animate ni APK/GUI. `git diff --check`
+exit2 con82avisos deespaciosfinales; registrado sin limpieza cosmética.
+Snapshot código/config y enlaces Markdown en la carpeta de revisión.
+Build/reviewer previos de v5.1565 no aprueban Comfy/Qwen ni el árbol v5.1568;
+no se declara cierre del producto ni categoría visual.
+
+README/principios/arquitectura/guíaEditor/pendientes/investigación sincronizados;
+informe1565 acotado a sus hashes. Corrección de continuidad: el vault correcto
+es `D:/super-brain`, con AutoAuto registrado desde13/12; se añade análisis,
+entrada nueva e índice, conservando brief/reglas/logprevio. Recomendación:
+reparar contrato Qwen e integración local, ampliar nueve categorías y diversidad,
+verificar regresiones reales del backend compartido antes de cambiar Auto.
+
+
+## 2026-12-14 — v5.1568: ComfyUI 0.48.2 y Qwen-Image-2.1 Turbo montados y medidos
+
+Actualización pedida por el usuario («SI»): ComfyUI pasó de v0.19.0 a **v0.48.2**
+(tag del 2026-12-10). Antes de tocar nada había cola vacía y la UI en reposo. El
+parche local que se perdió al actualizar quedó guardado en
+`logs/comfy_local_patch_20261214.diff` (LogInterceptor tolerante a OSError y
+rama `global_modulation` de flux). Se reinstalaron los requisitos en el venv
+compartido; torch sigue en 2.8.0+cu128 y CUDA disponible.
+
+Cambio obligado por la versión nueva: `ui/tabs/comfy_launcher.py` ya no pasa
+`--normalvram`, que 0.48 quitó ("normal" es el modo por defecto); en 8 GB no se
+pasa flag de VRAM y en >8 GB sigue `--highvram`.
+
+Motor nuevo, medido con la misma foto, instrucción y semilla:
+`qwen-image-2.1-turbo-Q4_K_M.gguf` (3,91 GB), encoder `qwen3vl_8b_w4a8`
+(6,31 GB) y `qwen_image_2.1_vae_bf16` (0,68 GB) desde HF. Cliente: clave
+`qwen21` en `qwen_edit_comfy_client.py` con grafo `TextEncodeQwenImage21`
+(8 pasos, CFG 1, euler/simple) y reescalado de la salida al tamaño del recorte.
+
+Resultado: prueba directa del recorte de pies 76,5 s; entrega completa por el
+Image Editor 159,09 s (motor 57,8 s) y **los pies salen con anatomía correcta,
+sin anillo en los tobillos, sin dedos de más y sin costura**. `compliant=False`
+solo porque el verificador de CLIPSeg sigue midiendo «shoes»; la entrega visual
+del usuario todavía no existe. El motor predeterminado NO cambia:
+`config/editor_selection.json` sigue en `edit.qwen_version="nsfw"`.
+
+## 2026-12-14 — v5.1567: ruta qwen_edit arreglada; Qwen 2511 Q2 descartado por medida
+
+`_vision_body` solo se asignaba dentro del `else` final del encadenado de
+motores, pero se lee en la entrega de todas las ramas: en hart/qwen_edit/kontext
+lanzaba `UnboundLocalError` y la entrega se perdía con «SIN IMAGEN» después de
+que el motor ya había generado (medido: 295,8 s de Qwen tirados). Ahora se
+inicializa a `False` antes del encadenado.
+
+Prueba real del motor alternativo (misma foto, instrucción y semilla,
+`diagnostics/probe_engine_compare_20261214.py`): Qwen-Image-Edit-2511 **Q2_K**
+con el encoder fp8 que ya estaba en disco → 253,81 s (motor 127,9 s) y la
+instrucción se INVIERTE: añadió zapatos de tacón negros en vez de quitarlos y
+rehizo el suelo del marco entero. `compliant=False`. No sirve como reemplazo
+con esa cuantización en 8 GB.
+
+Descarga: `ui/tob/ComfyUI/models/diffusion_models/qwen-image-edit-2511-Q2_K.gguf`
+(7,74 GB, GGUF válido). El cliente `qwen_edit_comfy_client.py` ya tenía la clave
+`2511` y `config/editor_selection.json` sigue en `edit.qwen_version="nsfw"`
+(restaurado tras la prueba): el motor predeterminado no cambia.
+
+El informe de candidatos está en `docs/INVESTIGACION_MODELO_EDITOR_2026-12-14.md`.
+
+## 2026-12-14 — v5.1566: tono de piel convergente y cierre de tono en el borde
+
+Causa medida del anillo de los tobillos de v5.1565: la piel entregada quedó en
+L 132,4 con referencia L 141,4 (residual +9,1) y el bucle de tono paraba porque
+el umbral de AVISO era 12 L, no porque el tono estuviera bien; además el tono
+medio de la persona no representa la pierna en sombra que toca el borde.
+Cambios en selected_region_edit.py: objetivo de convergencia
+`harmonization.tone_converge_l` (5,0 en config, por defecto la mitad del aviso),
+hasta 6 pasadas y corte sin ganancia; `_match_edge_skin_tone` interpola la piel
+exterior de la FOTO (nunca color inventado) y lleva la piel entregada hacia ella
+con caída de 24 px hacia el interior, tope 14 L, sin tocar fuera de la zona.
+Sin listas de prendas, partes ni fotos: todo sale de piel medida y configuración.
+Búsqueda de motor sustituto (2026-12-14, detalle en
+docs/INVESTIGACION_MODELO_EDITOR_2026-12-14.md): el ComfyUI del proyecto es v0.19.0
+(2026-04-13), así que Qwen-Image-2.1 (20-09-2026) NO se puede montar sin
+actualizarlo y parar la UI del usuario. Ruta sin actualizar: Qwen-Image-Edit-2511
+Q2_K 7,74 GB / Q3_K_S 9,27 GB (Apache-2.0) con el encoder GGUF
+`Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf` que ya está en disco (4,68 GB, ahorra 4,7 GB
+frente al fp8 de 9,4 GB). El cliente `qwen_edit_comfy_client.py` ya existe.
+Origen del anillo medido con `_debug_dump` (env `AUTOAUTO_EDITOR_DUMP_DIR`,
+volcado `raw_patch.png` de logs/editor_zone_fix_20261214/v51566c_dump): la
+banda clara del tobillo YA ESTÁ en el bruto de LongCat, no la dibuja el pegado.
+Experimento de pasos con la misma foto y semilla: 8 pasos 78,36 s con forma
+limpia; 20 pasos 99,84 s con bordes duros (dedos con dientes de sierra); se
+conservan los 8 del turbo y el config quedó restaurado.
+Contratos (CPU, exit 0): objetivo local 30/30, zona 21/21 (4 nuevos de tono de
+borde y el de tono del parche baja de 15 a 7 L), barefoot 33/33, split 10/10,
+Ruff PASS. Render real v5.1566 de la última foto (semilla 424242) en
+logs/editor_zone_fix_20261214/v51566b: residual de tono dentro de 6 L, shift de
+borde máximo 11,7 L en 2.731 px; el escalón medido 12 px dentro de la zona baja
+de +18 a +14 L. Dos entregas independientes salieron idénticas píxel a píxel,
+así que la comparación entre ellas es válida. `changed_pixels` del verificador
+cuenta cualquier diferencia, incluidas ±1: la entrega tiene 762.397 px así,
+pero 0 px con cambio >8 en las 700 filas superiores y 12.771 px >8 fuera de la
+franja de los pies. Para juzgar alcance, medir con umbral, no con el total. NO eliminado: el anillo suave sigue visible y los seis dedos y
+los pies alargados son del bruto del motor. `compliant=False` y
+`user_visual_acceptance: pending` sin cambios. Sin build, sin APK, sin reiniciar
+la UI del usuario (sigue en v5.1563, pid 24416).
+
+
+## 2026-12-14 — v5.1565 cerrada: contratos finales verdes, zapatos fuera, anatomía de pies aún FAIL
+
+Barrido del autor sobre el código definitivo: 30/30 contratos de objetivo
+local/contexto/composición, 10/10 split histórico, 33/33 estado descubierto y
+17/17 presupuesto de zona, Ruff PASS; registros en
+logs/editor_zone_fix_20261214/author_final_*. El render real integrado de
+verified_final se hizo con los mismos hashes que el snapshot del reviewer
+(APPROVE técnico vigente), así que la inferencia corresponde al código final.
+La receta de 8 pasos de LongCat Turbo (config/model_configs.json) sustituye los
+24 fijos de la ruta corporal: es más rápida y con mejor forma, integrada en el
+producto; el resto de rutas conserva su receta.
+Visual real inspeccionado por el agente, sin PASS del usuario: tacones
+eliminados en las dos fotos, sin óvalo de suelo ni manchas de tono. Abierto:
+en la foto del vestido negro el pie izquierdo entrega seis dedos y los pies
+salen alargados (defecto ya presente en el bruto del motor, no del pegado), y
+queda un anillo suave de tono en los tobillos donde el empeine original toca
+la piel generada; en la primera foto el pie adelantado aparece como masa lisa.
+El gate global sigue midiendo «shoes» (62 % y 92 %) porque la piel del pie
+ocupa la misma región: el producto avisa con compliant=False y conserva el
+candidato, sin repetir render ni inventar éxito.
+Informe: docs/CORRECCION_ZONA_EDITOR_2026-12-14.md. No hubo build, APK ni
+reinicio de UIs en este cierre; v5.1565 se conserva porque el turno solo
+tocó documentación. super-brain (D:/PROJECTS/super-brain) está vacío: no se
+pudo registrar allí.
+
+
+## 2026-12-14 — v5.1565 en verificación: plan de zona/contexto aprobado («hazlo»)
+
+Autorización explícita del usuario al plan explicado de medición local del
+mismo objetivo, mayor contexto y corrección de bordes/color. Implementación
+inicial en object_grounding.localize_target_mask y selected_region_edit:
+medición local con anclaje por componentes; conservar máscara original si
+faltan componentes sustanciales, cambia la instancia por falta de solape,
+se satura la respuesta o falla la inferencia. Parámetros en
+edit.local_target_refinement; contexto1,0 y referencia original solo con
+medición local confirmada. Una cláusula que ya nombra el objeto no vuelve a
+ensancharlo mediante una medición de estado; estados independientes siguen
+midiéndose. Presupuesto existente y rutas sin correspondencia conservados.
+12 contratos CPU nuevos PASS, Ruff inicial verde; regresiones y renders
+integrales de las dos fotos en marcha. Reviewer independiente en curso.
+Replay del bruto real previo localiza las marcas ya presentes en el motor;
+reproduce píxel a píxel el candidato anterior sin generar otra imagen.
+Evidencia: logs/editor_zone_fix_20261214 y
+ diagnostics/out/editor_zone_real_20261214/stages_replay/.
+No se declara cierre, build ni PASS visual anticipados.
+
+
+## 2026-12-14 — Continuación v5.1564: reproducción real y diagnóstico de máscara, sin cambios de producto
+
+Se recuperó la foto original de la última sesión en `.autodeep_temp`; copia
+persistente en `diagnostics/out/editor_zone_real_20261214/v51564/source.png`.
+La ejecución real de generate_intelligent con el mismo prompt/categoría,
+semilla nueva fija 424242, dura 247,48 s / dos pasadas y devuelve cumplimiento
+false. La referencia de piel cambia correctamente a L141,6, pero sigue FAIL
+visual del agente: óvalo de suelo y cortes de tobillos ya presentes en el
+bruto LongCat. La entrada LaMa borra parte de piernas y conserva puntas de
+zapatos fuera de máscara. CLIPSeg global mide 12.236 px; sobre el recorte
+mide 7.551 px más ajustados al calzado. No adoptar ciegamente: en el casco
+la medición local cambia a OTRA instancia (0 % retención); en perro amplía
+la cabeza al cuerpo; en el primer tacón reduce piel incluida.
+Dos renders diagnósticos reales con máscara local, misma semilla/prompt:
+con LaMa 82,31 s / residual87 %, sin cubierta 66,22 s / residual84 %; ambos
+inventan estructura detrás de las piernas y deforman un pie, RECHAZADOS.
+Máscara local + entrada original + contexto1,0: 67,16s, mejora clara con dos pies y menos suelo regenerado, pero quedan marcas de borde; la aceptación por piel no acredita calidad. Control solo contexto con máscara/cubierta actuales:83,31s, residual61%, óvalo/cortes persistentes, RECHAZADO. Plan de política de máscara/contexto documentado para decisión del usuario. Probe de zona17/17 exit0 guardado.
+Informe y evidencia: `docs/DIAGNOSTICO_ZONA_EDITOR_2026-12-14.md`.
+Sin instalaciones, reinicios ni cambios de código/config de producto;
+UIs7861/7862 preservadas, cola vacía comprobada antes de renders propios.
+No se declara solución ni PASS visual del usuario. Versión v5.1564 conservada.
+
+## 2026-12-14 — v5.1564: tono del parche contra la piel expuesta de la persona (re-prueba v5.1563 «mejor pero mal»)
+
+El usuario re-ejecuto la 1ª peticion con v5.1563 sobre otra foto
+(log `ui_start_20261214_011735.log`, imagen
+`img_editor/edit_1797208507.png`) y lo resumio «mejor pero mal»:
+los zapatos desaparecen de ambos pies (mejora), pero los pies
+quedan oscuro-rojizos frente a las piernas claras, con tobillos en
+palillo y un ovalo de suelo distinto bajo los pies. Cadena medida:
+zona unica de 12.570 px (sin division), recorte 236x212 con el
+contexto simetrico nuevo; pasada 1 residual 84 % declarado, pasada
+2 residual 49 % declarado (la exigencia de mejora de v5.1563
+actua: ya no acepta por piel), entrega con aviso. La armonizacion
+aplico shifts Lab de -66/-67 con referencia L~102-103. Diagnostico
+medido (`diagnostics/diag_v1563_tone_20261214.py`): el anillo de
+28 px que usa `_harmonize_patch` sin person_mask recluta suelo
+calido clasificado como piel por el detector de color (23 % del
+anillo; L anillo-piel 101,6) mientras la piel real expuesta de la
+persona mide L 141,3 (piernas 142,0) y los pies entregados quedan
+en L 109,1. Correccion generica en `selected_region_edit.py`:
+`_vision_zone_pass` pasa ahora support como person_mask (como ya
+hacia `_kontext_zone_pass`) y `_harmonize_patch` toma como
+referencia la piel EXPUESTA de la persona (support ∩ piel fuera de
+la zona escrita); si no hay soporte, conserva el anillo anterior.
+Verificacion CPU: probe de zona extendido con caso de armonizacion
+real integrada (suelo calido = piel para el detector, persona
+clara): antes parche L143 frente a persona L182 (FAIL), despues
+L174 frente a L182, probe 17/17 PASS; barefoot 33/33,
+component_split 10/10, direct_gate 20/20, mixed 16/16, shoes 4/4;
+Ruff/py_compile OK. NO se declara resuelta la forma: tobillos/dedos
+inventados y el ovalo de suelo (patron regenerado dentro de la
+zona) quedan pendientes de la re-prueba del usuario juzgando forma
+y color. Bump v5.1564 (run.py, core, AGENTS.md, spec/00-PRINCIPIOS,
+README); PyInstaller exit0 (`logs/build_v51564_20261214.txt`), exe
+raiz actualizado (SHA shim FF2C9930... sin cambios). Arranque no
+re-lanzado para no abrir una ventana secundaria sobre la sesion
+abierta del usuario: la UI primaria (PID 24416) sigue con v5.1563
+en memoria; cerrar y reabrir el exe para cargar v5.1564. Ninguna
+categoria cerrada sin su PASS.
+
+
+
+## 2026-12-14 — v5.1563: el override por piel exige mejora y el recorte de zona usa contexto simetrico (re-prueba v5.1562 «mal»)
+
+El usuario re-ejecuto la 1ª peticion con v5.1562 y lo resumo «mal»
+(entrada anterior). Ante el plan propuesto respondio su criterio:
+no le importa que el motor invente cuerpo ni que no respete caras;
+le importan colores y forma. Cambios genericos en
+`selected_region_edit.py` + `_doc_crop_context` en config:
+1) `_skin_passes_strongly` (solo vetaba residuales de objetivo,
+global y ropa) exige ahora mayoria (efectiva >=55 %) Y mejora sobre
+la partida (efectiva >=antes+10pp). La verificacion de estado de
+piel conserva su criterio previo (mayoria o mejora). Asi un
+componente repintado con la piel entregada menor que la de partida
+cae a reintento con el presupuesto de la division en vez de
+aceptarse. 2) Nuevo `_zone_crop_box`: en `_vision_zone_pass` y
+`_kontext_zone_pass` el pad de contexto de ambos ejes sale del lado
+MAYOR de la bbox medida; el eje largo conserva su pad exacto (sin
+perder resolucion al tope de lado) y el corto gana contexto (la
+zona 52x160 deja de ser un recorte 95x272). La seleccion manual
+conserva su logica (cabeza/objeto).
+Verificacion CPU: probe `probe_editor_zone_delivery_budget_20261214`
+extendido a 15/15 PASS (antes 9/11 en los casos nuevos: piel sin
+mejora aceptada y sin helper), barefoot 33/33, component_split
+10/10, direct_removal_gate 20/20, mixed_direction 16/16,
+shoes_residual 4/4, uncover_cover 10/10, body_suffix_mixed 3/3;
+Ruff/py_compile/JSON OK. `probe_editor_engine_status` 24/28: los 4
+fallos son los tests de veredicto de la UI con stub de
+`generate_intelligent` (el evento devuelve «edicion sin cambios»
+antes del veredicto; la ruta no pasa por este modulo), ajenos a
+este cambio. Sin render nuevo ni PASS visual: pendiente re-prueba
+del usuario con la misma peticion. Bump v5.1563 (run.py, core,
+AGENTS.md, spec/00-PRINCIPIOS, README); PyInstaller exit0
+(`logs/build_v51563_20261214.txt`), exe raiz actualizado (SHA shim
+FF2C9930... sin cambios); arranque del exe nuevo verificado por
+banner v5.1563 (`logs/exe_v51563_stdout.txt`) sin reiniciar la UI
+primaria del usuario (PID 5064 en 7861, cargada con v5.1562: hay
+que cerrar esa ventana para cargar v5.1563). Ninguna categoria
+cerrada sin su PASS.
+
+
+
+## 2026-12-14 — Re-prueba v5.1562 del usuario (1ª peticion): FAIL visual, el motor repinta el tacon y la piel lo acepta sin mejorar
+
+El usuario re-ejecuto «la mujer debe ir sin zapatos» con v5.1562
+(banner confirmado, log `ui_start_20261214_005758.log`, categoria
+clothing esta vez, imagen `img_editor/edit_1797206835.png`) y lo
+resumio: «mal». El log confirma las dos correcciones en marcha
+(«Zona dividida en 2 componentes: presupuesto efectivo 3 pasadas») y
+aun asi: pasada 1 aceptada por piel con residual 52 % (entregada
+62 %); pasada 2 aceptada por piel con residual 97 % (parche 75 % ->
+68 %, entregada 56 %: la piel entregada es MENOR que la de partida,
+la zona ya medía 75 % de «piel» por el pie con media dentro del
+tacon transparente). El gate global del manager caza despues el
+objetivo («sigue medido en la foto»), la ruta directa se omite por
+presupuesto y se entrega el candidato con aviso. Inspeccion visual:
+pie izquierdo descalzo con dedos pero alargado y parche claro en el
+suelo; pie derecho con el tacon transparente repintado y suela
+negra. Diagnostico medido (`diagnostics/diag_v1562_residual_20261214.py`,
+overlay en `diagnostics/out/v1562_shoesmask.png`): residual «shoes»
+12.727 px en 2 componentes, solape con «feet» 87 %, piel 76,5 % y
+oscuro 1,2 %; pixeles identicos a la salida v5.1561 solo 0-10 % dentro
+de esos componentes -> no es resto original fuera de la mascara
+retenido por el anillo, es el motor regenerando el calzado en cada
+corrida dentro del recorte estrecho (95x272). **FAIL visual**; la
+categoria sigue abierta. Frente siguiente propuesto (sin aplicar):
+la reconciliacion por piel para vetar un residual debe exigir mejora
+medida sobre la piel de partida, no solo mayoria absoluta, para que
+el componente caiga a reintento con el presupuesto de la division.
+
+## 2026-12-14 — v5.1562: entrega de zona sin borde binario y presupuesto con margen por division (re-prueba v5.1561 «sin zapatos» muy mal)
+
+El usuario re-ejecuto la 1ª peticion sobre la misma foto y lo resumo
+«muy mal»: imagen `img_editor/edit_1797205092.png` con pies
+fantasma/translucidos y resto de tacon, pese al gate honesto
+(«cumplimiento visual no verificado»). Inspeccion del log: zona en 2
+componentes (8918/6190 px), residual 72 % aceptado por piel en el 1º y
+100 % sin piel entregada (parche 76 % -> entregada 40 %) en el 2º;
+con max_passes=2 no quedo reintento ni ruta directa. El usuario aprobo
+el arreglo completo acotado, generico (vale para cualquier objetivo y
+zona dividida, sin vocabulario de objetos). Cambios en
+`selected_region_edit.py` + `_doc_max_passes` en config:
+1) `_vision_zone_pass`: con objetivo nombrado se entrega el compuesto
+tal cual (el pegado ya lleva el feather hacia fuera acotado por su
+radio y Poisson solo actua dentro de su alpha dilatado); reimponer
+`Image.composite` binario sobre write_limit descartaba ese feather y
+dibujaba el contorno medido. Sin objetivo nombrado se conserva el
+recorte exacto a la zona medida. `_delivered_limit` sigue siendo
+write_limit para la medida de piel (ya era la zona exacta escrita:
+el parche 76 % -> entregada 40 % es efecto medible del post-proceso,
+no un denominador distinto; sin cambio ahi).
+2) `edit_described_subject`: si la zona inicial se divide en N
+componentes, el tope interno suma N-1 pasadas extra (max_passes no
+cuenta rondas por componente), asi el peor componente fallido llega
+al reintento; log «Zona dividida en N componentes: presupuesto
+efectivo X». Zonas de un componente intactas.
+Verificacion CPU: probe nuevo
+`diagnostics/probe_editor_zone_delivery_budget_20261214.py` 8/8 PASS
+(antes 6/8: corte binario a 10 px fuera de la zona y presupuesto
+calls=2/used=2), barefoot 33/33, component_split 10/10,
+direct_removal_gate 20/20, mixed_direction 16/16, shoes_residual 4/4,
+uncover_cover 10/10, body_suffix_mixed 3/3; Ruff/py_compile/JSON OK.
+`probe_measured_verification` 14/17: los 3 fallos son de
+`framing_change` (P9, score 0/None) en un probe que no importa este
+modulo; ajenos a este cambio. Sin render nuevo ni PASS visual: la
+foto original no esta en el repo y no se interrumpio la sesion
+ComfyUI activa; pendiente re-prueba del usuario con esta misma
+peticion. Bump v5.1562 (run.py, core, AGENTS.md, spec/00-PRINCIPIOS,
+README); PyInstaller exit0 (`logs/build_v51562_20261214.txt`), exe
+raiz actualizado y arranque verificado (banner v5.1562 + UI 7861 con
+contenido v5.1562, `logs/exe_v51562_stdout.txt`, proceso cerrado;
+ComfyUI intacto). Ninguna categoria cerrada sin su PASS.
+
+## 2026-12-14 — v5.1561: max_passes 3 -> 2 a peticion del usuario («demasiadas pasadas»)
+
+El usuario se quejó del número de pasadas («pero demasiadas pasadas»)
+tras probar otra foto en v5.1560. En sus logs reales la tercera pasada
+se descartó siempre (residual 9785 px frente a 7463 px del candidato
+vigente; 9807 frente a 8452) y cada pasada cuesta ~1 min. Cambio de
+configuración reversible: `edit.max_passes` 3 → 2 en
+`config/editor_selection.json` (con `_doc_max_passes`); la configuración
+se lee en cada petición (`load_settings` lee el JSON en cada llamada),
+verificado `max_passes=2` por la misma ruta. Queda pasada inicial + un
+reintento; en zonas de 2 componentes, una pasada por componente y la
+entrega conserva el mejor candidato con aviso si no alcanza. Bump a
+v5.1561 en los archivos de versión; PyInstaller exit0
+(`logs/build_v51561_20261214.txt`), exe raíz actualizado (SHA
+FF2C9930…BF547, shim sin cambios) y arranque verificado con el exe de
+raíz (banner v5.1561, UI 7861 con contenido v5.1561, proceso de
+verificación cerrado). Sin cambios de código de procesamiento más allá
+del presupuesto configurable.
+
+## 2026-12-14 — v5.1560: el componente sin objetivo ya no recibe el prompt del objetivo nombrado
+
+La re-prueba v5.1559 de la 2ª petición («sin zapatos y en ropa interior»,
+`edit_1797203986.png`) confirmó en el log que la corrección v5.1559
+funciona a nivel de texto —objetivo «shoes» ya extraído sin fusionar y
+«Prompt local sin estado de piel descubierta» aplicado— pero el
+resultado siguió FAIL: vestido blanco y chaqueta negra inventados,
+manos/pose alteradas y parche rectangular sobre los pies. Causa medida
+en código: `_run_zone_passes` enviaba el mismo prompt local del
+objetivo («Remove the shoes…») a **todos** los componentes de la zona
+unida, incluido el componente de ropa (62.018 px, disjunto del objetivo
+de 12.570 px); el recorte de torso recibía una orden sobre zapatos.
+Corrección mínima en `selected_region_edit.py`: ayuda
+`_component_prompt_for` (componente con solape mayoritario con la zona
+medida del objetivo → prompt local; resto → prompt general de la
+petición, conservado antes de sobrescribir) + log «Componente sin el
+objetivo nombrado: prompt general…». Sin listas: el solape se mide
+contra la zona ya medida, no por nombres.
+Verificación: probe mixtas ampliado a componentes sintéticos 16/16 PASS
+(`logs/probe_mixed_direction_20261213.txt`); regresiones CPU
+component_split 10/10, uncover_cover 10/10, direct_removal_gate 20/20,
+measured_verification 17/17, barefoot 33/33 (logs `fix1560_*.txt`);
+Ruff/py_compile PASS. Bump v5.1560; PyInstaller exit0
+(`logs/build_v51560_20261214.txt`), exe raíz copiado (SHA dist=raíz
+FF2C9930…BF547, shim sin cambios). Verificado con el exe de raíz cuando
+la ventana del usuario ya estaba cerrada (7861 libre): banner v5.1560 y
+UI HTTP 200 con contenido v5.1560 (`logs/exe_v51560_stdout.txt`), proceso
+de verificación cerrado tras comprobar. Costura del recorte sigue diagnosticada
+sin cambio. Pendiente: re-prueba visual del usuario de la petición
+mixta; ninguna categoría cerrada sin su PASS.
+
+## 2026-12-14 — v5.1559: correccion de peticiones mixtas (prompt local contradictorio y objetivo fusionado)
+
+Tras el FAIL visual del usuario en v5.1558 (entrada siguiente) y su
+aprobacion («Sí, arréglalo»), corrección mínima en
+`img_editor_manager.py` sin vocabulario nuevo:
+1) `_has_cover_clause()` compartido (mismo analizador y reparto por
+and/y que ya usaba `_body_state_clause`): `_compose_local_target_prompt`
+ahora omite el estado de piel descubierta y usa la reconstrucción neutra
+cuando otra cláusula mide cover; antes añadía «bare skin with nothing
+covering it» siempre. El sufijo global conserva su comportamiento
+(refactor a la misma ayuda).
+2) `_extract_removal_target` corta la captura ante conjunción +
+preposición de estado («and in…», «y en…»): «without shoes and in
+underwear» extrae «shoes» (antes «shoes and in underwear»); las
+retiradas múltiples («and without…», «y sin…») se conservan intactas.
+Costura del recorte: diagnosticada sin cambio de algoritmo — el
+compuesto final de `selected_region_edit.py` (~1450) reimpone el borde
+binario de la zona escrita descartando el feather/Poisson exterior; ya
+iterado en versiones anteriores, tocarlo exige A/B de render propio.
+No se tocó el pegado en esta corrección.
+Verificación: probe nuevo
+`diagnostics/probe_editor_mixed_direction_local_prompt_20261213.py`
+12/12 PASS (log en `logs/probe_mixed_direction_20261213.txt`, incluye tus
+dos textos exactos EN/ES); regresiones CPU sin CUDA: uncover_cover
+10/10, barefoot 33/33, direct_removal_gate 20/20, measured_verification
+17/17, compound_fast_dispatch OK (logs `fix1559_*.txt`). Ruff/py_compile
+PASS. Bump a v5.1559 en los archivos de versión; PyInstaller exit0
+(`logs/build_v51559_20261214.txt`), exe raíz actualizado (SHA
+dist=raíz FF2C9930…BF547, shim sin cambios) y arranque verificado con el
+exe de raíz: banner v5.1559 y UI 7861 con contenido v5.1559, proceso de
+verificación cerrado, ComfyUI 8188 intacto. OJO: la ventana que el
+usuario tenía abierta era v5.1558; el arreglo entra al reabrir el exe.
+Pendiente: re-prueba visual del usuario de sus dos peticiones; ninguna
+categoría cerrada sin su PASS.
+
+## 2026-12-14 — Re-prueba v5.1559 del usuario (1ª petición): sin zapatos, pero FAIL por costura de parche
+
+El usuario re-ejecutó con v5.1559 (banner confirmado, log
+`ui_start_20261214_000837.log`) la 1ª petición «la mujer debe ir sin
+zapatos» sobre la misma foto: extracción y prompt local idénticos a
+v5.1558 (la corrección de mixtas no aplica a una retirada pura). Pasada 1
+no quitó el objetivo según CLIPSeg (61 % residual); la conservada salió
+de la pasada 2 aceptada por piel (59 %) pese a residual 85 % medido; la
+tercera pasada se descartó (9785 px frente a 7463 px); cierre honesto
+«Verificación visual no confirmada», imagen
+`img_editor/edit_1797203603.png`. Inspección visual: pies descalzos sin
+zapatos, pero un rectángulo gris con patrón de ladrillo bajo los pies,
+bordes rectos visibles y pies pequeños/finos. **FAIL visual** por la
+costura del recorte (diagnosticada en la entrada v5.1559: el compuesto
+final reimpone el borde binario de la zona escrita). La 2ª petición
+mixta constó después en el mismo log (ver entrada v5.1560). Sin cambio
+de código por este registro.
+
+## 2026-12-14 — Re-prueba v5.1560 del usuario con otra foto: lo básico no se logra, mejoría percibida
+
+El usuario probó otra foto (mujer de pie en dormitorio) con la petición
+básica «la mujer debe ir sin zapatos» (log `ui_start_20261214_002601.log`,
+imagen `img_editor/edit_1797204671.png`) y lo resumió: «no es lo que
+quiero pero ha mejorado». Inspección visual: pose, escena y ropa
+conservadas sin invenciones (sin chaqueta ni paneles), pero los tacones
+transparentes siguen visibles alrededor de ambos pies (mancha gris en el
+tobillo izquierdo) y hay contornos fantasma translúcidos dobles en
+piernas y brazos. El log cierra honesto: «shoes sigue medido en la foto
+(cumplimiento visual no verificado)». Cadena: 2 componentes de calzado
+sin quitar en las pasadas de zona (residual 98 % y 100 %, aceptados solo
+por piel 54-68 %), ruta directa LongCat sobre el sujeto (12 pasos) sin
+eliminar los tacones claros. **FAIL de objetivo** en lo básico, con la
+mejoría estructural observada por el usuario. Sin cambio de código por
+este registro; el desplazamiento/doble contorno del cuerpo regenerado
+en recorte y el residual de calzado claro quedan como frentes abiertos.
+
+## 2026-12-13 — v5.1558: version subida y exe de raiz recompilado a peticion del usuario
+
+A peticion del usuario («sube numero de version asi se que se ejecuta la
+correcta con el exe»): bump 5.1557 -> 5.1558 en run.py (banner),
+roop/core.py (APP_VERSION; titulo UI derivado), AGENTS.md,
+spec/00-PRINCIPIOS.md, README (badge y version actual) y esta bitacora.
+Sin cambio de procesamiento en este bump; recoge el cierre de la linea
+clasificadores (NLI/Qwen trials rechazados como decisores, ver entradas
+siguientes). PyInstaller AutoAuto.spec con venv exit0
+(logs/build_v51558_20261213.txt); el shim launcher no cambia y PyInstaller
+reutiliza el EXE. dist/AutoAuto.exe copiado a AutoAuto.exe de raiz
+sustituyendo el exe del 2026-12-01: SHA256
+FF2C9930CDA8209DE3D37AFD8DB6ED2552FB409654798246AA14E4CE9A3BF547 en ambos.
+Verificacion con el exe de raiz recien copiado: banner
+«AutoAuto v5.1558 (2026-12-13)», servidor en 7861 con contenido HTTP 200
+que contiene v5.1558 (logs/exe_v51558_stdout.txt); proceso de verificacion
+cerrado tras comprobar (7861 libre, ComfyUI 8188 intacto). py_compile PASS.
+Pendiente de PASS visual del usuario: ninguna categoria cerrada por esto.
+
+## 2026-12-13 — Primera prueba real del usuario en v5.1558: FAIL visual en ambas peticiones
+
+El usuario ejecutó el exe v5.1558 (banner confirmado en su log
+`logs/ui_start_20261213_234557.log`) con su foto (mujer de vestido negro,
+categoría clothing, motor auto → LongCat):
+1) «la mujer debe ir sin zapatos»: zapatos eliminados y «Validación visual
+OK» según CLIPSeg (máscara vacía), imagen `img_editor/edit_1797202161.png`.
+**FAIL visual del usuario** («un resultado decepcionante»): se ven un
+rectángulo de parche con costura alrededor de los pies/tobillos; el gate
+mide ausencia del objetivo, no la costura del recorte pegado.
+2) «la mujer debe ir sin zapatos y en ropa interior»: `edit_1797202423.png`.
+**FAIL visual**: torso descubierto con paneles negros inventados (pidió
+ropa interior), zapatos aún asomando con un bloque rectangular sobre los
+pies y costuras en los muslos. Cadena medida en el log: la extracción
+fusionó «shoes and in underwear» como un único objetivo, la máscara de
+«in underwear» fue VACÍA (0,00 %), la zona de ropa medida unida subió a
+72.195 px, y el prompt local llevaba el sufijo de piel descubierta
+contradictorio mientras el prompt Kontext sí lo omitía («direcciones
+mezcladas»); 3 pasadas LongCat sin lograr el estado (piel 44 % → 31 %),
+cierre honesto «Verificación visual no confirmada; se conserva el
+candidato». Sin cambio de código por este registro; ninguna categoría
+cerrada.
+
+## 2026-12-13 — NLI mDeBERTa int8 medido y rechazado; uncensored tampoco va solo
+
+Reanudado donde quedó Codex: el usuario había dejado planteada la aprobación
+del clasificador NLI de 355 MB y pidió «continúa donde lo dejó»; se tomó la
+opción recomendada (probarlo midiendo, sin bloquear nunca peticiones).
+Descarga fijada por SHA (revisión cdc8277b): 354.661.218 bytes en 35,937 s;
+`model_int8.onnx` y `tokenizer.json` coinciden con el plan
+(`nli_download.json`). Hipótesis EN/ES, conjuntos y regla de selección del
+gate congelados ANTES de inferir en `nli_benchmark_freeze.json`
+(SHA d5036b31…): desarrollo prior64, validación intacta types80+holdout24,
+adultos12 solo cobertura; conjuntos disjuntos verificados.
+
+Resultado: el artefacto int8 no discrimina el significado ni con
+ONNXRuntime 1.25.1 CPU del Python del sistema ni con el 1.23.2 de la
+`venv` del proyecto (sin instalar nada; logits idénticos en ambos).
+Controles clásicos EN/ES de entailment/contradiction:
+3/10 por argmax, contradicción ≤0,01 siempre, y el par vacío devuelve los
+mismos logits; padding 64/128/512, batch, máscara invertida/ceros y
+optimización desactivada tampoco discriminan
+(`nli_sanity_controls/report.json` y `nli_sanity_controls_ort1232/report.json`). En prior64: 0 errores pero cobertura
+0/64 (16 color omitidos, 0 falsos-color; `noncolor_max` mínimo 0,516 > 0,5,
+ningún punto de la rejilla acepta nada), mediana 0,359 s/caso (12 pares).
+Gate seleccionado solo en desarrollo aplicado sin retocar: types80 acepta
+0/80 (32 omitidos, 0 falsos), holdout24 0/24, adultos12 0/12 con scores en
+12/12 sin errores (`nli_gate_analysis.json`). Es decir: seguro por
+inutilidad, no por precisión. RECHAZADO como decisor en esta forma int8;
+esto no mide los pesos mDeBERTa en fp16/fp32 u otro runtime, cuya descarga
+sería nueva y exige permiso explícito nuevo. Producción intacta: toda
+petición conserva su ruta RGB habitual; sin cambios de UI ni de routing.
+
+Confirmado en los reportes del uncensored: types80 77/80, 3 falsos-color
+(«chaqueta de felpa violeta», «puerta a laca roja brillante», «camisa verde
+con el cuello abierto»), 0 omisiones, mediana 3,8045 s; adultos12
+estructurados 12/12 sin rechazos. Sigue NO integrado como decisor solo.
+Sigue v5.1557: este turno no toca producción (solo diagnósticos/descarga/
+bitácora); el bump a v5.1558 queda para el cierre con código productivo,
+build/UI y reviewer. Evidencia: logs/perfect_20261213/qwen_surface_policy/
+(nli_*, freeze, prior64/types80/holdout/adult reports) y probes
+diagnostics/probe_nli_*, download_nli_20261213.py, analyze_nli_gate_20261213.py.
+
+## 2026-12-13 — NLI fp16 descargado con permiso: no carga en ONNXRuntime
+
+El usuario autorizó «Sí, fp16 559 MB». Descargado
+`onnx/model_fp16.onnx` fijado (revisión cdc8277b): 558.876.618 bytes, SHA256
+270f1349… = `lfs.oid` de la API del repo en esa revisión (una primera
+transcripción errónea del SHA en el plan fue rechazada por el propio script
+verificador; corregida con la API y documentada en
+`nli_fp16_trial_plan.json`). Resultado: el artefacto **no carga** en
+ONNXRuntime Python —validación de tipos del grafo: `tensor(float16)` de
+`/deberta/embeddings/Cast` frente a `tensor(float)` esperado— en ORT 1.25.1
+del sistema (CPU) ni en ORT 1.23.2 de la venv (CPU y CUDA). Evidencia:
+`nli_fp16_load_system/report.json`, `nli_fp16_load_venv/report.json`. Sin
+carga no hay scores: el benchmark congelado no se ejecutó sobre el fp16 y
+no se convirtió/modificó el artefacto (dejaría de ser el fijado). RECHAZADO
+tal como está exportado; producción intacta, ruta RGB habitual siempre.
+Queda en el mismo repo fijado el fp32 `onnx/model.onnx` (1.116.156.872
+bytes) como única otra pieza ONNX completa; descargarlo es decisión nueva
+del usuario. Sigue v5.1557 (sin cambios de producción en este turno).
+Aclaración posterior (a petición del usuario, «porque no va el original»):
+ese fp32 es el del derivado onnx-community, igual que el int8/int8-fp16
+probados. El repo ORIGINAL de MoritzLaurer nunca se descargó ni se probó:
+contiene `model.safetensors` (557.652.046 bytes), `pytorch_model.bin`,
+su propio `onnx/model.onnx` fp32 (1.116.115.065 bytes, distinto), su propio
+`onnx/model_quantized.onnx` (338.679.133 bytes, distinto del int8 probado)
+y `spm.model`; la venv ya trae transformers 5.5.4. Que el derivado falle
+(salida invariante en int8, grafo ilegible en fp16) no dice nada del original.
+
+## 2026-12-13 — original MoritzLaurer probado: discrimina, pero nuestras hipótesis no separan
+
+El usuario autorizó el original safetensors. Descarga fijada b5113eb3:
+578.274.978 bytes/63,266 s, SHA256 de safetensors/spm/tokenizer = `lfs.oid`
+de la API (`nli_original_download.json`); ejecución con transformers 5.5.4 +
+torch 2.8.0 ya instalados en la venv, CPU 4 hilos, fp32, sin instalar nada.
+Controles clásicos EN/ES: **9/10 argmax y 9/10 separación de entailment**
+(derivado int8: 3/10 y ≈0,50 en todo). Es decir: el modelo original funciona
+como NLI; lo que falla es la formulación de hipótesis congelada para
+imperativos de edición: en prior64 la hipótesis directa «solo color» da
+neutral (mediana de entailment verdadera 0,03) y las hipótesis largas de
+material/geometría se dan por entailadas incluso en casos de solo color
+(medianas 0,81/0,78 en verdaderos), porque cambiar el color «cambia la
+superficie» en sentido literal. Enmienda registrada ANTES del benchmark
+completo (`nli_original_amendment.json`, motivada por controles + 2 prompts
+de desarrollo destapados en el smoke; sin inferencia del original sobre
+validación hasta entonces): se evalúan en paralelo el gate congelado y uno
+de exclusión (color alto + no-color bajo), seleccionados ambos solo en
+prior64. Resultados (`nli_original_gate_analysis.json`, mediana ~1,5-1,7
+s/caso con 12 pares): congelado dev 1/16 aceptados 0 falsos → types80 2/32
+0 falsos, holdout 0/12; enmendado dev 2/16 0 falsos → types80 5/32 con **1
+falso-color** («La maleta debe quedar blanca con relieve de cocodrilo»,
+pattern 0,007) y holdout 1/12; adultos12 scores 12/12 sin errores, 0
+aceptados. Veredicto: RECHAZADO como decisor con estas hipótesis (cobertura
+útil ≈0 y el enmendado ya falla en validación intacta; no se retoca).
+types80/holdout quedan vistos por el original: un rediseño de hipótesis
+exigiría validación nueva sin ver. Producción intacta; sigue v5.1557.
+Resumen de la línea NLI: derivado int8 (Codex) invariante, derivado fp16
+ilegible, original correcto en NLI clásico pero inútil con estas hipótesis.
+
+## 2026-12-13 — hipótesis NLI v2 (cortas) rechazadas en desarrollo; vía de clasificador cerrada en esta iteración
+
+El usuario eligió la opción A (una iteración acotada). Se escribieron y
+congelaron ANTES de inferir: hipótesis cortas v2 sin «superficie/estructura»
+ni hipótesis directa de solo-color (`nli_hypotheses_v2_freeze.json`
+51eb96eb…), validación nueva de 80 (36 verdaderos/44 falsos, SHA d9d9e1ac…)
+y holdout nuevo de 24 emparejado (SHA 0646cb01…), sin solapes con conjuntos
+anteriores (verificado) y sin inferencia previa del modelo sobre ellos.
+Criterio prerregistrado: avanzar a validación solo con gate de desarrollo
+con 0 falsos-color y ≥6/16 verdaderos aceptados. Resultado en prior64 con
+el original (0 errores, mediana 1,078 s/caso, 10 pares): las hipótesis
+cortas de material/patrón/geometría ya no las entraña un cambio de color
+(medianas verdaderas 0,031/0,012/0,043), pero la hipótesis corta de color
+se hunde (mediana verdadera 0,071, máxima 0,405; falsos mediana 0,368):
+gate congelado selecciona 0/16 y una búsqueda exhaustiva sobre los mismos
+scores de desarrollo da como máximo 1/16 con cero falsos
+(`nli_v2_dev_selection.json`). Criterio NO cumplido → RECHAZADO en
+desarrollo y, por el propio freeze, la validación nueva NO se ejecutó
+(sigue sin ver por ningún modelo; queda preservada). Esta era la única
+iteración autorizada: la vía del clasificador automático para el acabado
+de color queda cerrada salvo propuesta nueva separada del usuario.
+Producción intacta; sigue v5.1557.
+
+## 2026-12-13 — variante uncensored autorizada
+
+El usuario insiste «y lo de la censura», y autoriza revisar/probar variante
+uncensored con «por mi si lo ves bien» y «adelante». Seleccionado un GGUF
+HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive Q4_K_M2.707.513.696bytes,
+revisión/SHA fijados en uncensored_trial_plan.json. Se reutiliza runtimeCPU
+portátil ya aprobado, sin otra instalación. Etiqueta del autor no equivale
+a garantía: comparar precisión/rechazos reales antes de integrar.
+Qwen3.5oficial binario80=74/80,false4,miss2,median2,9685s,max7,672; no incorporar
+como gate solo. PropiedadesV1 sobre80 en curso, no declarado apto.
+
+## 2026-12-13 — Qwen3.5 y motor portátil autorizados; sin filtros añadidos
+
+El usuario pregunta por otros modelos y autoriza Qwen3.5-4B Q4_K_M3,03GB
+con llama.cpp portátilCPU25,6MB separado del entornoPython. Plan fijado en
+qwen35_trial_plan.json: modeloSHA/revisión y runtimeb12977/SHA256oficial.
+Añade «y sin censura»: no añadir filtros al editor; medir rechazos de
+instrucciones válidas como fallos, sin prometer que el modelo nunca rechace.
+Qwen2.5 7B descargado484,141s,ambosSHAverificados y compatible con runtime0.3.4.
+Binario80:69/80,10falsos-color,1omisión,mediana3,813s,máximo8,922s,context2048CPU4.
+Baseline3B mismo80/contexto:70/80,5falsos,5omisiones,mediana1,8985s. No incorporar
+el binario7B. Control de categoríasV1 sobre8conocidos8/8; extracciónV4 en curso.
+Pesos/modelos todavía fuera del procesamiento productivo; no paquetes actualizados.
+
+## 2026-12-13 — Qwen7B: descarga y prueba autorizadas
+
+El usuario responde «si» a la descarga/prueba explícita de Qwen2.5 7B Q4_K_M
+(4,68GB). Se autoriza descargar los dos artefactos oficiales fijados en
+model7b_plan.json y medir compatibilidad, errores, RAM y tiempo en CPU con
+el runtime instalado; no autoriza actualizar paquetes. Interfaz sin cambios.
+Se verificará tamaño/SHA256 antes de ejecutar; producto conserva su ruta actual
+hasta tener evidencia. La pendiente de autorización de entradas previas queda
+superada por esta respuesta; resultados aún no medidos.
+
+## 2026-12-13 — continuación automática: consenso 3B y guardas insuficientes
+
+La instrucción vigente del usuario es mantener interfaz y continuar por vía
+automática; no se añade control Solo color. Qwen v4 terminó64/96,9 falsos-color
+y23 omisiones. Consenso binario v3 + extracción v4 sobre64 instrucciones nuevas:
+55/64,4 falsos-color,3 elegibilidades erróneas de paleta de un color
+(cachemira rosa, gasa lavanda y plata ambigua),5 omisiones; mediana5,047s,
+máximo7,578s con modelo cargado. No se integra ese consenso como decisor.
+Reportes: logs/perfect_20261213/qwen_surface_policy/consensus_holdout/report.json.
+
+Auditoría posterior con cobertura gramatical y conceptos locales MiniLM:
+guard_audit_v2.json,160 casos guardados,5 aceptados,0 falsos observados. Cobertura
+demasiado baja para solución general. Encoder inglés falla con colores españoles;
+el flujo productivo traduce a inglés, pero no se presume conservación completa
+de requisitos solo por la traducción. No se añaden listas de materiales/prendas.
+
+Preparado plan concreto de Qwen2.5 7B Q4_K_M oficial sin descargar pesos:
+model7b_plan.json,4.683.073.632 bytes, revisión y SHA256 fijados, CPU4hilos,
+contexto2048, runtime existente0.3.4 sin actualizar paquetes. Se solicita permiso
+explícito por prohibición de instalar modelos; pendiente, NO autorizado todavía.
+El probe admite ruta/contexto por CLI para compararlo con protocolos congelados.
+Medir compatibilidad, errores, RAM y tiempo antes de cualquier integración.
+
+Informe de continuidad: docs/CONTINUACION_EDITOR_2026-12-13.md. Cuerpo mantiene
+evidencia y APPROVE técnico anteriores; no se ha cambiado procesamiento del
+producto después del build/UI v5.1557 por estas pruebas. Calidad visual abierta.
+Reviewer independiente APPROVE acotado también de continuación documental y
+cuatro diagnósticos; recontó64/160casos y hashes, confirmó ausencia de referencias
+productivas/controles nuevos y pesos7B no descargados. Ruff4/diff-check PASS.
+Auditoría propia: continuation_audit_v51557.json,AST4/enlaces9 existentes PASS.
+
+## 2026-12-13 — v5.1557: cuerpo verificado; vía automática de color en investigación
+
+Decisiones del usuario: autoriza ajustar fondo/encuadre en cambios fuertes de
+cuerpo completo; autoriza probar Qwen local para separar color/material; rechaza
+controles nuevos y exige mantener la interfaz y continuar por vía automática.
+No se añadirá opción Solo color ni se instalarán paquetes/modelos sin permiso.
+
+Producción adopta solo el prompt corporal medido de preserve_scene. Render final
+SIN monkeypatch: diagnostics/out/editor_repairs_20261213/
+body_frame_production_final_v51556/body.png; 110,06s total, 65s declarados,
+250.178px cambiados, idéntico al candidato inspeccionado. A/B del reviewer:
+desaparecen cortes diagonales de bandera/fondo y rectángulo de casco; reencuadre
+coherente y guantes visibles. No verifica altura exacta ni parecido general.
+Reviewer APPROVE técnico acotado; body15/15, incluido badge real15x18 ignorado
+por mínimo20px y rama real de retry ghost/no-op. Barrido anterior19/19 sigue
+verde; no se repite por cambios de documentación/versionado.
+
+Ruff producto y diagnósticos nuevos PASS; build logs/perfect_20261213/
+build_v51557.txt exit0. UI HTTP real ui_http_v51557_final.json: v5.1557,
+189 dependencias,175 endpoints,13 motores; Android10/9/8. Se reparó solo el
+teardown del probe (cerrar Client heartbeat antes de demo): primera ejecución
+funcional PASS con warning h11 al cerrar; repetición final limpia, sin cambiar
+Gradio ni dependencias. No es prueba APK ni interacción gráfica completa.
+
+Qwen3bCPU4hilos, sin instalaciones: v1=39/44,1 falso-color y4 omisiones,
+mediana1,93s; v2=46/56,4 falsos-color y6 omisiones,mediana4,617s; v3=61/72,
+3 falsos-color y8 omisiones,mediana1,719s. Tiempos por consulta con modelo
+cargado, no latencia integrada. Seda/sin mangas/pana pueden aprobarse como color:
+los tres gates se RECHAZAN solos. Experimentos en logs/perfect_20261213/
+qwen_surface_policy/. V4 extrae objetivos cromáticos y cambios adicionales;
+sigue experimental. Se comprobará consenso con otra pregunta y casos nuevos;
+no basta un acierto del clasificador para afirmar pureza de una instrucción.
+
+La recomposición inicial por crominancia espacial importa geometría desplazada
+(aro/insignias dobles en traje azul): RECHAZADA. Prototipo de paleta estadística
+preserva mejor forma: diagnostics/out/perfect_20261213/qwen_palette_prototype/.
+Es recomposición de brutos GUARDADOS, no render integral. Escribe98.963/119.522px
+del uniforme y57.205/87.012 del traje; exteriores y caras0px; material conserva
+RGB previo exactamente. No está incorporado; cobertura y diversidad pendientes.
+Comparativa y métricas: comparativa_v51557.png y visual_evidence_v51557.json en
+diagnostics/out/perfect_20261213/. Ninguna categoría cerrada sin PASS usuario.
+
+Sin corpus WordNet local y spaCy no importa por srsly.ujson.ujson ausente; solo
+lectura de disponibilidad, ninguna instalación/reparación ni ruta basada en
+ellos. Plan vigente: conservar UI, medir alternativas automáticas con recursos
+ya instalados y fallback honesto; no volver a proponer control nuevo rechazado.
+
+## 2026-12-13 — v5.1556: recuperación del reinicio y política corporal autorizada
+
+El usuario pide seguir tras reinicio y elige expresamente «Permitir que cambie
+ también el fondo en cambios fuertes de cuerpo». AGENTS actualizado con esa
+excepción; no extiende el permiso a ropa/partes ni a otras personas. Implementada
+body_frame_policy en config/editor_selection.json: cuerpo completo medido,
+una cara contenida y >=90% de la persona medida; eje body fuerte medido o hint
+body aplicado. Otros hints aplicados vetan la ruta global. El resultado completo
+no se pega sobre el original y debe contener una sola cara tras NMS. El mínimo
+facial ya existente de 20px evita contar un parche real de 15x18px como persona.
+
+Recuperación v5.1555: 13 probes anteriores +5 pendientes completados, 18/18
+exit0 (logs/perfect_20261213/regressions_complete.json). Tres fotos sobrevivieron:
+traje azul y terciopelo mejoran; uniforme burdeos mantiene costura cuello/hombro.
+Nuevo barrido v5.1556: 19/19 exit0 (body_policy_regressions/regressions.json).
+Contratos body14/14 y reviewer APPROVE técnico tras corregir ghost y fallback
+clothing; falta retest específico del mínimo facial añadido posteriormente.
+Ruff de producción y diff-check verdes; build_v51556.txt termina PASS (posterior
+al gate/hints, anterior al ajuste posterior de texto/config y mínimo facial).
+Auditoría verification_v51556.json: 140 Python/8 JSON principales sin errores;
+no abarca todos los JSON anidados. No declarar build final aún.
+
+Render corporal real body_frame_v51556: 446,86s total /374s declarados (frío),
+sin cortes de bandera/casco, pero quita un guante no pedido: NO PASS completo.
+Texto reforzado body_frame_preserve_v51556 también pierde guante; primer guard
+rechazó por falso parche facial y devolvió original (0px), NO éxito visual.
+Ensayo de denoise0,85: conserva más la fuente pero no cumple altura; RECHAZADO,
+no cambia receta de producción (denoise1). Ensayo de texto corto: sin costuras
+pero sigue quitando guante; RECHAZADO como solución general. Replay del prompt
+histórico que conservaba guante aún en curso: body_prior_prompt_v51556.txt.
+
+Uniforme: ensayo de contexto completo y transición facial (.05/.10/.15) mejora
+la línea del cuello parcialmente pero conserva borde doble del hombro. No se
+integra ni el monkeypatch de contexto ni la transición: siguen diagnósticos.
+Se ha pedido aprobación para probar Qwen local ya instalado que distinga solo
+color frente a material/forma; pendiente de respuesta, sin cambios a esa ruta.
+
+ComfyUI restaurado tras comprobar UI cerrada y cola0/0. Primer lanzamiento en
+sandbox falló upload500/lock DB; relanzado fuera de sandbox con mismos argumentos
+y reserva2GB, servicio8188 operativo. No se interrumpió render ajeno. Reinicio
+inesperado Windows41/6008; última muestra previa 46,59C,21,75W y170W de límite:
+no demuestra causa. Ninguna instalación ni commit. Evidencia y punto de retoma:
+logs/perfect_20261213/RESUME_2026-12-13.md. Trabajo visual y cierre v5.1556 siguen
+en curso; ninguna categoría tiene PASS del usuario por este registro.
+
+## 2026-12-13 — v5.1555: continuación de calidad visual
+
+Autorización: «pues dejalo perfecto». Reparación de bordes de superficie en
+verificación real; no hay PASS visual anticipado. La prueba de transferencia
+forzada de textura se ha retirado tras dos hallazgos del reviewer: podía omitir
+material/patrón y absorber otra instancia. La alternativa pega el RGB generado
+sobre contornos medidos, conserva caras y ancla componentes a la semilla.
+Cuerpo completo: ensayos de máscara latente, LaMa y Poisson rechazados por
+artefactos; no cambian producción. Falta respuesta a la pregunta sobre permitir
+el bruto completo cuando el motor desplaza también el fondo. La regla vigente
+se conserva mientras no haya respuesta. Evidencia: logs/perfect_20261213/.
+
+## 2026-12-13 — Reparaciones verificadas; aceptación visual abierta
+
+Autorización: «arréglalo todo», registro de proyecto/reglas aprobado y prueba
+condicional de reserva compartida de 2 GB aprobada. Informe vigente con imágenes,
+pruebas y límites: [REPARACIONES](docs/REPARACIONES_2026-12-13.md).
+
+- Callbacks FaceSwap foto/vídeo reparados; lint de producción 87 → 0 conservando
+  exports y efectos de inicialización. Registro activo valida HTTP local y título,
+  descarta servicios ajenos y evita consultar URLs remotas del registro.
+- Editor: recoloración conserva región sin segunda expansión cromática y admite
+  cambio medido de luminosidad; eliminación usa el motor seleccionado sobre la
+  fuente original; fondo restaura personas aunque cambie la resolución. Cuerpo
+  une semilla y siluetas antes/después, protege vecinos y limita crecimiento.
+  Configuración en editor_selection.json, sin nuevas listas de enrutado.
+- Persona: una inferencia CLIPSeg sustituye cinco equivalentes; A/B real idéntico
+  píxel a píxel, 17,266 → 2,797 s en la muestra (caché/calentamiento no aislados).
+- Reserva ComfyUI de 2 GB conservada: quitar casco completó 425 s de edición
+  (478,74 total) frente a >570 s atascado antes en codificador; perro siguiente
+  87 s (161,36 total). Comparación observacional con caché distinta; no se
+  extrapola a todos los motores. Cola vacía al reiniciar, UI de escritorio cerrada.
+  Ensayo CPU rechazado al 97,5 % RAM y revertido; cliente igual al baseline.
+- Visual del agente: pelo negro mejorado; bosque sin duplicado y ROIs cara/traje
+  idénticos; perro entero fuera y sofá reconstruido, casco fuera sin borrón oscuro.
+  Cara vecina del perro idéntica; mano no idéntica (129/3.800 píxeles, máximo117).
+  Cuerpo final FAIL por costuras en bandera/casco; ropa parcial con tiras naranja.
+  Muestras/timings y coordenadas ROI en informe y verification_final.json.
+- Verificación: barrido 17 probes exit0, seguido de 13 pruebas focales y compuesto;
+  reserva3 pruebas, A/B neuronal real, servidor HTTP y callbacks reales. Sintaxis
+  139 Python/25 JSON, Ruff y diff --check PASS. Generate110/0; Enhance16 recetas
+  y foto CPU; Animate193 frames/7,72s con audio (fixture repetido, no LTX nuevo).
+  UI HTTP real189 dependencias/175 endpoints, 13 motores; firmas Android10/9/8.
+  Build limpio PyInstaller PASS (launcher, no paquete autónomo). Reviewer APPROVE
+  técnico; no firma aceptación visual. Evidencia: logs/fix_all_20261213/.
+- Estado: nueve categorías pendientes de PASS visual del usuario; cuerpo/ropa,
+  latencia fría, diversidad y lotes FaceSwap siguen abiertos. Históricos v5.1553
+  y anteriores se conservan; su estado no sustituye este informe. Sin instalaciones
+  ni commits. Continuidad en D:/super-brain/3-Projects/autoauto/.
+
+## Registro histórico conservado
+
+El registro heredado tiene orden mixto. Las versiones y afirmaciones de cada
+entrada se interpretan con su fecha; cabecera e informe vigente tienen
+prioridad para conocer el estado actual.
+
+- **2026-12-13 — Revisión documental/visual de la sesión v5.1552 del 12/12, sin cambios de procesamiento.** El usuario confirma mejora general y precisa que «lo del perro es lo que no ha sido bueno». Comparadas `img_editor/edit_1797112390.png` y `img_editor/edit_1797116025.png`: desaparece la cabeza, quedan cuerpo/patas. Medición real Pillow/NumPy: 880×1168, 15.547 píxeles distintos (1,5126 %), bbox `[255,615,387,776)`, exterior idéntico. Log `logs/ui_start_20261212_210812.log`: objetivo `al perro`, máscara 1,2 %, expansión +360 px, LaMa sin LongCat ni refino; máscara posterior vacía pese a los restos. **FAIL visual del perro confirmado por el usuario**: soporte de eliminación incompleto. Falta guardar máscaras intermedias para separar segmentación y protecciones, y probar normalización bilingüe (anomalía `Remove the al perro`, no causa demostrada). Zapatos: mejora aceptada en este caso; dos componentes con cubierta y aceptación por piel, pero el gate global provoca una tercera pasada (56,234 s), límite ya advertido en v5.1551; no se demuestra que sea inútil sin comparar el compuesto anterior. La sesión no prueba uncover de cuerpo completo v5.1552. Logs de versatility actual/baseline: mismas ocho identidades de fallo, sin rerun ni suite verde. Informe: `docs/REVISION_EDITOR_2026-12-13.md`; deuda en `spec/03-PENDIENTES.md`. Sin render nuevo, lint/build de producto ni reviewer nuevo; ninguna categoría cerrada. Versión se conserva: solo documentación.
+- **v5.1552 (2026-12-12) — Image Editor: un uncover de cuerpo/ropa sin objetivo nombrado también recibe la vista cubierta (LaMa sobre el recorte); la prenda que el motor ve ya no se le enseña.** A petición del usuario tras su sesión real v5.1551 (`logs/ui_start_20261212_012117.log`, foto 2608×4263, prompt `la mujer debe ir sin ropa` → `The woman must go without clothes`, categoría clothing, LongCat, zona de ropa medida **626.967 px**, dirección uncover): pasada 1 de 24 pasos (`1232x848`, denoise 1,00) medida con **63 % de ropa residual** (`364.782 px`), reintento con la misma zona y semilla +100 con **62 %** (`225.339 px`); para ese label (`zona de ropa medida`) el único guard medido activo es el de ropa (`_check_state_skin=False`), así que las dos pasadas se rechazaron por ropa. El log **no contiene ni una línea de cubierta** en toda la sesión. Causa medida en código: la vista cubierta de `_vision_zone_pass` estaba condicionada a `target_query`, y un uncover de cuerpo completo deja `target_query=''`; el motor recibe la foto con la ropa puesta y la repinta. Con objetivo nombrado esa misma cubierta ya estaba medida (2026-11-07, «sin zapatos»: residuo 26 % con cubierta frente a 74 % sin ella). Cambio sin vocabulario ni listas de prendas: (1) `_cover_measured_clothing = check_clothing_residual and _uncover_cover_enabled()`; la señal es el flag medido de `_uncover_verification_flags`, no el texto; (2) cuando no hay objetivo nombrado, la máscara de cubierta es **la ropa que el mismo segmentador mide dentro de la zona** (`segment_clothing(threshold=0,45) & zone`), no la zona entera: en «persona medida menos la cabeza» cubrir toda la zona borraría brazos y piernas; si la intersección queda vacía no se cubre; (3) LaMa se sigue aplicando sobre el recorte (v5.1551) y la cubierta de reserva por mediana usa esa misma máscara; (4) interruptor `covered_surface_for_uncover` en `config/editor_selection.json` (true por defecto) para revertir sin tocar código. La verificación no se relaja: `check_clothing_residual` (25 %) sigue decidiendo; con este label la verificación de piel no está activa (`_check_state_skin=False`), y no se activa en este cambio. Si el relleno LaMa no se refina como piel, el residual de ropa puede pasar sin que la piel haya subido: límite conocido y a comprobar en el siguiente log. Verificación sin render: sintaxis OK, `_uncover_cover_enabled()` True con la config real, JSON válido, `git diff --check` limpio. **Sin PASS visual y sin render nuevo** (no hay salida de esa sesión en `img_editor/`: la UI se cerró a las 01:33 durante la ruta directa, que pegó 2.818.797 px con solo 15 % de cambio medido; no se toca esa ruta). Límite: la cubierta LaMa sobre una zona de ropa grande es una medida con evidencia en objetivos nombrados, no una garantía en cuerpo completo; si el usuario vuelve a probar, el log debe mostrar `Superficie rellenada con LaMa para Qwen: la ropa medida no se le enseña` antes de generar. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
+- **v5.1551 (2026-12-12) — Image Editor: las eliminaciones con objetivo multiparte se generan por componente medido, con LaMa sobre el recorte, anillo de escritura configurable y reconciliación por piel también para objetivos nombrados; los reintentos solo reprocesan el componente que falló.** A petición del usuario tras su log v5.1550 (`logs/ui_start_20261211_232254.log`, foto 2608×4263, «LA MUJER DEBE IR SIN ZAPATOS», selector clothing): 3 pasadas LongCat sobre un único recorte 1903×2048→720×768 con residual medido 64 %→51 %→70 % y entrega con aviso. Diagnóstico del agente sobre la imagen salvada (`diagnostics/diag_shoes_big_20261212.py`, overlays en `diagnostics/out/bigmask_*.png`): la máscara «shoes» tras la edición cubre los **pies ya descalzos** (2 componentes = los dos pies; 88,2 % solapa con «feet», 49 % piel, solo 4,1 % oscuro), y los restos reales de sandalia quedan **fuera** de la máscara medida (dedos del pie levantado, talón del apoyado), intocables porque el compuesto final se recortaba a la zona exacta. Cambios genéricos en `selected_region_edit.py` + `config/editor_selection.json` (sin vocabulario nuevo; el desplegable «Tipo de edición» sigue elevando su eje como hasta ahora, no se toca): (1) pasadas por componente conexo sustancial si la bbox de la unión gana ≥`component_split_min_bbox_gain` (1,5) a la suma de partes, cada una con su recorte y verificando/escribiendo su parte medida; (2) LaMa sobre el recorte de la zona en vez de la foto entera a 512²; (3) anillo de escritura `target_write_margin_fraction` (0,08·√área) también en la máscara de generación y en el límite de reintento, solo para objetivo nombrado; (4) las shares de piel se miden también con objetivo nombrado (antes solo con check_state_skin) y la reconciliación por piel acepta también en la comprobación global de la pasada; (5) reintentos solo sobre los componentes que fallaron, peor primero, con semillas por ronda (+100/+200: medido que +1/+2 repetía la generación rechazada) y presupuesto compartido duro (sin bucles: máximo `max_passes` y entrega una vez con aviso). Verificación real con la foto del repo (850×1280, semilla 424242, hint clothing, `logs/diag_shoes_comp1551c.txt`): zona partida en 2 componentes (54.813 + 54.452 px); componente 1 residual 13 % aceptado por piel entregada 75 %; componente 2 rechazado por el guard de piel plana con su semilla inicial y limpio en el reintento (residual 0 px en `logs/diag_shoes_comp1551b.txt`, generación idéntica en la c); **los dos pies salen descalzos, sin restos de sandalia** (`diagnostics/out/shoes_comp1551c.png`), «Validación visual OK», 362,5 s (frente a 504,5 s de la primera corrida con los defectos de semilla/nota ya corregidos). Probes: nuevo `probe_editor_component_split_20261212` **10/10**; barefoot **33/33**, covered-surface **2/2**, target-zone-global **8/8**, remove-skip-focal **5/5**, shoes-residual **4/4**, direct-removal-gate **20/20**, measured-verification **17/17**; versatility queda en los **8 fallos preexistentes** de baseline; Ruff/py_compile/`git diff --check` OK. **Sin PASS visual del usuario**: la foto grande de su sesión no está en el repo — reintentarla en la UI v5.1551 con el mismo prompt y el desplegable en ropa; el pie levantado de la foto del repo sale con la piel más suave (la fuente ya era una salida editada con artefactos en las piernas). Límite restante: el gate global del manager (`_measured_removal_left`) no se ha tocado y puede seguir marcando aviso en la foto grande aunque los pies estén descalzos (CLIPSeg los sigue contando como «shoes»: 154.448 px tras la edición frente a 200.611 antes, ratio 0,77 > umbral global 0,5); en ese caso la imagen se entrega con aviso, nunca en bucle. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
+- **v5.1550 (2026-12-11) — Image Editor: con el selector «Tipo de edición» en «Ropa / vestimenta» el objetivo nombrado ya no gana la banda inferior de la persona.** El usuario aclaró que siempre elige el desplegable antes de editar; su log de v5.1547 (`logs/ui_start_20261211_210505.log`, línea 101) confirma `categoria=clothing` y las dos marcas «Selector «clothing»: eje body elevado». Re-corrida real con el mismo prompt y la misma foto del repo (`diagnostics/diag_shoes_current_20261211.py`, ahora acepta el hint como 2º argumento), semilla 424242, presupuesto 3: con `clothing` la zona salía «objetivo + banda inferior» de **137.530 px** (94.095 del objeto «zapatos» + 43.435 de banda), el motor repintaba el vestido y el calzado seguía (residual 26 %, «sin presupuesto»); con `auto` la zona era el objeto (109.265 px). Causa medida: el traductor devolvió «The woman must go barefoot.» (sin objeto) en esa corrida, la compuerta de estado `_state_requested` se abrió y unió la banda; con «go without shoes» (log del usuario y corrida auto) el objetivo se extraía y no unía. La banda inferior de una persona SENTADA incluye regazo y falda: unirla cambia la petición. Cambio en `selected_region_edit.py`, sin vocabulario nuevo: la unión exige ahora que el objeto medido NO alcance ya el bajo de la silueta (tolerancia 2 % de la altura de la persona); si lo alcanza, la zona es el objeto medido y queda avisado en el log. Verificación real con `clothing`: zona 109.265 px (el aviso de banda ya no aparece), 3 pasadas, pie izquierdo descalzo y el vestido intacto, residual 51 %→43 % (`diagnostics/out/shoes_clothing2.png`, `logs/diag_shoes_clothing2.txt`); probes `barefoot` **33/33**, `target_zone_global` **8/8**, `remove_skip_focal` **5/5**, `covered_surface` **2/2**, `direct_removal_gate` **20/20**. **Sin PASS visual completo**: el pie derecho que toca el borde inferior conserva una sandalia translúcida (mismo límite de encuadre que en v5.1549) y la foto real del usuario (2533×3373) no está en el repo, así que sobre ella solo consta su log: allí la zona ya era la correcta (882.623 px) y el motor no quitó el calzado. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
+- **v5.1549 (2026-12-11) — Image Editor: un objetivo nombrado se mide a foto completa (la silueta de persona ya no recorta la zona) y los reintentos por residual parten del candidato vigente y se quedan con la menor medida.** El usuario repitió «no va el image editor» con el log de v5.1547 (`logs/ui_start_20261211_210505.log`). Re-corrida real por el agente sobre la única foto del caso que hay en el repo (`img_editor/edit_1797013109.png`, 850x1280, «la mujer debe ir sin zapatos», semilla 424242, presupuesto 3): medida con el segmentador del editor — «The woman» 195.772 px con bbox y96–870, «shoes» 109.265 px con bbox y670–1279, **solape 0 px**; el barrido por mitades dentro de la caja de la persona medía solo 6.782 px (una loncha de sandalia), y la cuota relativa a la persona (56 %) rechazaba el objetivo real, así que la zona caía en la ropa medida (51.142 px). Resultado de esa corrida (`diagnostics/out/shoes_current.png`): el motor repintó el vestido con el prompt de los zapatos (apareció un texto «WOMEN» en el torso) y las sandalias quedaron intactas. Cambios en `selected_region_edit.py`, sin vocabulario nuevo: (1) nueva `_whole_target_zone`: para un objetivo NOMBRADO la medida a foto completa es la zona (tope: media foto); el barrido por mitades queda de reserva; (2) los topes `max_ratio` de `_measured_target_zone` y `_measured_scene_zone` se miden contra la FOTO, no contra la silueta fragmentada, con aviso en el log cuando el objeto supera media persona; (3) los reintentos por residual generan sobre el CANDIDATO ya editado (antes volvían a partir de la foto con el objeto y solo cambiaban la semilla) y el candidato con la menor medida residual es el que se conserva («Segundo reintento descartado: residual 55239 px frente a 47120 px»). Verificación real: 5 corridas guardadas en `diagnostics/out/shoes_fix{1..5}.png` y `logs/diag_shoes_fix*.txt`; la zona pasó de 6.782 px a 109.265 px y el pie izquierdo quedó descalzo, residual 51 %→43 % con el orden nuevo; probes `barefoot` **33/33**, `direct_removal_gate` **20/20**, `target_zone_global` **8/8**, `remove_skip_focal` **5/5**, `shoes_residual` **4/4**, `covered_surface` **2/2**; Ruff/py_compile OK. **Sin PASS visual**: el pie derecho, que toca el borde inferior de la foto, conserva una sandalia translúcida en las 3 pasadas (el recorte no tiene píxeles debajo: límite del encuadre), y el candidato de 43 % salió visualmente peor que el de 51 % (la medida residual no es una medida de calidad); el pie izquierdo sí salió limpio. Queda abierto que el modelo complete un objetivo cortado por el borde y que la selección entre candidatos use algo más que el residual. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
 - **v5.1548 (2026-12-11) — Image Editor: sin presupuesto para la ruta directa, el candidato de la ruta descrita se entrega con aviso y la UI ya no repite la petición entera.** Log real del usuario en v5.1547 (`logs/ui_start_20261211_210505.log`, «la mujer debe ir sin zapatos», foto grande con zona «shoes» de 882.623 px): las 3 pasadas de la ruta descrita midieron residual creciente (22%→28%→34%, zona sin ampliar y cubierta LaMa aplicada), la directa quedó «omitida: presupuesto de pasadas agotado (3)», el manager devolvió `None` descartando el candidato descrito, y la UI autoregresiva repitió la petición completa (segundo ciclo 22%→19%→…) sin entregar nada — el mismo colapso de 2026-12-10 con otra ropa. Corrección en dos puntos, sin vocabulario nuevo: (1) en la aceptación de la ruta descrita (ambas ramas de residual: marcador de nota y re-medida de aceptación), si `passes_used >= max_passes` se entrega el candidato descrito con «cumplimiento visual no verificado (sin presupuesto para la ruta directa)» y `_last_instruction_compliance.compliant=false` (source `measured_removal`), en vez de descartarlo y devolver `None`; (2) en `ui/tabs/img_editor/events.py`, un mensaje de presupuesto agotado ya no reintenta la misma petición en el bucle de intentos. Con ello el peor caso pasa de ~12 min y nada a entregar la mejor imagen generada avisando, una sola vez. Verificación sin generación: `probe_editor_direct_removal_gate_20261211.py` **20/20** (nuevos: fallback sin presupuesto en ambas ramas y guarda de la UI); versatility en los **8 fallos preexistentes**; Ruff/py_compile/`git diff --check` OK. Sin PASS visual ni generación nueva: en ese log el modelo siguió sin quitar los zapatos (residual medido en las 6 pasadas); lo corregido es el bucle y el descarte, no la generación. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
 - **v5.1547 (2026-12-11) — Image Editor: auditoría de bypasses del gate de eliminación; la aceptación de la ruta descrita y la selección manual también miden el objetivo antes de entregar.** Revisión más profunda pedida por el usuario tras v5.1546, siguiendo cada retorno que entrega una imagen en `_generate_intelligent`/`selected_region_edit.py`. Medido en código: (1) la aceptación de la ruta descrita devolvía «Validación visual OK» sin re-medir si la nota no traía el marcador — dos pasadas internas no lo dejan siempre: `_kontext_zone_pass` (sin parámetro de objetivo: solo destrucción corporal y guarda de escala) y la reconciliación por piel de `_vision_zone_pass` (residual alto aceptado por piel sin consultar la medida global); (2) `edit_selected_region` (selección manual/visual) retornaba directamente desde el manager (`return edit_selected_region(...)`) sin ninguna verificación de objetivo, solo con cumplimiento «pendiente de inspección». Corrección genérica, sin vocabulario nuevo: la aceptación descrita consulta `_measured_removal_left(img, out_img, prompt_raw, prompt, out_mask)` antes de validar — si el objetivo sigue medido, cae a la ruta directa como cualquier residual — y la selección manual consulta lo mismo con su instrucción traducida antes de retornar, dejando el aviso y `compliant=false` (se entrega la imagen, criterio v5.1543). Lo ya cubierto se mantiene: directa normal/calidad, final legacy y compuesta avisan; región global = zona ∪ persona ∪ objetivo-antes ∪ objetivo-después. Restan fuera de esta auditoría, declarados: retornos tempranos que ya se declaran no verificados (cámara/POV con su propio check) y la propia medida CLIPSeg con sus límites (fragmentos en translúcidos). Verificación sin generación: `probe_editor_direct_removal_gate_20261211.py` **18/18** (nuevos: cableado de aceptación descrita y de selección manual); `probe_editor_remove_skip_focal_20261211.py` **5/5**; barefoot **33/33**; versatility en los **8 fallos preexistentes**; Ruff/py_compile/`git diff --check` OK. Sin PASS visual ni generación nueva. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
 - **v5.1546 (2026-12-11) — Image Editor: revisión a fondo del gate tras el falso OK de las sandalias; la región global incluye el objetivo medido antes Y después, y la entrega compuesta también avisa.** El usuario pidió re-verificar («no te creo, revisa bien») la cadena completa de su caso («sin zapatos», categoría clothing, motor auto, foto 850×1280, `edit_1797013109.png` con sandalias puestas pese al «0 px» del log). Cadena medida: la ruta descrita usó zona de ropa (74.513 px) porque la medida del objetivo no produjo zona útil sobre la silueta de persona (que excluye los pies: «The woman» y96–870, «shoes» y670–1279, solape 0 px, medido en v5.1545); el residual de esa zona fue 0 y el caller aceptó con la validación genérica si la nota no trae el marcador de residual. Huecos encontrados y cerrados en esta revisión, sin vocabulario nuevo: (1) objetivo MOVIDO fuera de la máscara de antes — la región global es ahora zona ∪ persona ∪ objetivo-antes ∪ objetivo-después en `_vision_zone_pass` y en `_measured_removal_left`, así que un objetivo presente antes o después queda dentro de la medida; (2) la entrega COMPUESTA (`_generate_intelligent`, retorno «LongCat compuesto») no pasaba por ningún gate: ahora consulta `_measured_removal_left` con la unión de zonas y, si el objetivo sigue medido, deja el aviso específico y no añade «validación visual aprobada» (sigue entregando la imagen, criterio v5.1543). Lo que NO se ha probado en esta revisión: una generación real nueva con la foto original del caso (no está en el repo) ni el resto de retornos tempranos ajenos a eliminaciones (cámara/calidad ya medidos por sus propios checks); la segmentación sigue siendo la misma medida CLIPSeg con sus límites conocidos (p. ej. medias translúcidas medidas en fragmento). Verificación sin generación: `probe_editor_direct_removal_gate_20261211.py` **16/16** (incluye el caso real de las sandalias fuera de la silueta y el cableado antes/después/compuesto); `probe_editor_target_zone_global_20261210.py` **8/8**; versatility en los **8 fallos preexistentes**; Ruff/py_compile/`git diff --check` OK. Sin PASS visual nuevo. Versión en `run.py`, `roop/core.py`, `AGENTS.md`, `spec/00-PRINCIPIOS.md`.
@@ -889,3 +2209,35 @@ Diseño/contratos del selector: **`docs/IMG_EDITOR_SELECTOR_CATEGORIAS_2026-11-1
 - **Diagnóstico FaceSwap vídeo 2026-12-08, sin cambio de procesamiento.** Se reprodujo el tramo 1200–1279 de HolyHotwife_20240712_5_new_23-49-43.mp4 (854×480, 59,94 fps) con fuente real D:/PROJECTS/uee/FACES/MARETA/PA160079.JPG, nombre seleccionado por el lote histórico de 698 facesets, y tres referencias destino reconstruidas en f1214/f1218/f1222; no es el banco UI exacto. Salida diagnostics/out/faceswap_video_real_source_v51506/holy_1200_1280.mp4, 80/80 frames procesados en 108,39 s por CUDA. La comparación diagnostics/out/faceswap_video_real_source_v51506/ab_1214_1223.png muestra dientes de la fuente en el swap cuando el destino conserva labios cerrados; el resultado sigue con swap en todos los frames del tramo (mínimo 3.329 píxeles de la ROI facial con diferencia >12, media 5.660) y fondo de control sin cambios (>12: media 0). Métricas por frame en metrics_1200_1280.json. El log logs/process_20261208_213110.log registra reason=seam, ratio de apertura destino 0, blend_factor 0 y MOUTH_SKIP: la política de vídeo pone m_blend=0 cuando la boca destino está cerrada; la política de foto sí contempla fuente más abierta. Los ratios 106 del destino f1214–f1223 son 0,174–0,193; la fuente extraída no dio ratio 106 fiable. Pendiente preferencia del usuario sobre expresión destino frente a rasgos fuente antes de modificar la política; ninguna corrección ni PASS visual global declarados. La UI activa no se reinició.
 - **v5.1507 (2026-12-08) — FaceSwap vídeo conserva la boca cerrada medida del destino.** El usuario eligió conservar la expresión del destino al chocar con la sonrisa de la fuente. En el render real de HolyHotwife f1200–1279 con PA160079.JPG y referencias reconstruidas f1214/f1218/f1222, v5.1506 mostraba dientes de la fuente en f1214–f1223 pese a que el destino mantenía labios cerrados: ratios MediaPipe destino 0–0,034, salida 0,188–0,394. La causa era el m_blend=0 forzado en vídeo cuando mouth_open=False. ProcessMgr mide ahora la apertura del destino en su recorte seleccionado y la del swap alineado; solo restaura la zona oral si ambas medidas son válidas, el destino está bajo el máximo configurado y la salida supera el mínimo y la diferencia configurados. Aplica también sin suavizado; al cesar el conflicto limpia el arrastre de EMA y en un corte duro se elimina el estado por vídeo/persona. Parámetros en config/model_configs.json, sin cambiar foto ni el gate de objetos. Salidas finales diagnostics/out/faceswap_video_real_source_v51507/holy_1200_1280_final.mp4, ab_1214_1223_final_preroll.png y metrics_1200_1280_final.json: 80/80 frames decodificables, mínimo 2.838 píxeles cambiados en ROI facial por frame, fondo control máximo 1 píxel >12; f1214–f1223 ratios finales 0–0,067, sin dientes visibles ni ojo doble con pre-roll. Render f1214–f1223 sin suavizado también cierra la boca (ab_1214_1223_final_both_modes.png); su primer frame aislado tiene ojo doble igualmente con el helper oral anulado, defecto de arranque previo al cambio. Control f18/f32/f34 con dedo/objeto sobre la boca: la nueva regla devuelve 0 si el destino mide apertura 0,179–0,241, y el A/B visual no muestra regresión clara; estos frames no validan boca abierta libre de oclusión. Reviewer independiente APPROVE técnico tras corregir gate, ruta sin smoothing y EMA; tester independiente PASS técnico/visual acotado al tramo con pre-roll. Continuidad 11/11, reset tracking 5/5, ratio 106 y geometría oral PASS; Ruff, py_compile, JSON, git diff --check y build PyInstaller logs/build_v51507.txt exit 0. Dos probes antiguos de boca de vídeo no ejecutan por fixture externo RDT_20260916_115926.mp4 ausente; probe de ring_scale AST falla por método self preexistente y no valida esta ruta. No se reprodujo el banco UI de 698 facesets ni el vídeo completo; H-FS-FLICKER, H-FS-TRACK, ojo borroso por raw, oclusiones y parecido global siguen abiertos hasta PASS visual del usuario. UI activa no reiniciada.
 - **Diagnóstico 2026-12-09 — salida parcial real del lote UI v5.1507, sin cambio de procesamiento.** La sesión logs/ui_start_20261208_225920.log procesó el primer vídeo de 13 con 698 facesets y 38 caras destino; el log termina en f2732/3501 sin marca de fin y el PID 28940 ya no existe. Se conserva output/qq22903773_20260107__2009007281837625495_1_20054210543494676490.mp4.temp.avi (1,43 GB). Su cabecera declara 2099 frames, pero OpenCV decodifica 2730, 1172×1080 a 60 fps. Comparación de cada frame decodificable con el original, dentro del 60 % central del bbox de tracking (diagnostics/out/faceswap_ui_partial_v51507/metrics.json): 2730/2730 muestran al menos 8478 píxeles cambiados a umbral 16; mediana 21274,5; 0 caídas aisladas a <25 % de ambos vecinos; la esquina de control 80×80 tiene 0 píxeles cambiados en todos. Esto acredita continuidad del swap en este tramo, no calidad ni los 771 frames restantes ni los otros 12 vídeos. La hoja contact_sheet.jpg muestra lengua/boca deformada en f1214 y ojos suaves/deformados hacia f2720, con TRACK Success en ambos y sin ALIGN_REJECT en esos frames. El A/B diagnóstico de f1214 con [003856].jpg, aislado y con pre-roll f1204–1214, conserva mejor boca y ojos; no reproduce el lote porque la UI usó embedding maestro de cuatro caras y otra bbox/detección. Por ello no se atribuye el defecto al EMA, al blender oral ni al raw. GPU sin cómputo y UI v5.1507 no activa al revisar; no se reinició ni se lanzó otro render completo. El usuario pidió continuar con boca/lengua, ojos/nitidez y continuidad en otros vídeos. Falta reproducir el banco y referencias exactos para un A/B causal y completar la revisión visual.
+- **v5.1553 (2026-12-13) — Corrección general de versatilidad autorizada expresamente por el usuario, sin reglas por especie/prenda.** Implementadas extracción gramatical ES/EN, medición multiescala del objetivo, conservación de componentes sin cara y contención facial suficiente; protección de oclusiones tras margen, en compuestos y legacy con caras; márgenes en config; compuestos parciales noncompliant sin aprobación visual; un aumento de caras no aprueba un añadido distinto, y zona ausente no produce éxito vacío. Corregido suelo fijo 4 % que rechazaba pelo realmente medido al 3,7 %: usa `segmenter.min_coverage` existente. Verificador facial tardío usa el getter CPU documentado y llamadas Comfy del manager liberan GPU local inmediatamente antes de generar (HART fuera). Reviewer independiente APPROVE técnico acotado, 16/16 contratos nuevos y prueba de argumentos/retorno/excepciones del helper; suite versatility 23/23. No PASS visual general: se elimina el perro completo pero LaMa deja blur; un ensayo fuerte reconstruyó sofá e inventó un brazo, RECHAZADO y no integrado. Matriz real completa inspeccionada (foto astronauta, PASS del usuario pendiente en todas): pose cumple con reencuadre; ropa parcial (bordes naranja); cuerpo FAIL (mancha negra sobre la boca); pelo genera con el suelo `min_coverage` pero sale gris moteado, no negro; fondo no entrega (la guarda conserva la foto original al añadir una persona el intento, 0 px verificados); cámara cumple el ángulo alto con artefacto de guante; bandera añadida visible pegada al casco; casco eliminado por LaMa con borrón oscuro residual; segundo astronauta añadido con reencuadre. Diagnóstico `original_vision` del perro inspeccionado (entero fuera, mano vecina intacta, sofá reconstruido) sin que eso acredite la ruta de producción, cuyo relleno sigue borroso. Barrido final de regresiones 14/14 exit 0 (`logs/editor_regressions_20261213.json`); corregidos dos fixtures de probes sin tocar producto (receta LongCat real en remove-skip; contrato nativo local y elipse v5.1446 medidas en HEAD y en el árbol en compound). Se cancelaron SOLO dos renders diagnósticos propios después de inspeccionar cola: fuga de generación de un probe CPU antiguo y retry de fondo del proceso anterior con analizador CUDA/>300s de codificación. Se aisló HTTP/generación de contratos CPU. Sin instalaciones ni cambios en FaceSwap/Generate/Android. Informe y evidencia en `docs/CORRECCION_VERSATILIDAD_2026-12-13.md`. Build launcher final v5.1553 PASS (`logs/build_v51553_final_20261213.txt`, exit 0, posterior a la última edición del manager), Ruff verde, py_compile y `git diff --check` limpios. Quedan abiertos sin PASS visual del usuario: el relleno de producción tras eliminar (borrón), pelo gris moteado, fondo que se abstiene sin entregar, borrón residual al quitar el casco, y `body`/`clothing` parciales de la matriz. Ninguna categoría se declara resuelta.
+
+- **2026-12-13 — Revisión del estado del código y documentación v5.1553, sin cambios de procesamiento.** Rama `experiment/klein-9b`, HEAD `fd1b81c` v5.1548; antes del registro, 17 archivos versionados modificados y 26 nuevos sin seguimiento en código/docs, incluido `roop/img_editor/object_grounding.py` importado por producción. Verificaciones nuevas: AST de 139 archivos sin errores, 25 JSON válidos; Ruff de cinco archivos de producto seleccionados por los cambios recientes 0 incidencias/exit 0; Ruff general del alcance run/launcher/settings/roop/ui sin ui/tob 87 incidencias/exit 1; `git diff --check` limpio. Grounding **17 tests OK**, componentes **10/10**, cubierta **10/10**, versatilidad **23 tests OK**, mediante arnés CPU con HTTP bloqueado y entorno offline, sin inferencia generativa. Hallazgo reproducido: callbacks `jump_frame` y `on_frame_change` de `ui/tabs/faceswap/events.py:1240/1256` producen `NameError: get_image_frame is not defined` con destino fotográfico en reproducción aislada de sus cuerpos originales; archivo idéntico a HEAD y dos F821 también en HEAD, defecto previo, sin corregir. README sigue v5.1497; arquitectura mezcla defaults Kontext con Auto/LongCat actual; guía ImgEditor se presenta v5.1354; pendientes visuales y cabecera de MEMORY no incorporan el estado posterior de v5.1553 conservado al final. Leídos logs anteriores de 14/14 probes y build launcher PASS; no build ni reviewer nuevos. Puerto UI 7861 sin escucha, ComfyUI 8188 responde con cola 0/0; registro active_server v5.1552 obsoleto para la UI. Informe con comandos, evidencia y límites: `docs/REVISION_ESTADO_2026-12-13.md`. Sin instalaciones, renders, reinicios ni cambios de código/configuración; versión conservada. Ninguna categoría ni historia cerrada; correcciones y prioridades pendientes de decisión del usuario.
+
+## 2026-12-14 — Investigación de mejora de Qwen: la causa principal es nuestro prompt, no el modelo
+
+El usuario prioriza cumplimiento/calidad sobre identidad y pide
+mirar la documentación de Codex y del modelo. Informe:
+`docs/MEJORA_QWEN_2026-12-14.md`. Hallazgo en código: la ruta global
+qwen_edit recibe el wrapper de preservación (`magnitude < 0.62`,
+«keep composition unchanged») más sufijo de edad con estimación
+errónea (63 años), mientras LongCat recibe wrapper libre y la
+cláusula de enforcement (solo `is_longcat`). La doc oficial de
+Qwen-Image-2.1 recomienda prompts detallados de estado (PE-I2I),
+Turbo a 8 pasos/CFG1 (ya aplicado) y resolución nativa 2K; Codex ya
+dejó pendiente probar el pipeline Plus 2511 a 40 pasos. Plan A/B
+propuesto sin descargas; implementación pendiente de aprobación.
+
+## 2026-12-14 — A/B Qwen ejecutado: body resuelto por wrapper, pose solo por descripción detallada vía cámara
+
+Con aprobación del usuario («A/B completo sin descargas»). Runners
+diagnósticos con parche explícito de `_compose_generation_prompt`
+(producto intacto). Resultados en `logs/qwen_ab_v51570_20261214/` y
+`docs/MEJORA_QWEN_2026-12-14.md`: body con wrapper libre queda
+resuelto y sin envejecer; pose con prompt corto sigue sin cambio, pero
+con descripción detallada de estado final sí levanta el brazo vía
+Qwen Cámara (escenario recreado); remove barefoot-style activa la
+zona medida y conserva el exterior, pero el motor no retira el casco
+(residual 69%) y el prompt local añade una cláusula de piel
+inapropiada para objetos; background a 1536 sin ganancia clara.
+Integración de wrapper/age_hint/guarda de piel propuesta, pendiente
+de aprobación para tocar producto.

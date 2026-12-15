@@ -1,0 +1,28 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+OK   objetivo añadido de «Add a small flag beside the astronaut» → 'small flag' (esperado 'small flag')
+OK   objetivo añadido de «Add another astronaut beside the first» → 'astronaut' (esperado 'astronaut')
+OK   objetivo añadido de «add a red car to the left of the house» → 'red car' (esperado 'red car')
+OK   objetivo añadido de «Añade una bandera pequeña al lado del » → 'bandera pequeña' (esperado 'bandera pequeña')
+OK   objetivo añadido de «pon un perro cerca de la mesa» → 'perro' (esperado 'perro')
+OK   objetivo añadido de «Change the background to a forest» → '' (esperado '')
+OK   objetivo añadido de «Remove the black helmet from the photo» → '' (esperado '')
+[TopTier] Malla facial 468 puntos inicializada
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+OK   cambio de cámara: es medible score=1.0
+OK   cambio de cámara: se detecta el cambio score=1.0 indicadores={'center_shift': 2.327, 'area_change': 1.259, 'forehead_change': 0.401, 'yaw_change': 0.028, 'roll_change': 0.12, 'landmark_shift': 0.602}
+OK   cambio de ropa: no se marca cambio de encuadre score=0.1292 indicadores={'center_shift': 0.004, 'area_change': 0.016, 'forehead_change': 0.129, 'yaw_change': 0.017, 'roll_change': 0.026, 'landmark_shift': 0.003}
+OK   zona medida: disponible 
+OK   zona medida: el cambio dentro de la zona cuenta dentro=0.16
+OK   zona medida: nada cambia fuera fuera=0.0
+OK   zona medida: veredicto OK 
+OK   zona medida: cambio fuera se marca como no conforme fuera=0.0288
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+OK   evidencia nueva del objeto añadido fresh_area=0.00248
+OK   sin objeto pedido no hay evidencia nueva fresh_area=0.000107
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+
+17/17 comprobaciones OK

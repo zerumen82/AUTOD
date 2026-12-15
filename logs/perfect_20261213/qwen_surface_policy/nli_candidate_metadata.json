@@ -1,0 +1,36 @@
+{
+  "repo": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+  "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+  "files": [
+    {
+      "name": "config.json",
+      "size": 1016,
+      "sha256": null
+    },
+    {
+      "name": "onnx/model_int8.onnx",
+      "size": 338341610,
+      "sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041"
+    },
+    {
+      "name": "onnx/model_quantized.onnx",
+      "size": 338341610,
+      "sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "size": 971,
+      "sha256": null
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 16316225,
+      "sha256": "ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 1396,
+      "sha256": null
+    }
+  ]
+}

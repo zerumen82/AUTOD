@@ -1,7 +1,7 @@
 # spec/00 — Principios y Definición de Listo
 
 ## Versión vigente
-- **v5.1548 (2026-12-11)**
+- **v5.1577 (2026-12-15)**
 
 Fuente: `AGENTS.md` (proyecto) + `C:/Users/INdaHouse/.agents/AGENTS.md` (global) + `MEMORY.md`.
 
@@ -32,10 +32,15 @@ Fuente: `AGENTS.md` (proyecto) + `C:/Users/INdaHouse/.agents/AGENTS.md` (global)
 
 ## Restricciones del entorno
 
-- RTX 3060 Ti 8 GB, CUDA 12.4, ComfyUI arrancado con `--normalvram`
-  (`start()` en `ui/tabs/comfy_launcher.py`).
+- RTX 3060 Ti 8 GB; referencia histórica CUDA 12.4. ComfyUI instalado 0.48.2
+  usa Torch 2.8.0+cu128. En 8 GB el launcher actual no pasa flag de modo VRAM
+  (`--normalvram` fue retirado); la reserva configurada se mantiene en 2 GB.
 - Servidor ComfyUI 8188 compartido por Image Editor, Generate y Animate: no reiniciar ni interrumpir sin comprobar estado.
 - En Image Editor el usuario prioriza cumplir la instrucción completa con rapidez, incluso si cambia caras; esa preferencia no relaja la identidad en FaceSwap.
+- Qwen 2.1 Turbo instalado y probado no equivale a sustitución del default.
+  Auto sigue con LongCat. Contratos del cliente reparados en v5.1569;
+  integración local y aceptación visual siguen pendientes. Evidencia en
+  [reparación Qwen](../docs/REPARACION_CLIENTE_QWEN_2026-12-14.md).
 
 ## Definición de Listo (mínimo para cerrar una historia)
 

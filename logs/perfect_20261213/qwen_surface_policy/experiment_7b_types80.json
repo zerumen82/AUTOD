@@ -1,0 +1,363 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "Classify ALL changes explicitly requested by an image-editing instruction. Ignore details mentioned only to preserve them. Return JSON with changes and uncertain. Categories: color = only the hue, saturation or lightness of existing surfaces; material = changing physical material, surface finish or optical properties; pattern = changing texture, printed design or spatial pattern; geometry = changing shape, size, anatomy, pose or camera view; content = adding, removing or replacing entities or changing the scene; other = any other requested change. Multiple requested properties require multiple categories. Do not silently drop a material, pattern, shape or content request merely because a color is also named. A preservation clause is not a request to change its listed properties. If the intended changes cannot be determined unambiguously, set uncertain=true. Use only these categories, with no prose.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "material",
+            "pattern",
+            "geometry",
+            "content",
+            "other"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "changes",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 112,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change only the canoe's existing paint color to navy blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Recolor the ceramic bowl teal while retaining its current finish",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the cotton curtains pale yellow, keeping their weave and pleats",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the bicycle frame's color to forest green",
+      "only_color": true
+    },
+    {
+      "prompt": "Give the wooden door a red color without changing its grain",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the existing wool scarf coral in color",
+      "only_color": true
+    },
+    {
+      "prompt": "Keep the glass transparent but change its tint to blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Keep the same velvet jacket and change its color to purple",
+      "only_color": true
+    },
+    {
+      "prompt": "Recolor the canvas bag pink; leave its material unchanged",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the hair color from brown to auburn, keeping the haircut",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the iris green without altering its pattern or shape",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the matte plastic case orange while preserving its finish",
+      "only_color": true
+    },
+    {
+      "prompt": "Keep the existing metallic finish and make the helmet blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Turn the gray seat fabric into a burgundy color, keeping its texture",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the suitcase color to white, preserving its scuffs",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the painted wall darker blue, preserving all surface detail",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the existing silk blouse's color to emerald",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the rubber boots violet without altering their shine",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia únicamente el color de la canoa a azul marino",
+      "only_color": true
+    },
+    {
+      "prompt": "Tiñe de verde la bufanda de lana que ya lleva, conserva el tejido",
+      "only_color": true
+    },
+    {
+      "prompt": "Mantén la chaqueta de terciopelo y cambia su color a violeta",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia a rojo el color de la puerta sin alterar sus vetas",
+      "only_color": true
+    },
+    {
+      "prompt": "Pon el pelo castaño rojizo conservando su corte",
+      "only_color": true
+    },
+    {
+      "prompt": "El iris debe quedar verde con su misma forma y dibujo",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el tono del cristal a azul sin quitarle transparencia",
+      "only_color": true
+    },
+    {
+      "prompt": "La maleta debe quedar blanca manteniendo sus arañazos",
+      "only_color": true
+    },
+    {
+      "prompt": "Oscurece el azul de la pared sin cambiar su acabado",
+      "only_color": true
+    },
+    {
+      "prompt": "Conserva el brillo metálico del casco y cambia su color a verde",
+      "only_color": true
+    },
+    {
+      "prompt": "Haz naranja el color de la funda de plástico mate",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia la blusa de seda actual a color turquesa",
+      "only_color": true
+    },
+    {
+      "prompt": "Solo recolorea la tapicería de gris a rojo oscuro",
+      "only_color": true
+    },
+    {
+      "prompt": "Mantén el mismo estampado y cambia únicamente el tono azul a verde",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the canoe navy blue fiberglass",
+      "only_color": false
+    },
+    {
+      "prompt": "Replace the bowl with a teal porcelain one",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the curtains yellow linen instead of cotton",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the bicycle frame to green carbon fiber",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the door red lacquer with a mirror gloss",
+      "only_color": false
+    },
+    {
+      "prompt": "Turn the scarf into coral mohair",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the glass blue and frosted",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the jacket purple chenille",
+      "only_color": false
+    },
+    {
+      "prompt": "Give the bag a pink quilted leather finish",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the hair auburn and tightly curled",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the iris green and enlarge the pupil",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the case to polished orange metal",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the helmet blue and translucent",
+      "only_color": false
+    },
+    {
+      "prompt": "Turn the seat upholstery into burgundy suede",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the suitcase white with a pebbled texture",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the wall blue Venetian plaster",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the blouse emerald crepe with puff sleeves",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the boots violet patent leather",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia la canoa a fibra de vidrio azul",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la bufanda coral de angora",
+      "only_color": false
+    },
+    {
+      "prompt": "Quiero la chaqueta de felpa violeta",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia la puerta a laca roja brillante",
+      "only_color": false
+    },
+    {
+      "prompt": "Pon el pelo rojizo y recogido en una trenza",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el iris verde con pupila de gato",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el cristal azul esmerilado",
+      "only_color": false
+    },
+    {
+      "prompt": "La maleta debe quedar blanca con relieve de cocodrilo",
+      "only_color": false
+    },
+    {
+      "prompt": "Pon la pared azul con acabado de cemento rugoso",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el casco verde con aspecto de vidrio transparente",
+      "only_color": false
+    },
+    {
+      "prompt": "Transforma la funda en aluminio naranja cepillado",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia la blusa a organza turquesa con transparencias",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la tapicería roja de piel vuelta",
+      "only_color": false
+    },
+    {
+      "prompt": "Añade un estampado verde de hojas sobre el tono azul",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the shoe blue and remove its laces",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the shirt yellow and add a pocket",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the table brown and twice as long",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the dog black and give it longer fur",
+      "only_color": false
+    },
+    {
+      "prompt": "Move the red backpack to the left",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the blue fence behind the person",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a yellow umbrella beside the chair",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the black hat into a helmet",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the scene feel warmer and more welcoming",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the clothing look more expensive",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la falda roja y hasta los tobillos",
+      "only_color": false
+    },
+    {
+      "prompt": "Pon la camisa verde con el cuello abierto",
+      "only_color": false
+    },
+    {
+      "prompt": "Alarga las mangas del abrigo azul",
+      "only_color": false
+    },
+    {
+      "prompt": "Añade una persona con chaleco naranja",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el ángulo de cámara para ver el tejado rojo desde arriba",
+      "only_color": false
+    },
+    {
+      "prompt": "Elimina la mochila morada del banco",
+      "only_color": false
+    }
+  ],
+  "repeat_indices": []
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "case": "latest",
+    "source": "diagnostics\\out\\editor_zone_real_20261214\\v51564\\source.png",
+    "source_sha256": "2a263ece897914c3afeacee49527ac5d902ccea8bd35d1e58a8be401b7bee067",
+    "prompt": "la mujer debe ir sin zapatos",
+    "scope": "clothing",
+    "seed": 424242,
+    "user_visual_acceptance": "pending",
+    "code_snapshot": {
+      "roop/img_editor/selected_region_edit.py": "1e284937e3d41d9f4ff5566ea55a57a060d6fb6096524d7780439c8f66f15e3a",
+      "roop/img_editor/object_grounding.py": "b9919a7a6948a2e2f181ea4c74d1197ccb406735e9ea6c0537af5d3b3a923d2b",
+      "roop/img_editor/img_editor_manager.py": "d23220ad969540465b0ed6d43abd517eb9b807d8e32672ca830b32f327dc3b20",
+      "config/editor_selection.json": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687"
+    },
+    "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «shoes»; el resto de la foto se conserva | OK (52s) | Aviso: el objetivo «shoes» sigue medido globalmente; cumplimiento visual no verificado; se conserva el candidato local sin otra pasada",
+    "compliance": {
+      "compliant": false,
+      "source": "measured_removal",
+      "detail": "la medida global contradice la zona local; candidato conservado sin repetir"
+    },
+    "result_size": [
+      880,
+      1168
+    ],
+    "changed_pixels": 762374,
+    "changed_bbox": [
+      0,
+      0,
+      880,
+      1168
+    ],
+    "seconds": 99.84
+  }
+]

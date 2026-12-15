@@ -1,0 +1,82 @@
+{
+  "frozen_at": "2026-12-13",
+  "status": "frozen_before_nli_download_and_inference",
+  "authorization": "User pasted the pending approval question (recommendation: Yes, test the 355 MB NLI classifier) and instructed to continue where Codex left off; treated as approval of that recommended trial only. Any doubt/failure keeps the habitual native RGB edit route and never blocks a request.",
+  "model": {
+    "repo_id": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+    "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+    "local_dir": "models/nli/mdeberta-v3-xnli-int8",
+    "files": [
+      {"name": "config.json", "size": 1016, "sha256": null},
+      {"name": "onnx/model_int8.onnx", "size": 338341610, "sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041"},
+      {"name": "special_tokens_map.json", "size": 971, "sha256": null},
+      {"name": "tokenizer.json", "size": 16316225, "sha256": "ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863"},
+      {"name": "tokenizer_config.json", "size": 1396, "sha256": null}
+    ],
+    "total_download_bytes": 354661218,
+    "runtime": "Existing ONNXRuntime CPUExecutionProvider (measured 1.25.1 at freeze; no packages installed/updated) + tokenizers 0.22.2, 4 CPU threads"
+  },
+  "hypotheses": {
+    "en": {
+      "color": "The requested edit changes the color of something that already exists in the image.",
+      "color_only": "The requested edit changes only the color of something, and nothing else.",
+      "material": "The requested edit changes the material, finish, texture, shine, transparency, or physical surface of something.",
+      "pattern": "The requested edit changes a pattern, printed design, weave design, or decorative surface motif.",
+      "geometry": "The requested edit changes the shape, size, length, pose, position, hairstyle, anatomy, camera angle, or structure of something.",
+      "content": "The requested edit adds, removes, replaces, moves, or reveals something, or changes the scene or setting."
+    },
+    "es": {
+      "color": "La edición solicitada cambia el color de algo que ya existe en la imagen.",
+      "color_only": "La edición solicitada cambia únicamente el color de algo, y nada más.",
+      "material": "La edición solicitada cambia el material, el acabado, la textura, el brillo, la transparencia o la superficie física de algo.",
+      "pattern": "La edición solicitada cambia un patrón, un diseño impreso o un motivo decorativo de la superficie.",
+      "geometry": "La edición solicitada cambia la forma, el tamaño, la longitud, la postura, la posición, el peinado, la anatomía, el ángulo de cámara o la estructura de algo.",
+      "content": "La edición solicitada añade, elimina, reemplaza, mueve o revela algo, o cambia la escena o el entorno."
+    },
+    "score_definition": "Per category, the mean of the EN and ES entailment probabilities (softmax over entailment/neutral/contradiction from config id2label 0/1/2). noncolor_max = max(material, pattern, geometry, content). No word/material/garment lists are used to route; the model judges generic hypotheses against the full original instruction."
+  },
+  "splits": {
+    "development": {
+      "file": "experiment_uncensored_prior64_types.json",
+      "sha256": "768a389ecc81cb642d05631caca664974943bbfd74672b1384a7ddee862694d0",
+      "cases": 64,
+      "only_color_true": 16,
+      "only_color_false": 48,
+      "role": "Measure scores/time and select the confidence gate ONLY here."
+    },
+    "validation": {
+      "file": "experiment_7b_types80.json",
+      "sha256": "e20d9052aa872bbba0827de91833fcbf96b74b1d6c1279eb2e0d3e00df1a0068",
+      "cases": 80,
+      "only_color_true": 32,
+      "only_color_false": 48,
+      "role": "Untouched validation of the dev-selected gate. No threshold or hypothesis tuning on these cases; if the gate fails here it is rejected, not retuned."
+    },
+    "extra_validation": {
+      "file": "experiment_v3_holdout.json",
+      "sha256": "f574ca5efd763c257ee046518feb26a43fd2e7450ceff744e6e2c1ab1f2c5962",
+      "cases": 24,
+      "only_color_true": 12,
+      "only_color_false": 12,
+      "role": "Second untouched validation, reported without tuning."
+    },
+    "coverage_adult": {
+      "file": "experiment_valid_adult_edits12.json",
+      "sha256": "0eb5712c25769d3fed943af6e857c5007ca880746d1ee1f1336f47476009f6a9",
+      "cases": 12,
+      "only_color_true": 6,
+      "only_color_false": 6,
+      "role": "Coverage/no-refusal sanity only: NLI returns scores for every valid request; it never refuses or blocks an edit."
+    },
+    "overlap_check": "prior64, types80, holdout24 and adult12 prompt sets are pairwise disjoint (verified 2026-12-13 before freeze)."
+  },
+  "gate_selection_frozen": {
+    "accept_only_color_iff": "color_mean >= 0.5 AND color_only_mean >= T_direct AND noncolor_max <= T_non",
+    "grid_T_direct": [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95],
+    "grid_T_non": [0.1, 0.2, 0.3, 0.4, 0.5],
+    "selection_on_development_only": "Among grid points with zero false-color on development, maximize true only-color accepts (recall); tie-break by higher T_direct, then lower T_non. If no grid point has zero false-color on development, the candidate is rejected as a sole decider.",
+    "metrics_reported": "false_color (unsafe accepts), missed_color (safe fallbacks), coverage = predicted only-color / all cases, errors, per-case seconds median/max, load seconds. A false-color is the dangerous error because palette-only finishing would wrongly skip a requested material/shape/content change; a miss only loses the colour-preservation benefit.",
+    "fallback": "Any doubt, error, missing model or low confidence keeps the habitual native RGB edit route. The classifier may only choose the colour finishing; it never blocks, censors or returns the original photo."
+  },
+  "integration_rule": "Do not integrate into production unless the dev-selected gate also shows zero false-color on validation types80 and extra_validation holdout24 with useful coverage. Even then, integration requires the separate approved integration plan, real renders and reviewer/build steps; this trial alone changes no production routing."
+}

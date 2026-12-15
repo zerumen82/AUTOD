@@ -1,0 +1,410 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+CASE latest
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selector «clothing»: eje body elevado (medición fuerte de «body» coincide)
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 25 años (1 cara(s))
+[ImgEditor] Composición: fullbody (face_ratio=0.011, top=0.13)
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
+  warnings.warn("Recommended: pip install sacremoses.")
+
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 258/258 [00:00<00:00, 22438.27it/s]
+[Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
+[Translate:Local] 'la mujer debe ir sin zapatos...' -> 'The woman must go without shoes...'
+[ImgEditor] Selector «clothing»: eje body elevado
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'The woman': cobertura=14.3%
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[2026-12-14 08:57:49,150] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 08:57:52,651] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cuda
+[2026-12-14 08:57:52,653] INFO - [ClothingSegmenter] Procesando 16 prompts localmente...
+[2026-12-14 08:57:53,160] INFO - [ClothingSegmenter] ✅ Máscara local generada
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Objetivo «shoes»: medido a foto completa (12235 px); la zona es el objeto medido
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Objetivo local «shoes» medido en la persona: 12235 px (8.3 % de ella)
+[ImgEditor] Objetivo 'shoes': correspondencia local confirmada 12235 -> 7550 px
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «The woman» localizada (146858 px) → zona medida de «shoes» (7550 px)
+[FACE] FaceAnalysis CUDA liberado
+[2026-12-14 08:57:54,491] INFO - [ClothingSegmenter] Modelo descargado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Objetivo local confirmado: contexto ampliado y referencia original
+[ImgEditor] Sin selección: motor con visión (LongCat) denoise=1.00, guidance=3.5
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Sin selección: motor con visión (LongCat) en el recorte de la zona medida (420, 399) → (768, 736), denoise=1.00
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 768x736 -> 1040x1008 (1.05 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-14 08:58:07,368] INFO - Websocket connected
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:02 | último evento WS hace 0.6s | HTTP máx 0.02s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:03 | último evento WS hace 0.8s | HTTP máx 0.02s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:09 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando (15s)
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 0:17 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 0:19 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 0:21 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 0:24 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 0:26 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 0:28 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 6/24 (30s)
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 0:31 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 0:33 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 0:35 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 0:37 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 0:39 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 0:41 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 0:44 | último evento WS hace 0.1s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 13/24 (45s)
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 0:46 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 0:48 | último evento WS hace 0.2s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 0:50 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 0:52 | último evento WS hace 0.3s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 0:54 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 0:56 | último evento WS hace 0.5s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 0:58 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 1:00 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 21/24 (60s)
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 1:02 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 1:04 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 1:06 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 1:07 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 1:07 | último evento WS hace 0.3s | HTTP máx 0.25s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | LoadImage 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 6s | KSampler 57s | VAEDecode 2s | SaveImage 0s | 2.1s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=67.781s | reloj pared=67.781s | servidor=67.499s | HTTP máx=0.250s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6456MB de 8192MB)
+[FluxClient] Generación completa. std=36.65, mean=116.34
+[ImgEditor] Armonización de tono Lab shift=[-44.5, 5.099999904632568, 5.199999809265137]
+[ImgEditor] Armonización de fondo Lab shift=[1.2000000476837158, -4.900000095367432, -5.699999809265137]
+[ImgEditor] Tono entregado: L=132.1 (referencia L=140.9, residual=+8.8)
+[ImgEditor] Borde del cuerpo armonizado con la foto
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.0%
+[ImgEditor] Verificación del objetivo: «shoes» residual 87% pero la piel entregada cumple (72%); se acepta por piel
+[ImgEditor] Piel en la zona: parche 36% → 75%; entregada 72%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.0%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[2026-12-14 08:59:21,945] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 08:59:25,186] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] CLIPSeg persona: cov=18.6% (una inferencia)
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.0%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.0%
+[ImgEditor] Verificación del objetivo: «shoes» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] Objetivo residual tras ruta descrita (aceptación): se reintenta con la ruta directa
+[ImgEditor] Validación visual falló en ruta descrita: el objetivo «shoes» sigue medido en la foto
+[ImgEditor] Reintentando con mayor fuerza para 'The woman must go without shoes'
+[CLIPSeg] Máscara OK para 'a photo of The woman': cobertura=15.0%
+[CLIPSeg] Máscara OK para 'a photo of la mujer': cobertura=14.0%
+[ImgEditor] Sujeto 1/1 medido, cobertura=26.3%: The woman must go without shoes
+[2026-12-14 08:59:30,162] INFO - [ClothingSegmenter] Modelo descargado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] VRAM servidor: 6456MB libres de 8192MB — reutilizando modelo
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'ir sin zapatos': cobertura=0.6%
+[CLIPSeg] Máscara OK para 'go without shoes': cobertura=1.0%
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (0.7%, 0 px fuera de la silueta)
+[ImgEditor] Fuera de la persona el color a medias no entra (-115123 px); solo el color del pico
+[ImgEditor] La superficie continuada entra 3086 px de piel de una cara que la zona medida no tocó; se queda en la zona medida
+[ImgEditor] El pelo de la misma cabeza entra en la zona (+568 px); la cara bajo la línea de ojos y las caras ajenas quedan fuera
+[ImgEditor] La zona del cuerpo sigue por la misma superficie (8725 px); la persona no entra entera
+[ImgEditor] Región medida a 622x826 con la foto alrededor (1.7% de máscara); fuera de esa ventana no entra
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucción manda; solo la zona medida del cuerpo
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 622x826 -> 896x1184 (1.06 MP)
+[FluxClient] LongCat Turbo CFG=1: omitida codificación negativa redundante
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=index_timestep_zero, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '11', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/12 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-14 08:59:41,671] INFO - Websocket connected
+[ComfyUI] ImageToMask | 0% | paso 0/12 | transcurrido 0:01 | último evento WS hace 0.1s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/12 | transcurrido 0:02 | último evento WS hace 0.8s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/12 | transcurrido 0:03 | último evento WS hace 0.5s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 0:10 | último evento WS hace 0.8s | HTTP máx 0.03s | callback máx 0.00s
+[FluxClient] Muestreando (15s)
+[ComfyUI] Muestreando | 0% | paso 0/12 | transcurrido 0:18 | último evento WS hace 9.0s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando paso 1/12 | 8% | paso 1/12 | transcurrido 0:23 | último evento WS hace 0.4s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/12 | 17% | paso 2/12 | transcurrido 0:27 | último evento WS hace 0.7s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 2/12 (30s)
+[ComfyUI] Muestreando paso 3/12 | 25% | paso 3/12 | transcurrido 0:31 | último evento WS hace 0.8s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/12 | 33% | paso 4/12 | transcurrido 0:34 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/12 | 42% | paso 5/12 | transcurrido 0:39 | último evento WS hace 0.4s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/12 | 50% | paso 6/12 | transcurrido 0:43 | último evento WS hace 0.5s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 6/12 (45s)
+[ComfyUI] Muestreando paso 7/12 | 58% | paso 7/12 | transcurrido 0:47 | último evento WS hace 0.7s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 8/12 | 67% | paso 8/12 | transcurrido 0:51 | último evento WS hace 0.9s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 9/12 | 75% | paso 9/12 | transcurrido 0:54 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/12 | 83% | paso 10/12 | transcurrido 0:58 | último evento WS hace 0.4s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 10/12 (60s)
+[ComfyUI] Muestreando paso 11/12 | 92% | paso 11/12 | transcurrido 1:02 | último evento WS hace 0.8s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Decodificando VAE | 100% | paso 12/12 | transcurrido 1:06 | último evento WS hace 0.7s | HTTP máx 0.70s | callback máx 0.00s
+[ComfyUI] Guardando imagen | 100% | paso 12/12 | transcurrido 1:07 | último evento WS hace 0.0s | HTTP máx 0.70s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 12/12 | transcurrido 1:07 | último evento WS hace 0.3s | HTTP máx 0.70s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | LoadImage 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 7s | KSampler 56s | VAEDecode 2s | SaveImage 0s | 3.9s/paso ×12
+[ComfyUI] Tiempos: cliente monotónico=67.672s | reloj pared=67.672s | servidor=67.399s | HTTP máx=0.703s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6527MB de 8192MB)
+[FluxClient] Generación completa. std=61.11, mean=135.59
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara VACÍA para 'ir sin zapatos' (cobertura=0.00%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara VACÍA para 'go without shoes' (cobertura=0.12%) — devuelvo None (evita inpaint gris)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 217 niveles, umbral Otsu=89, respuesta en 23.5% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 0.4% del recorte (3 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (8725 px); el resto de la persona se conserva
+[ImgEditor] Pegado con borde suave: 1px de feather (1.7% del recorte); transición mínima en el contorno
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[INFO] Inicializando FaceAnalysis con CPU (fallback)...
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[2026-12-14 09:00:58,898] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-14 09:01:02,435] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] CLIPSeg persona: cov=18.6% (una inferencia)
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=0.8%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[CLIPSeg] Máscara OK para 'shoes': cobertura=0.8%
+[ImgEditor] Verificación del objetivo: «shoes» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo «shoes» sigue medido en la foto (cumplimiento visual no verificado)
+RESULT {"case": "latest", "source": "diagnostics\\out\\editor_zone_real_20261214\\v51564\\source.png", "source_sha256": "2a263ece897914c3afeacee49527ac5d902ccea8bd35d1e58a8be401b7bee067", "prompt": "la mujer debe ir sin zapatos", "scope": "clothing", "seed": 424242, "user_visual_acceptance": "pending", "note": "OK (69s) | cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo «shoes» sigue medido en la foto (cumplimiento visual no verificado)", "compliance": {"compliant": false, "source": "measured_removal", "detail": "el objetivo «shoes» sigue medido en la foto"}, "result_size": [880, 1168], "changed_pixels": 8723, "changed_bbox": [362, 879, 503, 998], "seconds": 218.66}
+CASE first
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Selector «clothing»: eje body elevado (medición fuerte de «body» coincide)
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CUDAExecutionProvider', 'CPUExecutionProvider'], with options: {'CUDAExecutionProvider': {'device_id': '0', 'has_user_compute_stream': '0', 'cudnn_conv1d_pad_to_nc1d': '0', 'user_compute_stream': '0', 'gpu_external_alloc': '0', 'gpu_mem_limit': '18446744073709551615', 'enable_cuda_graph': '0', 'gpu_external_free': '0', 'gpu_external_empty_cache': '0', 'arena_extend_strategy': 'kNextPowerOfTwo', 'cudnn_conv_algo_search': 'HEURISTIC', 'do_copy_in_default_stream': '1', 'cudnn_conv_use_max_workspace': '1', 'tunable_op_enable': '0', 'tunable_op_tuning_enable': '0', 'tunable_op_max_tuning_duration_ms': '0', 'enable_skip_layer_norm_strict_mode': '0', 'prefer_nhwc': '0', 'use_ep_level_unified_stream': '0', 'use_tf32': '1', 'sdpa_kernel': '0', 'fuse_conv_bias': '0'}, 'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 53 años (2 cara(s))
+[ImgEditor] Composición: fullbody (face_ratio=0.011, top=0.11)
+[Translate:Local] 'la mujer debe ir sin zapatos...' -> 'The woman must go without shoes...'
+[ImgEditor] Selector «clothing»: eje body elevado
+[CLIPSeg] Máscara OK para 'The woman': cobertura=21.2%
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[2026-12-14 09:01:12,818] INFO - [ClothingSegmenter] Procesando 16 prompts localmente...
+[2026-12-14 09:01:13,204] INFO - [ClothingSegmenter] ✅ Máscara local generada
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Objetivo «shoes»: medido a foto completa (15108 px); la zona es el objeto medido
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Objetivo local «shoes» medido en la persona: 15108 px (6.9 % de ella)
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Sin selección: «shoes» localizado y medido en la foto → zona local del objetivo (parte baja de la persona)
+[CLIPSeg] Máscara VACÍA para 'ir sin zapatos' (cobertura=0.12%) — devuelvo None (evita inpaint gris)
+[CLIPSeg] Máscara OK para 'go without shoes': cobertura=0.6%
+[ImgEditor] Sin selección: objetivo medido + estado «go without shoes» → zona unida (15108 px)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: «The woman» localizada (217576 px) → zona medida de «shoes» (15108 px)
+[FACE] FaceAnalysis CUDA liberado
+[2026-12-14 09:01:14,007] INFO - [ClothingSegmenter] Modelo descargado
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] VRAM servidor: 6527MB libres de 8192MB — reutilizando modelo
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local del objetivo: Remove the shoes completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → motor con visión (LongCat), zona=zona medida de «shoes», cuerpo=True, dirección=uncover, motor del desplegable=longcat (el resto de la foto se conserva)
+[ImgEditor] Sin selección: motor con visión (LongCat) denoise=1.00, guidance=3.5
+[ImgEditor] Zona dividida en 2 componentes: presupuesto efectivo 3 pasadas (max_passes + 1 de la division)
+[ImgEditor] Sin selección: zona medida en 2 componentes separados (8918, 6190 px); una pasada por componente a su resolución
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat) 1/2 en el recorte de la zona medida (223, 319) → (544, 768), denoise=1.00
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 544x768 -> 864x1216 (1.05 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-14 09:01:30,073] INFO - Websocket connected
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.4s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:03 | último evento WS hace 1.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:07 | último evento WS hace 0.7s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 0:15 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 1/24 (15s)
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 0:17 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 0:19 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 0:21 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 0:23 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 0:25 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 0:27 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 0:29 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 8/24 (30s)
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 0:31 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 0:33 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 0:35 | último evento WS hace 0.3s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 0:37 | último evento WS hace 0.3s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 0:40 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 0:42 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 0:44 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 15/24 (45s)
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 0:46 | último evento WS hace 0.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 0:48 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 0:50 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 0:53 | último evento WS hace 1.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 0:55 | último evento WS hace 1.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 0:56 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 0:58 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 1:00 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 23/24 (60s)
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 1:02 | último evento WS hace 0.1s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 1:04 | último evento WS hace 0.5s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 1:04 | último evento WS hace 0.5s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 4s | KSampler 56s | VAEDecode 2s | SaveImage 0s | 2.1s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=64.641s | reloj pared=64.652s | servidor=64.168s | HTTP máx=0.062s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6490MB de 8192MB)
+[FluxClient] Generación completa. std=42.46, mean=189.84
+[ImgEditor] Armonización de tono Lab shift=[-11.5, 7.099999904632568, -1.600000023841858]
+[ImgEditor] Armonización de fondo Lab shift=[60.5, -11.600000381469727, -10.899999618530273]
+[ImgEditor] Tono entregado: L=143.6 (referencia L=185.7, residual=+42.1)
+[ImgEditor] Armonización iterativa de tono (pasada 1): shift=[42.099998474121094, 2.0, -6.199999809265137] residual L=+42.1
+[ImgEditor] Armonización iterativa de tono (pasada 2): shift=[18.600000381469727, 1.0, -2.0999999046325684] residual L=+18.6
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Verificación del objetivo: «shoes» residual 91% pero la piel entregada cumple (64%); se acepta por piel
+[ImgEditor] Piel en la zona: parche 52% → 72%; entregada 64%
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+[ImgEditor] Superficie rellenada con LaMa para Qwen: «shoes» no se le enseña
+[ImgEditor] Sin selección: motor con visión (LongCat) 2/2 en el recorte de la zona medida (167, 272) → (464, 768), denoise=1.00
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 464x768 -> 800x1312 (1.05 MP)
+[FluxClient] LongCat edición fuerte: sujeto medido, el resto de la foto se conserva
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=none, drop_img_ref=False, mask=foto, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '14', '15', '16', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/24 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-14 09:02:48,283] INFO - Websocket connected
+[ComfyUI] Codificando foto (VAE) | 0% | paso 0/24 | transcurrido 0:01 | último evento WS hace 0.3s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/24 | transcurrido 0:02 | último evento WS hace 0.8s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:06 | último evento WS hace 0.2s | HTTP máx 0.03s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/24 | transcurrido 0:14 | último evento WS hace 8.5s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando (15s)
+[ComfyUI] Muestreando paso 1/24 | 4% | paso 1/24 | transcurrido 0:17 | último evento WS hace 1.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/24 | 8% | paso 2/24 | transcurrido 0:19 | último evento WS hace 1.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/24 | 12% | paso 3/24 | transcurrido 0:21 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 4/24 | 17% | paso 4/24 | transcurrido 0:23 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/24 | 21% | paso 5/24 | transcurrido 0:25 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/24 | 25% | paso 6/24 | transcurrido 0:27 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 7/24 | 29% | paso 7/24 | transcurrido 0:29 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 7/24 (30s)
+[ComfyUI] Muestreando paso 8/24 | 33% | paso 8/24 | transcurrido 0:31 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 9/24 | 38% | paso 9/24 | transcurrido 0:33 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 10/24 | 42% | paso 10/24 | transcurrido 0:35 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 11/24 | 46% | paso 11/24 | transcurrido 0:37 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 12/24 | 50% | paso 12/24 | transcurrido 0:40 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 13/24 | 54% | paso 13/24 | transcurrido 0:42 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 14/24 | 58% | paso 14/24 | transcurrido 0:44 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 14/24 (45s)
+[ComfyUI] Muestreando paso 15/24 | 62% | paso 15/24 | transcurrido 0:46 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 16/24 | 67% | paso 16/24 | transcurrido 0:48 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 17/24 | 71% | paso 17/24 | transcurrido 0:50 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 18/24 | 75% | paso 18/24 | transcurrido 0:52 | último evento WS hace 0.6s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 19/24 | 79% | paso 19/24 | transcurrido 0:54 | último evento WS hace 0.7s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 20/24 | 83% | paso 20/24 | transcurrido 0:56 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 21/24 | 88% | paso 21/24 | transcurrido 0:58 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Muestreando paso 22/24 | 92% | paso 22/24 | transcurrido 1:00 | último evento WS hace 0.8s | HTTP máx 0.05s | callback máx 0.00s
+[FluxClient] Muestreando paso 22/24 (60s)
+[ComfyUI] Muestreando paso 23/24 | 96% | paso 23/24 | transcurrido 1:02 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Decodificando VAE | 100% | paso 24/24 | transcurrido 1:04 | último evento WS hace 0.9s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Guardando imagen | 100% | paso 24/24 | transcurrido 1:05 | último evento WS hace 0.0s | HTTP máx 0.05s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 24/24 | transcurrido 1:06 | último evento WS hace 0.0s | HTTP máx 0.31s | callback máx 0.00s
+[ComfyUI] Fases: ImageToMask 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 5s | KSampler 58s | VAEDecode 2s | SaveImage 0s | 2.1s/paso ×24
+[ComfyUI] Tiempos: cliente monotónico=66.109s | reloj pared=66.102s | servidor=65.765s | HTTP máx=0.312s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 6490MB de 8192MB)
+[FluxClient] Generación completa. std=35.59, mean=191.43
+[ImgEditor] Armonización de tono Lab shift=[-12.0, 7.900000095367432, 4.400000095367432]
+[ImgEditor] Armonización de fondo Lab shift=[33.0, -7.5, -4.699999809265137]
+[ImgEditor] Tono entregado: L=150.2 (referencia L=186.7, residual=+36.5)
+[ImgEditor] Armonización iterativa de tono (pasada 1): shift=[36.5, 4.5, -0.4000000059604645] residual L=+36.5
+[ImgEditor] Armonización iterativa de tono (pasada 2): shift=[12.300000190734863, 1.899999976158142, 0.5] residual L=+12.3
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Verificación del objetivo: el objetivo «shoes» sigue medido en la zona (4802 px, 78 % de lo medido antes): el motor no lo quitó
+[ImgEditor] Piel en la zona: parche 75% → 60%; entregada 46%
+[ImgEditor] Verificación del estado: el área medida no muestra piel descubierta (parche 75% → 60%, entregada 46%): el motor no lo quitó
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Primera pasada sin piel suficiente y sin zona de objetivo menor: no se reintenta la misma ruta
+[ImgEditor] Objetivo residual tras ruta descrita: se reintenta con la ruta directa
+RESULT {"case": "first", "source": ".autodeep_temp\\da85813d66a01254e94ada700cfa0f4762ef16d750fd69078a664acdf96206ca\\.trashed-1770561061-grok_image_xrgwdtt.jpg", "source_sha256": "9ed67d4112d1dfe6c9d37c494d9225cd58a5cfbc82752616dc841612a9e4d06c", "prompt": "la mujer debe ir sin zapatos", "scope": "clothing", "seed": 424242, "user_visual_acceptance": "pending", "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «shoes»; el resto de la foto se conserva | OK (65s) | OK (67s) | el objetivo «shoes» sigue medido en la zona (4802 px, 78 % de lo medido antes): el motor no lo quitó | el área medida no muestra piel descubierta (parche 75% → 60%, entregada 46%): el motor no lo quitó | cumplimiento visual no verificado (sin presupuesto para la ruta directa)", "compliance": {"compliant": false, "source": "measured_removal", "detail": "el objetivo pedido sigue medido tras la ruta descrita; sin presupuesto para la ruta directa"}, "result_size": [832, 1232], "changed_pixels": 35080, "changed_bbox": [169, 958, 467, 1179], "seconds": 171.97}
+[CLIPSeg] Modelo descargado de VRAM (se recarga solo si otra edición necesita máscara)
+[ImgEditor] VRAM antes de ComfyUI: libre=7060MB de 8192MB, reservada por PyTorch local=20MB
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU

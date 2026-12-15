@@ -1,0 +1,156 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+CASE features Change the astronaut's hair to black
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[DEBUG] detect_comfyui_port() llamado
+[DEBUG] Verificando puerto 8188 (fijo nuestro)...
+[DEBUG] Checking port 8188...
+[DEBUG] Puerto 8188: socket conectado exitosamente (127.0.0.1) - retornar True
+[ComfyLauncher] ✓ NUESTRO ComfyUI detectado en puerto 8188
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Selector ignorado: medición fuerte de «region» frente a la categoría «features»
+[INFO] Iniciando FaceAnalysis...
+[INFO] Inicializando FaceAnalysis...
+D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\albumentations\check_version.py:147: UserWarning: Error fetching version info <urlopen error timed out>
+  data = fetch_version_info()
+[INFO] Root de modelos: D:\PROJECTS\AUTOAUTO\models
+*************** EP Error ***************
+EP Error E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:129 onnxruntime::CudaCall E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:121 onnxruntime::CudaCall CUDA failure 100: no CUDA-capable device is detected ; GPU=-1 ; hostname=DESKTOP-33B27GN ; file=E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_execution_provider.cc ; line=282 ; expr=cudaSetDevice(info_.device_id); 
+
+ when using ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+*************** EP Error ***************
+EP Error E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:129 onnxruntime::CudaCall E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:121 onnxruntime::CudaCall CUDA failure 100: no CUDA-capable device is detected ; GPU=-1 ; hostname=DESKTOP-33B27GN ; file=E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_execution_provider.cc ; line=282 ; expr=cudaSetDevice(info_.device_id); 
+
+ when using ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+*************** EP Error ***************
+EP Error E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:129 onnxruntime::CudaCall E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:121 onnxruntime::CudaCall CUDA failure 100: no CUDA-capable device is detected ; GPU=-1 ; hostname=DESKTOP-33B27GN ; file=E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_execution_provider.cc ; line=282 ; expr=cudaSetDevice(info_.device_id); 
+
+ when using ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+*************** EP Error ***************
+EP Error E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:129 onnxruntime::CudaCall E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:121 onnxruntime::CudaCall CUDA failure 100: no CUDA-capable device is detected ; GPU=-1 ; hostname=DESKTOP-33B27GN ; file=E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_execution_provider.cc ; line=282 ; expr=cudaSetDevice(info_.device_id); 
+
+ when using ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+*************** EP Error ***************
+EP Error E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:129 onnxruntime::CudaCall E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_call.cc:121 onnxruntime::CudaCall CUDA failure 100: no CUDA-capable device is detected ; GPU=-1 ; hostname=DESKTOP-33B27GN ; file=E:\_work\1\s\onnxruntime\core\providers\cuda\cuda_execution_provider.cc ; line=282 ; expr=cudaSetDevice(info_.device_id); 
+
+ when using ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis listo (1024x1024, thresh=0.1)
+[INFO] FaceAnalysis listo
+[ImgEditor] Edad detectada: 63 años (1 cara(s))
+[ImgEditor] Composición: midshot (face_ratio=0.041, top=0.11)
+[ImgEditor] Análisis semántico desactivado — params por defecto
+[ImgEditor] Dynamic Params: Mag=0.58, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: Change the astronaut's hair to black. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment.
+[ImgEditor] Auto age-preservation (age=63)
+[ImgEditor] Target: subject (Global: True)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: Change the astronaut's hair to black. Keep the face, identity, composition, background and style unchanged. Only apply the requested adjustment. The person appears to be around 63 years old. Preserve all natural age characteristics: wrinkles, fine lines, skin texture, age spots, and mature appearance. Do not smooth or remove any aging features.
+[ImgEditor] Edición global detectada (sin máscara)
+[ImgEditor] Iniciando generación con motor: longcat
+[FACE] FaceAnalysis CUDA liberado
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Unload sincrono (VRAM baja (5012MB libres)): OK — 7078MB libres de 8192MB
+[ImgEditor] Enviando a ComfyUI (longcat, version=LongCat-Image-Edit-Turbo-Q4_K_S.gguf)...
+[ImgEditor] Kontext ref=index
+[ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
+[FluxClient] Resolución efectiva LongCat: 512x512 -> 1024x1024 (1.05 MP)
+[FluxClient] LongCat Turbo CFG=1: omitida codificación negativa redundante
+[FluxClient] LongCat edit workflow: cfg=1.0, denoise=1.00, ref=index, drop_img_ref=False, mask=global, nodes=['1', '2', '3', '4', '5', '6', '8', '9', '10', '11', '17']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/8 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-13 11:09:38,343] INFO - Websocket connected
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/8 | transcurrido 0:01 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Codificando texto+imagen (Qwen VL) | 0% | paso 0/8 | transcurrido 0:09 | último evento WS hace 8.2s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 0:12 | último evento WS hace 0.8s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando (15s)
+[ComfyUI] Muestreando | 0% | paso 0/8 | transcurrido 0:20 | último evento WS hace 9.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 1/8 | 12% | paso 1/8 | transcurrido 0:20 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 2/8 | 25% | paso 2/8 | transcurrido 0:24 | último evento WS hace 0.4s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 3/8 | 38% | paso 3/8 | transcurrido 0:27 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 3/8 (30s)
+[ComfyUI] Muestreando paso 4/8 | 50% | paso 4/8 | transcurrido 0:31 | último evento WS hace 0.5s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 5/8 | 62% | paso 5/8 | transcurrido 0:35 | último evento WS hace 0.0s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 6/8 | 75% | paso 6/8 | transcurrido 0:39 | último evento WS hace 0.5s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Muestreando paso 7/8 | 88% | paso 7/8 | transcurrido 0:43 | último evento WS hace 1.0s | HTTP máx 0.06s | callback máx 0.00s
+[FluxClient] Muestreando paso 7/8 (45s)
+[ComfyUI] Decodificando VAE | 100% | paso 8/8 | transcurrido 0:46 | último evento WS hace 0.4s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Guardando imagen | 100% | paso 8/8 | transcurrido 0:48 | último evento WS hace 0.8s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Completado | 100% | paso 8/8 | transcurrido 0:48 | último evento WS hace 0.9s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Fases: LoadImage 0s | VAEEncode 1s | TextEncodeQwenImageEditPlus 10s | KSampler 35s | VAEDecode 2s | SaveImage 0s | 3.6s/paso ×8
+[ComfyUI] Tiempos: cliente monotónico=48.546s | reloj pared=48.558s | servidor=47.689s | HTTP máx=0.062s | callback máx=0.000s
+[FluxClient] Modelo residente para reutilización (VRAM libre: 5012MB de 8192MB)
+[FluxClient] Generación completa. std=83.98, mean=112.02
+[INFO] Inicializando FaceAnalysis con CPU (fallback)...
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
+[ImgEditor] Resolución de salida: 1024x1024 (modelo 1024x1024, original 512x512)
+[ImgEditor] Acabado TOP post-edit (LongCat pulido + caras)
+[QualityFinisher] Análisis adaptativo tier=HD 1024×1024: plan=restaurar route=naturalidad-global poster=0.61 rest=0.92 nit=0.08 up=0.41 engine=ESRGAN x2 clahe=off | tiles=omit tex=0% dep=56% sharpen=1.25
+[TopTier] Post-edit TOP — mag=0.58 poster=0.61 body=False
+[FluxClient] Cambio de versión LongCat-Image-Edit-Turbo-Q4_K_S.gguf -> flux1-kontext-dev-Q4_K_M.gguf (VRAM servidor antes: 5012MB de 8192MB)
+[FluxClient] Unload sincrono (cambio de versión LongCat-Image-Edit-Turbo-Q4_K_S.gguf -> flux1-kontext-dev-Q4_K_M.gguf): OK — 7078MB libres de 8192MB
+[TopTier] Kontext pulido edit — denoise=0.27, steps=16, poster=0.61, mag=0.58
+[FluxClient] FLUX.1 Kontext dev workflow (FluxGuidance + euler): guidance=3.0, steps=20, EDIT ref=offset, nodes=['1', '2', '3', '4', '5d', '5e', '5', '6', '6g', '6r', '6m', '7', '8', '9', '10']
+[ComfyUI] En cola ComfyUI | 0% | paso 0/20 | transcurrido 0:00 | sin eventos WS | HTTP máx 0.00s | callback máx 0.00s
+[FluxClient] En cola ComfyUI (0s)
+[2026-12-13 11:10:34,992] INFO - Websocket connected
+[ComfyUI] Cargando modelos | 0% | paso 0/20 | transcurrido 0:02 | último evento WS hace 0.3s | HTTP máx 0.06s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:10 | último evento WS hace 0.9s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (15s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:19 | último evento WS hace 9.1s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:27 | último evento WS hace 17.5s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (30s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:35 | último evento WS hace 25.7s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:43 | último evento WS hace 33.9s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (45s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 0:51 | último evento WS hace 42.0s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:00 | último evento WS hace 50.2s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (60s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:08 | último evento WS hace 58.4s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (75s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:16 | último evento WS hace 66.5s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:24 | último evento WS hace 74.8s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (90s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:32 | último evento WS hace 82.9s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:40 | último evento WS hace 91.1s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (105s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:49 | último evento WS hace 99.3s | HTTP máx 0.22s | callback máx 0.00s
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 1:57 | último evento WS hace 107.5s | HTTP máx 0.22s | callback máx 0.00s
+[FluxClient] Codificando texto (120s)
+[ComfyUI] Codificando texto | 0% | paso 0/20 | transcurrido 2:05 | último evento WS hace 115.7s | HTTP máx 0.22s | callback máx 0.00s

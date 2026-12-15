@@ -44,6 +44,8 @@ def run(prompt, result_marker):
 
     client = Client()
     manager = ImgEditorManager()
+    from roop.img_editor.gen_prompt_config import get_longcat_model_config as _real_longcat
+    longcat_recipe = {**_real_longcat(), "model_file": "test.gguf"}
     focal_calls = []
     focal_output = Image.new("RGB", source.size, (0, 0, 0))
 
@@ -52,6 +54,10 @@ def run(prompt, result_marker):
         return focal_output
 
     with patch.object(manager, "_release_local_gpu_before_comfy"), \
+         patch("ui.tabs.comfy_launcher.is_comfyui_running", return_value=True), \
+         patch("ui.tabs.comfy_launcher.start", side_effect=AssertionError("CPU contract forbids backend startup")), \
+         patch("roop.face_util.get_face_analyser", return_value=None), \
+         patch("roop.face_util.get_face_analyser_cpu", return_value=None), \
          patch.object(manager, "_get_clipseg_masker", return_value=SimpleNamespace(
              generate_mask=lambda _img, q: target if q == "spoon" else None)), \
          patch.object(manager, "_continue_measured_region", return_value=target), \
@@ -63,7 +69,7 @@ def run(prompt, result_marker):
          patch("roop.img_editor.lama_inpaint.is_available", return_value=True), \
          patch("roop.img_editor.lama_inpaint.lama_inpaint", return_value=changed), \
          patch("roop.img_editor.img_editor_manager.get_longcat_model_config",
-               return_value={"model_file": "test.gguf"}, create=True):
+               return_value=longcat_recipe, create=True):
         output, message, _ = manager.generate_intelligent(
             original, prompt, engine="longcat", use_semantic=False,
             use_rewriter=False, enhance_faces=False,

@@ -1,0 +1,7 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+RESULT [{"raw": "ui\\tob\\ComfyUI\\output\\FastEdit_01759_.png", "query": "The woman", "crop_share": 0.0031149301825993555, "write_share": 0.0, "min_probability": 5.0039743655361235e-05, "max_probability": 0.4815135598182678}, {"raw": "ui\\tob\\ComfyUI\\output\\FastEdit_01759_.png", "query": "person", "crop_share": 0.15012531328320802, "write_share": 0.5972655007949126, "min_probability": 7.780978921800852e-05, "max_probability": 0.666831374168396}]

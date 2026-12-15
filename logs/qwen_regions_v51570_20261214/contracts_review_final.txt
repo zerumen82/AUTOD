@@ -1,0 +1,88 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: sujeto medido sin cara dentro; se usa la cara mas cercana al sujeto para obedecer el prompt
+[ImgEditor] Sin selección: el sujeto medido contiene 2 caras; esta ruta de un solo pase no aplica: se devuelve a la ruta por sujetos
+[ImgEditor] Sin selección: el sujeto medido incluye varias personas; no hay una región inequívoca
+test_ambiguous_described_people_do_not_generate (__main__.RegionalContracts) ... ok
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sin selección: el estado mide su propia zona «ir descalza + go barefoot» (6171 px, 8% de la persona)
+[ImgEditor] Sin selección: «The woman» localizada (82181 px) → zona medida del estado (piel del sujeto) (6171 px)
+[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Sin selección: cambio corporal medido → Qwen Image Edit (qwen21), zona=zona medida del estado (piel del sujeto), cuerpo=True, dirección=uncover, motor del desplegable=qwen_edit (el resto de la foto se conserva)
+[ImgEditor] Sin selección: Qwen Image Edit (qwen21) pasos=8, denoise=1.00, guidance=1.0
+test_described_qwen_uses_native_recipe_and_keeps_exterior_after_finish (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[ImgEditor] DEBUG omitted: Qwen Image Edit (qwen21) no produjo una imagen: inference failed
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+test_explicit_qwen_respects_shared_budget (__main__.RegionalContracts) ... ok
+[ImgEditor] Solicitud recibida prompt='Edit' engine=qwen_edit calidad=False acabado=False categoria=clothing origen=?
+[ImgEditor] Iteracion autoregresiva 1/1
+[ImgEditor] Imagen guardada: C:\Users\INdaHouse\AppData\Local\Temp\tmpazc6vegj\edit_1797260738.png
+test_explicit_qwen_survives_category_in_real_ui_callback (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+[ImgEditor] DEBUG omitted: Qwen Image Edit (qwen21) no produjo una imagen: inference failed
+test_generation_failure_keeps_original_without_another_engine (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right'], engine=qwen_edit
+[ImgEditor] Selección: cambio de apariencia medido sobre la cabeza seleccionada → recorte con contexto y texto medido (la zona marcada es lo que se escribe)
+[ImgEditor] Borde de cabeza armonizado con la foto
+test_head_clone_and_destructive_finish_restore_exterior (__main__.RegionalContracts) ... ok
+test_measured_qwen_result_cannot_fall_back_to_full_frame (__main__.RegionalContracts) ... ok
+test_painted_mask_invalid_size_keeps_source_without_loading (__main__.RegionalContracts) ... ok
+test_painted_mask_public_entry_survives_destructive_finish (__main__.RegionalContracts) ... ok
+test_painted_qwen_respects_shared_budget (__main__.RegionalContracts) ... ok
+test_precancel_never_generates (__main__.RegionalContracts) ... ok
+test_qwen_model_and_recipe_follow_settings (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['object'], engine=qwen_edit
+[ImgEditor] Selección: cambio corporal medido (dirección=uncover, intensidad=0.00) → zona de ropa medida (51000 px)
+[ImgEditor] Selección: cambio corporal medido → Qwen Image Edit (qwen21) con máscara, el prompt se escribe en la zona de ropa medida (el resto de la foto se conserva)
+test_selected_body_keeps_qwen_and_other_person (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+test_selected_object_uses_qwen_and_preserves_exterior (__main__.RegionalContracts) ... ok
+[ImgEditor] Sin selección: motor con visión en el recorte de la zona medida (136, 106) → (768, 592), denoise=1.00
+test_source_reference_keeps_geometry_and_skips_harmonization (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+[ImgEditor] DEBUG omitted: la foto cambió; el análisis ya no corresponde
+test_stale_selection_never_loads_or_generates (__main__.RegionalContracts) ... ok
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['head-right', 'small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['head-right', 'small-object'], engine=qwen_edit
+[ImgEditor] Selección: la instrucción no tiene ninguna señal medida; se avisa en el resultado
+test_two_selected_regions_and_other_person_stay_protected (__main__.RegionalContracts) ... ok
+[ImgEditor] Sin selección: motor con visión en el recorte de la zona medida (136, 106) → (768, 592), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+test_vision_pass_returns_measured_write_support_and_protects_heads (__main__.RegionalContracts) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.396s
+
+OK

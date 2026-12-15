@@ -1,0 +1,794 @@
+[
+  {
+    "progress": 0,
+    "elapsed": 0.0,
+    "timing": {
+      "http_max_seconds": 0.0,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": null,
+    "ws_connected": false,
+    "phase": "En cola ComfyUI"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 1.0789999999979045,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.7189999999973224,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 2.1410000000032596,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.7810000000026776,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 3.1719999999913853,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.811999999990803,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 4.2039999999979045,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 3.8439999999973224,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 5.2189999999973224,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 4.85899999999674,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 6.235000000000582,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 5.875,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 7.25,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 6.889999999999418,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 8.26600000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 7.9060000000026776,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 9.26600000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 8.906000000002678,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 10.296999999991385,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 9.936999999990803,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 11.312999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 10.952999999994063,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 12.328999999997905,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 11.968999999997322,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 13.343999999997322,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 12.98399999999674,
+    "ws_connected": true,
+    "phase": "TextEncodeQwenImage21"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 14.360000000000582,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.32800000000861473,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 15.375,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.3430000000080327,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 16.406999999991967,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.375,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 17.421999999991385,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 3.389999999999418,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 18.485000000000582,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 4.453000000008615,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 19.51600000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 5.484000000011292,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 20.562999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 6.5310000000026776,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 21.610000000000582,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 7.578000000008615,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 22.64100000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 8.609000000011292,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 23.687999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 9.656000000002678,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 24.75,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 10.718000000008033,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 25.781999999991967,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 11.75,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.0,
+    "step": 0,
+    "total": 0,
+    "eta": 0,
+    "elapsed": 26.812999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 12.781000000002678,
+    "ws_connected": true,
+    "phase": "Muestreando"
+  },
+  {
+    "running": true,
+    "progress": 0.125,
+    "step": 1,
+    "total": 8,
+    "eta": 0,
+    "elapsed": 27.828999999997905,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.6100000000005821,
+    "ws_connected": true,
+    "phase": "Muestreando paso 1/8"
+  },
+  {
+    "running": true,
+    "progress": 0.125,
+    "step": 1,
+    "total": 8,
+    "eta": 0,
+    "elapsed": 28.843999999997322,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.625,
+    "ws_connected": true,
+    "phase": "Muestreando paso 1/8"
+  },
+  {
+    "running": true,
+    "progress": 0.125,
+    "step": 1,
+    "total": 8,
+    "eta": 0,
+    "elapsed": 29.875,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.6560000000026776,
+    "ws_connected": true,
+    "phase": "Muestreando paso 1/8"
+  },
+  {
+    "running": true,
+    "progress": 0.25,
+    "step": 2,
+    "total": 8,
+    "eta": 19.87799999996787,
+    "elapsed": 30.937999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.40600000000267755,
+    "ws_connected": true,
+    "phase": "Muestreando paso 2/8"
+  },
+  {
+    "running": true,
+    "progress": 0.25,
+    "step": 2,
+    "total": 8,
+    "eta": 19.87799999996787,
+    "elapsed": 31.985000000000582,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.4530000000086147,
+    "ws_connected": true,
+    "phase": "Muestreando paso 2/8"
+  },
+  {
+    "running": true,
+    "progress": 0.25,
+    "step": 2,
+    "total": 8,
+    "eta": 19.87799999996787,
+    "elapsed": 33.01600000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.4840000000112923,
+    "ws_connected": true,
+    "phase": "Muestreando paso 2/8"
+  },
+  {
+    "running": true,
+    "progress": 0.375,
+    "step": 3,
+    "total": 8,
+    "eta": 16.5625,
+    "elapsed": 34.062999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.21899999999732245,
+    "ws_connected": true,
+    "phase": "Muestreando paso 3/8"
+  },
+  {
+    "running": true,
+    "progress": 0.375,
+    "step": 3,
+    "total": 8,
+    "eta": 16.5625,
+    "elapsed": 35.078999999997905,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.235000000000582,
+    "ws_connected": true,
+    "phase": "Muestreando paso 3/8"
+  },
+  {
+    "running": true,
+    "progress": 0.375,
+    "step": 3,
+    "total": 8,
+    "eta": 16.5625,
+    "elapsed": 36.125,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.2810000000026776,
+    "ws_connected": true,
+    "phase": "Muestreando paso 3/8"
+  },
+  {
+    "running": true,
+    "progress": 0.5,
+    "step": 4,
+    "total": 8,
+    "eta": 13.27066666665875,
+    "elapsed": 37.171999999991385,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.0,
+    "ws_connected": true,
+    "phase": "Muestreando paso 4/8"
+  },
+  {
+    "running": true,
+    "progress": 0.5,
+    "step": 4,
+    "total": 8,
+    "eta": 13.27066666665875,
+    "elapsed": 38.21899999999732,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.0470000000059372,
+    "ws_connected": true,
+    "phase": "Muestreando paso 4/8"
+  },
+  {
+    "running": true,
+    "progress": 0.5,
+    "step": 4,
+    "total": 8,
+    "eta": 13.27066666665875,
+    "elapsed": 39.28199999999197,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.110000000000582,
+    "ws_connected": true,
+    "phase": "Muestreando paso 4/8"
+  },
+  {
+    "running": true,
+    "progress": 0.5,
+    "step": 4,
+    "total": 8,
+    "eta": 13.27066666665875,
+    "elapsed": 40.312999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 3.1410000000032596,
+    "ws_connected": true,
+    "phase": "Muestreando paso 4/8"
+  },
+  {
+    "running": true,
+    "progress": 0.625,
+    "step": 5,
+    "total": 8,
+    "eta": 9.960750000002008,
+    "elapsed": 41.36000000000058,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.8600000000005821,
+    "ws_connected": true,
+    "phase": "Muestreando paso 5/8"
+  },
+  {
+    "running": true,
+    "progress": 0.625,
+    "step": 5,
+    "total": 8,
+    "eta": 9.960750000002008,
+    "elapsed": 42.39100000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.8910000000032596,
+    "ws_connected": true,
+    "phase": "Muestreando paso 5/8"
+  },
+  {
+    "running": true,
+    "progress": 0.625,
+    "step": 5,
+    "total": 8,
+    "eta": 9.960750000002008,
+    "elapsed": 43.437999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.937999999994645,
+    "ws_connected": true,
+    "phase": "Muestreando paso 5/8"
+  },
+  {
+    "running": true,
+    "progress": 0.75,
+    "step": 6,
+    "total": 8,
+    "eta": 6.637599999998929,
+    "elapsed": 44.46899999999732,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.6560000000026776,
+    "ws_connected": true,
+    "phase": "Muestreando paso 6/8"
+  },
+  {
+    "running": true,
+    "progress": 0.75,
+    "step": 6,
+    "total": 8,
+    "eta": 6.637599999998929,
+    "elapsed": 45.5,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.687000000005355,
+    "ws_connected": true,
+    "phase": "Muestreando paso 6/8"
+  },
+  {
+    "running": true,
+    "progress": 0.75,
+    "step": 6,
+    "total": 8,
+    "eta": 6.637599999998929,
+    "elapsed": 46.546999999991385,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.7339999999967404,
+    "ws_connected": true,
+    "phase": "Muestreando paso 6/8"
+  },
+  {
+    "running": true,
+    "progress": 0.875,
+    "step": 7,
+    "total": 8,
+    "eta": 3.320333333334323,
+    "elapsed": 47.59399999999732,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.4529999999940628,
+    "ws_connected": true,
+    "phase": "Muestreando paso 7/8"
+  },
+  {
+    "running": true,
+    "progress": 0.875,
+    "step": 7,
+    "total": 8,
+    "eta": 3.320333333334323,
+    "elapsed": 48.64100000000326,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.5,
+    "ws_connected": true,
+    "phase": "Muestreando paso 7/8"
+  },
+  {
+    "running": true,
+    "progress": 0.875,
+    "step": 7,
+    "total": 8,
+    "eta": 3.320333333334323,
+    "elapsed": 49.71899999999732,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 2.577999999994063,
+    "ws_connected": true,
+    "phase": "Muestreando paso 7/8"
+  },
+  {
+    "running": true,
+    "progress": 1.0,
+    "step": 8,
+    "total": 8,
+    "eta": 0.0,
+    "elapsed": 50.75,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.031000000002677552,
+    "ws_connected": true,
+    "phase": "Decodificando VAE"
+  },
+  {
+    "running": true,
+    "progress": 1.0,
+    "step": 8,
+    "total": 8,
+    "eta": 0.0,
+    "elapsed": 51.796999999991385,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 1.0779999999940628,
+    "ws_connected": true,
+    "phase": "Decodificando VAE"
+  },
+  {
+    "running": true,
+    "progress": 1.0,
+    "step": 8,
+    "total": 8,
+    "eta": 0.0,
+    "elapsed": 52.812999999994645,
+    "timing": {
+      "http_max_seconds": 0.0629999999946449,
+      "callback_max_seconds": 0.0
+    },
+    "ws_event_age_seconds": 0.14100000000325963,
+    "ws_connected": true,
+    "phase": "Guardando imagen"
+  },
+  {
+    "done": true,
+    "error": "",
+    "elapsed": 52.953999999997905,
+    "timing": {
+      "http_max_seconds": 0.14100000000325963,
+      "callback_max_seconds": 0.0,
+      "server_seconds": 52.681
+    },
+    "ws_event_age_seconds": 0.28200000000651926,
+    "ws_connected": true,
+    "step": 8,
+    "total": 8,
+    "progress": 1.0,
+    "phase": "Completado"
+  }
+]

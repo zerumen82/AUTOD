@@ -1,0 +1,403 @@
+{
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_camera_neutral_20261110\\before.png",
+  "source_sha256": "74d3ec6cca600b36965c09e909769cea633b52668a183f36ad32f45187784441",
+  "cases": [
+    {
+      "category": "clothing",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Change the astronaut suit to blue",
+      "seed": 424242,
+      "seconds": 206.36,
+      "note": "OK (151s) | cuerpo medido, el resto de la foto se conserva | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 146
+    },
+    {
+      "category": "clothing",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Change the astronaut suit to blue",
+      "seed": 424242,
+      "seconds": 214.55,
+      "note": "OK (173.3s) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 161
+    },
+    {
+      "category": "features",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Change the astronaut's hair to black",
+      "seed": 424242,
+      "seconds": 139.59,
+      "note": "OK (130s) | región medida, el resto de la foto se conserva | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 123
+    },
+    {
+      "category": "features",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Change the astronaut's hair to black",
+      "seed": 424242,
+      "seconds": 214.28,
+      "note": "OK (170.2s) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 163
+    },
+    {
+      "category": "pose",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Raise the astronaut's right arm",
+      "seed": 424242,
+      "seconds": 118.36,
+      "note": "OK (104s) | postura/cuerpo sin ancla de latente | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 101
+    },
+    {
+      "category": "pose",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Raise the astronaut's right arm",
+      "seed": 424242,
+      "seconds": 241.34,
+      "note": "OK (192.2s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 177
+    },
+    {
+      "category": "body",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Make the astronaut taller",
+      "seed": 424242,
+      "seconds": 147.58,
+      "note": "OK (102s) | cambio corporal completo; encuadre y fondo pueden cambiar | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 98
+    },
+    {
+      "category": "body",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Make the astronaut taller",
+      "seed": 424242,
+      "seconds": 244.02,
+      "note": "OK (195.2s) | acabado adaptativo (nitidez 1.05) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 187
+    },
+    {
+      "category": "background",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Change the background to a forest",
+      "seed": 424242,
+      "seconds": 118.34,
+      "note": "OK (110s); escenario nuevo con las personas medidas conservadas | escenario nuevo con las personas medidas conservadas | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 106
+    },
+    {
+      "category": "background",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Change the background to a forest",
+      "seed": 424242,
+      "seconds": 212.95,
+      "note": "OK (171.4s) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 164
+    },
+    {
+      "category": "camera",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Show the astronaut from a high camera angle",
+      "seed": 424242,
+      "seconds": 206.2,
+      "note": "Qwen Camera OK (201s, 512x512) (<sks> front view high-angle shot medium shot) | tamaño original por interpolación | cambio de encuadre medido (score=1.00, desplazamiento=0.014, tamaño=0.74) | resultado visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Cámara",
+          "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+        }
+      ],
+      "progress_events": 189
+    },
+    {
+      "category": "camera",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Show the astronaut from a high camera angle",
+      "seed": 424242,
+      "seconds": 10.45,
+      "note": "Qwen Camera OK (3s, 512x512) (<sks> front view high-angle shot medium shot) | tamaño original por interpolación | cambio de encuadre medido (score=1.00, desplazamiento=0.014, tamaño=0.74) | resultado visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Cámara",
+          "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+        }
+      ],
+      "progress_events": 3
+    },
+    {
+      "category": "add",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Add a small flag beside the astronaut",
+      "seed": 424242,
+      "seconds": 163.86,
+      "note": "OK (153s) | prompt traducido enviado a Turbo; cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 148
+    },
+    {
+      "category": "add",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Add a small flag beside the astronaut",
+      "seed": 424242,
+      "seconds": 211.11,
+      "note": "OK (161.1s) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 153
+    },
+    {
+      "category": "remove",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Remove the black helmet from the photo",
+      "seed": 424242,
+      "seconds": 148.92,
+      "note": "OK (115s) | región medida, el resto de la foto se conserva | cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 112
+    },
+    {
+      "category": "remove",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Remove the black helmet from the photo",
+      "seed": 424242,
+      "seconds": 197.55,
+      "note": "OK (151.7s) | acabado adaptativo (nitidez 1.05) | acabado adaptativo (nitidez 1.05)",
+      "compliant": true,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 145
+    },
+    {
+      "category": "people",
+      "engine_key": "auto",
+      "engine": "auto",
+      "prompt": "Add another astronaut beside the first one",
+      "seed": 424242,
+      "seconds": 134.94,
+      "note": "OK (128s) | prompt traducido enviado a Turbo; cumplimiento visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "LongCat",
+          "model_file": "LongCat-Image-Edit-Turbo-Q4_K_S.gguf"
+        }
+      ],
+      "progress_events": 124
+    },
+    {
+      "category": "people",
+      "engine_key": "qwen",
+      "engine": "qwen_edit",
+      "prompt": "Add another astronaut beside the first one",
+      "seed": 424242,
+      "seconds": 222.25,
+      "note": "OK (170.1s) | acabado adaptativo (nitidez 1.05) | Aviso: no se midió rastro del añadido pedido (caras 1→2, evidencia nueva 0.0000%) | Verificación visual: no confirmada",
+      "compliant": false,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 163
+    }
+  ],
+  "config_unchanged": true
+}

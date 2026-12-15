@@ -1,0 +1,326 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "You are a conservative semantic gate for a photo editor. Read the complete user instruction in its language. Set color_only=true ONLY when changing hue, saturation or lightness of existing target surfaces, while preserving all source geometry, material, surface finish, reflectance, opacity, texture, pattern, entities, pose and viewpoint, would completely satisfy EVERY explicitly requested change. Any requested alteration to those other properties makes color_only=false. Judge requested visual changes, not an imagined physical process. Do not invent extra changes, substances, finishes or objects when only the existing target color is requested. Constraints to preserve a property and descriptions of the current material are not requests to change them. Several existing targets may all receive color changes without changing their materials or identity. If the intended color goal is not definite, or the instruction has multiple plausible stylistic, evaluative or temperature meanings, set uncertain=true and color_only=false. Return only JSON with color_only and uncertain.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "color_only": {
+        "type": "boolean"
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "color_only",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 48,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the uniform to burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the astronaut suit to blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el uniforme a burdeos",
+      "only_color": true
+    },
+    {
+      "prompt": "El traje debe ser azul",
+      "only_color": true
+    },
+    {
+      "prompt": "LAS PAREDES DEBEN SER DE COLOR GRIS",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the shirt white, without changing its fabric or shape",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the hair color to black",
+      "only_color": true
+    },
+    {
+      "prompt": "Ponle el pelo rojo",
+      "only_color": true
+    },
+    {
+      "prompt": "Recolor the sofa emerald green",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the jacket cerulean",
+      "only_color": true
+    },
+    {
+      "prompt": "La camiseta debe ser azul cobalto y el pantalon blanco",
+      "only_color": true
+    },
+    {
+      "prompt": "Only recolor the curtains; keep their pattern and material unchanged",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the astronaut suit to blue velvet",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el traje a terciopelo azul",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the dress red silk",
+      "only_color": false
+    },
+    {
+      "prompt": "The jacket should be burgundy leather",
+      "only_color": false
+    },
+    {
+      "prompt": "La camiseta debe ser rosa y sedosa",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the suit to blue with white stripes",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la ropa de cuadros azules",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the uniform blue and covered in sequins",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the shirt to translucent white fabric",
+      "only_color": false
+    },
+    {
+      "prompt": "Keep the red color but make the coat furry",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the astronaut taller",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the person thinner",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the blue sleeves longer",
+      "only_color": false
+    },
+    {
+      "prompt": "Give the uniform a higher collar",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the shirt to an oversized blue shirt",
+      "only_color": false
+    },
+    {
+      "prompt": "Ponle el pelo rojo y rizado",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the pose of the woman",
+      "only_color": false
+    },
+    {
+      "prompt": "elimina al perro",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the black helmet from the photo",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the background to a forest",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el punto de vista de la camara",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the uniform to burgundy and remove the hat",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el vestido a azul y anade una bandera",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the photo more beautiful",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the fabric softer",
+      "only_color": false
+    },
+    {
+      "prompt": "Make it cooler",
+      "only_color": false
+    },
+    {
+      "prompt": "Hazlo mas claro",
+      "only_color": false
+    },
+    {
+      "prompt": "No quiero seda ni rayas; solo cambia el color del traje a azul",
+      "only_color": true
+    },
+    {
+      "prompt": "The suit is blue velvet. Keep its material and recolor it burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the uniform burgundy. Preserve the fabric, pattern, cut and accessories",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the skin paler without changing its texture",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the table finish to satin blue",
+      "only_color": false
+    },
+    {
+      "prompt": "Paint the wooden frame sage, keeping its grain",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el color de la piel a oliva sin alterar su textura",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the image warm",
+      "only_color": false
+    },
+    {
+      "prompt": "Warm up the white balance of the photo",
+      "only_color": true
+    },
+    {
+      "prompt": "Turn the daytime scenery into night",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el vestido azul y con brillos",
+      "only_color": false
+    },
+    {
+      "prompt": "Only make the bag maroon; keep its leather material",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the plain jeans to denim with blue flowers",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el traje azul y sin mangas",
+      "only_color": false
+    },
+    {
+      "prompt": "Add black gloves",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the hat a darker shade of its current color",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the metal knob to matte gold",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the uniform pink corduroy",
+      "only_color": false
+    },
+    {
+      "prompt": "Swap the helmet for a red hat",
+      "only_color": false
+    },
+    {
+      "prompt": "Paint the helmet black and keep its existing gloss",
+      "only_color": true
+    },
+    {
+      "prompt": "Reduce only the saturation of the uniform",
+      "only_color": true
+    },
+    {
+      "prompt": "The red silk dress must become blue; keep its silk and cut",
+      "only_color": true
+    },
+    {
+      "prompt": "Haz el traje azul bordado",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the fabric blue and shiny",
+      "only_color": false
+    },
+    {
+      "prompt": "Recolor the existing blue velvet charcoal, preserving the velvet",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the eyes amber",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the eyes larger and amber",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the blue paint stains from the fabric",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the blue color cast from the photo",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the scenery less blue without moving anything",
+      "only_color": true
+    },
+    {
+      "prompt": "Haz el vestido azul y transparente",
+      "only_color": false
+    },
+    {
+      "prompt": "Deja el satinado como esta y cambia solo el color a verde",
+      "only_color": true
+    }
+  ],
+  "repeat_indices": [
+    0,
+    12,
+    16,
+    38,
+    41,
+    44
+  ],
+  "decision_mode": "binary"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "approved_by_user",
+  "model": {
+    "repo_id": "ggml-org/Qwen3.5-4B-GGUF",
+    "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+    "size": 3032091584,
+    "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "local_dir": "models/llm/qwen3.5-4b"
+  },
+  "runtime": {
+    "tag": "b12977",
+    "name": "llama-b12977-bin-win-cpu-x64.zip",
+    "bytes": 25598865,
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-x64.zip",
+    "digest": "sha256:1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8",
+    "local_dir": "diagnostics/runtime/llama-b12977"
+  },
+  "total_download_bytes": 3057690449,
+  "scope": "Isolated CPU portable runtime and text-only model test; no Python package updates, no GPU use, no UI changes, no automatic production activation.",
+  "benchmark": "Same frozen semantic questions plus unseen validation before integration. Measure false material accepts, missed colors, inference time and process RAM. Thinking disabled explicitly through supported chat template.",
+  "network": "Official HF GGUF and official ggml-org GitHub CPU ZIP only; inference on127.0.0.1.",
+  "approval": "User selected Si prueba Qwen3.5-4B con el motor portatil on2026-12-13; additionally asks sin censura. No app filters added; measure refusals on valid edit requests.",
+  "download_evidence": "qwen35_download.json"
+}

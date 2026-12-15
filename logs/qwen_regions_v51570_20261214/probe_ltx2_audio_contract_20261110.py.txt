@@ -1,0 +1,18 @@
+PASS  nodos_requeridos  [todos]
+PASS  enlaces_internos  [sin enlaces rotos]
+PASS  resolucion_multiplo_32  [960x544]
+PASS  fotogramas_8mas1  [97]
+PASS  audio_empareja_fotogramas  [{'audio_vae': ['4', 0], 'frames_number': 97, 'frame_rate': 25, 'batch_size': 1}]
+PASS  audio_nativo_en_mp4  [['23', 0]]
+PASS  pasos_destilados  [8]
+PASS  cfg_destilado  [1.0]
+PASS  sampler_euler
+PASS  prompt_al_clip  [She turns to the camera and smiles. Wind]
+PASS  imagen_al_img2vid
+PASS  sin_upscale_x2
+PASS  vae_audio_en_checkpoints
+PASS  fit_size_redondea  [(992, 704)]
+PASS  fit_frames_redondea  [97]
+PASS  tamanos_de_modelos  [5/5 presentes]
+
+RESULTADO: PASS (0 fallos)

@@ -1,0 +1,59 @@
+{
+  "files": {
+    "diagnostics\\probe_qwen_surface_properties_real_20261213.py": {
+      "sha256": "b0c3039b2259600ed3aa1df346269a0a618635e21748deba058b2ad37eff3f64",
+      "ast": "PASS"
+    },
+    "diagnostics\\probe_qwen_color_consensus_real_20261213.py": {
+      "sha256": "85115f14ebebd7d66a1874b82d93fcc8fd399f230eb6b3cc363152d728df84c7",
+      "ast": "PASS"
+    },
+    "diagnostics\\probe_source_color_guard_audit_20261213.py": {
+      "sha256": "9cb3b34712503052d1ab520ac901b444b3553008b14a8dfaa6fb0da27402a69e",
+      "ast": "PASS"
+    },
+    "diagnostics\\probe_source_color_guard_audit_v2_20261213.py": {
+      "sha256": "15e2f8f56e4c02a234bd5e54b01816bf2cbc6ecfcafab066edd891780eb8210a",
+      "ast": "PASS"
+    }
+  },
+  "document_links": {
+    "../diagnostics/out/editor_repairs_20261213/body_frame_production_final_v51556/body.png": true,
+    "../logs/perfect_20261213/body_production_final_v51556.txt": true,
+    "../logs/perfect_20261213/qwen_surface_policy/consensus_holdout/report.json": true,
+    "../logs/perfect_20261213/qwen_surface_policy/guard_audit_v2.json": true,
+    "../diagnostics/out/perfect_20261213/comparativa_v51557.png": true,
+    "../logs/perfect_20261213/qwen_surface_policy/model7b_plan.json": true,
+    "../logs/perfect_20261213/build_v51557.txt": true,
+    "../logs/perfect_20261213/ui_http_v51557_final.json": true,
+    "../MEMORY.md": true
+  },
+  "data": {
+    "v4/report.json": {
+      "cases": 96,
+      "passed": 64,
+      "false_color": 9,
+      "missed_color": 23,
+      "median_seconds": 3.0785,
+      "max_seconds": 6.453
+    },
+    "consensus_holdout/report.json": {
+      "cases": 64,
+      "passed": 55,
+      "false_color": 4,
+      "false_palette_eligibility": 3,
+      "missed_color": 5,
+      "median_seconds": 5.047,
+      "maximum_seconds": 7.578
+    },
+    "guard_audit_v2.json": {
+      "cases": 160,
+      "eligible": 5,
+      "unsafe_eligible": 0,
+      "prior_unsafe": 0,
+      "fresh_unsafe": 0
+    }
+  },
+  "production_prototype_references": [],
+  "passed": true
+}

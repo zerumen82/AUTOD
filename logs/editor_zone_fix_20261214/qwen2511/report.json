@@ -1,0 +1,11 @@
+{
+  "engine": "qwen_edit",
+  "qwen_version": "2511",
+  "seconds": 253.81,
+  "note": "OK (127.9s) | acabado adaptativo (nitidez 1.08) | el objetivo «shoes» sigue medido en la foto (cumplimiento visual no verificado)",
+  "compliant": false,
+  "size": [
+    880,
+    1168
+  ]
+}

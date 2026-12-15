@@ -1,0 +1,29 @@
+{
+  "purpose": "Fresh unseen holdout for NLI hypotheses v2 (matched true/false pairs). Authored 2026-12-13 before any v2 inference; no prompt copied from earlier sets.",
+  "cases": [
+    {"prompt": "Change the blue denim jacket to black leather", "only_color": false},
+    {"prompt": "Keep the denim jacket denim and turn it black", "only_color": true},
+    {"prompt": "Make the white blouse have puffed sleeves", "only_color": false},
+    {"prompt": "Make the blouse pink and keep its sleeves unchanged", "only_color": true},
+    {"prompt": "Turn the plain mug into a yellow polka-dot mug", "only_color": false},
+    {"prompt": "Make the plain mug yellow without adding dots", "only_color": true},
+    {"prompt": "Replace the stone statue with a bronze one", "only_color": false},
+    {"prompt": "Recolor the stone statue to a greenish bronze hue, keeping the stone", "only_color": true},
+    {"prompt": "Give the black boots a chunky sole and make them brown", "only_color": false},
+    {"prompt": "Make the brown boots darker brown, keeping the same sole", "only_color": true},
+    {"prompt": "Haz la camisa de rayas de color verde y quita las rayas", "only_color": false},
+    {"prompt": "Mantén las rayas de la camisa y cambia su color a verde", "only_color": true},
+    {"prompt": "Make the small round table rectangular and oak", "only_color": false},
+    {"prompt": "Change the oak table's color to a darker oak shade", "only_color": true},
+    {"prompt": "Add a long red scarf to the woman", "only_color": false},
+    {"prompt": "Make the woman's scarf crimson, keeping its length", "only_color": true},
+    {"prompt": "Turn the transparent umbrella black and opaque", "only_color": false},
+    {"prompt": "Tint the transparent umbrella black, keeping it transparent", "only_color": true},
+    {"prompt": "Make the grey hair into a buzz cut and purple", "only_color": false},
+    {"prompt": "Dye the grey hair purple, keeping the same cut", "only_color": true},
+    {"prompt": "Change the wooden fence to a white picket fence", "only_color": false},
+    {"prompt": "Paint the wooden fence white, keeping the wooden planks", "only_color": true},
+    {"prompt": "Make the cat black and much bigger", "only_color": false},
+    {"prompt": "Make the black cat's fur darker, keeping its size", "only_color": true}
+  ]
+}

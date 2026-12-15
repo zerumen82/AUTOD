@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara OK para 'The woman': cobertura=25.4%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[ImgEditor] Objetivo ┬½stockings┬╗: la medida global une componentes completos (11312 ÔåÆ 18587 px)
+[ImgEditor] Objetivo local ┬½stockings┬╗ medido en la persona: 18587 px (20.3 % de ella)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[CLIPSeg] M├íscara OK para 'without stockings': cobertura=10.7%
+[CLIPSeg] M├íscara OK para 'stockings': cobertura=2.4%
+[CLIPSeg] M├íscara VAC├ìA para 'stockings' (cobertura=0.13%) ÔÇö devuelvo None (evita inpaint gris)
+CLEAN_CONTROL_LEFT= ''

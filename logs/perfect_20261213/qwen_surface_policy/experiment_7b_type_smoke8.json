@@ -1,0 +1,75 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "Classify ALL changes explicitly requested by an image-editing instruction. Ignore details mentioned only to preserve them. Return JSON with changes and uncertain. Categories: color = only the hue, saturation or lightness of existing surfaces; material = changing physical material, surface finish or optical properties; pattern = changing texture, printed design or spatial pattern; geometry = changing shape, size, anatomy, pose or camera view; content = adding, removing or replacing entities or changing the scene; other = any other requested change. Multiple requested properties require multiple categories. Do not silently drop a material, pattern, shape or content request merely because a color is also named. A preservation clause is not a request to change its listed properties. If the intended changes cannot be determined unambiguously, set uncertain=true. Use only these categories, with no prose.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "material",
+            "pattern",
+            "geometry",
+            "content",
+            "other"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "changes",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 112,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the uniform color to burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the suit blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the dress blue velvet",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false
+    },
+    {
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el vestido azul sin mangas",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false
+    }
+  ],
+  "repeat_indices": []
+}

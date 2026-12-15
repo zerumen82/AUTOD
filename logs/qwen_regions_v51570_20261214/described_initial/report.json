@@ -1,0 +1,40 @@
+{
+  "version": "v5.1570 (2026-12-14)",
+  "engine": "qwen_edit",
+  "qwen_version": "qwen21",
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_zone_real_20261214\\v51564\\source.png",
+  "source_sha256": "2a263ece897914c3afeacee49527ac5d902ccea8bd35d1e58a8be401b7bee067",
+  "prompt": "la mujer debe ir sin zapatos",
+  "seed": 424242,
+  "queue_before": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "code_snapshot": {
+    "roop/img_editor/qwen_edit_comfy_client.py": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f",
+    "roop/img_editor/img_editor_manager.py": "45d9f88a0862478dacaaabd3490a06f4e2682815b921b06235532e6b13b4cd46",
+    "roop/img_editor/gen_prompt_config.py": "4f368ba2fd06db09a95b27ec76dc8bd4997e70f5a7c47346c80102371897fed8",
+    "roop/img_editor/selected_region_edit.py": "26a9ff4b8ac10fdaa50c7293905b67b11773894db3fab1fe55421a205a615e28",
+    "ui/tabs/img_editor/ui.py": "6b4849b497db281d66e20b62eb6214e1d398e252062213e7de94ca4b777a08ab",
+    "config/model_configs.json": "6ea58459cb52415e535c8fa3b11e40aaf54a1ead7bda42b79dfe1aff696bf498"
+  },
+  "seconds": 258.94,
+  "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «shoes»; el resto de la foto se conserva | OK (51.3s) | el objetivo «shoes» sigue medido en la zona (5313 px, 70 % de lo medido antes): el motor no lo quitó | el área medida no muestra piel descubierta (parche 52% → 51%, entregada 52%): el motor no lo quitó | Aviso: cumplimiento no confirmado; se conserva el exterior sin reintento global",
+  "compliant": false,
+  "delivered": true,
+  "size": [
+    880,
+    1168
+  ],
+  "execution_models": [
+    {
+      "engine": "Qwen Image Edit (qwen21)",
+      "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+    }
+  ],
+  "active_pass_budget": null,
+  "config_sha256_before": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "config_sha256_after": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "config_unchanged": true,
+  "progress_events": 172
+}

@@ -1,0 +1,335 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Make the cup blue
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x128 con la foto alrededor (36.8% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Add a small red sugar packet on the table beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Feather paste: 6px sobre recorte 170x128
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Make the cup blue | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=2
+[ImgEditor] Muestra la foto completa 240x160; la zona medida ocupa 19.8% y el resto de la muestra es la foto
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Kontext Prompt: Edit this exact image region: The woman must be bald, Add a person near the door. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (19.8% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 2 zonas medidas pegadas, el resto de la foto se conserva | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Add a person near the door
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Make the woman bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (8.3% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Add a person near the door | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Add a person near the door
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Make the woman bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (8.3% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Add a person near the door | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Add a vase near the door
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Remove the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (8.3% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Add a vase near the door | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Add a vase near the door
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Remove the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (8.3% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Add a vase near the door | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): Add a person near the door
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: The woman must be bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Pegado con borde suave: 1px de feather (8.3% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Validaci├│n visual OK en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: Add a person near the door | cumplimiento visual no verificado | validaci├│n visual aprobada
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[TopTier] Malla facial 468 puntos inicializada
+F.FINFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera CPU camera double (<sks> front view eye-level shot medium shot) + cambios restantes sobre regiones medidas | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera CPU camera double (<sks> front view eye-level shot medium shot) + cambios restantes sobre regiones medidas | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera CPU camera double (<sks> front view eye-level shot medium shot) + cambios restantes sobre regiones medidas | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera CPU camera double (<sks> front view eye-level shot medium shot) | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] FaceAnalysis omitido para cambio de c├ímara
+[ImgEditor] Cambio de c├ímara solicitado; cumplimiento visual no verificado
+[ImgEditor] Cambio de c├ímara no medible: malla facial no disponible en la entrada
+[ImgEditor] Qwen Camera CPU camera double (<sks> front view eye-level shot medium shot) | cambio de c├ímara NO medible (malla facial no disponible en la entrada) | resultado visual no verificado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Zona propuesta por modelo local y medida en la foto: 4.2%
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Prompt local del objetivo: Remove the spoon completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Eliminaci├│n con inpaint LaMa (relleno desde el entorno, sin invenci├│n)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido en eliminaci├│n; se conserva el resultado del pase de reconstrucci├│n
+[ImgEditor] Verificaci├│n medida: NO cumple (el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│)
+[ImgEditor] regi├│n medida, el resto de la foto se conserva | Aviso: el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo de eliminaci├│n medido: 'spoon', cobertura=4.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=4.2%
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Prompt local del objetivo: Remove the spoon completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Eliminaci├│n con inpaint LaMa (relleno desde el entorno, sin invenci├│n)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido en eliminaci├│n; se conserva el resultado del pase de reconstrucci├│n
+[ImgEditor] Cambio casi nulo sobre la foto; segundo intento Turbo con la instrucci├│n de refuerzo
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Segundo intento aplicado: CPU inference double
+[ImgEditor] Verificaci├│n medida: NO cumple (el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│)
+[ImgEditor] regi├│n medida, el resto de la foto se conserva | Aviso: el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│
+[ImgEditor] Auto: longcat como ruta general; los conceptos de c├ímara medidos pueden activar Qwen C├ímara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Objetivo de eliminaci├│n medido: 'spoon', cobertura=4.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=4.2%
+[ImgEditor] Regi├│n medida a 170x113 con la foto alrededor (8.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Prompt local del objetivo: Remove the spoon completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Eliminaci├│n con inpaint LaMa (relleno desde el entorno, sin invenci├│n)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido en eliminaci├│n; se conserva el resultado del pase de reconstrucci├│n
+[ImgEditor] Verificaci├│n medida: NO cumple (el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│)
+[ImgEditor] regi├│n medida, el resto de la foto se conserva | Aviso: el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│
+[ImgEditor] Prompt local del objetivo: Remove the covering completely; nothing of it may remain. Naturally reconstruct the area it occupied: the measured area shows bare skin with nothing covering it, and no translucent, faded or darkened remnant of it. The bare skin of the legs and feet is visible, with nothing covering them. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Prompt local del objetivo: Remove the spoon completely; nothing of it may remain. Naturally reconstruct the area it occupied to match the surrounding photograph, with continuous background, surfaces, texture and lighting. The rebuilt area must be plain and continuous: do not copy, repeat or mirror any emblem, badge, logo, printed text, label or piece of hardware that appears elsewhere in the photograph, and do not add new objects there. Preserve everything else; leave no translucent, faded or darkened remnant of the removed target. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] M├íscara objetivo: cov=4.2% target='cup'
+[ImgEditor] M├íscara objetivo: cov=4.2% target='cup'
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Semantic: Magnitude=0.80, Target=object, Structural=0.90, Bias=remove, BodyTransform=0.00, Appearance=0.00
+[ImgEditor] Dynamic Params: Mag=0.80, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Edit this exact image region: Remove the spoon beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Target: object (Global: True)
+[ImgEditor] Prompt final: Edit this exact image region: Remove the spoon beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Compound prompt detected (main change + quality/color polish)
+[ImgEditor] M├íscara objetivo: cov=4.2% target='spoon'
+[ImgEditor] Structural remove ÔåÆ Flux Fill inpaint (m├íscara, sin Kontext)
+[ImgEditor] Iniciando generaci├│n con motor: kontext
+[ImgEditor] Enviando a ComfyUI (kontext, version=ggml-model-Q4_K_M.gguf)...
+[ImgEditor] Kontext ref=index
+[ImgEditor] Auto-acabado: salida limpia (poster=0.00, nit=1.00)
+[ImgEditor] Color OK vs original (sat ratio 0.89, color equilibrado)
+[ImgEditor] Verificaci├│n medida: NO cumple (el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 100%): el motor no lo quit├│; el cambio medido no se ci├▒├│ a la zona pedida (dentro 100.00%, fuera 20.65%)) {'removal': {'removal_residual': 1600, 'removal_target': 'spoon'}, 'zone': {'available': True, 'inside_ratio': 1.0, 'outside_ratio': 0.2065, 'zone_px': 1600, 'min_zone_change': 0.02, 'max_outside_change': 0.12, 'ok': False}}
+[ImgEditor] Cambio medido: 9200 px (23.96%) | dentro=100.0% fuera=20.65%
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Semantic: Magnitude=0.80, Target=object, Structural=0.90, Bias=remove, BodyTransform=0.00, Appearance=0.00
+[ImgEditor] Dynamic Params: Mag=0.80, Denoise=1.00, Steps=20, CFG=3.5
+[ImgEditor] Kontext Prompt: Edit this exact image region: Remove the spoon beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Target: object (Global: True)
+[ImgEditor] Prompt final: Edit this exact image region: Remove the spoon beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Compound prompt detected (main change + quality/color polish)
+[ImgEditor] Objetivo de eliminaci├│n medido: 'spoon', cobertura=1.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=1.2%
+[ImgEditor] Objetivo de eliminaci├│n medido: 'spoon', cobertura=1.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=1.2%
+[ImgEditor] Objetivo de eliminaci├│n medido: 'spoon', cobertura=1.2%
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=1.2%
+..F.F..............
+======================================================================
+FAIL: test_addition_vetoes_unmeasured_clause_even_without_local_facts (__main__.AdditionContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 478, in test_addition_vetoes_unmeasured_clause_even_without_local_facts
+    self.assertEqual(client.generations, [],
+AssertionError: Lists differ: [{'image': <PIL.Image.Image image mode=RGB[849 chars]lse}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'image': <PIL.Image.Image image mode=RGB size=170x128 at 0x14D64D9C8E0>, 'prompt': 'Edit this exact image region: Add a small red sugar packet on the table beside the cup. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.', 'negative_prompt': '', 'guidance_scale': 1.0, 'seed': None, 'prompt_authority': True, 'preserve_frame': True, 'mask_image': <PIL.Image.Image image mode=L size=170x128 at 0x14D64D9C970>, 'keep_source_pixels': True, 'lora_name': None, 'lora_strength': 1.0, 'progress_callback': None, 'cancel_check': None, 'num_inference_steps': 12, 'denoise': 1.0, 'no_kontext': False}
+
+Diff is 1066 characters long. Set self.maxDiff to None to see it. : an unmeasured non-global clause must veto the complete addition compound
+
+======================================================================
+FAIL: test_missing_addition_after_imperative_preserves_every_clause (__main__.AdditionContracts) (clauses=('Make the woman bald', 'Add a person near the door'), separator='. ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 523, in test_missing_addition_after_imperative_preserves_every_clause
+    self.assertEqual(run.output.tobytes(), run.source.tobytes())
+AssertionError: b'\\r[42168 chars]\x88\xad:E\xc8&.\xce")\xce")\xce")\xce")\xce")[233623 chars]\x88' != b'\\r[42168 chars]\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88[226579 chars]\x88'
+
+======================================================================
+FAIL: test_missing_addition_after_imperative_preserves_every_clause (__main__.AdditionContracts) (clauses=('Make the woman bald', 'Add a person near the door'), separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 523, in test_missing_addition_after_imperative_preserves_every_clause
+    self.assertEqual(run.output.tobytes(), run.source.tobytes())
+AssertionError: b'\\r[42168 chars]\x88\xad:E\xc8&.\xce")\xce")\xce")\xce")\xce")[233623 chars]\x88' != b'\\r[42168 chars]\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88[226579 chars]\x88'
+
+======================================================================
+FAIL: test_missing_addition_after_imperative_preserves_every_clause (__main__.AdditionContracts) (clauses=('Remove the cup', 'Add a vase near the door'), separator='. ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 523, in test_missing_addition_after_imperative_preserves_every_clause
+    self.assertEqual(run.output.tobytes(), run.source.tobytes())
+AssertionError: b'\\r[42168 chars]\x88\xad:E\xc8&.\xce")\xce")\xce")\xce")\xce")[233623 chars]\x88' != b'\\r[42168 chars]\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88[226579 chars]\x88'
+
+======================================================================
+FAIL: test_missing_addition_after_imperative_preserves_every_clause (__main__.AdditionContracts) (clauses=('Remove the cup', 'Add a vase near the door'), separator='\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 523, in test_missing_addition_after_imperative_preserves_every_clause
+    self.assertEqual(run.output.tobytes(), run.source.tobytes())
+AssertionError: b'\\r[42168 chars]\x88\xad:E\xc8&.\xce")\xce")\xce")\xce")\xce")[233623 chars]\x88' != b'\\r[42168 chars]\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88[226579 chars]\x88'
+
+======================================================================
+FAIL: test_missing_addition_support_preserves_photo_and_reports_clause (__main__.AdditionContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 531, in test_missing_addition_support_preserves_photo_and_reports_clause
+    self.assertEqual(run.output.tobytes(), run.source.tobytes())
+AssertionError: b'\\r[42168 chars]\x88\xad:E\xc8&.\xce")\xce")\xce")\xce")\xce")[233623 chars]\x88' != b'\\r[42168 chars]\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88\\r\x88[226579 chars]\x88'
+
+======================================================================
+FAIL: test_auto_proposed_removal_keeps_measured_request_and_entire_support (__main__.RemovalContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 116, in test_auto_proposed_removal_keeps_measured_request_and_entire_support
+    self._assert_full_support_removal(proposal=True)
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 178, in _assert_full_support_removal
+    self.assertEqual(len(client.generations), 1, message)
+AssertionError: 0 != 1 : LaMa inpaint: zona rellenada desde el entorno | regi├│n medida, el resto de la foto se conserva | Aviso: el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│
+
+======================================================================
+FAIL: test_auto_removal_pastes_entire_measured_target_including_small_changes (__main__.RemovalContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 113, in test_auto_removal_pastes_entire_measured_target_including_small_changes
+    self._assert_full_support_removal(proposal=False)
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\probe_editor_versatility_integrity_20261105.py", line 178, in _assert_full_support_removal
+    self.assertEqual(len(client.generations), 1, message)
+AssertionError: 0 != 1 : LaMa inpaint: zona rellenada desde el entorno | regi├│n medida, el resto de la foto se conserva | Aviso: el objetivo ┬½spoon┬╗ sigue medido en la zona (1600 px, 52%): el motor no lo quit├│
+
+----------------------------------------------------------------------
+Ran 23 tests in 62.958s
+
+FAILED (failures=8)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).

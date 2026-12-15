@@ -1,0 +1,50 @@
+{
+  "snapshot_all_match": true,
+  "snapshot": {
+    "roop/img_editor/selected_region_edit.py": true,
+    "roop/img_editor/img_editor_manager.py": true,
+    "roop/img_editor/gen_prompt_config.py": true,
+    "roop/img_editor/qwen_edit_comfy_client.py": true,
+    "config/model_configs.json": true,
+    "config/editor_selection.json": true,
+    "config/generation_prompt.json": true,
+    "ui/tabs/img_editor/ui.py": true,
+    "ui/tabs/img_editor/events.py": true,
+    "diagnostics/probe_qwen_regions_20261214.py": true,
+    "diagnostics/probe_ui_http_20261213.py": true,
+    "diagnostics/probe_engine_compare_20261214.py": true,
+    "diagnostics/probe_editor_barefoot_state_20261113.py": true,
+    "diagnostics/probe_editor_local_target_20261214.py": true,
+    "diagnostics/verify_qwen_regions_real_20261214.py": true
+  },
+  "regressions_total": 17,
+  "regressions_pass": 17,
+  "ui_title": "AutoAuto - AI Editor v5.1570 (2026-12-14)",
+  "ui_named_endpoints": 175,
+  "ui_advanced_controls": [
+    "Motor",
+    "Tipo de edición"
+  ],
+  "cancel_prompt_id": "dbd96d1a-74e4-4c0c-922a-2483552e3942",
+  "cancel_seconds": 17.233999999999924,
+  "cancel_note": "Cancelado",
+  "cancel_models_registered": 0,
+  "cancel_queue_clean": true,
+  "cancel_delivered_new_image": false,
+  "exterior_painted": {
+    "changed_total": 39678,
+    "changed_inside": 39678,
+    "changed_outside": 0
+  },
+  "exterior_detected": {
+    "changed_total": 40085,
+    "changed_inside": 40085,
+    "changed_outside": 0
+  },
+  "exterior_described": {
+    "changed_total": 21102,
+    "changed_inside": 21102,
+    "changed_outside": 0
+  },
+  "all_ok": true
+}

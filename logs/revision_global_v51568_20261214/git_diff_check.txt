@@ -1,0 +1,164 @@
+roop/core.py:71: trailing whitespace.
++    
+roop/core.py:74: trailing whitespace.
++    
+roop/core.py:78: trailing whitespace.
++        
+roop/core.py:87: trailing whitespace.
++    
+roop/core.py:251: trailing whitespace.
++    
+roop/core.py:270: trailing whitespace.
++        
+roop/core.py:297: trailing whitespace.
++        
+roop/core.py:299: trailing whitespace.
++        
+roop/core.py:301: trailing whitespace.
++        
+roop/core.py:306: trailing whitespace.
++                 
+roop/core.py:308: trailing whitespace.
++                 
+roop/core.py:319: trailing whitespace.
++                 
+roop/core.py:423: trailing whitespace.
++        
+roop/core.py:435: trailing whitespace.
++            
+roop/core.py:438: trailing whitespace.
++                
+roop/core.py:443: trailing whitespace.
++            
+roop/core.py:446: trailing whitespace.
++                
+roop/core.py:676: trailing whitespace.
++        
+roop/core.py:686: trailing whitespace.
++        
+roop/core.py:716: trailing whitespace.
++    
+roop/core.py:720: trailing whitespace.
++    
+roop/core.py:724: trailing whitespace.
++    
+roop/core.py:743: trailing whitespace.
++    
+roop/core.py:746: trailing whitespace.
++    
+roop/core.py:779: trailing whitespace.
++    
+roop/core.py:791: trailing whitespace.
++    
+roop/core.py:807: trailing whitespace.
++    
+roop/core.py:819: trailing whitespace.
++    
+roop/core.py:824: trailing whitespace.
++        
+roop/core.py:829: trailing whitespace.
++        
+roop/core.py:832: trailing whitespace.
++        
+roop/core.py:842: trailing whitespace.
++        
+roop/core.py:845: trailing whitespace.
++        
+roop/core.py:848: trailing whitespace.
++        
+roop/core.py:889: trailing whitespace.
++                    
+roop/core.py:896: trailing whitespace.
++        
+roop/core.py:898: trailing whitespace.
++    
+roop/core.py:933: trailing whitespace.
++    
+roop/core.py:937: trailing whitespace.
++    
+roop/core.py:940: trailing whitespace.
++    
+roop/core.py:947: trailing whitespace.
++    
+roop/core.py:951: trailing whitespace.
++            
+roop/core.py:953: trailing whitespace.
++        
+roop/core.py:956: trailing whitespace.
++        
+roop/core.py:965: trailing whitespace.
++        
+roop/core.py:968: trailing whitespace.
++        
+roop/core.py:975: trailing whitespace.
++                
+roop/core.py:996: trailing whitespace.
++                        
+roop/core.py:999: trailing whitespace.
++    
+roop/img_editor/selected_region_edit.py:260: trailing whitespace.
++    
+roop/img_editor/selected_region_edit.py:281: trailing whitespace.
++    
+run.py:56: trailing whitespace.
++    
+run.py:84: trailing whitespace.
++    
+run.py:99: trailing whitespace.
++    
+run.py:111: trailing whitespace.
++    
+run.py:123: trailing whitespace.
++    
+run.py:142: trailing whitespace.
++    
+run.py:147: trailing whitespace.
++    
+run.py:151: trailing whitespace.
++    
+run.py:167: trailing whitespace.
++            
+run.py:174: trailing whitespace.
++                
+run.py:176: trailing whitespace.
++                if os.path.exists(dst): 
+run.py:177: trailing whitespace.
++                    try: 
+run.py:182: trailing whitespace.
++                
+run.py:188: trailing whitespace.
++            
+run.py:190: trailing whitespace.
++            
+run.py:195: trailing whitespace.
++                
+run.py:355: trailing whitespace.
++    
+run.py:359: trailing whitespace.
++    
+run.py:365: trailing whitespace.
++    
+run.py:384: trailing whitespace.
++    
+run.py:403: trailing whitespace.
++    
+run.py:461: trailing whitespace.
++    
+run.py:466: trailing whitespace.
++    
+run.py:468: trailing whitespace.
++    
+run.py:475: trailing whitespace.
++        
+run.py:478: trailing whitespace.
++        
+run.py:481: trailing whitespace.
++        
+run.py:486: trailing whitespace.
++    
+run.py:491: trailing whitespace.
++        
+run.py:494: trailing whitespace.
++        
+run.py:500: trailing whitespace.
++    

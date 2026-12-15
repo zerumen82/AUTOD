@@ -1,0 +1,15 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.2%
+[ImgEditor] Objetivo 'shoes': correspondencia local confirmada 12236 -> 7551 px
+[CLIPSeg] Máscara OK para 'shoes': cobertura=1.5%
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[CLIPSeg] Máscara OK para 'dog': cobertura=1.2%
+[ImgEditor] Objetivo 'dog': correspondencia local confirmada 12816 -> 21514 px
+[CLIPSeg] Máscara OK para 'black helmet': cobertura=11.9%
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+RESULT [{"case": "latest", "query": "shoes", "original_pixels": 12236, "refined_pixels": 7551, "confirmed": true, "retained": 0.5837692056227526}, {"case": "first", "query": "shoes", "original_pixels": 15108, "refined_pixels": 15108, "confirmed": false, "retained": 1.0}, {"case": "dog", "query": "dog", "original_pixels": 12816, "refined_pixels": 21514, "confirmed": true, "retained": 0.9623907615480649}, {"case": "helmet", "query": "black helmet", "original_pixels": 31252, "refined_pixels": 31252, "confirmed": false, "retained": 1.0}]

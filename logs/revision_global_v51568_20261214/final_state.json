@@ -1,0 +1,14 @@
+{
+  "code_config_unchanged_since_snapshot": true,
+  "comfy_queue": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "active_ui_record": {
+    "version": "v5.1563 (2026-12-14)",
+    "pid": 24416,
+    "url": "http://127.0.0.1:7862",
+    "log": "D:\\PROJECTS\\AUTOAUTO\\logs\\ui_start_20261214_011735.log",
+    "time": "2026-12-14 01:20:09"
+  }
+}

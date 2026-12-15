@@ -1,7 +1,7 @@
+import roop.globals  # noqa: F401  # initialize config and console encoding
 import cv2
 import numpy as np
 import onnxruntime
-import roop.globals
 from roop.types import Face, Frame, FaceSet
 from roop.utilities import resolve_relative_path
 

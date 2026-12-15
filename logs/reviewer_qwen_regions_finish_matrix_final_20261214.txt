@@ -1,0 +1,21 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+PASS painted only_finish no translation/load/generation/budget use, exterior exact
+PASS painted solo_mejora no translation/load/generation/budget use, exterior exact
+PASS painted empty no translation/load/generation/budget use, exterior exact
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+PASS detected only_finish no translation/load/generation/budget use, exterior exact
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+PASS detected solo_mejora no translation/load/generation/budget use, exterior exact
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=True, selected_region_ids=['small-object']
+[ImgEditor] DEBUG: Taking selected_region_edit path
+[ImgEditor] DEBUG edit_selected_region: ids=['small-object'], engine=qwen_edit
+PASS detected empty no translation/load/generation/budget use, exterior exact
+REGIONAL FINISH 6 / 6 PASS

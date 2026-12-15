@@ -1,0 +1,30 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] An├ílisis sem├íntico desactivado ÔÇö params por defecto
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\run_editor_contract_cpu.py", line 20, in <module>
+    runpy.run_path(script,run_name="__main__")
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "diagnostics/probe_editor_remove_skip_focal_20261211.py", line 79, in <module>
+    calls_remove, msg_remove = run("Remove the spoon beside the cup", "remove")
+  File "diagnostics/probe_editor_remove_skip_focal_20261211.py", line 71, in run
+    output, message, _ = manager.generate_intelligent(
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 9578, in generate_intelligent
+    return self._generate_intelligent(*args, **kwargs)
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 13123, in _generate_intelligent
+    params = self.auto_detect_params(analysis, engine)
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 862, in auto_detect_params
+    steps = int(recipe["steps"])
+KeyError: 'steps'

@@ -1,0 +1,15 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights:  33%|███▎      | 103/309 [00:00<00:00, 980.39it/s]
+Loading weights:  65%|██████▌   | 202/309 [00:00<00:00, 475.46it/s]
+Loading weights: 100%|██████████| 309/309 [00:00<00:00, 781.17it/s]
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[{"name": "person_source", "index": 0, "score": 0.9569610953330994, "core_recall": 0.9918569056241372, "pixels": 106730, "seconds": 7.97, "points": [[176, 326], [231, 81], [96, 444]], "box": [20, 13, 364, 512]}, {"name": "person_source", "index": 1, "score": 0.8147571682929993, "core_recall": 0.5711870510794101, "pixels": 60271, "seconds": 8.0, "points": [[176, 326], [231, 81], [96, 444]], "box": [20, 13, 364, 512]}, {"name": "person_source", "index": 2, "score": 0.9139261245727539, "core_recall": 0.8574358256137332, "pixels": 91091, "seconds": 8.03, "points": [[176, 326], [231, 81], [96, 444]], "box": [20, 13, 364, 512]}]
+[{"name": "person_body", "index": 0, "score": 0.9426986575126648, "core_recall": 0.9951184785924947, "pixels": 86394, "seconds": 2.23, "points": [[227, 263], [199, 457], [243, 62]], "box": [97, 13, 369, 512]}, {"name": "person_body", "index": 1, "score": 0.6850661039352417, "core_recall": 0.7289865758161294, "pixels": 62095, "seconds": 2.3, "points": [[227, 263], [199, 457], [243, 62]], "box": [97, 13, 369, 512]}, {"name": "person_body", "index": 2, "score": 0.8315623998641968, "core_recall": 0.8202227194142174, "pixels": 70427, "seconds": 2.34, "points": [[227, 263], [199, 457], [243, 62]], "box": [97, 13, 369, 512]}]
+[{"name": "suit_source", "index": 0, "score": 0.8603314161300659, "core_recall": 0.9776003743018393, "pixels": 89789, "seconds": 1.78, "points": [[147, 368], [305, 319], [236, 464]], "box": [22, 146, 364, 512]}, {"name": "suit_source", "index": 1, "score": 0.8279498815536499, "core_recall": 0.7300494195397257, "pixels": 53657, "seconds": 1.81, "points": [[147, 368], [305, 319], [236, 464]], "box": [22, 146, 364, 512]}, {"name": "suit_source", "index": 2, "score": 0.8783836960792542, "core_recall": 0.8229961692546129, "pixels": 63021, "seconds": 1.84, "points": [[147, 368], [305, 319], [236, 464]], "box": [22, 146, 364, 512]}]

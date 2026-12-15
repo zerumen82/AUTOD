@@ -1,0 +1,35 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 4800 px
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.min_seed_retention
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.generation_context_fraction
+[ImgEditor] Política local inválida; máscara original conservada: invalid local_target_refinement.write_margin_fraction
+[ImgEditor] Política local inválida; máscara original conservada: invalid local target policy
+[ImgEditor] Política local inválida; máscara original conservada: invalid local target policy
+[ImgEditor] Medición local no disponible: measured failure
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4000 -> 4000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 2000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Sin selección: motor con visión en el recorte de la zona medida (116, 136) → (656, 768), denoise=1.00
+[ImgEditor] Borde del cuerpo armonizado con la foto
+[ImgEditor] Resultado rechazado: escribió 854 px fuera de la zona medida (0.9% de la foto)
+[ImgEditor] Objetivo 'unlisted target': correspondencia local confirmada 4800 -> 3000 px
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+[ImgEditor] Medición local ambigua: se conserva el objetivo original
+...........F....
+======================================================================
+FAIL: test_protection_survives_write_margin_feather_and_poisson (__main__.LocalTargetContracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "diagnostics/probe_editor_local_target_20261214.py", line 162, in test_protection_survives_write_margin_feather_and_poisson
+    self.assertIsNotNone(result, note)
+AssertionError: unexpectedly None : resultado rechazado: escribió 854 px fuera de la zona medida (0.9% de la foto)
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.095s
+
+FAILED (failures=1)

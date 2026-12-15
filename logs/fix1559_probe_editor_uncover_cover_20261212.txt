@@ -1,0 +1,17 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[PASS] uncover de ropa sin objetivo activa el guard de ropa ÔÇö clothing=True state=False
+[PASS] objetivo nombrado no activa el guard de ropa entera ÔÇö clothing=False
+[PASS] estado medido no activa el guard de ropa
+[PASS] cubierta = ropa medida dentro de la zona ÔÇö px=1000 esperado=1000
+[PASS] sin ropa dentro de la zona no se cubre
+[PASS] sin segmentador no se cubre
+[PASS] interruptor por defecto encendido
+[PASS] interruptor false revierte
+[PASS] interruptor 'off' revierte
+[PASS] interruptor true activa
+
+10/10 PASS

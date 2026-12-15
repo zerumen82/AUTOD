@@ -1,0 +1,5 @@
+2026-12-12T12:24:11 tope aplicado: 170.00 W
+2026-12-12T14:37:35 tope aplicado: 170.00 W
+2026-12-13T01:14:59 tope aplicado: 170.00 W
+2026-12-13T15:58:17 tope aplicado: 170.00 W
+2026-12-14T19:48:16 tope aplicado: 170.00 W

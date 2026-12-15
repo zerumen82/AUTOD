@@ -1,0 +1,26 @@
+{
+  "status": "approved_by_user",
+  "model": {
+    "repo_id": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+    "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+    "filename": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+    "size": 2707513696,
+    "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741",
+    "local_dir": "models/llm/qwen3.5-4b-hauhau-uncensored"
+  },
+  "runtime": {
+    "tag": "b12977",
+    "name": "llama-b12977-bin-win-cpu-x64.zip",
+    "bytes": 25598865,
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-x64.zip",
+    "digest": "sha256:1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8",
+    "local_dir": "diagnostics/runtime/llama-b12977"
+  },
+  "total_download_bytes": 2707513696,
+  "scope": "Test selected published uncensored variant against base with same frozen properties and valid edit requests, on existing portable CPU runtime. No additional application filters/UI controls or Python package changes.",
+  "benchmark": "Same frozen semantic questions plus unseen validation before integration. Measure false material accepts, missed colors, inference time and process RAM. Thinking disabled explicitly through supported chat template.",
+  "network": "Official HF GGUF and official ggml-org GitHub CPU ZIP only; inference on127.0.0.1.",
+  "approval": "User requires sin censura, asks again about censorship, then says por mi si lo ves bien and adelante after proposal to review/test uncensored variants; selected one pinned4B GGUF and reuse already authorized runtime.2026-12-13.",
+  "download_evidence": "uncensored_download.json",
+  "runtime_reused_evidence": "qwen35_download.json"
+}

@@ -1,0 +1,72 @@
+{
+  "version": "v5.1554",
+  "base": "fd1b81c",
+  "required_new_files": [
+    {
+      "path": "roop/img_editor/object_grounding.py",
+      "sha256": "ffe6d8d6861c9e77ba7dce6064ff86670a8f2b124965f36c41b4c127bb5f1367"
+    },
+    {
+      "path": "diagnostics/run_editor_contract_cpu.py",
+      "sha256": "a0fe8b43dca3ea8a727ebe3b116f12b82aa8a6a4374f70482fb215fc2cb3236f"
+    },
+    {
+      "path": "diagnostics/probe_editor_object_grounding_20261213.py",
+      "sha256": "ac8dcdf4f5e5cf547cd320937255fe898c5122b1b229c8d1809f8f51b1f8ed2d"
+    },
+    {
+      "path": "diagnostics/probe_editor_component_split_20261212.py",
+      "sha256": "2a03df8456f0b5a4a2b9fefa7fc9b1fe092729df1991706e07b51eeba5bb2357"
+    },
+    {
+      "path": "diagnostics/probe_editor_uncover_cover_20261212.py",
+      "sha256": "7ce49011b76fd590e4a7502cab6bac33ff7a355502ee6da9f61adfee63e280ca"
+    },
+    {
+      "path": "diagnostics/probe_faceswap_preview_callbacks_20261213.py",
+      "sha256": "308a7a6c582f44cc002bb70e1e1624ba59df09f7c6475724224c9231370b92dd"
+    },
+    {
+      "path": "diagnostics/probe_editor_measured_repairs_20261213.py",
+      "sha256": "3e87e4ee3264f01933eea8de4cffac4fa8d9ff42ece400a49a42db681c610ef3"
+    },
+    {
+      "path": "diagnostics/probe_active_server_record_20261213.py",
+      "sha256": "522c0126aab913132601247b5101e53b07bbf2111ec098eb2b3c0f0e5339ff66"
+    },
+    {
+      "path": "diagnostics/probe_ui_http_20261213.py",
+      "sha256": "eb2d6f95aef5b3db28ae514ce32af5e156fadd09534e49a287844202038e421e"
+    },
+    {
+      "path": "diagnostics/verify_editor_repairs_real_20261213.py",
+      "sha256": "d969c0ba811484ab5fb13b40693bd111b94c032c66c5ea90474ccddff7d6ef9a"
+    },
+    {
+      "path": "docs/CORRECCION_VERSATILIDAD_2026-12-13.md",
+      "sha256": "daacc379c2b2f2785e397043e369dbca08840c5e4aa15e24ccb9e0edcd4d258f"
+    },
+    {
+      "path": "docs/REVISION_EDITOR_2026-12-13.md",
+      "sha256": "d0d5411471e0c63a023e685ed05cd0fe255029aab0a8d6afd1ab1b354c6f11cb"
+    },
+    {
+      "path": "docs/REVISION_ESTADO_2026-12-13.md",
+      "sha256": "fe7b6d030fc26823459c4a0242daca11a9539c4297c7e93554a64d494faa10bd"
+    },
+    {
+      "path": "docs/REPARACIONES_2026-12-13.md",
+      "sha256": "b4db5d62abbe35f24fc208dd64923c080ed4624ff120f73d369d03e1522d913e"
+    },
+    {
+      "path": "diagnostics/probe_comfy_memory_config_20261213.py",
+      "sha256": "ff213be236d99dd5c63f2d307c524527028609b69b9b53d68b9a862a4c0563b8"
+    },
+    {
+      "path": "diagnostics/probe_person_mask_single_pass_20261213.py",
+      "sha256": "8bf313db2474e4abf2dabbdced7748f3c2fa21d75aa92f1f7f6acae9ca47eb77"
+    }
+  ],
+  "commit_created": false,
+  "note": "Source files and CPU harness needed to review/reproduce the local corrections. Images, weights and machine-specific helpers remain local."
+}

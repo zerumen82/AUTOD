@@ -80,7 +80,7 @@ def main():
         print(f"{'PASS' if condition else 'FAIL'} {name}" + (f" — {detail}" if detail else ""))
 
     camera, turbo, result, message = run(
-        manager, "hazlo bonito", "make it pretty", "camera",
+        manager, "aplica la edición seleccionada", "Apply the selected edit", "camera",
     )
     check(
         "cámara + prompt genérico: POV forzado, sin edición generativa",
@@ -100,7 +100,7 @@ def main():
     )
 
     camera, turbo, result, message = run(
-        manager, "hazlo bonito", "make it pretty", "camera", quality_mode=True,
+        manager, "aplica la edición seleccionada", "Apply the selected edit", "camera", quality_mode=True,
     )
     check(
         "cámara + Modo Calidad sin eje medido: la red de acabado no se come el POV",
@@ -115,6 +115,15 @@ def main():
         "auto: «hazlo bonito» no activa la pasada de cámara",
         len(camera.calls) == 0,
         f"camera_calls={len(camera.calls)}",
+    )
+
+    camera, turbo, result, message = run(
+        manager, "hazlo bonito", "make it pretty", "camera",
+    )
+    check(
+        "apariencia medida gana al selector de cámara (política v5.1509)",
+        len(camera.calls) == 0,
+        f"camera_calls={len(camera.calls)} | {message[:80]}",
     )
 
     passed = sum(ok)

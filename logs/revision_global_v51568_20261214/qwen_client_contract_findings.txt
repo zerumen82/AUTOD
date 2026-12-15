@@ -1,0 +1,20 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2.1 Turbo (7B, 8 pasos) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-2.1-turbo-Q4_K_M.gguf (GGUF Qwen 2.1 Turbo), clip=qwen3vl_8b_w4a8.safetensors, vae=qwen_image_2.1_vae_bf16.safetensors (3D→2D)
+[QwenEdit] Prompt queued: review
+[QwenEdit] OK en 0.0s
+[QwenEdit] Generando (8 pasos, denoise=0.75)...
+[QwenEdit] ✅ Modelo GGUF Qwen 2511 (mejorado, ~8GB) (autoregresivo)
+[QwenEdit] ⏱️ Tiempo estimado: ~12 min
+[QwenEdit] Redimensionando 101x77 → 64x64 (múltiplo de 64)
+[QwenEdit] Modelos: qwen=qwen-image-edit-2511-Q2_K.gguf (GGUF Qwen 2511), clip=qwen_2.5_vl_7b_fp8_scaled.safetensors, vae=qwen_image_vae.safetensors (3D→2D)
+[QwenEdit] Prompt queued: review
+[QwenEdit] OK en 0.0s
+REPRODUCED CONTRACT DEFECTS [{"posts": [{"url": "http://127.0.0.1:8188/upload/image", "timeout": null}, {"url": "http://127.0.0.1:8188/prompt", "timeout": null}], "uploaded_size": [64, 64], "cancel_calls": 0, "execution_models_recorded": 0, "formatted_execution_status": "Motor ejecutado: sin ejecuci\u00f3n registrada | Edici\u00f3n sin verificar; revisar visualmente", "mode": "CPU contract with simulated HTTP replies; not inference evidence", "variant": "qwen21", "input_size": [101, 77], "returned_size": [64, 64], "workflow_image_name": "qwen_input_12345.png", "requested_steps": 8, "actual_workflow_steps": 8, "actual_workflow_seed": 0}, {"posts": [{"url": "http://127.0.0.1:8188/upload/image", "timeout": null}, {"url": "http://127.0.0.1:8188/prompt", "timeout": null}], "uploaded_size": [64, 64], "cancel_calls": 0, "execution_models_recorded": 0, "formatted_execution_status": "Motor ejecutado: sin ejecuci\u00f3n registrada | Edici\u00f3n sin verificar; revisar visualmente", "mode": "CPU contract with simulated HTTP replies; not inference evidence", "variant": "2511", "input_size": [101, 77], "returned_size": [128, 96], "workflow_image_name": "qwen_input_12345.png", "requested_steps": 40, "actual_workflow_steps": 8, "actual_workflow_seed": 12345}]

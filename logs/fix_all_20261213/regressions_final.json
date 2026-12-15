@@ -1,0 +1,87 @@
+[
+  {
+    "probe": "probe_faceswap_preview_callbacks_20261213.py",
+    "exit_code": 0,
+    "seconds": 29.56
+  },
+  {
+    "probe": "probe_editor_measured_repairs_20261213.py",
+    "exit_code": 0,
+    "seconds": 5.45
+  },
+  {
+    "probe": "probe_editor_recolor_texture_offset_20261126.py",
+    "exit_code": 0,
+    "seconds": 4.03
+  },
+  {
+    "probe": "probe_editor_object_grounding_20261213.py",
+    "exit_code": 0,
+    "seconds": 4.28
+  },
+  {
+    "probe": "probe_editor_versatility_integrity_20261105.py",
+    "exit_code": 0,
+    "seconds": 83.42
+  },
+  {
+    "probe": "probe_editor_category_selector_20261113.py",
+    "exit_code": 0,
+    "seconds": 64.91
+  },
+  {
+    "probe": "probe_editor_category_camera_20261113.py",
+    "exit_code": 0,
+    "seconds": 64.76
+  },
+  {
+    "probe": "probe_editor_only_finish_20261113.py",
+    "exit_code": 0,
+    "seconds": 34.44
+  },
+  {
+    "probe": "probe_editor_barefoot_state_20261113.py",
+    "exit_code": 0,
+    "seconds": 86.31
+  },
+  {
+    "probe": "probe_editor_component_split_20261212.py",
+    "exit_code": 0,
+    "seconds": 7.83
+  },
+  {
+    "probe": "probe_editor_uncover_cover_20261212.py",
+    "exit_code": 0,
+    "seconds": 8.12
+  },
+  {
+    "probe": "probe_editor_target_zone_global_20261210.py",
+    "exit_code": 0,
+    "seconds": 6.2
+  },
+  {
+    "probe": "probe_editor_remove_skip_focal_20261211.py",
+    "exit_code": 0,
+    "seconds": 67.61
+  },
+  {
+    "probe": "probe_editor_direct_removal_gate_20261211.py",
+    "exit_code": 0,
+    "seconds": 88.7
+  },
+  {
+    "probe": "probe_measured_verification_20261115.py",
+    "exit_code": 0,
+    "seconds": 11.86
+  },
+  {
+    "probe": "probe_editor_compound_fast_dispatch.py",
+    "exit_code": 0,
+    "seconds": 364.28
+  },
+  {
+    "probe": "probe_editor_viewpoint_dispatch.py",
+    "exit_code": 0,
+    "seconds": 41.86
+  }
+]

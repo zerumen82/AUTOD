@@ -1,0 +1,21 @@
+{
+  "engine": "flux_dev_q4",
+  "prompt": "a red lighthouse on a rocky shore at sunset, photorealistic, detailed",
+  "seed": 424242,
+  "started_comfy": true,
+  "load": [
+    true,
+    "Listo"
+  ],
+  "seconds": 255.25,
+  "message": "OK",
+  "delivered": true,
+  "file": "logs\\alternancia_v51571_20261215\\generate_lighthouse.png",
+  "sha256": "847887fc132b77878ef95f3796a8227ffe7f75fec643e8988f9705affab30766",
+  "size": [
+    768,
+    768
+  ],
+  "queue_clean_after": true,
+  "config_unchanged": true
+}

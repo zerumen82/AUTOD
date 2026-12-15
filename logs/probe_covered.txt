@@ -1,0 +1,11 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ImgEditor] Superficie cubierta para Qwen: 4131 px con el color de alrededor; el resto de la foto sigue
+[PASS] objetivo grande con anillo de piel: cubierta permitida
+[ImgEditor] Cubierta descartada: 4050 px (50% de la persona, 10% de la foto) ÔÇö pintar esa superficie destruir├¡a la foto
+[PASS] placeholder con anillo de ropa: cubierta descartada
+
+2/2

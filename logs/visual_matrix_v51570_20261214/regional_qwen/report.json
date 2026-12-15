@@ -1,0 +1,74 @@
+{
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_camera_neutral_20261110\\before.png",
+  "source_sha256": "74d3ec6cca600b36965c09e909769cea633b52668a183f36ad32f45187784441",
+  "cases": [
+    {
+      "category": "features",
+      "prompt": "Change the astronaut's hair to black",
+      "seed": 424242,
+      "entrance": "detected",
+      "seconds": 134.13,
+      "note": "Selección: Cabeza/rostro 1 | Qwen Image Edit (qwen21): OK (132.8s) | exterior protegido",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 127,
+      "changed_inside": 40085,
+      "changed_outside": 0
+    },
+    {
+      "category": "clothing",
+      "prompt": "Change the astronaut suit to blue",
+      "seed": 424242,
+      "entrance": "detected",
+      "seconds": 52.05,
+      "note": "Selección: woman spacesuit | Qwen Image Edit (qwen21): OK (51.5s) | exterior protegido | sin señal medida en la instrucción (revisa la ortografía o el vocabulario: puede que el motor no la ejecute)",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Image Edit (qwen21)",
+          "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+        }
+      ],
+      "progress_events": 51,
+      "changed_inside": 55121,
+      "changed_outside": 0
+    },
+    {
+      "category": "remove",
+      "prompt": "el casco negro debe desaparecer de la foto",
+      "seed": 424242,
+      "entrance": "described-target",
+      "seconds": 318.31,
+      "note": "Qwen Camera OK (56s, 512x512) (<sks> front-right quarter view eye-level shot medium shot) | instrucción mixta enviada en la pasada de cámara | tamaño original por interpolación | cambio de encuadre NO medido (score=0.15) | resultado visual no verificado",
+      "compliant": null,
+      "delivered": true,
+      "size": [
+        512,
+        512
+      ],
+      "models": [
+        {
+          "engine": "Qwen Cámara",
+          "model_file": "qwen-image-edit-2511-Q2_K.gguf"
+        }
+      ],
+      "progress_events": 271
+    }
+  ],
+  "config_unchanged": true
+}

@@ -1,0 +1,63 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "You are a conservative semantic gate for a photo editor. Read the complete user instruction in its language. Set color_only=true ONLY when changing hue, saturation or lightness of existing target surfaces, while preserving all source geometry, material, surface finish, reflectance, opacity, texture, pattern, entities, pose and viewpoint, would completely satisfy EVERY explicitly requested change. Any requested alteration to those other properties makes color_only=false. Judge requested visual changes, not an imagined physical process. Do not invent extra changes, substances, finishes or objects when only the existing target color is requested. Constraints to preserve a property and descriptions of the current material are not requests to change them. Several existing targets may all receive color changes without changing their materials or identity. If the intended color goal is not definite, or the instruction has multiple plausible stylistic, evaluative or temperature meanings, set uncertain=true and color_only=false. Return only JSON with color_only and uncertain.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "color_only": {
+        "type": "boolean"
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "color_only",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 48,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the uniform color to burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the suit blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the dress blue velvet",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false
+    },
+    {
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el vestido azul sin mangas",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false
+    }
+  ],
+  "repeat_indices": [],
+  "decision_mode": "binary"
+}

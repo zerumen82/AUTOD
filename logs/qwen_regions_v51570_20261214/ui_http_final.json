@@ -1,0 +1,55 @@
+{
+  "title": "AutoAuto - AI Editor v5.1570 (2026-12-14)",
+  "tabs": [
+    "🚀 Generate",
+    "🎨 Image Editor",
+    "🖼️ RESULTADO",
+    "🎭 MÁSCARA",
+    "Face Swap",
+    "Animate Image",
+    "Mejorar fotos",
+    "Settings",
+    "⚙ Settings"
+  ],
+  "editor_advanced_controls": [
+    "Motor",
+    "Tipo de edición"
+  ],
+  "editor_engine_choices": [
+    [
+      "♻️ Auto — LongCat; POV medido → Qwen Cámara",
+      "auto"
+    ],
+    [
+      "LongCat Turbo (8 GB)",
+      "longcat"
+    ],
+    [
+      "Qwen Image 2.1 Turbo (en evaluación)",
+      "qwen_edit"
+    ],
+    [
+      "🎯 FLUX.1 Kontext Q4_K_M",
+      "kontext"
+    ],
+    [
+      "📷 Qwen Cámara (POV/ángulos, ~1152px en 8 GB)",
+      "qwen_camera"
+    ],
+    [
+      "✨ FLUX.2 Klein 4B (img2img rápido, 4 pasos, entra en 8GB)",
+      "klein"
+    ],
+    [
+      "⚠️ FLUX.2 Klein 9B (NO entra en 8GB, usar solo con 12GB+)",
+      "klein_9b"
+    ]
+  ],
+  "editor_advanced_open": false,
+  "dependency_count": 189,
+  "named_endpoints": 175,
+  "generation_engine_response": "{\"default\": \"flux_dev_q4\", \"engines\": [{\"alias\": \"flux_dev_q4\", \"label\": \"FLUX Dev Q4 (seguro, por defecto)\"}, {\"alias\": \"flux_dev_abliterated\", \"label\": \"FLUX Abliterated (ultra realista, NSFW)\"}, {\"alias\": \"schnell\", \"label\": \"FLUX Schnell (rápido ~8 pasos)\"}, {\"alias\": \"chroma\", \"label\": \"Chroma1-HD (sin censura, NSFW)\"}, {\"alias\": \"flux_q2\", \"label\": \"FLUX Dev Q2 (ligero)\"}, {\"alias\": \"pony_realism\", \"label\": \"SDXL · PonyRealism (recomendado)\"}, {\"alias\": \"juggernaut_xl\", \"label\": \"SDXL · Juggernaut Ragnarok\"}, {\"alias\": \"cyberrealistic_pony\", \"label\": \"SDXL · CyberRealistic Pony v1.8\"}, {\"alias\": \"lustify4\", \"label\": \"SDXL · LUSTIFY v4 (fotorreal)\"}, {\"alias\": \"biglove_xl4\", \"label\": \"SDXL · Big Love XL4 (fotorreal)\"}, {\"alias\": \"wai_illustrious_v17\", \"label\": \"SDXL · WAI Illustrious v17 (ilustracion)\"}, {\"alias\": \"noobai_vpred\", \"label\": \"SDXL · NoobAI-XL V-Pred 1.0 (ilustracion)\"}, {\"alias\": \"illustrious_xl_v2\", \"label\": \"SDXL · Illustrious XL v2.0 (ilustracion base)\"}]}",
+  "android_generate_arguments": 10,
+  "android_edit_options_arguments": 9,
+  "android_legacy_edit_arguments": 8
+}

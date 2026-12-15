@@ -1,0 +1,34 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+.[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio medido sobre el sujeto: maximo 60 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 24.0% del recorte (1 region(es) con cambio real)
+.[ImgEditor] Color generado sobre textura original (dispersión=91.6, zona=4800 px); contorno y detalle fotográficos conservados
+.[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio medido sobre el sujeto: maximo 60 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 38.5% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (3850 px); el resto de la persona se conserva
+.[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cuerpo completo: siluetas medidas antes/después, incluida la cabeza; sin pegado por fragmentos
+[ImgEditor] Cambio medido sobre el sujeto: maximo 60 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 28.0% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (2800 px); el resto de la persona se conserva
+.[ImgEditor] Color generado sobre textura original (dispersión=91.6, zona=4800 px); contorno y detalle fotográficos conservados
+..[ImgEditor] CLIPSeg persona falló: measurement failed
+...[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio medido sobre el sujeto: maximo 60 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 24.0% del recorte (1 region(es) con cambio real)
+.[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cuerpo completo: siluetas medidas antes/después, incluida la cabeza; sin pegado por fragmentos
+[ImgEditor] Cambio medido sobre el sujeto: maximo 60 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 36.5% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (3650 px); el resto de la persona se conserva
+..
+----------------------------------------------------------------------
+Ran 13 tests in 2.287s
+
+OK

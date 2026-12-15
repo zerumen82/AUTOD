@@ -1,0 +1,27 @@
+[
+  {
+    "probe": "probe_editor_direct_removal_gate_20261211.py",
+    "exit_code": 0,
+    "seconds": 53.62
+  },
+  {
+    "probe": "probe_measured_verification_20261115.py",
+    "exit_code": 0,
+    "seconds": 17.3
+  },
+  {
+    "probe": "probe_editor_compound_fast_dispatch.py",
+    "exit_code": 0,
+    "seconds": 150.3
+  },
+  {
+    "probe": "probe_editor_viewpoint_dispatch.py",
+    "exit_code": 0,
+    "seconds": 21.83
+  },
+  {
+    "probe": "probe_editor_contour_contracts_20261213.py",
+    "exit_code": 0,
+    "seconds": 3.62
+  }
+]

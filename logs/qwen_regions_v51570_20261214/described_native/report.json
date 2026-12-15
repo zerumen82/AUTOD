@@ -1,0 +1,40 @@
+{
+  "version": "v5.1570 (2026-12-14)",
+  "engine": "qwen_edit",
+  "qwen_version": "qwen21",
+  "source": "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\out\\editor_zone_real_20261214\\v51564\\source.png",
+  "source_sha256": "2a263ece897914c3afeacee49527ac5d902ccea8bd35d1e58a8be401b7bee067",
+  "prompt": "la mujer debe ir sin zapatos",
+  "seed": 424242,
+  "queue_before": {
+    "queue_running": [],
+    "queue_pending": []
+  },
+  "code_snapshot": {
+    "roop/img_editor/qwen_edit_comfy_client.py": "0d1b62634f1123ea1b21d2354fccb92694c319bbee689884adbcd551b867625f",
+    "roop/img_editor/img_editor_manager.py": "9e340457cf7f653e06da0f760a464a0ff1196402102227d71affd74b9a2664c5",
+    "roop/img_editor/gen_prompt_config.py": "0bd2e7d35b7e3cb5bd64ca1ea8e75f5e483d9c2bb114bee9a681cc215d2c75a7",
+    "roop/img_editor/selected_region_edit.py": "a5458aa7e3f1853d18c5ae84a587660bbec2a28b6405caef8d7839adf9908731",
+    "ui/tabs/img_editor/ui.py": "d86684dab43ba424c5c0aaee296fcc1e2feca15f0f447f64f1d1acbe534ea216",
+    "config/model_configs.json": "7f4279d180581c0f6634c867fe8b36091f06d3128475af0eeeddd05fffea937f"
+  },
+  "seconds": 114.86,
+  "note": "Sin selección: «The woman» | prompt escrito en la zona medida de «shoes»; el resto de la foto se conserva | OK (51.1s)",
+  "compliant": null,
+  "delivered": true,
+  "size": [
+    880,
+    1168
+  ],
+  "execution_models": [
+    {
+      "engine": "Qwen Image Edit (qwen21)",
+      "model_file": "qwen-image-2.1-turbo-Q4_K_M.gguf"
+    }
+  ],
+  "active_pass_budget": null,
+  "config_sha256_before": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "config_sha256_after": "84a32f48b19fbc01c24056981094bf871125a11733ab40b71a8a081dc977a687",
+  "config_unchanged": true,
+  "progress_events": 51
+}

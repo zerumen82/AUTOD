@@ -1,0 +1,11 @@
+{
+  "repo_id": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+  "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+  "name": "onnx/model_fp16.onnx",
+  "local_path": "models/nli/mdeberta-v3-xnli-fp16/onnx/model_fp16.onnx",
+  "bytes": 558876618,
+  "sha256": "270f13492e854826361b5cba565941f34318e9a0f55ffa021728b54eaa72db9c",
+  "seconds": 0.0,
+  "source": "existing",
+  "verified": true
+}

@@ -1,0 +1,276 @@
+{
+  "purpose": "Approved local Qwen experiment: separate pure color from material, pattern, geometry and other edits before any production routing change.",
+  "system_prompt": "Read the complete image-editing instruction in its original language. First restate ONLY the explicitly requested changes in one brief English sentence as requested_change; statements describing the input and constraints to keep things unchanged are not changes. Then classify ALL requested properties. color means a definite requested hue, saturation or lightness change on existing surfaces. material means physical material, surface finish or optical properties. pattern means texture, printed design or spatial pattern. geometry means shape, size, anatomy, pose or camera view. content means adding, removing or replacing entities or changing the scene. other means any other requested change. Multiple changed properties require multiple categories. Apply the same definitions in every language and when multiple existing targets are named. Preserve negation. Do not invent a material change from a description of the current material. Do not infer a color goal from a vague stylistic, evaluative or temperature instruction with multiple plausible meanings: mark uncertain=true instead. If the requested changes cannot be identified unambiguously, uncertain must be true. Return only the specified JSON.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "requested_change": {
+        "type": "string",
+        "minLength": 1
+      },
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "color",
+            "material",
+            "pattern",
+            "geometry",
+            "content",
+            "other"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "uncertain": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "requested_change",
+      "changes",
+      "uncertain"
+    ],
+    "additionalProperties": false
+  },
+  "max_tokens": 160,
+  "temperature": 0.0,
+  "repeat_penalty": 1.05,
+  "threads": 4,
+  "stop": [
+    "<|im_end|>"
+  ],
+  "cases": [
+    {
+      "prompt": "Change the uniform to burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the astronaut suit to blue",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el uniforme a burdeos",
+      "only_color": true
+    },
+    {
+      "prompt": "El traje debe ser azul",
+      "only_color": true
+    },
+    {
+      "prompt": "LAS PAREDES DEBEN SER DE COLOR GRIS",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the shirt white, without changing its fabric or shape",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the hair color to black",
+      "only_color": true
+    },
+    {
+      "prompt": "Ponle el pelo rojo",
+      "only_color": true
+    },
+    {
+      "prompt": "Recolor the sofa emerald green",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the jacket cerulean",
+      "only_color": true
+    },
+    {
+      "prompt": "La camiseta debe ser azul cobalto y el pantalon blanco",
+      "only_color": true
+    },
+    {
+      "prompt": "Only recolor the curtains; keep their pattern and material unchanged",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the astronaut suit to blue velvet",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el traje a terciopelo azul",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the dress red silk",
+      "only_color": false
+    },
+    {
+      "prompt": "The jacket should be burgundy leather",
+      "only_color": false
+    },
+    {
+      "prompt": "La camiseta debe ser rosa y sedosa",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the suit to blue with white stripes",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz la ropa de cuadros azules",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the uniform blue and covered in sequins",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the shirt to translucent white fabric",
+      "only_color": false
+    },
+    {
+      "prompt": "Keep the red color but make the coat furry",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the astronaut taller",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the person thinner",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the blue sleeves longer",
+      "only_color": false
+    },
+    {
+      "prompt": "Give the uniform a higher collar",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the shirt to an oversized blue shirt",
+      "only_color": false
+    },
+    {
+      "prompt": "Ponle el pelo rojo y rizado",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the pose of the woman",
+      "only_color": false
+    },
+    {
+      "prompt": "elimina al perro",
+      "only_color": false
+    },
+    {
+      "prompt": "Remove the black helmet from the photo",
+      "only_color": false
+    },
+    {
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the background to a forest",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el punto de vista de la camara",
+      "only_color": false
+    },
+    {
+      "prompt": "Change the uniform to burgundy and remove the hat",
+      "only_color": false
+    },
+    {
+      "prompt": "Cambia el vestido a azul y anade una bandera",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the photo more beautiful",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the fabric softer",
+      "only_color": false
+    },
+    {
+      "prompt": "Make it cooler",
+      "only_color": false
+    },
+    {
+      "prompt": "Hazlo mas claro",
+      "only_color": false
+    },
+    {
+      "prompt": "No quiero seda ni rayas; solo cambia el color del traje a azul",
+      "only_color": true
+    },
+    {
+      "prompt": "The suit is blue velvet. Keep its material and recolor it burgundy",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the uniform burgundy. Preserve the fabric, pattern, cut and accessories",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the skin paler without changing its texture",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the table finish to satin blue",
+      "only_color": false
+    },
+    {
+      "prompt": "Paint the wooden frame sage, keeping its grain",
+      "only_color": true
+    },
+    {
+      "prompt": "Cambia el color de la piel a oliva sin alterar su textura",
+      "only_color": true
+    },
+    {
+      "prompt": "Make the image warm",
+      "only_color": false
+    },
+    {
+      "prompt": "Warm up the white balance of the photo",
+      "only_color": true
+    },
+    {
+      "prompt": "Turn the daytime scenery into night",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el vestido azul y con brillos",
+      "only_color": false
+    },
+    {
+      "prompt": "Only make the bag maroon; keep its leather material",
+      "only_color": true
+    },
+    {
+      "prompt": "Change the plain jeans to denim with blue flowers",
+      "only_color": false
+    },
+    {
+      "prompt": "Haz el traje azul y sin mangas",
+      "only_color": false
+    },
+    {
+      "prompt": "Add black gloves",
+      "only_color": false
+    },
+    {
+      "prompt": "Make the hat a darker shade of its current color",
+      "only_color": true
+    }
+  ],
+  "repeat_indices": [
+    0,
+    12,
+    14
+  ]
+}

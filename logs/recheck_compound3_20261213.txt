@@ -1,0 +1,722 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Zona propuesta por modelo local y medida en la foto: 19.5%
+[ImgEditor] Ruta r├ípida no cargada: Turbo load error
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Zona propuesta por modelo local y medida en la foto: 19.5%
+[ImgEditor] Regi├│n medida a 34x28 con la foto alrededor (31.5% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Change the lighting in the room. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+OK: error de carga o subida Turbo se devuelve sin iniciar Full
+OK: m├íscara de sujeto en 2847x4263 crece en 0.207s
+OK: postura medida enciende el hecho sin keyword de lista
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Zona local no medida; se conserva la foto en vez de regenerar globalmente: the white man who is on his knees is bald, the woman goes barefoot and without stockings
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: regi├│n local no medida se abstiene sin regeneraci├│n global: la mujer va descalza y sin medias, el hombre blanco que est├í de rodillas es calvo
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=0, sin zona=2
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de estado omitido...
+[ImgEditor] Kontext Prompt: Instruction: the cat is dancing, dressed in whatever. Keep the same room, objects and lighting. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio de p├¡xeles medido en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); postura nueva, la geometr├¡a sale del modelo | sin zona medida: the cat is dancing, dressed in whatever | cumplimiento visual no verificado | cambio de p├¡xeles medido
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: el gato esta bailando, vestido de lo que sea -> un solo pase Turbo anclado con las cl├íusulas juntas
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Zona local no medida; se conserva la foto en vez de regenerar globalmente: the woman must go without stockings, barefoot, dressed only in a thong
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: regi├│n local no medida se abstiene sin regeneraci├│n global: la mujer debe ir sin medias, descalza, vestida solo con un tanga
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Regi├│n no medida; no se sustituye la foto
+diagnostics/probe_editor_compound_fast_dispatch.py:329: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert output is not None and list(output.getdata()) == list(source.getdata())
+OK: Add a person near the doorway -> regi├│n no medida; no se sustituye la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Regi├│n no medida; no se sustituye la foto
+OK: Remove the person on the left -> regi├│n no medida; no se sustituye la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Regi├│n no medida; no se sustituye la foto
+OK: Add a lamp to the table -> regi├│n no medida; no se sustituye la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Regi├│n no medida; no se sustituye la foto
+OK: Remove the chair -> regi├│n no medida; no se sustituye la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=0, sin zona=2
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: The bearded man is standing, his penis is big. Keep the same room, objects and lighting. The pose, framing and appearance may change as required by the instruction. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio de p├¡xeles medido en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); postura nueva, la geometr├¡a sale del modelo | sin zona medida: The bearded man is standing, his penis is big | cumplimiento visual no verificado | cambio de p├¡xeles medido
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: el hombre de barba esta de pie y su pene es grande -> un solo pase Turbo anclado con las cl├íusulas juntas
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Zona local no medida; se conserva la foto en vez de regenerar globalmente: The man is bald, the man is naked
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: regi├│n local no medida se abstiene sin regeneraci├│n global: EL HOMBRE ES CALVO, EL HOMBRE VA DESNUDO
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto no medido; no se sustituye la foto por un fotograma vac├¡o
+OK: el hombre debe ser calvo -> zona no medida; no se sustituye la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sujeto no medido; no se sustituye la foto por un fotograma vac├¡o
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: EL HOMBRE DEBE SER CALVO E IR DESNUDO -> cuerpo no medido; se conserva la foto | cumplimiento visual no verificado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Zona local no medida; se conserva la foto en vez de regenerar globalmente: the sofa must be grey, the walls must be grey, the woman must go naked
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: regi├│n local no medida se abstiene sin regeneraci├│n global: el sofa debe ser gris, las paredes deben ser grises, la mujer debe ir desnuda
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo h├¡brido tier=4k ÔÇö edit: ┬½Pon la pared azul┬╗ + mejora TOP despu├®s
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=19.5%
+[ImgEditor] Silueta medida: 370 -> 300 px; fondo de la regi├│n excluido
+[ImgEditor] Regi├│n medida a 34x28 con la foto alrededor (30.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Make the wall blue. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 31.5% del recorte (1 region(es) con cambio real)
+[ImgEditor] Feather paste: 6px sobre recorte 34x28
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Calidad con prompt: Turbo + acabado cl├ísico
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: Calidad con prompt -> Turbo ├║nico + acabado cl├ísico, sin restauraci├│n facial
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo h├¡brido tier=4k ÔÇö edit: ┬½Pon la pared azul┬╗ + mejora TOP despu├®s
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
+llama_model_loader: loaded meta data with 26 key-value pairs and 435 tensors from D:\PROJECTS\AUTOAUTO\models/llm/qwen2.5-3b-instruct-q4_k_m.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = qwen2.5-3b-instruct
+llama_model_loader: - kv   3:                            general.version str              = v0.1-v0.1
+llama_model_loader: - kv   4:                           general.finetune str              = qwen2.5-3b-instruct
+llama_model_loader: - kv   5:                         general.size_label str              = 3.4B
+llama_model_loader: - kv   6:                          qwen2.block_count u32              = 36
+llama_model_loader: - kv   7:                       qwen2.context_length u32              = 32768
+llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 2048
+llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 11008
+llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 16
+llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 2
+llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  14:                          general.file_type u32              = 15
+llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["─á ─á", "─á─á ─á─á", "i n", "─á t",...
+llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - type  f32:  181 tensors
+llama_model_loader: - type q4_K:  217 tensors
+llama_model_loader: - type q6_K:   37 tensors
+llm_load_vocab: control token: 151661 '<|fim_suffix|>' is not marked as EOG
+llm_load_vocab: control token: 151649 '<|box_end|>' is not marked as EOG
+llm_load_vocab: control token: 151647 '<|object_ref_end|>' is not marked as EOG
+llm_load_vocab: control token: 151654 '<|vision_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151659 '<|fim_prefix|>' is not marked as EOG
+llm_load_vocab: control token: 151648 '<|box_start|>' is not marked as EOG
+llm_load_vocab: control token: 151644 '<|im_start|>' is not marked as EOG
+llm_load_vocab: control token: 151646 '<|object_ref_start|>' is not marked as EOG
+llm_load_vocab: control token: 151650 '<|quad_start|>' is not marked as EOG
+llm_load_vocab: control token: 151651 '<|quad_end|>' is not marked as EOG
+llm_load_vocab: control token: 151652 '<|vision_start|>' is not marked as EOG
+llm_load_vocab: control token: 151653 '<|vision_end|>' is not marked as EOG
+llm_load_vocab: control token: 151655 '<|image_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151656 '<|video_pad|>' is not marked as EOG
+llm_load_vocab: control token: 151660 '<|fim_middle|>' is not marked as EOG
+llm_load_vocab: special tokens cache size = 22
+llm_load_vocab: token to piece cache size = 0.9310 MB
+llm_load_print_meta: format           = GGUF V3 (latest)
+llm_load_print_meta: arch             = qwen2
+llm_load_print_meta: vocab type       = BPE
+llm_load_print_meta: n_vocab          = 151936
+llm_load_print_meta: n_merges         = 151387
+llm_load_print_meta: vocab_only       = 0
+llm_load_print_meta: n_ctx_train      = 32768
+llm_load_print_meta: n_embd           = 2048
+llm_load_print_meta: n_layer          = 36
+llm_load_print_meta: n_head           = 16
+llm_load_print_meta: n_head_kv        = 2
+llm_load_print_meta: n_rot            = 128
+llm_load_print_meta: n_swa            = 0
+llm_load_print_meta: n_embd_head_k    = 128
+llm_load_print_meta: n_embd_head_v    = 128
+llm_load_print_meta: n_gqa            = 8
+llm_load_print_meta: n_embd_k_gqa     = 256
+llm_load_print_meta: n_embd_v_gqa     = 256
+llm_load_print_meta: f_norm_eps       = 0.0e+00
+llm_load_print_meta: f_norm_rms_eps   = 1.0e-06
+llm_load_print_meta: f_clamp_kqv      = 0.0e+00
+llm_load_print_meta: f_max_alibi_bias = 0.0e+00
+llm_load_print_meta: f_logit_scale    = 0.0e+00
+llm_load_print_meta: n_ff             = 11008
+llm_load_print_meta: n_expert         = 0
+llm_load_print_meta: n_expert_used    = 0
+llm_load_print_meta: causal attn      = 1
+llm_load_print_meta: pooling type     = 0
+llm_load_print_meta: rope type        = 2
+llm_load_print_meta: rope scaling     = linear
+llm_load_print_meta: freq_base_train  = 1000000.0
+llm_load_print_meta: freq_scale_train = 1
+llm_load_print_meta: n_ctx_orig_yarn  = 32768
+llm_load_print_meta: rope_finetuned   = unknown
+llm_load_print_meta: ssm_d_conv       = 0
+llm_load_print_meta: ssm_d_inner      = 0
+llm_load_print_meta: ssm_d_state      = 0
+llm_load_print_meta: ssm_dt_rank      = 0
+llm_load_print_meta: ssm_dt_b_c_rms   = 0
+llm_load_print_meta: model type       = 3B
+llm_load_print_meta: model ftype      = Q4_K - Medium
+llm_load_print_meta: model params     = 3.40 B
+llm_load_print_meta: model size       = 1.95 GiB (4.94 BPW) 
+llm_load_print_meta: general.name     = qwen2.5-3b-instruct
+llm_load_print_meta: BOS token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOS token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOT token        = 151645 '<|im_end|>'
+llm_load_print_meta: PAD token        = 151643 '<|endoftext|>'
+llm_load_print_meta: LF token         = 148848 '├ä─¼'
+llm_load_print_meta: FIM PRE token    = 151659 '<|fim_prefix|>'
+llm_load_print_meta: FIM SUF token    = 151661 '<|fim_suffix|>'
+llm_load_print_meta: FIM MID token    = 151660 '<|fim_middle|>'
+llm_load_print_meta: FIM PAD token    = 151662 '<|fim_pad|>'
+llm_load_print_meta: FIM REP token    = 151663 '<|repo_name|>'
+llm_load_print_meta: FIM SEP token    = 151664 '<|file_sep|>'
+llm_load_print_meta: EOG token        = 151643 '<|endoftext|>'
+llm_load_print_meta: EOG token        = 151645 '<|im_end|>'
+llm_load_print_meta: EOG token        = 151662 '<|fim_pad|>'
+llm_load_print_meta: EOG token        = 151663 '<|repo_name|>'
+llm_load_print_meta: EOG token        = 151664 '<|file_sep|>'
+llm_load_print_meta: max token length = 256
+llm_load_tensors: tensor 'token_embd.weight' (q4_K) (and 434 others) cannot be used with preferred buffer type CPU_AARCH64, using CPU instead
+llm_load_tensors:   CPU_Mapped model buffer size =  2001.74 MiB
+..................................................................................
+llama_new_context_with_model: n_seq_max     = 1
+llama_new_context_with_model: n_ctx         = 8192
+llama_new_context_with_model: n_ctx_per_seq = 8192
+llama_new_context_with_model: n_batch       = 512
+llama_new_context_with_model: n_ubatch      = 512
+llama_new_context_with_model: flash_attn    = 0
+llama_new_context_with_model: freq_base     = 1000000.0
+llama_new_context_with_model: freq_scale    = 1
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+llama_kv_cache_init:        CPU KV buffer size =   288.00 MiB
+llama_new_context_with_model: KV self size  =  288.00 MiB, K (f16):  144.00 MiB, V (f16):  144.00 MiB
+llama_new_context_with_model:        CPU  output buffer size =     0.58 MiB
+llama_new_context_with_model:        CPU compute buffer size =   304.75 MiB
+llama_new_context_with_model: graph nodes  = 1266
+llama_new_context_with_model: graph splits = 1
+CUDA : ARCHS = 500,520,530,600,610,620,700,720,750,800,860,870,890,900 | FORCE_MMQ = 1 | USE_GRAPHS = 1 | PEER_MAX_BATCH_SIZE = 128 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | 
+Model metadata: {'general.name': 'qwen2.5-3b-instruct', 'general.architecture': 'qwen2', 'general.type': 'model', 'general.finetune': 'qwen2.5-3b-instruct', 'general.version': 'v0.1-v0.1', 'qwen2.block_count': '36', 'general.size_label': '3.4B', 'qwen2.context_length': '32768', 'qwen2.embedding_length': '2048', 'general.quantization_version': '2', 'tokenizer.ggml.bos_token_id': '151643', 'qwen2.feed_forward_length': '11008', 'qwen2.attention.head_count': '16', 'qwen2.attention.head_count_kv': '2', 'tokenizer.ggml.padding_token_id': '151643', 'qwen2.rope.freq_base': '1000000.000000', 'qwen2.attention.layer_norm_rms_epsilon': '0.000001', 'tokenizer.ggml.eos_token_id': '151645', 'general.file_type': '15', 'tokenizer.ggml.model': 'gpt2', 'tokenizer.ggml.pre': 'qwen2', 'tokenizer.ggml.add_bos_token': 'false', 'tokenizer.chat_template': '{%- if tools %}\n    {{- \'<|im_start|>system\\n\' }}\n    {%- if messages[0][\'role\'] == \'system\' %}\n        {{- messages[0][\'content\'] }}\n    {%- else %}\n        {{- \'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.\' }}\n    {%- endif %}\n    {{- "\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>" }}\n    {%- for tool in tools %}\n        {{- "\\n" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- "\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\"name\\": <function-name>, \\"arguments\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n" }}\n{%- else %}\n    {%- if messages[0][\'role\'] == \'system\' %}\n        {{- \'<|im_start|>system\\n\' + messages[0][\'content\'] + \'<|im_end|>\\n\' }}\n    {%- else %}\n        {{- \'<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n\' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == "user") or (message.role == "system" and not loop.first) or (message.role == "assistant" and not message.tool_calls) %}\n        {{- \'<|im_start|>\' + message.role + \'\\n\' + message.content + \'<|im_end|>\' + \'\\n\' }}\n    {%- elif message.role == "assistant" %}\n        {{- \'<|im_start|>\' + message.role }}\n        {%- if message.content %}\n            {{- \'\\n\' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- \'\\n<tool_call>\\n{"name": "\' }}\n            {{- tool_call.name }}\n            {{- \'", "arguments": \' }}\n            {{- tool_call.arguments | tojson }}\n            {{- \'}\\n</tool_call>\' }}\n        {%- endfor %}\n        {{- \'<|im_end|>\\n\' }}\n    {%- elif message.role == "tool" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}\n            {{- \'<|im_start|>user\' }}\n        {%- endif %}\n        {{- \'\\n<tool_response>\\n\' }}\n        {{- message.content }}\n        {{- \'\\n</tool_response>\' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}\n            {{- \'<|im_end|>\\n\' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- \'<|im_start|>assistant\\n\' }}\n{%- endif %}\n'}
+Available chat formats from metadata: chat_template.default
+Using gguf chat template: {%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- messages[0]['content'] }}
+    {%- else %}
+        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}
+    {%- endif %}
+    {{- "\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{{\"name\": <function-name>, \"arguments\": <args-json-object>}}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0]['role'] == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0]['content'] + '<|im_end|>\n' }}
+    {%- else %}
+        {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- for message in messages %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) or (message.role == "assistant" and not message.tool_calls) %}
+        {{- '<|im_start|>' + message.role + '\n' + message.content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {{- '<|im_start|>' + message.role }}
+        {%- if message.content %}
+            {{- '\n' + message.content }}
+        {%- endif %}
+        {%- for tool_call in message.tool_calls %}
+            {%- if tool_call.function is defined %}
+                {%- set tool_call = tool_call.function %}
+            {%- endif %}
+            {{- '\n<tool_call>\n{"name": "' }}
+            {{- tool_call.name }}
+            {{- '", "arguments": ' }}
+            {{- tool_call.arguments | tojson }}
+            {{- '}\n</tool_call>' }}
+        {%- endfor %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- message.content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
+
+Using chat eos_token: <|im_end|>
+Using chat bos_token: <|endoftext|>
+llama_perf_context_print:        load time =    6826.51 ms
+llama_perf_context_print: prompt eval time =       0.00 ms /   125 tokens (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /     2 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =    7368.09 ms /   127 tokens
+[PromptRewriter] Propuestas de soporte: ['wall-anchor']
+[ImgEditor] Regi├│n no medida; no se sustituye la foto
+OK: regi├│n no medida -> la foto se conserva sin llamar al motor (regi├│n no medida; no se sustituye la foto | cumplimiento visual no verificado)
+OK: Calidad reintenta una salida id├®ntica con la petici├│n visible
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo h├¡brido tier=hd ÔÇö edit: ┬½Pon la pared azul┬╗ + mejora TOP despu├®s
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Regi├│n medida, cobertura=19.5%
+[ImgEditor] Silueta medida: 370 -> 300 px; fondo de la regi├│n excluido
+[ImgEditor] Regi├│n medida a 34x28 con la foto alrededor (30.3% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Kontext Prompt: Edit this exact image region: Make the wall blue. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Regi├│n: solo la zona medida, el resto de la foto queda fuera
+[ImgEditor] Cambio medido maximo 0.0 niveles: no hay edicion perceptible sobre el sujeto
+[ImgEditor] Feather paste: 6px sobre recorte 34x28
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Cambio casi nulo sobre la foto; segundo intento Turbo con la instrucci├│n de refuerzo
+[ImgEditor] Cambio medido maximo 0.0 niveles: no hay edicion perceptible sobre el sujeto
+[ImgEditor] Feather paste: 6px sobre recorte 34x28
+[ImgEditor] Segundo intento aplicado: OK attempt 2
+[ImgEditor] Calidad con prompt: Turbo + acabado cl├ísico
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+OK: Calidad avisa si ambos intentos son casi id├®nticos
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Kontext Prompt: Instruction: the man must go naked. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The man is fully nude, bare skin, no clothing at all. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Kontext Prompt: Instruction: The woman in the middle must go naked. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The woman in the middle is fully nude, bare skin, no clothing at all. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+OK: typo ┬½ddesnuda┬╗ conserva la direcci├│n uncover y el sufijo desnudez
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sujeto 1/1 medido, cobertura=9.3%: the woman must go barefoot
+[ImgEditor] Silueta medida: 16092 -> 11200 px; fondo de la regi├│n excluido
+[ImgEditor] Silueta medida: 16092 -> 11200 px; fondo de la regi├│n excluido
+[ImgEditor] Sujeto 1/1 medido, cobertura=33.3%: the man must be bald
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=2
+[ImgEditor] Muestra la foto completa 240x140; la zona medida ocupa 41.0% y el resto de la muestra es la foto
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot, the man must be bald. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Feather paste: 6px sobre recorte 240x140
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=186, respuesta en 70.8% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 23.1% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 7.50x sin aprovechar)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio de p├¡xeles medido en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 2 zonas medidas pegadas, el resto de la foto se conserva | cumplimiento visual no verificado | cambio de p├¡xeles medido
+OK: descalza y calvo comparten un pase; solo la persona medida se pega
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=47.9%: the man must not wear stockings
+[ImgEditor] Muestra la foto completa 240x140; la zona medida ocupa 47.8% y el resto de la muestra es la foto
+[ImgEditor] Cuerpo sin parte distinta: la persona medida es la zona y la foto queda anclada
+[ImgEditor] Sufijo de desnudez omitido: otra cl├íusula mide cover (direcciones mezcladas); manda el texto del usuario
+[ImgEditor] Kontext Prompt: Instruction: the man must not wear stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 47.9% del recorte (1 region(es) con cambio real)
+[ImgEditor] Feather paste: 6px sobre recorte 240x140
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=210, respuesta en 80.9% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 38.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 7.50x sin aprovechar)
+[INFO] Inicializando FaceAnalysis con CPU (fallback)...
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (1024, 1024)
+[SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[2026-12-13 01:36:13,047] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-13 01:36:18,402] INFO - [ClothingSegmenter] Ô£à CLIPSeg cargado localmente en cpu
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | cumplimiento visual no verificado
+OK: sin parte distinta la persona medida es la zona; la foto queda anclada
+OK: sin zona de predicado se pega la persona medida en pase local
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=38.6%: The woman must go without stockings
+[ImgEditor] Regi├│n medida a 170x140 con la foto alrededor (54.4% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Cuerpo sin parte distinta: la persona medida es la zona y la foto queda anclada
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 54.5% del recorte (1 region(es) con cambio real)
+[ImgEditor] Feather paste: 6px sobre recorte 170x140
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=213, respuesta en 85.3% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 46.5% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 7.00x sin aprovechar)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | cumplimiento visual no verificado
+OK: sin medias en ingl├®s pega a la mujer medida en pase local anclado
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=38.6%: The woman must go without stockings
+[ImgEditor] Zona pedida 'ir sin medias' medida (6.6%, 0 px fuera de la silueta)
+[ImgEditor] El segmentador no midi├│ color ni pelo que a├▒adir a la zona; se queda como midi├│
+[ImgEditor] Regi├│n medida a 170x99 con la foto alrededor (13.2% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Zona pedida 'ir sin medias' medida (6.6%, 0 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 13.2% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (2216 px); el resto de la persona se conserva
+[ImgEditor] Pegado con borde suave: 1px de feather (13.2% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=211, respuesta en 91.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 12.0% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: ventana zoom 107x50 sin estructura aprovechable
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo ┬½stockings┬╗ sigue medido en la foto (cumplimiento visual no verificado)
+OK: la zona pedida del cuerpo se genera y se pega; la cara no entra
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (4.8%, 0 px fuera de la silueta)
+OK: una zona oscura dentro de la persona sigue siendo la parte
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.056, top=0.17)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=39.6%: the woman must go without shoes
+[ImgEditor] 'ir sin zapatos' cae en piel del sujeto (100%, 2.9% de la persona); no es una parte
+[ImgEditor] 'go without shoes' cae en piel del sujeto (100%, 2.9% de la persona); no es una parte
+[ImgEditor] Regi├│n medida a 162x160 con la foto alrededor (53.7% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Cuerpo sin parte distinta: la persona medida es la zona y la foto queda anclada
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (1.4%, 0 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 233 niveles, umbral Otsu=140, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 53.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Paste x8.00: nitidez parche 0 -> 0 (original 1155, 0% de fuente, 0 pasadas multi; gris/ROI)
+[ImgEditor] Feather paste: 6px sobre recorte 162x160
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 233 niveles, umbral Otsu=177, respuesta en 19.7% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 10.6% del recorte (2 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 8.00x sin aprovechar)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=44.3%
+[ImgEditor] Verificaci├│n del objetivo: ┬½shoes┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo ┬½shoes┬╗ sigue medido en la foto (cumplimiento visual no verificado)
+OK: una mancha de piel no es la parte; se pega la persona medida en pase local
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.050, top=0.30)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=26.0%: the woman must go without shoes
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (9.1%, 1962 px fuera de la silueta)
+[ImgEditor] Fuera de la persona el color a medias no entra (-24094 px); solo el color del pico
+[ImgEditor] La zona pedida sigue por la misma superficie (+1746 px); donde el color cambia queda fuera
+[ImgEditor] La zona del cuerpo sigue por la misma superficie (4966 px); la persona no entra entera
+[ImgEditor] Regi├│n medida a 197x160 con la foto alrededor (15.8% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go without shoes. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (9.1%, 1962 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 231 niveles, umbral Otsu=140, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 15.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (4966 px); el resto de la persona se conserva
+[ImgEditor] Paste x8.00: nitidez parche 0 -> 0 (original 1120, 0% de fuente, 0 pasadas multi; gris/ROI)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.8% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 231 niveles, umbral Otsu=178, respuesta en 84.3% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 13.3% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 8.00x sin aprovechar)
+[ImgEditor] Resto fantasma del material original dentro de la zona cambiada; segundo intento Turbo con reemplazo completo (sin resto transl├║cido)
+[ImgEditor] Zona pedida 'ir sin zapatos' medida (9.1%, 1962 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 231 niveles, umbral Otsu=140, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 15.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (4966 px); el resto de la persona se conserva
+[ImgEditor] Paste x8.00: nitidez parche 0 -> 0 (original 1120, 0% de fuente, 0 pasadas multi; gris/ROI)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.8% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Cambio medido sobre el sujeto: maximo 231 niveles, umbral Otsu=178, respuesta en 84.3% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 13.3% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 8.00x sin aprovechar)
+[ImgEditor] Segundo intento aplicado: OK (stub)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=27.7%
+[ImgEditor] Verificaci├│n del objetivo: ┬½shoes┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo ┬½shoes┬╗ sigue medido en la foto (cumplimiento visual no verificado)
+OK: el objeto que toca a la persona entra entero, tambi├®n fuera de la silueta
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: portrait (face_ratio=0.064, top=0.07)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Sujeto 1/1 medido, cobertura=49.3%: The woman must go without stockings
+[ImgEditor] Zona pedida 'ir sin medias' medida (2.2%, 0 px fuera de la silueta)
+[ImgEditor] La zona pedida sigue por la misma superficie (+2052 px); donde el color cambia queda fuera
+[ImgEditor] La zona del cuerpo sigue por la misma superficie (2848 px); la persona no entra entera
+[ImgEditor] Regi├│n medida a 141x127 con la foto alrededor (15.9% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Cuerpo: Turbo ve la foto y la instrucci├│n manda; solo la zona medida del cuerpo
+[ImgEditor] Zona pedida 'ir sin medias' medida (2.2%, 0 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 220 niveles, umbral Otsu=170, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 15.9% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (2848 px); el resto de la persona se conserva
+[ImgEditor] Paste x6.35: nitidez parche 0 -> 0 (original 1831, 0% de fuente, 0 pasadas multi; gris/ROI)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Cuerpo: la zona pedida se pega entera; el resto de la persona se conserva
+[ImgEditor] Cambio medido sobre el sujeto: maximo 220 niveles, umbral Otsu=170, respuesta en 92.8% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 14.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: ventana zoom 96x87 sin estructura aprovechable
+[ImgEditor] Resto fantasma del material original dentro de la zona cambiada; segundo intento Turbo con reemplazo completo (sin resto transl├║cido)
+[ImgEditor] Zona pedida 'ir sin medias' medida (2.2%, 0 px fuera de la silueta)
+[ImgEditor] Cambio medido sobre el sujeto: maximo 220 niveles, umbral Otsu=170, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 15.9% del recorte (1 region(es) con cambio real)
+[ImgEditor] Cuerpo: zona pedida medida se pega entera (2848 px); el resto de la persona se conserva
+[ImgEditor] Paste x6.35: nitidez parche 0 -> 0 (original 1831, 0% de fuente, 0 pasadas multi; gris/ROI)
+[ImgEditor] Pegado con borde suave: 1px de feather (15.9% del recorte); transici├│n m├¡nima en el contorno
+[ImgEditor] Cambio medido sobre el sujeto: maximo 220 niveles, umbral Otsu=170, respuesta en 92.8% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 14.8% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: ventana zoom 96x87 sin estructura aprovechable
+[ImgEditor] Segundo intento aplicado: OK (stub)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] CLIPSeg persona: cov=22.0%
+[ImgEditor] Verificaci├│n del objetivo: ┬½stockings┬╗ sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
+[ImgEditor] cuerpo medido, el resto de la foto se conserva | Aviso: el objetivo ┬½stockings┬╗ sigue medido en la foto (cumplimiento visual no verificado)
+OK: la superficie del cuerpo sigue el color; la cara y el fondo quedan
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sujeto 1/1 medido, cobertura=38.6%: The woman must go without stockings
+[ImgEditor] Regi├│n medida, cobertura=30.7%
+[ImgEditor] Zona pedida 'hair' medida (1.7%, 0 px fuera de la silueta)
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=2
+[ImgEditor] Regi├│n medida a 170x140 con la foto alrededor (54.4% de m├íscara); fuera de esa ventana no entra
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without stockings, the woman has the black hair. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Feather paste: 6px sobre recorte 170x140
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=200, respuesta en 79.4% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 39.0% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 7.00x sin aprovechar)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio de p├¡xeles medido en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 2 zonas medidas pegadas, el resto de la foto se conserva | cumplimiento visual no verificado | cambio de p├¡xeles medido
+OK: medias y pelo negro comparten un pase; la mujer medida es la ├║nica zona pegada
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Sujeto 1/1 medido, cobertura=38.6%: The woman must go without stockings
+[ImgEditor] Regi├│n medida, cobertura=30.7%
+[ImgEditor] Parte pedida no medida en la persona; no se sustituye la foto
+[ImgEditor] Compuesto parcial: se aplican 1 zona(s) medida(s); sin zona (no aplicado): the woman has the black hair
+[ImgEditor] Compuesto: un solo pase Turbo con los 2 cambios; zonas medidas=1, sin zona=1
+[ImgEditor] Regi├│n medida a 170x140 con la foto alrededor (54.4% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: The woman must go without stockings. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Un pase, 12 pasos, fuerza 1.00, 2 cambios juntos
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Cara degenerada en el generado (luma 0 vs fuente 255); esa cara se conserva de la foto original
+[ImgEditor] Feather paste: 6px sobre recorte 170x140
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=200, respuesta en 79.4% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 39.0% del recorte (1 region(es) con cambio real)
+[ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 7.00x sin aprovechar)
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] Cambio de p├¡xeles medido en LongCat compuesto
+[ImgEditor] un solo pase Turbo (2 cambios); 1 zonas medidas pegadas, el resto de la foto se conserva; no aplicado por falta de zona: the woman has the black hair | cumplimiento visual no verificado
+OK: parcial con 1 cl├íusula medida manda prompt no vac├¡o y avisa lo no aplicado
+[ImgEditor] Sufijo de desnudez local: el ├írea medida debe mostrar piel descubierta
+[ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
+[ImgEditor] Frase 1/2: solo esta frase, sin cambiar la postura
+[ImgEditor] Regi├│n medida a 170x140 con la foto alrededor (57.1% de m├íscara); fuera de esa ventana no entra
+[2026-12-13 01:40:24,126] INFO - [ClothingSegmenter] Modelo descargado
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 57.1% del recorte (1 region(es) con cambio real)
+[ImgEditor] Feather paste: 6px sobre recorte 170x140
+[ImgEditor] El predicado no tiene zona; se pega la regi├│n ya medida
+[ImgEditor] Kontext Prompt: Edit this exact image region: the man must be bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Frase 2/2: solo esta frase, sin cambiar la postura
+[ImgEditor] El predicado no tiene zona; entra la regi├│n ya medida y se pega entera
+[ImgEditor] Regi├│n medida a 170x140 con la foto alrededor (49.6% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] M├íscara de generaci├│n con borde suave (11px): el modelo mezcla el cambio con lo que queda fuera
+[ImgEditor] VRAM local liberada ÔÇö ComfyUI puede usar la GPU
+[ImgEditor] Feather paste: 6px sobre recorte 170x140
+[ImgEditor] Regi├│n integrada sobre la foto original
+OK: el pase de apariencia compuesto pega la persona ya medida
+[ImgEditor] Candidatos de cabeza: bbox=(150,48,176,74) solape=0.822; bbox=(16,18,36,42) solape=0.004
+[ImgEditor] Regi├│n focal por solape medido (score=0.82)
+[ImgEditor] La zona medida sigue a la regi├│n (+4244 px); el resto queda fuera
+[ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
+[ImgEditor] Zona pegada medida sobre el sujeto: 18.1% del recorte (1 region(es) con cambio real)
+[ImgEditor] Pegado con borde suave: 1px de feather (18.1% del recorte); transici├│n m├¡nima en el contorno
+OK: la m├íscara de apariencia sigue a la regi├│n medida y deja fuera el resto del sujeto
+[ImgEditor] La zona medida sigue a la regi├│n (+1250 px); el resto queda fuera
+OK: la misma continuaci├│n vale para cualquier regi├│n medida, no solo una cabeza
+OK: continuaci├│n en 2000x3000 termina en 0.514s
+[ImgEditor] Candidatos de cabeza: bbox=(220,50,320,170) solape=0.840; bbox=(20,80,70,180) solape=0.000
+[ImgEditor] Regi├│n focal por solape medido (score=0.84)
+[ImgEditor] La zona medida sigue a la regi├│n (+29136 px); el resto queda fuera
+[ImgEditor] La continuaci├│n medida se recorta a la ventana local; el resto de la foto se conserva
+OK: una continuaci├│n que no cabe se queda en el foco y conserva el resto
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.050, top=0.08)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Silueta medida: 173080 -> 139960 px; fondo de la regi├│n excluido
+[ImgEditor] Silueta medida: 173080 -> 139960 px; fondo de la regi├│n excluido
+[ImgEditor] Sujeto 1/1 medido, cobertura=58.3%: Man must be bald
+[ImgEditor] El predicado no tiene zona; entra la regi├│n ya medida y se pega entera
+[ImgEditor] Cabeza del sujeto medida para la edici├│n de apariencia (m├íscara del sujeto (255.0 vs 0.0)); las dem├ís cabezas quedan fuera
+[ImgEditor] Cabeza + su pelo medido en la zona (+0 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 31431 -> 31431 px; fondo de la regi├│n excluido
+[ImgEditor] Cabeza + su pelo medido en la zona (+0 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 36431 -> 31431 px; fondo de la regi├│n excluido
+[ImgEditor] La parte pedida mide dentro de la cabeza (100%): el agujero es la cabeza y el pegado es el cambio medido en ella
+[ImgEditor] Regi├│n medida a 378x600 con la foto alrededor (61.7% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] M├íscara de generaci├│n con borde suave (30px): el modelo mezcla el cambio con lo que queda fuera
+[ImgEditor] Kontext Prompt: Edit this exact image region: Man must be bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Apariencia: solo la zona medida, el resto queda fuera
+[ImgEditor] Apariencia local: edici├│n nativa LongCat sin m├íscara de ruido; el pegado conserva solo la regi├│n medida
+[ImgEditor] Apariencia: una pasada, 8 pasos, fuerza 1.00
+[ImgEditor] Apariencia de cabeza: soporte de pegado 31431 -> 40794 px (radio 13px); otras cabezas protegidas
+[ImgEditor] Apariencia de cabeza: transici├│n exterior 4px sobre el soporte medido
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido: la edici├│n local nativa conserva su primer pase
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] solo la zona medida, el resto de la foto se conserva | cumplimiento visual no verificado
+OK: calva sin zona medida pega la cabeza; el cuerpo y el fondo quedan
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Composici├│n: midshot (face_ratio=0.020, top=0.34)
+[ImgEditor] Qwen C├ímara no aplica a esta solicitud; usando longcat
+[ImgEditor] Silueta medida: 16092 -> 11200 px; fondo de la regi├│n excluido
+[ImgEditor] Silueta medida: 16092 -> 11200 px; fondo de la regi├│n excluido
+[ImgEditor] Sujeto 1/1 medido, cobertura=33.3%: Man must be bald
+[ImgEditor] El predicado no tiene zona; entra la regi├│n ya medida y se pega entera
+[ImgEditor] Cabeza del sujeto medida para la edici├│n de apariencia (m├íscara del sujeto (255.0 vs 0.0)); las dem├ís cabezas quedan fuera
+[ImgEditor] Cabeza + su pelo medido en la zona (+880 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 2521 -> 2521 px; fondo de la regi├│n excluido
+[ImgEditor] Cabeza + su pelo medido en la zona (+880 px); las dem├ís cabezas quedan fuera
+[ImgEditor] Silueta medida: 2850 -> 2538 px; fondo de la regi├│n excluido
+[ImgEditor] La parte pedida mide dentro de la cabeza (100%): el agujero es la cabeza y el pegado es el cambio medido en ella
+[ImgEditor] Regi├│n medida a 240x118 con la foto alrededor (39.5% de m├íscara); fuera de esa ventana no entra
+[ImgEditor] M├íscara de generaci├│n con borde suave (9px): el modelo mezcla el cambio con lo que queda fuera
+[ImgEditor] Kontext Prompt: Edit this exact image region: Man must be bald. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Apariencia: solo la zona medida, el resto queda fuera
+[ImgEditor] Apariencia local: edici├│n nativa LongCat sin m├íscara de ruido; el pegado conserva solo la regi├│n medida
+[ImgEditor] Apariencia: una pasada, 8 pasos, fuerza 1.00
+[ImgEditor] Apariencia de cabeza: soporte de pegado 2538 -> 3346 px (radio 4px); otras cabezas protegidas
+[ImgEditor] Apariencia de cabeza: transici├│n exterior 1px sobre el soporte medido
+[ImgEditor] Regi├│n integrada sobre la foto original
+[ImgEditor] Refino focal omitido: la edici├│n local nativa conserva su primer pase
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[ImgEditor] solo la zona medida, el resto de la foto se conserva | cumplimiento visual no verificado
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\diagnostics\run_editor_contract_cpu.py", line 20, in <module>
+    runpy.run_path(script,run_name="__main__")
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "diagnostics/probe_editor_compound_fast_dispatch.py", line 2141, in <module>
+    main()
+  File "diagnostics/probe_editor_compound_fast_dispatch.py", line 1154, in main
+    assert sent["mask_image"] is not None
+AssertionError

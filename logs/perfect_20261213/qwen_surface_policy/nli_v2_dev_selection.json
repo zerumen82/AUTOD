@@ -1,0 +1,94 @@
+{
+  "dev_report": "nli_v2_prior64/report.json",
+  "dev_report_sha256": "af19e5944f166da10af8c5dfebedfaa1942a07f48604f7f86723ebd08b5eaa0a",
+  "freeze": "nli_hypotheses_v2_freeze.json",
+  "freeze_sha256": "51eb96eb8aad42900f1d52e3bb07cd3c21623602357bf3f44af1610cb13aa5a4",
+  "category_stats": {
+    "color": {
+      "True": {
+        "median": 0.071333,
+        "min": 0.002003,
+        "max": 0.405018
+      },
+      "False": {
+        "median": 0.367931,
+        "min": 0.012971,
+        "max": 0.834104
+      }
+    },
+    "material": {
+      "True": {
+        "median": 0.030873,
+        "min": 0.00205,
+        "max": 0.280298
+      },
+      "False": {
+        "median": 0.082205,
+        "min": 0.009606,
+        "max": 0.347153
+      }
+    },
+    "pattern": {
+      "True": {
+        "median": 0.011591,
+        "min": 0.000418,
+        "max": 0.048085
+      },
+      "False": {
+        "median": 0.052368,
+        "min": 0.00591,
+        "max": 0.293705
+      }
+    },
+    "geometry": {
+      "True": {
+        "median": 0.042506,
+        "min": 0.000338,
+        "max": 0.309551
+      },
+      "False": {
+        "median": 0.249796,
+        "min": 0.033521,
+        "max": 0.948855
+      }
+    },
+    "content": {
+      "True": {
+        "median": 0.308645,
+        "min": 0.001823,
+        "max": 0.735187
+      },
+      "False": {
+        "median": 0.689699,
+        "min": 0.041244,
+        "max": 0.985804
+      }
+    }
+  },
+  "frozen_grid_selected_on_dev": {
+    "T_color": 0.95,
+    "T_non": 0.1,
+    "true_only_color_accepted": 0,
+    "false_color": 0,
+    "missed_color": 16,
+    "true_noncolor_rejected": 48
+  },
+  "exhaustive_0.05_grid_max_true_accepted_with_zero_false": 1,
+  "proceed_criterion": {
+    "required_zero_false_and_at_least_6_of_16": true,
+    "met": false
+  },
+  "decision": "REJECT v2 on development; fresh validation80/holdout24 NOT run (per freeze proceed rule); classifier route closed after the one bounded iteration authorized by the user.",
+  "summary_raw05": {
+    "cases": 64,
+    "valid": 64,
+    "errors": 0,
+    "correct": 48,
+    "false_color": 0,
+    "missed_color": 16,
+    "coverage_predicted_only_color": 0,
+    "median_seconds_per_case": 1.078,
+    "max_seconds_per_case": 1.547,
+    "total_seconds": 70.516
+  }
+}

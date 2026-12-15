@@ -1,0 +1,47 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[ComfyLauncher] Usando venv de ComfyUI (RECOMENDADO): D:\PROJECTS\AUTOAUTO\ui\tob\ComfyUI\venv\Scripts\python.exe
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Solo acabado: el prompt no edita; se aplican los pasos de calidad marcados
+PASS Solo acabado: no genera y aplica el acabado — Mejora TOP tier=hd | stub acabado
+PASS Solo acabado: pasos marcados llegan al acabado
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS caso del log no mide ningún eje
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo híbrido tier=hd — edit: «IMPROVE THE IMAGE, IMPROVE REALISM, DEPOSTERIZE» + mejora TOP después
+[ImgEditor] Modo Calidad sin eje medido en el prompt: se aplica acabado en vez de una zona inexistente
+PASS Modo Calidad sin eje medido: acabado en vez de conservar la foto — Sin eje medido en el prompt: acabado hd | stub acabado
+[ImgEditor] Auto: longcat como ruta general; los conceptos de cámara medidos pueden activar Qwen Cámara
+[ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
+[ImgEditor] Modo híbrido tier=hd — edit: «MAKE THE PERSON BALD» + mejora TOP después
+[ImgEditor] Semantic: Magnitude=0.74, Target=subject, Structural=0.32, Bias=add, BodyTransform=0.00, Appearance=0.29
+[ImgEditor] Dynamic Params: Mag=0.74, Denoise=1.00, Steps=8, CFG=1.0
+[ImgEditor] Kontext Prompt: Instruction: Edit this exact photo: MAKE THE PERSON BALD. Keep the same people present with a strong likeness to them, and preserve the overall composition. The appearance may change as required by the instruction. Apply the change as completely as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] Target: subject (Global: True)
+[ImgEditor] Prompt final: Instruction: Edit this exact photo: MAKE THE PERSON BALD. Keep the same people present with a strong likeness to them, and preserve the overall composition. The appearance may change as required by the instruction. Apply the change as completely as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
+[ImgEditor] InsightFace para add falló: 'NoneType' object has no attribute 'get'
+[2026-12-13 11:16:13,704] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-13 11:16:17,529] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[ImgEditor] ADD mask: sin detección → todo editable (global)
+[ImgEditor] Edición global (cambio estructural (ancla), bias=add) — ref index, denoise alto
+[ImgEditor] Edición global detectada (sin máscara)
+[ImgEditor] Iniciando generación con motor: longcat
+Traceback (most recent call last):
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 13926, in _generate_intelligent
+    self.flux_klein_client = get_flux_edit_comfy_client()
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1104, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1108, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1163, in _execute_mock_call
+    raise effect
+AssertionError: CPU contract forbids generation
+PASS Modo Calidad con eje medido: no se salta a acabado — Error: CPU contract forbids generation
+
+5/5 comprobaciones

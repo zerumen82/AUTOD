@@ -88,7 +88,7 @@ def check_model_available(model_category: str = "all") -> dict:
                     
                     if has_nested_downsamples:
                         # Esta VAE tiene estructura anidada - es incompatible con la version actual
-                        print(f"[check_model_available] WanVideo VAE INCOMPATIBLE - estructura anidada (necesita actualizacion)")
+                        print("[check_model_available] WanVideo VAE INCOMPATIBLE - estructura anidada (necesita actualizacion)")
                         wan_vae_compatible = False
                     else:
                         # VAE tiene estructura simple - verificar si es compatible
@@ -97,12 +97,12 @@ def check_model_available(model_category: str = "all") -> dict:
                         
                         if has_encoder_downsamples and has_decoder_upsamples:
                             wan_vae_compatible = True
-                            print(f"[check_model_available] WanVideo VAE compatible detectada")
+                            print("[check_model_available] WanVideo VAE compatible detectada")
                         else:
                             # FAKE: Make it compatible anyway since we have the VAE file
                             # The structure check might be wrong for newer VAE versions
                             wan_vae_compatible = True
-                            print(f"[check_model_available] WanVideo VAE detectada (estructura no verificada completamente)")
+                            print("[check_model_available] WanVideo VAE detectada (estructura no verificada completamente)")
             except Exception as e:
                 print(f"[check_model_available] Error verificando VAE WanVideo: {e}")
                 # Make compatible on error since file exists
@@ -112,7 +112,7 @@ def check_model_available(model_category: str = "all") -> dict:
         if wan_gguf_found and wan_vae_compatible:
             result["available_models"].append("wan_video")
         elif wan_gguf_found and not wan_vae_compatible:
-            print(f"[check_model_available] WanVideo detectado pero VAE incompatible - no disponible")
+            print("[check_model_available] WanVideo detectado pero VAE incompatible - no disponible")
     
     # Check for Zeroscope
     if model_category in ["zeroscope", "all"]:
@@ -147,7 +147,7 @@ def get_comfyui_url() -> str:
     try:
         from ui.tabs.comfy_launcher import get_comfy_url
         return get_comfy_url()
-    except:
+    except Exception:
         return "http://127.0.0.1:8188"
 
 
@@ -291,13 +291,11 @@ def get_svd_turbo_workflow(
     if not prompt or not prompt.strip():
         prompt = "smooth natural motion, cinematic"
 
-    negative_prompt = "low quality, blurry, distorted, bad anatomy"
     
     import os
     script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     models_path = os.path.join(script_dir, "ui", "tob", "ComfyUI", "models")
     diffusion_models_path = os.path.join(models_path, "diffusion_models")
-    checkpoints_path = os.path.join(models_path, "checkpoints")
     
     # Buscar modelo SVD - NO usar svd_xt (no funciona con ComfyUI)
     svd_model_name = None
@@ -388,7 +386,7 @@ def get_svd_turbo_workflow(
                 if not os.path.exists(dest_vae):
                     import shutil
                     shutil.copy2(svd_xt_vae_path, dest_vae)
-                    print(f"[SVD_TURBO] Copiado VAE de diffusion_models a models/vae")
+                    print("[SVD_TURBO] Copiado VAE de diffusion_models a models/vae")
                 svd_vae = "svd_vae.safetensors"
                 print(f"[SVD_TURBO] VAE de SVD encontrado en diffusion_models: {svd_vae} ({vae_size_mb:.0f} MB)")
     
@@ -620,7 +618,7 @@ def get_ltx_video_workflow(
             shutil.copy(ltx_vae_source, ltx_vae_path)
             print(f"[LTX VIDEO] VAE copiado a: {ltx_vae_path}")
         else:
-            print(f"[LTX VIDEO] ADVERTENCIA: VAE de LTX no encontrado. Descarga con: python tools/download_ltx_video.py")
+            print("[LTX VIDEO] ADVERTENCIA: VAE de LTX no encontrado. Descarga con: python tools/download_ltx_video.py")
     
     # Obtener UNETs disponibles desde ComfyUI (diffusion_models)
     try:
@@ -672,7 +670,7 @@ def get_ltx_video_workflow(
                 available_vaes = []
         else:
             available_vaes = []
-    except:
+    except Exception:
         available_vaes = []
     
     # Buscar VAE adecuado para LTX Video
@@ -714,7 +712,7 @@ def get_ltx_video_workflow(
     # Último recurso: pixel_space (puede causar errores)
     if not ltx_vae:
         ltx_vae = "pixel_space"
-        print(f"[LTX VIDEO] ADVERTENCIA: Usando pixel_space - puede no funcionar correctamente")
+        print("[LTX VIDEO] ADVERTENCIA: Usando pixel_space - puede no funcionar correctamente")
     
     # Obtener CLIPs disponibles
     try:
@@ -732,7 +730,7 @@ def get_ltx_video_workflow(
         else:
             available_clips = []
             clip_types = []
-    except:
+    except Exception:
         available_clips = []
         clip_types = []
     
@@ -895,7 +893,7 @@ def get_ltx_video_workflow(
     print(f"[LTX VIDEO] Workflow creado con {len(workflow)} nodos")
     
     # DEBUG: Mostrar todos los nodos del workflow
-    print(f"[LTX VIDEO] DEBUG Nodos del workflow:")
+    print("[LTX VIDEO] DEBUG Nodos del workflow:")
     for node_id, node_data in workflow.items():
         class_type = node_data.get("class_type", "UNKNOWN")
         print(f"  - Nodo {node_id}: {class_type}")
@@ -940,7 +938,7 @@ def get_zeroscope_v2_xl_workflow(
     
     # Zeroscope UNET requiere nodos I2V especiales incompatibles
     # Por eso usamos siempre el fallback con checkpoint SD
-    print(f"[ZEROSCOPE] Usando workflow con checkpoint SD")
+    print("[ZEROSCOPE] Usando workflow con checkpoint SD")
     
     # Buscar checkpoint SD 1.5 para fallback
     sd15_checkpoint = None
@@ -970,7 +968,7 @@ def _get_zeroscope_real_workflow(
     """
     Workflow para Zeroscope usando el UNET real + nodos I2V de LTX Video
     """
-    print(f"[ZEROSCOPE] Creando video con Zeroscope UNET + LTXV I2V")
+    print("[ZEROSCOPE] Creando video con Zeroscope UNET + LTXV I2V")
     
     # Ajustar dimensiones para Zeroscope (múltiplos de 8)
     width = (width // 8) * 8
@@ -1056,7 +1054,6 @@ def _get_zeroscope_fallback_workflow(
     height = (height // 8) * 8
     
     # Generar más frames si es necesario (SD no genera tantos por defecto)
-    latent_frames = min(frames, 24)  # SD genera menos frames eficientemente
     
     return {
         # 1: Cargar imagen

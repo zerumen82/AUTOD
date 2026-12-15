@@ -1,0 +1,200 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-int8\\onnx\\model_int8.onnx",
+  "model_sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041",
+  "onnxruntime_version": "1.25.1",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "seconds_total": 1.062,
+  "rows": [
+    {
+      "premise": "A man is sleeping on a bench in the park.",
+      "hypothesis": "A man is sleeping.",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "passed": true,
+      "logits": [
+        1.381051,
+        1.374122,
+        -2.545876
+      ],
+      "probs": {
+        "entailment": 0.496821,
+        "neutral": 0.49339,
+        "contradiction": 0.009789
+      },
+      "tokens": 22
+    },
+    {
+      "premise": "A man is sleeping on a bench in the park.",
+      "hypothesis": "A man is awake and walking.",
+      "expected": "contradiction",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.424325,
+        1.542992,
+        -2.700642
+      ],
+      "probs": {
+        "entailment": 0.466819,
+        "neutral": 0.525636,
+        "contradiction": 0.007546
+      },
+      "tokens": 25
+    },
+    {
+      "premise": "Two dogs are running through the snow.",
+      "hypothesis": "The animals are outside.",
+      "expected": "entailment",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.579372,
+        1.591408,
+        -2.86539
+      ],
+      "probs": {
+        "entailment": 0.494108,
+        "neutral": 0.500091,
+        "contradiction": 0.005801
+      },
+      "tokens": 18
+    },
+    {
+      "premise": "Two dogs are running through the snow.",
+      "hypothesis": "Two cats are swimming in a pool.",
+      "expected": "contradiction",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.569951,
+        1.575276,
+        -2.803103
+      ],
+      "probs": {
+        "entailment": 0.495552,
+        "neutral": 0.498198,
+        "contradiction": 0.00625
+      },
+      "tokens": 23
+    },
+    {
+      "premise": "Stocks rose sharply after the earnings report.",
+      "hypothesis": "The stock market fell today.",
+      "expected": "contradiction",
+      "predicted": "entailment",
+      "passed": false,
+      "logits": [
+        1.559549,
+        1.533909,
+        -2.781255
+      ],
+      "probs": {
+        "entailment": 0.503091,
+        "neutral": 0.490356,
+        "contradiction": 0.006553
+      },
+      "tokens": 22
+    },
+    {
+      "premise": "Stocks rose sharply after the earnings report.",
+      "hypothesis": "The stock market went up today.",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "passed": true,
+      "logits": [
+        1.504206,
+        1.429885,
+        -2.680973
+      ],
+      "probs": {
+        "entailment": 0.514511,
+        "neutral": 0.477658,
+        "contradiction": 0.007831
+      },
+      "tokens": 24
+    },
+    {
+      "premise": "Juan vive en Madrid con su familia desde hace muchos años.",
+      "hypothesis": "Juan reside en Madrid.",
+      "expected": "entailment",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.394832,
+        1.454718,
+        -2.616867
+      ],
+      "probs": {
+        "entailment": 0.480811,
+        "neutral": 0.510485,
+        "contradiction": 0.008704
+      },
+      "tokens": 22
+    },
+    {
+      "premise": "Juan vive en Madrid con su familia desde hace muchos años.",
+      "hypothesis": "Juan vive en Barcelona.",
+      "expected": "contradiction",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.498815,
+        1.553039,
+        -2.745579
+      ],
+      "probs": {
+        "entailment": 0.483076,
+        "neutral": 0.509994,
+        "contradiction": 0.006929
+      },
+      "tokens": 22
+    },
+    {
+      "premise": "María compró un coche rojo ayer.",
+      "hypothesis": "El coche de María es azul.",
+      "expected": "contradiction",
+      "predicted": "neutral",
+      "passed": false,
+      "logits": [
+        1.440676,
+        1.618988,
+        -2.757315
+      ],
+      "probs": {
+        "entailment": 0.452443,
+        "neutral": 0.540759,
+        "contradiction": 0.006798
+      },
+      "tokens": 24
+    },
+    {
+      "premise": "María compró un coche rojo ayer.",
+      "hypothesis": "María tiene un coche.",
+      "expected": "entailment",
+      "predicted": "entailment",
+      "passed": true,
+      "logits": [
+        1.735318,
+        1.585175,
+        -2.97383
+      ],
+      "probs": {
+        "entailment": 0.534874,
+        "neutral": 0.460305,
+        "contradiction": 0.004821
+      },
+      "tokens": 22
+    }
+  ],
+  "correct": 3,
+  "cases": 10,
+  "empty_pair_logits": [
+    1.249155,
+    1.485825,
+    -2.505384
+  ],
+  "probe_sha256": "2437f034b4fed093ac3f4aac98090d03deb35f58eb42374d11d41544a30e4695",
+  "conclusion_scope": "If entailment/contradiction controls both score ~0.5 and the empty pair scores the same, the int8 artifact as executed here does not discriminate meaning; benchmark scores from it are not usable evidence about the underlying task."
+}

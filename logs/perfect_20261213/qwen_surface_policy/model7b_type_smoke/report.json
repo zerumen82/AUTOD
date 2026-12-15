@@ -1,0 +1,365 @@
+{
+  "model_path": "models\\llm\\qwen2.5-7b-instruct\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "entry_file_bytes": 3993201344,
+  "artifact_files": [
+    {
+      "path": "models\\llm\\qwen2.5-7b-instruct\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "bytes": 3993201344
+    },
+    {
+      "path": "models\\llm\\qwen2.5-7b-instruct\\qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+      "bytes": 689872288
+    }
+  ],
+  "total_model_bytes": 4683073632,
+  "context_size": 2048,
+  "gpu_layers": 0,
+  "experiment_sha256": "2d6c22371cc3bfb1a32ef69af4de22c15cd878218761cc395b12db9d42718734",
+  "probe_sha256": "34ed705f627c56f3537633b4dc51cf4e4a47fb1d24580d698fd261721d8df105",
+  "memory_before_bytes": {
+    "rss": 459747328,
+    "vms": 1178976256,
+    "num_page_faults": 113481,
+    "peak_wset": 459747328,
+    "wset": 459747328,
+    "peak_paged_pool": 10959992,
+    "paged_pool": 10959992,
+    "peak_nonpaged_pool": 56560,
+    "nonpaged_pool": 56432,
+    "pagefile": 1178976256,
+    "peak_pagefile": 1178976256,
+    "private": 1178976256
+  },
+  "memory_loaded_bytes": {
+    "rss": 774033408,
+    "vms": 2757115904,
+    "num_page_faults": 199989,
+    "peak_wset": 774033408,
+    "wset": 774033408,
+    "peak_paged_pool": 20258264,
+    "paged_pool": 20257592,
+    "peak_nonpaged_pool": 73760,
+    "nonpaged_pool": 73008,
+    "pagefile": 2757115904,
+    "peak_pagefile": 2757115904,
+    "private": 2757115904
+  },
+  "load_seconds": 0.8909999999996217,
+  "threads": 4,
+  "rows": [
+    {
+      "case_index": 0,
+      "repeat": false,
+      "prompt": "Change the uniform color to burgundy",
+      "only_color": true,
+      "predicted": true,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 187,
+        "completion_tokens": 12,
+        "total_tokens": 199
+      },
+      "raw": "{\"changes\": [\"color\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 4.14,
+      "process_memory_bytes": {
+        "rss": 5398921216,
+        "vms": 3047374848,
+        "num_page_faults": 1396619,
+        "peak_wset": 5416525824,
+        "wset": 5398921216,
+        "peak_paged_pool": 20260152,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047374848,
+        "peak_pagefile": 3098013696,
+        "private": 3047374848
+      }
+    },
+    {
+      "case_index": 1,
+      "repeat": false,
+      "prompt": "Make the suit blue",
+      "only_color": true,
+      "predicted": true,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 12,
+        "total_tokens": 196
+      },
+      "raw": "{\"changes\": [\"color\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.25,
+      "process_memory_bytes": {
+        "rss": 5399224320,
+        "vms": 3047608320,
+        "num_page_faults": 1454784,
+        "peak_wset": 5416853504,
+        "wset": 5399224320,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047608320,
+        "peak_pagefile": 3098013696,
+        "private": 3047608320
+      }
+    },
+    {
+      "case_index": 2,
+      "repeat": false,
+      "prompt": "Make the dress blue velvet",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 185,
+        "completion_tokens": 15,
+        "total_tokens": 200
+      },
+      "raw": "{\"changes\": [\"color\", \"material\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.625,
+      "process_memory_bytes": {
+        "rss": 5399257088,
+        "vms": 3047608320,
+        "num_page_faults": 1535256,
+        "peak_wset": 5416910848,
+        "wset": 5399257088,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047608320,
+        "peak_pagefile": 3098013696,
+        "private": 3047608320
+      }
+    },
+    {
+      "case_index": 3,
+      "repeat": false,
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 15,
+        "total_tokens": 201
+      },
+      "raw": "{\"changes\": [\"color\", \"material\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.657,
+      "process_memory_bytes": {
+        "rss": 5399281664,
+        "vms": 3047608320,
+        "num_page_faults": 1615757,
+        "peak_wset": 5416939520,
+        "wset": 5399281664,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047608320,
+        "peak_pagefile": 3098013696,
+        "private": 3047608320
+      }
+    },
+    {
+      "case_index": 4,
+      "repeat": false,
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 15,
+        "total_tokens": 201
+      },
+      "raw": "{\"changes\": [\"color\", \"material\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.984,
+      "process_memory_bytes": {
+        "rss": 5399330816,
+        "vms": 3047608320,
+        "num_page_faults": 1696243,
+        "peak_wset": 5416988672,
+        "wset": 5399330816,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047608320,
+        "peak_pagefile": 3098013696,
+        "private": 3047608320
+      }
+    },
+    {
+      "case_index": 5,
+      "repeat": false,
+      "prompt": "Haz el vestido azul sin mangas",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 12,
+        "total_tokens": 201
+      },
+      "raw": "{\"changes\": [\"geometry\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.437,
+      "process_memory_bytes": {
+        "rss": 5399400448,
+        "vms": 3047686144,
+        "num_page_faults": 1754358,
+        "peak_wset": 5417029632,
+        "wset": 5399400448,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047686144,
+        "peak_pagefile": 3098013696,
+        "private": 3047686144
+      }
+    },
+    {
+      "case_index": 6,
+      "repeat": false,
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 185,
+        "completion_tokens": 12,
+        "total_tokens": 197
+      },
+      "raw": "{\"changes\": [\"material\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.141,
+      "process_memory_bytes": {
+        "rss": 5399494656,
+        "vms": 3047686144,
+        "num_page_faults": 1812477,
+        "peak_wset": 5417132032,
+        "wset": 5399494656,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82064,
+        "nonpaged_pool": 80976,
+        "pagefile": 3047686144,
+        "peak_pagefile": 3098013696,
+        "private": 3047686144
+      }
+    },
+    {
+      "case_index": 7,
+      "repeat": false,
+      "prompt": "Add a person wearing blue clothes",
+      "only_color": false,
+      "predicted": false,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 12,
+        "total_tokens": 198
+      },
+      "raw": "{\"changes\": [\"content\"], \"uncertain\": false}",
+      "passed": true,
+      "seconds": 3.297,
+      "process_memory_bytes": {
+        "rss": 5400289280,
+        "vms": 3048374272,
+        "num_page_faults": 1870748,
+        "peak_wset": 5417910272,
+        "wset": 5400289280,
+        "peak_paged_pool": 20260248,
+        "paged_pool": 20260152,
+        "peak_nonpaged_pool": 82336,
+        "nonpaged_pool": 81248,
+        "pagefile": 3048374272,
+        "peak_pagefile": 3098013696,
+        "private": 3048374272
+      }
+    }
+  ],
+  "memory_before_close_bytes": {
+    "rss": 5400289280,
+    "vms": 3048374272,
+    "num_page_faults": 1870748,
+    "peak_wset": 5417910272,
+    "wset": 5400289280,
+    "peak_paged_pool": 20260248,
+    "paged_pool": 20260248,
+    "peak_nonpaged_pool": 82336,
+    "nonpaged_pool": 81328,
+    "pagefile": 3048374272,
+    "peak_pagefile": 3098013696,
+    "private": 3048374272
+  },
+  "total_seconds": 29.422,
+  "summary": {
+    "cases": 8,
+    "passed": 8,
+    "false_color": 0,
+    "missed_color": 0,
+    "median_seconds": 3.5309999999999997,
+    "max_seconds": 4.14
+  }
+}

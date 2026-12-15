@@ -10,7 +10,7 @@ class Settings:
         value = default
         try:
             value = data.get(name, default)
-        except:
+        except Exception:
             # print(f"Error getting {name} from config file")
             pass
         return value
@@ -19,7 +19,7 @@ class Settings:
         try:
             with open(self.config_file, 'r') as f:
                 data = yaml.load(f, Loader=yaml.FullLoader)
-        except:
+        except Exception:
             data = None
 
         self.selected_theme = self.default_get(data, 'selected_theme', "Default")

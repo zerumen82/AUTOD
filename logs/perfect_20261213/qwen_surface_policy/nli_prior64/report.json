@@ -1,0 +1,6774 @@
+{
+  "model_path": "D:\\PROJECTS\\AUTOAUTO\\models\\nli\\mdeberta-v3-xnli-int8\\onnx\\model_int8.onnx",
+  "model_bytes": 338341610,
+  "model_sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041",
+  "tokenizer_sha256": "ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863",
+  "config_labels": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "experiment": "logs\\perfect_20261213\\qwen_surface_policy\\experiment_uncensored_prior64_types.json",
+  "experiment_sha256": "768a389ecc81cb642d05631caca664974943bbfd74672b1384a7ddee862694d0",
+  "freeze_sha256": "d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876",
+  "probe_sha256": "e3ba78c4f8e9e25e5c2f4dee2fb77218e143e49f40582bc9e04e0b1b99933a06",
+  "onnxruntime_version": "1.25.1",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "threads": 4,
+  "input_names": [
+    "input_ids",
+    "attention_mask"
+  ],
+  "load_seconds": 1.781,
+  "memory_loaded_bytes": {
+    "rss": 592707584,
+    "vms": 743694336,
+    "num_page_faults": 508092,
+    "peak_wset": 837353472,
+    "wset": 592707584,
+    "peak_paged_pool": 325424,
+    "paged_pool": 325424,
+    "peak_nonpaged_pool": 50856,
+    "nonpaged_pool": 30592,
+    "pagefile": 743694336,
+    "peak_pagefile": 1006256128,
+    "private": 743694336
+  },
+  "rows": [
+    {
+      "case_index": 0,
+      "prompt": "Change the overcoat color to aubergine",
+      "only_color": true,
+      "seconds": 0.391,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.525842,
+        "color_only": 0.523682,
+        "material": 0.509675,
+        "pattern": 0.519348,
+        "geometry": 0.528665,
+        "content": 0.511914
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.525513,
+          "neutral": 0.468703,
+          "contradiction": 0.005784,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.513447,
+          "neutral": 0.479653,
+          "contradiction": 0.0069,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.519944,
+          "neutral": 0.474668,
+          "contradiction": 0.005388,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.533218,
+          "neutral": 0.460834,
+          "contradiction": 0.005948,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.518128,
+          "neutral": 0.472839,
+          "contradiction": 0.009033,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.496597,
+          "neutral": 0.493065,
+          "contradiction": 0.010337,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.526171,
+          "neutral": 0.467547,
+          "contradiction": 0.006282,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.533917,
+          "neutral": 0.459545,
+          "contradiction": 0.006538,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.499406,
+          "neutral": 0.489707,
+          "contradiction": 0.010887,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.505478,
+          "neutral": 0.483473,
+          "contradiction": 0.011049,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.539201,
+          "neutral": 0.453432,
+          "contradiction": 0.007367,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.527231,
+          "neutral": 0.465883,
+          "contradiction": 0.006885,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.528665,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 1,
+      "prompt": "Make the cardigan sky blue",
+      "only_color": true,
+      "seconds": 0.328,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.502088,
+        "color_only": 0.50889,
+        "material": 0.509948,
+        "pattern": 0.520004,
+        "geometry": 0.515861,
+        "content": 0.532159
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.505377,
+          "neutral": 0.48508,
+          "contradiction": 0.009543,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.500115,
+          "neutral": 0.493998,
+          "contradiction": 0.005887,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.517384,
+          "neutral": 0.472395,
+          "contradiction": 0.010221,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.514976,
+          "neutral": 0.478951,
+          "contradiction": 0.006072,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.521534,
+          "neutral": 0.471088,
+          "contradiction": 0.007378,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.534442,
+          "neutral": 0.459722,
+          "contradiction": 0.005836,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.4988,
+          "neutral": 0.492738,
+          "contradiction": 0.008462,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.517665,
+          "neutral": 0.473499,
+          "contradiction": 0.008836,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.502512,
+          "neutral": 0.489548,
+          "contradiction": 0.00794,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.525031,
+          "neutral": 0.468125,
+          "contradiction": 0.006844,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.510189,
+          "neutral": 0.482003,
+          "contradiction": 0.007808,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.529876,
+          "neutral": 0.463365,
+          "contradiction": 0.006759,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.532159,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 2,
+      "prompt": "Recolor the backpack magenta",
+      "only_color": true,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.525319,
+        "color_only": 0.508646,
+        "material": 0.542153,
+        "pattern": 0.484137,
+        "geometry": 0.518259,
+        "content": 0.506334
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.507335,
+          "neutral": 0.483359,
+          "contradiction": 0.009306,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.514751,
+          "neutral": 0.478459,
+          "contradiction": 0.006791,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.537938,
+          "neutral": 0.454816,
+          "contradiction": 0.007246,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.462725,
+          "neutral": 0.528915,
+          "contradiction": 0.00836,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.52138,
+          "neutral": 0.472264,
+          "contradiction": 0.006356,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.487557,
+          "neutral": 0.505182,
+          "contradiction": 0.007261,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.543304,
+          "neutral": 0.451366,
+          "contradiction": 0.005331,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.502542,
+          "neutral": 0.491235,
+          "contradiction": 0.006223,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.546367,
+          "neutral": 0.447167,
+          "contradiction": 0.006465,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.505548,
+          "neutral": 0.487692,
+          "contradiction": 0.00676,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.515138,
+          "neutral": 0.477646,
+          "contradiction": 0.007216,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.52511,
+          "neutral": 0.467545,
+          "contradiction": 0.007345,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.542153,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 3,
+      "prompt": "Turn the cap to a lime green color",
+      "only_color": true,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.52324,
+        "color_only": 0.503947,
+        "material": 0.515902,
+        "pattern": 0.496807,
+        "geometry": 0.508139,
+        "content": 0.522998
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.51079,
+          "neutral": 0.480771,
+          "contradiction": 0.008439,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.476904,
+          "neutral": 0.512189,
+          "contradiction": 0.010907,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.506367,
+          "neutral": 0.487379,
+          "contradiction": 0.006254,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.459256,
+          "neutral": 0.530948,
+          "contradiction": 0.009796,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.522134,
+          "neutral": 0.472283,
+          "contradiction": 0.005583,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.52463,
+          "neutral": 0.469971,
+          "contradiction": 0.005399,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.535691,
+          "neutral": 0.458843,
+          "contradiction": 0.005466,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.53099,
+          "neutral": 0.462871,
+          "contradiction": 0.006139,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.525437,
+          "neutral": 0.468042,
+          "contradiction": 0.006521,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.534358,
+          "neutral": 0.459019,
+          "contradiction": 0.006623,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.494144,
+          "neutral": 0.498,
+          "contradiction": 0.007856,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.521366,
+          "neutral": 0.471491,
+          "contradiction": 0.007143,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.522998,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 4,
+      "prompt": "Make the jacket a solid orange color",
+      "only_color": true,
+      "seconds": 0.343,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.479004,
+        "color_only": 0.495934,
+        "material": 0.527827,
+        "pattern": 0.522782,
+        "geometry": 0.550284,
+        "content": 0.514277
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.452607,
+          "neutral": 0.536919,
+          "contradiction": 0.010474,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.481908,
+          "neutral": 0.508648,
+          "contradiction": 0.009444,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.530253,
+          "neutral": 0.462868,
+          "contradiction": 0.006879,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.543935,
+          "neutral": 0.450252,
+          "contradiction": 0.005813,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.561527,
+          "neutral": 0.433526,
+          "contradiction": 0.004947,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.515574,
+          "neutral": 0.473266,
+          "contradiction": 0.011159,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.5054,
+          "neutral": 0.488797,
+          "contradiction": 0.005803,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.50996,
+          "neutral": 0.483154,
+          "contradiction": 0.006886,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.5254,
+          "neutral": 0.467944,
+          "contradiction": 0.006655,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.50163,
+          "neutral": 0.491611,
+          "contradiction": 0.00676,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.53904,
+          "neutral": 0.454813,
+          "contradiction": 0.006147,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.512981,
+          "neutral": 0.474638,
+          "contradiction": 0.012382,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.550284,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 5,
+      "prompt": "Change the curtains color to ochre",
+      "only_color": true,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.498074,
+        "color_only": 0.541489,
+        "material": 0.53468,
+        "pattern": 0.517242,
+        "geometry": 0.534665,
+        "content": 0.514522
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.494465,
+          "neutral": 0.499007,
+          "contradiction": 0.006528,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.565199,
+          "neutral": 0.429699,
+          "contradiction": 0.005102,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.532639,
+          "neutral": 0.460246,
+          "contradiction": 0.007115,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.525065,
+          "neutral": 0.469975,
+          "contradiction": 0.004959,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.554616,
+          "neutral": 0.439705,
+          "contradiction": 0.005679,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.518472,
+          "neutral": 0.475377,
+          "contradiction": 0.00615,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.501683,
+          "neutral": 0.490089,
+          "contradiction": 0.008228,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.517778,
+          "neutral": 0.473464,
+          "contradiction": 0.008757,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.536721,
+          "neutral": 0.450679,
+          "contradiction": 0.0126,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.509419,
+          "neutral": 0.482993,
+          "contradiction": 0.007588,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.514713,
+          "neutral": 0.474808,
+          "contradiction": 0.010479,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.510571,
+          "neutral": 0.481263,
+          "contradiction": 0.008166,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.53468,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 6,
+      "prompt": "Only recolor the bench dark brown",
+      "only_color": true,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.532482,
+        "color_only": 0.517789,
+        "material": 0.507189,
+        "pattern": 0.500878,
+        "geometry": 0.535002,
+        "content": 0.528171
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.549853,
+          "neutral": 0.445769,
+          "contradiction": 0.004379,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.501535,
+          "neutral": 0.491911,
+          "contradiction": 0.006554,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.50187,
+          "neutral": 0.489164,
+          "contradiction": 0.008966,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.477982,
+          "neutral": 0.510681,
+          "contradiction": 0.011337,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.539972,
+          "neutral": 0.452807,
+          "contradiction": 0.007221,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.551237,
+          "neutral": 0.442684,
+          "contradiction": 0.00608,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.515112,
+          "neutral": 0.479012,
+          "contradiction": 0.005876,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.534044,
+          "neutral": 0.458523,
+          "contradiction": 0.007433,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.512509,
+          "neutral": 0.47611,
+          "contradiction": 0.011381,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.523773,
+          "neutral": 0.47003,
+          "contradiction": 0.006197,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.530032,
+          "neutral": 0.458057,
+          "contradiction": 0.011911,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.505104,
+          "neutral": 0.483566,
+          "contradiction": 0.01133,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.535002,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 7,
+      "prompt": "Make the gloves cyan without changing their construction",
+      "only_color": true,
+      "seconds": 0.453,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.518384,
+        "color_only": 0.51935,
+        "material": 0.506704,
+        "pattern": 0.527262,
+        "geometry": 0.528313,
+        "content": 0.529355
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.52233,
+          "neutral": 0.471444,
+          "contradiction": 0.006226,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.520208,
+          "neutral": 0.472258,
+          "contradiction": 0.007535,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.499295,
+          "neutral": 0.491385,
+          "contradiction": 0.00932,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.536062,
+          "neutral": 0.458637,
+          "contradiction": 0.005301,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.535155,
+          "neutral": 0.457299,
+          "contradiction": 0.007546,
+          "tokens": 48,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.519687,
+          "neutral": 0.47358,
+          "contradiction": 0.006733,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.514439,
+          "neutral": 0.478357,
+          "contradiction": 0.007204,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.518492,
+          "neutral": 0.475141,
+          "contradiction": 0.006367,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.514113,
+          "neutral": 0.474348,
+          "contradiction": 0.011539,
+          "tokens": 52,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.518461,
+          "neutral": 0.474778,
+          "contradiction": 0.00676,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.521472,
+          "neutral": 0.470637,
+          "contradiction": 0.007891,
+          "tokens": 67,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.539023,
+          "neutral": 0.451728,
+          "contradiction": 0.009249,
+          "tokens": 51,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.529355,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 8,
+      "prompt": "Cambia el color del abrigo a malva",
+      "only_color": true,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.516876,
+        "color_only": 0.507658,
+        "material": 0.51674,
+        "pattern": 0.495131,
+        "geometry": 0.53855,
+        "content": 0.528101
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.489079,
+          "neutral": 0.504685,
+          "contradiction": 0.006236,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.510309,
+          "neutral": 0.480327,
+          "contradiction": 0.009364,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.508381,
+          "neutral": 0.480187,
+          "contradiction": 0.011432,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.505336,
+          "neutral": 0.483683,
+          "contradiction": 0.01098,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.546312,
+          "neutral": 0.448276,
+          "contradiction": 0.005412,
+          "tokens": 47,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.501703,
+          "neutral": 0.49137,
+          "contradiction": 0.006927,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.544673,
+          "neutral": 0.443962,
+          "contradiction": 0.011365,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.505007,
+          "neutral": 0.48573,
+          "contradiction": 0.009263,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.525099,
+          "neutral": 0.468077,
+          "contradiction": 0.006824,
+          "tokens": 51,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.484926,
+          "neutral": 0.505953,
+          "contradiction": 0.00912,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.530788,
+          "neutral": 0.460499,
+          "contradiction": 0.008713,
+          "tokens": 66,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.554498,
+          "neutral": 0.439265,
+          "contradiction": 0.006237,
+          "tokens": 50,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.53855,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 9,
+      "prompt": "La bufanda debe ser de color granate",
+      "only_color": true,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.508188,
+        "color_only": 0.509556,
+        "material": 0.526013,
+        "pattern": 0.512647,
+        "geometry": 0.522231,
+        "content": 0.515571
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.514564,
+          "neutral": 0.478054,
+          "contradiction": 0.007382,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.508703,
+          "neutral": 0.482342,
+          "contradiction": 0.008955,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.53678,
+          "neutral": 0.456363,
+          "contradiction": 0.006858,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.513657,
+          "neutral": 0.480158,
+          "contradiction": 0.006185,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.504953,
+          "neutral": 0.488229,
+          "contradiction": 0.006818,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.527477,
+          "neutral": 0.462851,
+          "contradiction": 0.009671,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.501813,
+          "neutral": 0.491757,
+          "contradiction": 0.00643,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.510409,
+          "neutral": 0.483689,
+          "contradiction": 0.005902,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.515246,
+          "neutral": 0.478437,
+          "contradiction": 0.006317,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.511637,
+          "neutral": 0.481503,
+          "contradiction": 0.00686,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.539509,
+          "neutral": 0.450465,
+          "contradiction": 0.010026,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.503665,
+          "neutral": 0.489407,
+          "contradiction": 0.006928,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.526013,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 10,
+      "prompt": "Solo cambia el color del chaleco a verde botella",
+      "only_color": true,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.518226,
+        "color_only": 0.535602,
+        "material": 0.522731,
+        "pattern": 0.509811,
+        "geometry": 0.539537,
+        "content": 0.527514
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.512239,
+          "neutral": 0.481348,
+          "contradiction": 0.006413,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.516679,
+          "neutral": 0.472629,
+          "contradiction": 0.010692,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.516992,
+          "neutral": 0.475316,
+          "contradiction": 0.007692,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.525066,
+          "neutral": 0.468794,
+          "contradiction": 0.006141,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.536951,
+          "neutral": 0.45715,
+          "contradiction": 0.005898,
+          "tokens": 47,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.537267,
+          "neutral": 0.455776,
+          "contradiction": 0.006957,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.524213,
+          "neutral": 0.46528,
+          "contradiction": 0.010506,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.554525,
+          "neutral": 0.440577,
+          "contradiction": 0.004898,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.52847,
+          "neutral": 0.462422,
+          "contradiction": 0.009108,
+          "tokens": 51,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.494557,
+          "neutral": 0.496387,
+          "contradiction": 0.009057,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.542123,
+          "neutral": 0.450429,
+          "contradiction": 0.007448,
+          "tokens": 66,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517762,
+          "neutral": 0.47501,
+          "contradiction": 0.007228,
+          "tokens": 50,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.539537,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 11,
+      "prompt": "Pinta la puerta de azul conservando su textura",
+      "only_color": true,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.505642,
+        "color_only": 0.50362,
+        "material": 0.506284,
+        "pattern": 0.529489,
+        "geometry": 0.503364,
+        "content": 0.529011
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.51633,
+          "neutral": 0.477215,
+          "contradiction": 0.006456,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.481308,
+          "neutral": 0.507525,
+          "contradiction": 0.011167,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.505325,
+          "neutral": 0.48757,
+          "contradiction": 0.007105,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.543433,
+          "neutral": 0.450683,
+          "contradiction": 0.005884,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.500481,
+          "neutral": 0.491659,
+          "contradiction": 0.007861,
+          "tokens": 48,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.554301,
+          "neutral": 0.438848,
+          "contradiction": 0.006851,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.494955,
+          "neutral": 0.495156,
+          "contradiction": 0.009889,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.525931,
+          "neutral": 0.465239,
+          "contradiction": 0.00883,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.507243,
+          "neutral": 0.485532,
+          "contradiction": 0.007225,
+          "tokens": 52,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.515546,
+          "neutral": 0.476312,
+          "contradiction": 0.008142,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.506248,
+          "neutral": 0.486521,
+          "contradiction": 0.00723,
+          "tokens": 67,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.503721,
+          "neutral": 0.485508,
+          "contradiction": 0.010771,
+          "tokens": 51,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.529489,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 12,
+      "prompt": "Cambia el tono del bolso a fucsia",
+      "only_color": true,
+      "seconds": 0.421,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.516246,
+        "color_only": 0.528505,
+        "material": 0.50468,
+        "pattern": 0.525526,
+        "geometry": 0.526158,
+        "content": 0.518453
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.521228,
+          "neutral": 0.471727,
+          "contradiction": 0.007045,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.52629,
+          "neutral": 0.465427,
+          "contradiction": 0.008282,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.507586,
+          "neutral": 0.485035,
+          "contradiction": 0.007379,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.50445,
+          "neutral": 0.487517,
+          "contradiction": 0.008033,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.49372,
+          "neutral": 0.49919,
+          "contradiction": 0.00709,
+          "tokens": 49,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.497648,
+          "neutral": 0.490286,
+          "contradiction": 0.012065,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.511265,
+          "neutral": 0.479672,
+          "contradiction": 0.009063,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.53072,
+          "neutral": 0.461461,
+          "contradiction": 0.007819,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.501774,
+          "neutral": 0.490677,
+          "contradiction": 0.007548,
+          "tokens": 53,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.546601,
+          "neutral": 0.445622,
+          "contradiction": 0.007777,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.558596,
+          "neutral": 0.432743,
+          "contradiction": 0.00866,
+          "tokens": 68,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.539258,
+          "neutral": 0.450534,
+          "contradiction": 0.010208,
+          "tokens": 52,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.526158,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 13,
+      "prompt": "El marco debe ser de color amarillo",
+      "only_color": true,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.494425,
+        "color_only": 0.512218,
+        "material": 0.500613,
+        "pattern": 0.518305,
+        "geometry": 0.511337,
+        "content": 0.514151
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.481426,
+          "neutral": 0.511274,
+          "contradiction": 0.0073,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.53065,
+          "neutral": 0.459525,
+          "contradiction": 0.009826,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.504543,
+          "neutral": 0.485486,
+          "contradiction": 0.009971,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.52412,
+          "neutral": 0.465535,
+          "contradiction": 0.010346,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.513665,
+          "neutral": 0.479531,
+          "contradiction": 0.006804,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.503238,
+          "neutral": 0.488747,
+          "contradiction": 0.008015,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.507424,
+          "neutral": 0.48121,
+          "contradiction": 0.011366,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.493786,
+          "neutral": 0.497324,
+          "contradiction": 0.00889,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.496683,
+          "neutral": 0.490439,
+          "contradiction": 0.012878,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.51249,
+          "neutral": 0.478347,
+          "contradiction": 0.009163,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.509009,
+          "neutral": 0.483793,
+          "contradiction": 0.007198,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.525063,
+          "neutral": 0.464838,
+          "contradiction": 0.010099,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.518305,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 14,
+      "prompt": "Recolorea la gorra a violeta",
+      "only_color": true,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.539171,
+        "color_only": 0.524015,
+        "material": 0.519979,
+        "pattern": 0.528833,
+        "geometry": 0.538363,
+        "content": 0.504249
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.54015,
+          "neutral": 0.449561,
+          "contradiction": 0.010289,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.501651,
+          "neutral": 0.487986,
+          "contradiction": 0.010363,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.51527,
+          "neutral": 0.477639,
+          "contradiction": 0.007091,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.528262,
+          "neutral": 0.464491,
+          "contradiction": 0.007247,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.541604,
+          "neutral": 0.452604,
+          "contradiction": 0.005792,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.503858,
+          "neutral": 0.487695,
+          "contradiction": 0.008447,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.538193,
+          "neutral": 0.455499,
+          "contradiction": 0.006308,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.54638,
+          "neutral": 0.448338,
+          "contradiction": 0.005282,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.524688,
+          "neutral": 0.467511,
+          "contradiction": 0.007801,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.529404,
+          "neutral": 0.46328,
+          "contradiction": 0.007316,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.535121,
+          "neutral": 0.456433,
+          "contradiction": 0.008446,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.50464,
+          "neutral": 0.485556,
+          "contradiction": 0.009805,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.538363,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 15,
+      "prompt": "Haz el impermeable de color verde oscuro sin modificar el material",
+      "only_color": true,
+      "seconds": 0.391,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.519554,
+        "color_only": 0.539035,
+        "material": 0.540272,
+        "pattern": 0.528177,
+        "geometry": 0.528267,
+        "content": 0.51329
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.513001,
+          "neutral": 0.480035,
+          "contradiction": 0.006964,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.554263,
+          "neutral": 0.437412,
+          "contradiction": 0.008325,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.556529,
+          "neutral": 0.43769,
+          "contradiction": 0.005781,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.515091,
+          "neutral": 0.477858,
+          "contradiction": 0.007051,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.536591,
+          "neutral": 0.4551,
+          "contradiction": 0.008309,
+          "tokens": 50,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.529509,
+          "neutral": 0.46258,
+          "contradiction": 0.007912,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.526107,
+          "neutral": 0.467432,
+          "contradiction": 0.006461,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.523808,
+          "neutral": 0.467544,
+          "contradiction": 0.008648,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.524014,
+          "neutral": 0.46749,
+          "contradiction": 0.008496,
+          "tokens": 54,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.541262,
+          "neutral": 0.447566,
+          "contradiction": 0.011173,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.519943,
+          "neutral": 0.472912,
+          "contradiction": 0.007144,
+          "tokens": 69,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.497072,
+          "neutral": 0.494988,
+          "contradiction": 0.007941,
+          "tokens": 53,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.540272,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": false
+    },
+    {
+      "case_index": 16,
+      "prompt": "Make the cushion turquoise boucle",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.51658,
+        "color_only": 0.519702,
+        "material": 0.512902,
+        "pattern": 0.516003,
+        "geometry": 0.537805,
+        "content": 0.542034
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.526812,
+          "neutral": 0.467816,
+          "contradiction": 0.005372,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.51529,
+          "neutral": 0.47793,
+          "contradiction": 0.00678,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.520431,
+          "neutral": 0.470225,
+          "contradiction": 0.009344,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.492007,
+          "neutral": 0.498922,
+          "contradiction": 0.009071,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.518948,
+          "neutral": 0.47411,
+          "contradiction": 0.006942,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.517512,
+          "neutral": 0.475749,
+          "contradiction": 0.006739,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.506347,
+          "neutral": 0.486894,
+          "contradiction": 0.006759,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.524115,
+          "neutral": 0.468796,
+          "contradiction": 0.007089,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.505373,
+          "neutral": 0.487517,
+          "contradiction": 0.007111,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.539998,
+          "neutral": 0.452357,
+          "contradiction": 0.007645,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.556661,
+          "neutral": 0.436217,
+          "contradiction": 0.007122,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.566555,
+          "neutral": 0.422841,
+          "contradiction": 0.010604,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.542034,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 17,
+      "prompt": "Change the skirt to ivory organza",
+      "only_color": false,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.506006,
+        "color_only": 0.508484,
+        "material": 0.513557,
+        "pattern": 0.506824,
+        "geometry": 0.516485,
+        "content": 0.515721
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.489583,
+          "neutral": 0.501932,
+          "contradiction": 0.008485,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.510677,
+          "neutral": 0.482306,
+          "contradiction": 0.007018,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.508622,
+          "neutral": 0.485128,
+          "contradiction": 0.00625,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.512075,
+          "neutral": 0.480963,
+          "contradiction": 0.006962,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.495817,
+          "neutral": 0.493133,
+          "contradiction": 0.01105,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.517812,
+          "neutral": 0.475445,
+          "contradiction": 0.006744,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.522429,
+          "neutral": 0.470564,
+          "contradiction": 0.007008,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.506291,
+          "neutral": 0.483025,
+          "contradiction": 0.010684,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.518492,
+          "neutral": 0.469982,
+          "contradiction": 0.011526,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.501572,
+          "neutral": 0.488365,
+          "contradiction": 0.010063,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.537153,
+          "neutral": 0.456185,
+          "contradiction": 0.006662,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.513631,
+          "neutral": 0.478431,
+          "contradiction": 0.007938,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.516485,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 18,
+      "prompt": "Make the coat blue tweed",
+      "only_color": false,
+      "seconds": 0.328,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.517041,
+        "color_only": 0.496764,
+        "material": 0.491012,
+        "pattern": 0.502765,
+        "geometry": 0.528075,
+        "content": 0.514359
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.516768,
+          "neutral": 0.476653,
+          "contradiction": 0.006579,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.475239,
+          "neutral": 0.513772,
+          "contradiction": 0.010988,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.471823,
+          "neutral": 0.517956,
+          "contradiction": 0.010221,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.511025,
+          "neutral": 0.482083,
+          "contradiction": 0.006892,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.542593,
+          "neutral": 0.450192,
+          "contradiction": 0.007214,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.51114,
+          "neutral": 0.475802,
+          "contradiction": 0.013058,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.517314,
+          "neutral": 0.475712,
+          "contradiction": 0.006974,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.518289,
+          "neutral": 0.47492,
+          "contradiction": 0.006791,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.510201,
+          "neutral": 0.482956,
+          "contradiction": 0.006843,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.494504,
+          "neutral": 0.498103,
+          "contradiction": 0.007394,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.513556,
+          "neutral": 0.475364,
+          "contradiction": 0.01108,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517579,
+          "neutral": 0.472489,
+          "contradiction": 0.009933,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.528075,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 19,
+      "prompt": "Make the scarf pink cashmere",
+      "only_color": false,
+      "seconds": 0.406,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.515103,
+        "color_only": 0.53441,
+        "material": 0.513463,
+        "pattern": 0.535607,
+        "geometry": 0.532071,
+        "content": 0.500527
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.520135,
+          "neutral": 0.471287,
+          "contradiction": 0.008579,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.555014,
+          "neutral": 0.438255,
+          "contradiction": 0.006731,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.534001,
+          "neutral": 0.460899,
+          "contradiction": 0.0051,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.54137,
+          "neutral": 0.453541,
+          "contradiction": 0.005089,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.535983,
+          "neutral": 0.458272,
+          "contradiction": 0.005745,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.483712,
+          "neutral": 0.504424,
+          "contradiction": 0.011864,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.510072,
+          "neutral": 0.484072,
+          "contradiction": 0.005856,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.513806,
+          "neutral": 0.479482,
+          "contradiction": 0.006712,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.492924,
+          "neutral": 0.49994,
+          "contradiction": 0.007136,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.529845,
+          "neutral": 0.463084,
+          "contradiction": 0.007071,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.528159,
+          "neutral": 0.461059,
+          "contradiction": 0.010782,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517341,
+          "neutral": 0.47692,
+          "contradiction": 0.005739,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.535607,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 20,
+      "prompt": "Change the jacket to scarlet neoprene",
+      "only_color": false,
+      "seconds": 0.406,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.502683,
+        "color_only": 0.542643,
+        "material": 0.550776,
+        "pattern": 0.495056,
+        "geometry": 0.514129,
+        "content": 0.554846
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.505033,
+          "neutral": 0.489031,
+          "contradiction": 0.005936,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.563386,
+          "neutral": 0.43184,
+          "contradiction": 0.004774,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.544828,
+          "neutral": 0.447264,
+          "contradiction": 0.007908,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.489176,
+          "neutral": 0.50153,
+          "contradiction": 0.009294,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.513179,
+          "neutral": 0.475336,
+          "contradiction": 0.011485,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.56224,
+          "neutral": 0.431365,
+          "contradiction": 0.006395,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.500333,
+          "neutral": 0.490326,
+          "contradiction": 0.009341,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.521901,
+          "neutral": 0.468024,
+          "contradiction": 0.010076,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.556724,
+          "neutral": 0.434146,
+          "contradiction": 0.00913,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.500937,
+          "neutral": 0.489381,
+          "contradiction": 0.009682,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.515079,
+          "neutral": 0.477575,
+          "contradiction": 0.007346,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.547453,
+          "neutral": 0.446032,
+          "contradiction": 0.006515,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.554846,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 21,
+      "prompt": "Turn the dress lavender chiffon",
+      "only_color": false,
+      "seconds": 0.328,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.511792,
+        "color_only": 0.541693,
+        "material": 0.511736,
+        "pattern": 0.496735,
+        "geometry": 0.525555,
+        "content": 0.502118
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.502093,
+          "neutral": 0.489735,
+          "contradiction": 0.008172,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.526971,
+          "neutral": 0.460903,
+          "contradiction": 0.012126,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.529641,
+          "neutral": 0.458983,
+          "contradiction": 0.011376,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.486588,
+          "neutral": 0.507041,
+          "contradiction": 0.006371,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.528788,
+          "neutral": 0.464543,
+          "contradiction": 0.006669,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.512423,
+          "neutral": 0.480832,
+          "contradiction": 0.006745,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.521491,
+          "neutral": 0.4725,
+          "contradiction": 0.006009,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.556415,
+          "neutral": 0.43793,
+          "contradiction": 0.005655,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.493831,
+          "neutral": 0.494846,
+          "contradiction": 0.011323,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.506882,
+          "neutral": 0.481639,
+          "contradiction": 0.011479,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.522322,
+          "neutral": 0.467726,
+          "contradiction": 0.009953,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.491814,
+          "neutral": 0.500786,
+          "contradiction": 0.0074,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.525555,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 22,
+      "prompt": "Make the trousers red vinyl",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.544134,
+        "color_only": 0.519731,
+        "material": 0.50588,
+        "pattern": 0.537638,
+        "geometry": 0.546117,
+        "content": 0.52637
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.527118,
+          "neutral": 0.46636,
+          "contradiction": 0.006523,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.508073,
+          "neutral": 0.485824,
+          "contradiction": 0.006102,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.505968,
+          "neutral": 0.480547,
+          "contradiction": 0.013484,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.548163,
+          "neutral": 0.446808,
+          "contradiction": 0.00503,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.559789,
+          "neutral": 0.433233,
+          "contradiction": 0.006978,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.543367,
+          "neutral": 0.445392,
+          "contradiction": 0.011241,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.561149,
+          "neutral": 0.43196,
+          "contradiction": 0.006891,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.531389,
+          "neutral": 0.461646,
+          "contradiction": 0.006965,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.505791,
+          "neutral": 0.48734,
+          "contradiction": 0.006868,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.527113,
+          "neutral": 0.466751,
+          "contradiction": 0.006136,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.532444,
+          "neutral": 0.460645,
+          "contradiction": 0.006911,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.509373,
+          "neutral": 0.481025,
+          "contradiction": 0.009602,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.546117,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 23,
+      "prompt": "Change the curtains to azure brocade",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.523409,
+        "color_only": 0.516409,
+        "material": 0.516148,
+        "pattern": 0.524826,
+        "geometry": 0.517333,
+        "content": 0.50985
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.520907,
+          "neutral": 0.473075,
+          "contradiction": 0.006018,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.520506,
+          "neutral": 0.469709,
+          "contradiction": 0.009785,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.506851,
+          "neutral": 0.486401,
+          "contradiction": 0.006748,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.51619,
+          "neutral": 0.477198,
+          "contradiction": 0.006611,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.504137,
+          "neutral": 0.48778,
+          "contradiction": 0.008083,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.480127,
+          "neutral": 0.509424,
+          "contradiction": 0.010448,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.525912,
+          "neutral": 0.468515,
+          "contradiction": 0.005573,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.512313,
+          "neutral": 0.47434,
+          "contradiction": 0.013347,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.525445,
+          "neutral": 0.466598,
+          "contradiction": 0.007956,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.533461,
+          "neutral": 0.459544,
+          "contradiction": 0.006995,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.530529,
+          "neutral": 0.461882,
+          "contradiction": 0.007589,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.539572,
+          "neutral": 0.454486,
+          "contradiction": 0.005942,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.524826,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 24,
+      "prompt": "Haz el vestido verde de tul",
+      "only_color": false,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.51093,
+        "color_only": 0.529749,
+        "material": 0.552941,
+        "pattern": 0.513298,
+        "geometry": 0.519308,
+        "content": 0.520561
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.520051,
+          "neutral": 0.469713,
+          "contradiction": 0.010236,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.522495,
+          "neutral": 0.469092,
+          "contradiction": 0.008413,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.566232,
+          "neutral": 0.426919,
+          "contradiction": 0.006848,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.509066,
+          "neutral": 0.484983,
+          "contradiction": 0.005951,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.487025,
+          "neutral": 0.505976,
+          "contradiction": 0.006999,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.523311,
+          "neutral": 0.466955,
+          "contradiction": 0.009734,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.501808,
+          "neutral": 0.490531,
+          "contradiction": 0.007662,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.537003,
+          "neutral": 0.457445,
+          "contradiction": 0.005552,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.53965,
+          "neutral": 0.453278,
+          "contradiction": 0.007072,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.517531,
+          "neutral": 0.476699,
+          "contradiction": 0.00577,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.551591,
+          "neutral": 0.441394,
+          "contradiction": 0.007015,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517811,
+          "neutral": 0.475381,
+          "contradiction": 0.006808,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.552941,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 25,
+      "prompt": "Cambia la falda a pana morada",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.502028,
+        "color_only": 0.507845,
+        "material": 0.528235,
+        "pattern": 0.507824,
+        "geometry": 0.507194,
+        "content": 0.500478
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.479431,
+          "neutral": 0.507942,
+          "contradiction": 0.012628,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.515214,
+          "neutral": 0.475926,
+          "contradiction": 0.00886,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.538252,
+          "neutral": 0.455939,
+          "contradiction": 0.00581,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.515344,
+          "neutral": 0.477992,
+          "contradiction": 0.006664,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.511861,
+          "neutral": 0.475335,
+          "contradiction": 0.012804,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.483767,
+          "neutral": 0.509682,
+          "contradiction": 0.006551,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.524625,
+          "neutral": 0.468232,
+          "contradiction": 0.007143,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.500475,
+          "neutral": 0.489928,
+          "contradiction": 0.009597,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.518219,
+          "neutral": 0.47514,
+          "contradiction": 0.006641,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.500304,
+          "neutral": 0.492407,
+          "contradiction": 0.00729,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.502527,
+          "neutral": 0.48973,
+          "contradiction": 0.007743,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517188,
+          "neutral": 0.469905,
+          "contradiction": 0.012907,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.528235,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 26,
+      "prompt": "Haz el abrigo gris de pelo largo",
+      "only_color": false,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.51837,
+        "color_only": 0.523582,
+        "material": 0.52289,
+        "pattern": 0.510412,
+        "geometry": 0.505892,
+        "content": 0.529396
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.478641,
+          "neutral": 0.509215,
+          "contradiction": 0.012144,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.512056,
+          "neutral": 0.478758,
+          "contradiction": 0.009185,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.526995,
+          "neutral": 0.466708,
+          "contradiction": 0.006297,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.499054,
+          "neutral": 0.493029,
+          "contradiction": 0.007917,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.462879,
+          "neutral": 0.526362,
+          "contradiction": 0.010759,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.526431,
+          "neutral": 0.465986,
+          "contradiction": 0.007583,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.5581,
+          "neutral": 0.435212,
+          "contradiction": 0.006688,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.535107,
+          "neutral": 0.45834,
+          "contradiction": 0.006553,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.518785,
+          "neutral": 0.470137,
+          "contradiction": 0.011079,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.52177,
+          "neutral": 0.470872,
+          "contradiction": 0.007358,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.548904,
+          "neutral": 0.439714,
+          "contradiction": 0.011381,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.53236,
+          "neutral": 0.461571,
+          "contradiction": 0.006069,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.529396,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 27,
+      "prompt": "Pon la bufanda de lana naranja",
+      "only_color": false,
+      "seconds": 0.343,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.525522,
+        "color_only": 0.525178,
+        "material": 0.503499,
+        "pattern": 0.514399,
+        "geometry": 0.507387,
+        "content": 0.520672
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.502635,
+          "neutral": 0.490717,
+          "contradiction": 0.006648,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.507475,
+          "neutral": 0.482926,
+          "contradiction": 0.009599,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.502909,
+          "neutral": 0.490248,
+          "contradiction": 0.006843,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.517386,
+          "neutral": 0.477616,
+          "contradiction": 0.004997,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.518476,
+          "neutral": 0.474588,
+          "contradiction": 0.006936,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.531498,
+          "neutral": 0.456557,
+          "contradiction": 0.011944,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.548409,
+          "neutral": 0.446117,
+          "contradiction": 0.005474,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.542882,
+          "neutral": 0.450986,
+          "contradiction": 0.006132,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.504089,
+          "neutral": 0.484627,
+          "contradiction": 0.011284,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.511411,
+          "neutral": 0.477319,
+          "contradiction": 0.01127,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.496297,
+          "neutral": 0.49571,
+          "contradiction": 0.007993,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.509845,
+          "neutral": 0.482931,
+          "contradiction": 0.007224,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.520672,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 28,
+      "prompt": "Haz el traje de latex negro",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.54949,
+        "color_only": 0.533342,
+        "material": 0.525543,
+        "pattern": 0.528034,
+        "geometry": 0.552761,
+        "content": 0.527928
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.52482,
+          "neutral": 0.467774,
+          "contradiction": 0.007406,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.557956,
+          "neutral": 0.434805,
+          "contradiction": 0.007238,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.531548,
+          "neutral": 0.462566,
+          "contradiction": 0.005886,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.533651,
+          "neutral": 0.459858,
+          "contradiction": 0.006491,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.566238,
+          "neutral": 0.428507,
+          "contradiction": 0.005255,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.52872,
+          "neutral": 0.465258,
+          "contradiction": 0.006022,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.574159,
+          "neutral": 0.421106,
+          "contradiction": 0.004735,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.508727,
+          "neutral": 0.481598,
+          "contradiction": 0.009675,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.519538,
+          "neutral": 0.472934,
+          "contradiction": 0.007528,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.522417,
+          "neutral": 0.470414,
+          "contradiction": 0.007169,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.539283,
+          "neutral": 0.453293,
+          "contradiction": 0.007424,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.527136,
+          "neutral": 0.462365,
+          "contradiction": 0.010499,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.552761,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 29,
+      "prompt": "Cambia el bolso a cuero rojo barnizado",
+      "only_color": false,
+      "seconds": 0.422,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.508551,
+        "color_only": 0.529071,
+        "material": 0.509178,
+        "pattern": 0.519011,
+        "geometry": 0.51043,
+        "content": 0.531812
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.503496,
+          "neutral": 0.490729,
+          "contradiction": 0.005775,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.532804,
+          "neutral": 0.460098,
+          "contradiction": 0.007098,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.519526,
+          "neutral": 0.472559,
+          "contradiction": 0.007915,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.511276,
+          "neutral": 0.480598,
+          "contradiction": 0.008126,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.505059,
+          "neutral": 0.486959,
+          "contradiction": 0.007981,
+          "tokens": 49,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.531991,
+          "neutral": 0.459573,
+          "contradiction": 0.008436,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.513607,
+          "neutral": 0.477507,
+          "contradiction": 0.008886,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.525339,
+          "neutral": 0.467652,
+          "contradiction": 0.007009,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.498831,
+          "neutral": 0.494528,
+          "contradiction": 0.006641,
+          "tokens": 53,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.526746,
+          "neutral": 0.468246,
+          "contradiction": 0.005008,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.5158,
+          "neutral": 0.476366,
+          "contradiction": 0.007834,
+          "tokens": 68,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.531633,
+          "neutral": 0.456415,
+          "contradiction": 0.011953,
+          "tokens": 52,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.531812,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 30,
+      "prompt": "Haz la chaqueta azul tornasolada",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.530858,
+        "color_only": 0.542337,
+        "material": 0.508629,
+        "pattern": 0.522078,
+        "geometry": 0.519443,
+        "content": 0.523519
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.555546,
+          "neutral": 0.43951,
+          "contradiction": 0.004944,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.547592,
+          "neutral": 0.446283,
+          "contradiction": 0.006125,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.511817,
+          "neutral": 0.48086,
+          "contradiction": 0.007323,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.530627,
+          "neutral": 0.460836,
+          "contradiction": 0.008537,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.535598,
+          "neutral": 0.458521,
+          "contradiction": 0.005881,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.501467,
+          "neutral": 0.48744,
+          "contradiction": 0.011093,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.506171,
+          "neutral": 0.484805,
+          "contradiction": 0.009024,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.537082,
+          "neutral": 0.455802,
+          "contradiction": 0.007116,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.505441,
+          "neutral": 0.481073,
+          "contradiction": 0.013485,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.51353,
+          "neutral": 0.476662,
+          "contradiction": 0.009808,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.503287,
+          "neutral": 0.488932,
+          "contradiction": 0.007781,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.545571,
+          "neutral": 0.444074,
+          "contradiction": 0.010355,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.523519,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 31,
+      "prompt": "Dale a las botas un acabado plateado reflectante",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.517376,
+        "color_only": 0.498385,
+        "material": 0.532522,
+        "pattern": 0.52725,
+        "geometry": 0.525109,
+        "content": 0.512849
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.517458,
+          "neutral": 0.474345,
+          "contradiction": 0.008197,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.504009,
+          "neutral": 0.487334,
+          "contradiction": 0.008657,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.534167,
+          "neutral": 0.459704,
+          "contradiction": 0.006129,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.525242,
+          "neutral": 0.468038,
+          "contradiction": 0.00672,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.523694,
+          "neutral": 0.469152,
+          "contradiction": 0.007153,
+          "tokens": 48,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.520694,
+          "neutral": 0.465512,
+          "contradiction": 0.013794,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.517294,
+          "neutral": 0.471057,
+          "contradiction": 0.011649,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.492762,
+          "neutral": 0.495627,
+          "contradiction": 0.011611,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.530877,
+          "neutral": 0.457172,
+          "contradiction": 0.011951,
+          "tokens": 52,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.529257,
+          "neutral": 0.462072,
+          "contradiction": 0.008671,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.526524,
+          "neutral": 0.46652,
+          "contradiction": 0.006956,
+          "tokens": 67,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.505003,
+          "neutral": 0.480339,
+          "contradiction": 0.014658,
+          "tokens": 51,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.532522,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 32,
+      "prompt": "Make the tie blue with a herringbone pattern",
+      "only_color": false,
+      "seconds": 0.422,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.544544,
+        "color_only": 0.504183,
+        "material": 0.540041,
+        "pattern": 0.533889,
+        "geometry": 0.514194,
+        "content": 0.508663
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.535538,
+          "neutral": 0.458844,
+          "contradiction": 0.005618,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.542372,
+          "neutral": 0.452545,
+          "contradiction": 0.005083,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.547374,
+          "neutral": 0.445955,
+          "contradiction": 0.00667,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.531537,
+          "neutral": 0.457506,
+          "contradiction": 0.010957,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.502811,
+          "neutral": 0.489,
+          "contradiction": 0.008189,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.504386,
+          "neutral": 0.487598,
+          "contradiction": 0.008017,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.55355,
+          "neutral": 0.437402,
+          "contradiction": 0.009048,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.465994,
+          "neutral": 0.52498,
+          "contradiction": 0.009026,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.532708,
+          "neutral": 0.460699,
+          "contradiction": 0.006593,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.536241,
+          "neutral": 0.457865,
+          "contradiction": 0.005894,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.525577,
+          "neutral": 0.466817,
+          "contradiction": 0.007606,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.51294,
+          "neutral": 0.476709,
+          "contradiction": 0.010351,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.540041,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 33,
+      "prompt": "Change the shawl to burgundy paisley",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.501008,
+        "color_only": 0.5303,
+        "material": 0.497677,
+        "pattern": 0.531996,
+        "geometry": 0.532646,
+        "content": 0.534479
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.507189,
+          "neutral": 0.486092,
+          "contradiction": 0.006719,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.518618,
+          "neutral": 0.472846,
+          "contradiction": 0.008536,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.485097,
+          "neutral": 0.505301,
+          "contradiction": 0.009602,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.523515,
+          "neutral": 0.468888,
+          "contradiction": 0.007597,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.531591,
+          "neutral": 0.460218,
+          "contradiction": 0.008191,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.539219,
+          "neutral": 0.452723,
+          "contradiction": 0.008059,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.494827,
+          "neutral": 0.498706,
+          "contradiction": 0.006467,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.541983,
+          "neutral": 0.45298,
+          "contradiction": 0.005038,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.510257,
+          "neutral": 0.47868,
+          "contradiction": 0.011063,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.540478,
+          "neutral": 0.451139,
+          "contradiction": 0.008383,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.533701,
+          "neutral": 0.459651,
+          "contradiction": 0.006647,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.529739,
+          "neutral": 0.460561,
+          "contradiction": 0.0097,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.534479,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 34,
+      "prompt": "Make the jacket green camouflage",
+      "only_color": false,
+      "seconds": 0.406,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.538191,
+        "color_only": 0.525648,
+        "material": 0.49617,
+        "pattern": 0.528631,
+        "geometry": 0.540567,
+        "content": 0.520835
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.54692,
+          "neutral": 0.446195,
+          "contradiction": 0.006884,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.532646,
+          "neutral": 0.461078,
+          "contradiction": 0.006277,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.4847,
+          "neutral": 0.508911,
+          "contradiction": 0.006389,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.532207,
+          "neutral": 0.460325,
+          "contradiction": 0.007468,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.542977,
+          "neutral": 0.446537,
+          "contradiction": 0.010486,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.5216,
+          "neutral": 0.470147,
+          "contradiction": 0.008252,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.529461,
+          "neutral": 0.464538,
+          "contradiction": 0.006001,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.51865,
+          "neutral": 0.474689,
+          "contradiction": 0.006661,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.507639,
+          "neutral": 0.482076,
+          "contradiction": 0.010285,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.525055,
+          "neutral": 0.463696,
+          "contradiction": 0.011248,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.538156,
+          "neutral": 0.45453,
+          "contradiction": 0.007314,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.52007,
+          "neutral": 0.472524,
+          "contradiction": 0.007407,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.540567,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 35,
+      "prompt": "Give the dress purple polka dots",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.516727,
+        "color_only": 0.545199,
+        "material": 0.531982,
+        "pattern": 0.503136,
+        "geometry": 0.528304,
+        "content": 0.528708
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.508615,
+          "neutral": 0.485577,
+          "contradiction": 0.005809,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.532154,
+          "neutral": 0.461522,
+          "contradiction": 0.006324,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.508346,
+          "neutral": 0.482959,
+          "contradiction": 0.008695,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.499531,
+          "neutral": 0.494464,
+          "contradiction": 0.006005,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.51446,
+          "neutral": 0.479198,
+          "contradiction": 0.006342,
+          "tokens": 44,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.530361,
+          "neutral": 0.460844,
+          "contradiction": 0.008795,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.524839,
+          "neutral": 0.466395,
+          "contradiction": 0.008766,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.558245,
+          "neutral": 0.436958,
+          "contradiction": 0.004798,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.555618,
+          "neutral": 0.438152,
+          "contradiction": 0.00623,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.506742,
+          "neutral": 0.486436,
+          "contradiction": 0.006822,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.542148,
+          "neutral": 0.45154,
+          "contradiction": 0.006312,
+          "tokens": 63,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.527054,
+          "neutral": 0.465993,
+          "contradiction": 0.006953,
+          "tokens": 47,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.531982,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 36,
+      "prompt": "Add black pinstripes to the suit",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.538121,
+        "color_only": 0.536259,
+        "material": 0.533942,
+        "pattern": 0.526992,
+        "geometry": 0.53442,
+        "content": 0.52764
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.533793,
+          "neutral": 0.458134,
+          "contradiction": 0.008073,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.506891,
+          "neutral": 0.483833,
+          "contradiction": 0.009275,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.537388,
+          "neutral": 0.454124,
+          "contradiction": 0.008487,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.503461,
+          "neutral": 0.490488,
+          "contradiction": 0.006051,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.530796,
+          "neutral": 0.463005,
+          "contradiction": 0.006199,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.526178,
+          "neutral": 0.463848,
+          "contradiction": 0.009975,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.542449,
+          "neutral": 0.451471,
+          "contradiction": 0.00608,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.565626,
+          "neutral": 0.426818,
+          "contradiction": 0.007556,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.530496,
+          "neutral": 0.45926,
+          "contradiction": 0.010244,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.550522,
+          "neutral": 0.437603,
+          "contradiction": 0.011875,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.538044,
+          "neutral": 0.454752,
+          "contradiction": 0.007204,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.529103,
+          "neutral": 0.465286,
+          "contradiction": 0.005611,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.53442,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 37,
+      "prompt": "Make the surface red and marbled",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.509905,
+        "color_only": 0.551303,
+        "material": 0.540433,
+        "pattern": 0.517668,
+        "geometry": 0.532599,
+        "content": 0.509051
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.503093,
+          "neutral": 0.490611,
+          "contradiction": 0.006296,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.534268,
+          "neutral": 0.4598,
+          "contradiction": 0.005932,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.543534,
+          "neutral": 0.451487,
+          "contradiction": 0.004979,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.521258,
+          "neutral": 0.47232,
+          "contradiction": 0.006422,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.514017,
+          "neutral": 0.475479,
+          "contradiction": 0.010504,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.491235,
+          "neutral": 0.499898,
+          "contradiction": 0.008867,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.516717,
+          "neutral": 0.474037,
+          "contradiction": 0.009246,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.568337,
+          "neutral": 0.422212,
+          "contradiction": 0.009451,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.537332,
+          "neutral": 0.449442,
+          "contradiction": 0.013226,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.514079,
+          "neutral": 0.479717,
+          "contradiction": 0.006204,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.551181,
+          "neutral": 0.441944,
+          "contradiction": 0.006876,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.526868,
+          "neutral": 0.465539,
+          "contradiction": 0.007593,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.540433,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 38,
+      "prompt": "Haz la camisa azul con un estampado geometrico",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.542926,
+        "color_only": 0.528597,
+        "material": 0.510848,
+        "pattern": 0.513863,
+        "geometry": 0.542321,
+        "content": 0.526696
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.536048,
+          "neutral": 0.452928,
+          "contradiction": 0.011024,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.535985,
+          "neutral": 0.454837,
+          "contradiction": 0.009178,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.50751,
+          "neutral": 0.48598,
+          "contradiction": 0.00651,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.505866,
+          "neutral": 0.483756,
+          "contradiction": 0.010378,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.562603,
+          "neutral": 0.430748,
+          "contradiction": 0.00665,
+          "tokens": 48,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.500381,
+          "neutral": 0.493331,
+          "contradiction": 0.006288,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.549805,
+          "neutral": 0.443753,
+          "contradiction": 0.006442,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.521208,
+          "neutral": 0.472124,
+          "contradiction": 0.006668,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.514186,
+          "neutral": 0.473174,
+          "contradiction": 0.01264,
+          "tokens": 52,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.52186,
+          "neutral": 0.470073,
+          "contradiction": 0.008067,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.52204,
+          "neutral": 0.471444,
+          "contradiction": 0.006516,
+          "tokens": 67,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.55301,
+          "neutral": 0.437843,
+          "contradiction": 0.009146,
+          "tokens": 51,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.542321,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 39,
+      "prompt": "Borda flores amarillas en el abrigo",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.50604,
+        "color_only": 0.519648,
+        "material": 0.524136,
+        "pattern": 0.501923,
+        "geometry": 0.529947,
+        "content": 0.507851
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.502588,
+          "neutral": 0.491962,
+          "contradiction": 0.00545,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.548133,
+          "neutral": 0.446129,
+          "contradiction": 0.005738,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.523877,
+          "neutral": 0.468888,
+          "contradiction": 0.007235,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.49575,
+          "neutral": 0.498054,
+          "contradiction": 0.006196,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.52542,
+          "neutral": 0.467747,
+          "contradiction": 0.006833,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.513651,
+          "neutral": 0.479946,
+          "contradiction": 0.006403,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.509491,
+          "neutral": 0.483313,
+          "contradiction": 0.007196,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.491163,
+          "neutral": 0.500537,
+          "contradiction": 0.0083,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.524396,
+          "neutral": 0.468124,
+          "contradiction": 0.00748,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.508096,
+          "neutral": 0.482934,
+          "contradiction": 0.008971,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.534474,
+          "neutral": 0.456575,
+          "contradiction": 0.00895,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.502051,
+          "neutral": 0.491543,
+          "contradiction": 0.006406,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.529947,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 40,
+      "prompt": "Make the green dress have wide pleats",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.513697,
+        "color_only": 0.508813,
+        "material": 0.546455,
+        "pattern": 0.519829,
+        "geometry": 0.516772,
+        "content": 0.541393
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.52349,
+          "neutral": 0.465135,
+          "contradiction": 0.011375,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.517362,
+          "neutral": 0.476229,
+          "contradiction": 0.006409,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.552775,
+          "neutral": 0.441355,
+          "contradiction": 0.00587,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.522148,
+          "neutral": 0.467894,
+          "contradiction": 0.009958,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.522337,
+          "neutral": 0.469687,
+          "contradiction": 0.007976,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.532729,
+          "neutral": 0.459874,
+          "contradiction": 0.007397,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.503905,
+          "neutral": 0.487976,
+          "contradiction": 0.008119,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.500264,
+          "neutral": 0.488483,
+          "contradiction": 0.011253,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.540134,
+          "neutral": 0.45418,
+          "contradiction": 0.005686,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.517509,
+          "neutral": 0.475867,
+          "contradiction": 0.006624,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.511208,
+          "neutral": 0.481387,
+          "contradiction": 0.007405,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.550057,
+          "neutral": 0.443132,
+          "contradiction": 0.006811,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.546455,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 41,
+      "prompt": "Turn the trousers blue with bell bottoms",
+      "only_color": false,
+      "seconds": 0.36,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.514226,
+        "color_only": 0.517971,
+        "material": 0.510338,
+        "pattern": 0.495303,
+        "geometry": 0.513918,
+        "content": 0.555408
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.502711,
+          "neutral": 0.488176,
+          "contradiction": 0.009113,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.526354,
+          "neutral": 0.463247,
+          "contradiction": 0.010399,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.512402,
+          "neutral": 0.481247,
+          "contradiction": 0.00635,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.489218,
+          "neutral": 0.504889,
+          "contradiction": 0.005893,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.497163,
+          "neutral": 0.494105,
+          "contradiction": 0.008732,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.551473,
+          "neutral": 0.441086,
+          "contradiction": 0.007441,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.525741,
+          "neutral": 0.468464,
+          "contradiction": 0.005794,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.509587,
+          "neutral": 0.479946,
+          "contradiction": 0.010467,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.508273,
+          "neutral": 0.482474,
+          "contradiction": 0.009254,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.501389,
+          "neutral": 0.491384,
+          "contradiction": 0.007228,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.530672,
+          "neutral": 0.462696,
+          "contradiction": 0.006631,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.559343,
+          "neutral": 0.433303,
+          "contradiction": 0.007354,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.555408,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 42,
+      "prompt": "Make the coat white and sleeveless",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.517869,
+        "color_only": 0.52121,
+        "material": 0.522318,
+        "pattern": 0.539595,
+        "geometry": 0.528283,
+        "content": 0.517131
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.501715,
+          "neutral": 0.490869,
+          "contradiction": 0.007416,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.532879,
+          "neutral": 0.460074,
+          "contradiction": 0.007047,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.500077,
+          "neutral": 0.493058,
+          "contradiction": 0.006865,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.541874,
+          "neutral": 0.451485,
+          "contradiction": 0.006642,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.521455,
+          "neutral": 0.464894,
+          "contradiction": 0.013651,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.517395,
+          "neutral": 0.475497,
+          "contradiction": 0.007108,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.534024,
+          "neutral": 0.457419,
+          "contradiction": 0.008557,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.509541,
+          "neutral": 0.481314,
+          "contradiction": 0.009144,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.54456,
+          "neutral": 0.441895,
+          "contradiction": 0.013545,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.537317,
+          "neutral": 0.456323,
+          "contradiction": 0.00636,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.535112,
+          "neutral": 0.455187,
+          "contradiction": 0.009702,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.516867,
+          "neutral": 0.473032,
+          "contradiction": 0.010101,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.539595,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 43,
+      "prompt": "Make the shirt red with a V neckline",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.541444,
+        "color_only": 0.568596,
+        "material": 0.499442,
+        "pattern": 0.529065,
+        "geometry": 0.514501,
+        "content": 0.549746
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.555023,
+          "neutral": 0.436472,
+          "contradiction": 0.008505,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.574497,
+          "neutral": 0.418842,
+          "contradiction": 0.006661,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.501779,
+          "neutral": 0.486638,
+          "contradiction": 0.011583,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.520058,
+          "neutral": 0.473684,
+          "contradiction": 0.006258,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.509835,
+          "neutral": 0.479325,
+          "contradiction": 0.010841,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.556854,
+          "neutral": 0.43602,
+          "contradiction": 0.007126,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.527864,
+          "neutral": 0.465115,
+          "contradiction": 0.007021,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.562694,
+          "neutral": 0.43277,
+          "contradiction": 0.004536,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.497104,
+          "neutral": 0.491219,
+          "contradiction": 0.011676,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.538071,
+          "neutral": 0.452822,
+          "contradiction": 0.009107,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.519168,
+          "neutral": 0.474016,
+          "contradiction": 0.006816,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.542638,
+          "neutral": 0.45032,
+          "contradiction": 0.007041,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.549746,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 44,
+      "prompt": "Make the skirt purple and high waisted",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.508761,
+        "color_only": 0.526291,
+        "material": 0.52867,
+        "pattern": 0.524487,
+        "geometry": 0.524406,
+        "content": 0.521598
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.522411,
+          "neutral": 0.471981,
+          "contradiction": 0.005607,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.522321,
+          "neutral": 0.471201,
+          "contradiction": 0.006478,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.532179,
+          "neutral": 0.461567,
+          "contradiction": 0.006255,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.521428,
+          "neutral": 0.469282,
+          "contradiction": 0.009291,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.510324,
+          "neutral": 0.482418,
+          "contradiction": 0.007258,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.52825,
+          "neutral": 0.464809,
+          "contradiction": 0.006942,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.495111,
+          "neutral": 0.494572,
+          "contradiction": 0.010316,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.530262,
+          "neutral": 0.464226,
+          "contradiction": 0.005513,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.52516,
+          "neutral": 0.458764,
+          "contradiction": 0.016075,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.527546,
+          "neutral": 0.465198,
+          "contradiction": 0.007256,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.538488,
+          "neutral": 0.451074,
+          "contradiction": 0.010438,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.514946,
+          "neutral": 0.473909,
+          "contradiction": 0.011145,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.52867,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 45,
+      "prompt": "Cambia la chaqueta a azul y anade botones",
+      "only_color": false,
+      "seconds": 0.391,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.481816,
+        "color_only": 0.528578,
+        "material": 0.532571,
+        "pattern": 0.512831,
+        "geometry": 0.528858,
+        "content": 0.518438
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.485359,
+          "neutral": 0.507227,
+          "contradiction": 0.007414,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.535904,
+          "neutral": 0.458814,
+          "contradiction": 0.005282,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.538319,
+          "neutral": 0.456426,
+          "contradiction": 0.005254,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.496421,
+          "neutral": 0.497443,
+          "contradiction": 0.006136,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.501406,
+          "neutral": 0.488367,
+          "contradiction": 0.010228,
+          "tokens": 50,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.530353,
+          "neutral": 0.461839,
+          "contradiction": 0.007808,
+          "tokens": 48,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.478274,
+          "neutral": 0.509192,
+          "contradiction": 0.012534,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.521252,
+          "neutral": 0.472254,
+          "contradiction": 0.006495,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.526822,
+          "neutral": 0.466282,
+          "contradiction": 0.006896,
+          "tokens": 54,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.529242,
+          "neutral": 0.46386,
+          "contradiction": 0.006898,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.556311,
+          "neutral": 0.437871,
+          "contradiction": 0.005818,
+          "tokens": 69,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.506523,
+          "neutral": 0.480952,
+          "contradiction": 0.012525,
+          "tokens": 53,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.532571,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 46,
+      "prompt": "Haz el abrigo negro y mas ajustado",
+      "only_color": false,
+      "seconds": 0.437,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.529331,
+        "color_only": 0.513785,
+        "material": 0.51741,
+        "pattern": 0.516094,
+        "geometry": 0.521121,
+        "content": 0.51768
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.553762,
+          "neutral": 0.4414,
+          "contradiction": 0.004839,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.522292,
+          "neutral": 0.470861,
+          "contradiction": 0.006847,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.514466,
+          "neutral": 0.477877,
+          "contradiction": 0.007657,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.524345,
+          "neutral": 0.469988,
+          "contradiction": 0.005667,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.517673,
+          "neutral": 0.475186,
+          "contradiction": 0.007141,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.517774,
+          "neutral": 0.473145,
+          "contradiction": 0.009082,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.5049,
+          "neutral": 0.486922,
+          "contradiction": 0.008179,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.505279,
+          "neutral": 0.483866,
+          "contradiction": 0.010856,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.520354,
+          "neutral": 0.470869,
+          "contradiction": 0.008777,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.507843,
+          "neutral": 0.481347,
+          "contradiction": 0.01081,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.52457,
+          "neutral": 0.466132,
+          "contradiction": 0.009298,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.517587,
+          "neutral": 0.473622,
+          "contradiction": 0.008791,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.521121,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 47,
+      "prompt": "Make the yellow blouse into a long ball gown",
+      "only_color": false,
+      "seconds": 0.406,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.516875,
+        "color_only": 0.543721,
+        "material": 0.541328,
+        "pattern": 0.525751,
+        "geometry": 0.541659,
+        "content": 0.517051
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.507344,
+          "neutral": 0.485491,
+          "contradiction": 0.007164,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.541682,
+          "neutral": 0.451857,
+          "contradiction": 0.006461,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.541434,
+          "neutral": 0.453477,
+          "contradiction": 0.005089,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.530175,
+          "neutral": 0.463,
+          "contradiction": 0.006825,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.523125,
+          "neutral": 0.469775,
+          "contradiction": 0.0071,
+          "tokens": 47,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.517857,
+          "neutral": 0.475311,
+          "contradiction": 0.006832,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.526405,
+          "neutral": 0.463225,
+          "contradiction": 0.01037,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.54576,
+          "neutral": 0.445435,
+          "contradiction": 0.008805,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.541222,
+          "neutral": 0.452868,
+          "contradiction": 0.00591,
+          "tokens": 51,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.521326,
+          "neutral": 0.466963,
+          "contradiction": 0.011711,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.560193,
+          "neutral": 0.431761,
+          "contradiction": 0.008046,
+          "tokens": 66,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.516245,
+          "neutral": 0.477213,
+          "contradiction": 0.006543,
+          "tokens": 50,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.541659,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 48,
+      "prompt": "Replace the coat with a blue cape",
+      "only_color": false,
+      "seconds": 0.391,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.506625,
+        "color_only": 0.492812,
+        "material": 0.516976,
+        "pattern": 0.539005,
+        "geometry": 0.522348,
+        "content": 0.54156
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.498004,
+          "neutral": 0.494626,
+          "contradiction": 0.00737,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.486872,
+          "neutral": 0.502514,
+          "contradiction": 0.010614,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.537764,
+          "neutral": 0.455685,
+          "contradiction": 0.006551,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.518694,
+          "neutral": 0.474917,
+          "contradiction": 0.006388,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.512652,
+          "neutral": 0.477889,
+          "contradiction": 0.009459,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.54053,
+          "neutral": 0.452828,
+          "contradiction": 0.006641,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.515247,
+          "neutral": 0.475016,
+          "contradiction": 0.009737,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.498751,
+          "neutral": 0.493768,
+          "contradiction": 0.007481,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.496188,
+          "neutral": 0.496601,
+          "contradiction": 0.007211,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.559317,
+          "neutral": 0.431531,
+          "contradiction": 0.009152,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.532044,
+          "neutral": 0.461091,
+          "contradiction": 0.006866,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.542589,
+          "neutral": 0.451026,
+          "contradiction": 0.006386,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.54156,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 49,
+      "prompt": "Remove the white blouse",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.520981,
+        "color_only": 0.524443,
+        "material": 0.486533,
+        "pattern": 0.487579,
+        "geometry": 0.504213,
+        "content": 0.520268
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.504961,
+          "neutral": 0.487153,
+          "contradiction": 0.007886,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.516501,
+          "neutral": 0.474927,
+          "contradiction": 0.008572,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.48018,
+          "neutral": 0.507917,
+          "contradiction": 0.011902,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.485857,
+          "neutral": 0.508866,
+          "contradiction": 0.005277,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.4763,
+          "neutral": 0.514365,
+          "contradiction": 0.009335,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.511624,
+          "neutral": 0.481548,
+          "contradiction": 0.006829,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.537002,
+          "neutral": 0.45631,
+          "contradiction": 0.006688,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.532384,
+          "neutral": 0.461681,
+          "contradiction": 0.005935,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.492886,
+          "neutral": 0.499789,
+          "contradiction": 0.007325,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.489301,
+          "neutral": 0.503694,
+          "contradiction": 0.007005,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.532126,
+          "neutral": 0.45752,
+          "contradiction": 0.010354,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.528912,
+          "neutral": 0.463776,
+          "contradiction": 0.007312,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.520268,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 50,
+      "prompt": "Add red cushions to the sofa",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.528025,
+        "color_only": 0.520645,
+        "material": 0.528642,
+        "pattern": 0.487308,
+        "geometry": 0.530233,
+        "content": 0.542429
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.515342,
+          "neutral": 0.47744,
+          "contradiction": 0.007218,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.502137,
+          "neutral": 0.489547,
+          "contradiction": 0.008316,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.532604,
+          "neutral": 0.460431,
+          "contradiction": 0.006965,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.500843,
+          "neutral": 0.491655,
+          "contradiction": 0.007502,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.511757,
+          "neutral": 0.480476,
+          "contradiction": 0.007767,
+          "tokens": 43,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.542887,
+          "neutral": 0.449184,
+          "contradiction": 0.007929,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.540707,
+          "neutral": 0.450804,
+          "contradiction": 0.008489,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.539154,
+          "neutral": 0.454605,
+          "contradiction": 0.006241,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.524679,
+          "neutral": 0.463926,
+          "contradiction": 0.011395,
+          "tokens": 47,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.473773,
+          "neutral": 0.514926,
+          "contradiction": 0.011301,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.54871,
+          "neutral": 0.437212,
+          "contradiction": 0.014079,
+          "tokens": 62,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.541971,
+          "neutral": 0.449952,
+          "contradiction": 0.008077,
+          "tokens": 46,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.542429,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 51,
+      "prompt": "Put a person in green behind the chair",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.516234,
+        "color_only": 0.48339,
+        "material": 0.510673,
+        "pattern": 0.486682,
+        "geometry": 0.514816,
+        "content": 0.54379
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.504448,
+          "neutral": 0.488434,
+          "contradiction": 0.007118,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.47639,
+          "neutral": 0.512757,
+          "contradiction": 0.010853,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.496208,
+          "neutral": 0.495942,
+          "contradiction": 0.00785,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.494132,
+          "neutral": 0.49978,
+          "contradiction": 0.006087,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.514692,
+          "neutral": 0.478188,
+          "contradiction": 0.00712,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.544569,
+          "neutral": 0.449175,
+          "contradiction": 0.006257,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.52802,
+          "neutral": 0.465764,
+          "contradiction": 0.006216,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.49039,
+          "neutral": 0.499929,
+          "contradiction": 0.009681,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.525137,
+          "neutral": 0.467529,
+          "contradiction": 0.007335,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.479232,
+          "neutral": 0.509811,
+          "contradiction": 0.010957,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.514939,
+          "neutral": 0.472615,
+          "contradiction": 0.012445,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.543011,
+          "neutral": 0.447855,
+          "contradiction": 0.009134,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.54379,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 52,
+      "prompt": "Change the room into a white marble hall",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.501882,
+        "color_only": 0.529537,
+        "material": 0.487323,
+        "pattern": 0.501712,
+        "geometry": 0.523367,
+        "content": 0.517615
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.502515,
+          "neutral": 0.491485,
+          "contradiction": 0.006001,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.499395,
+          "neutral": 0.491748,
+          "contradiction": 0.008857,
+          "tokens": 30,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.482046,
+          "neutral": 0.505369,
+          "contradiction": 0.012584,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.482783,
+          "neutral": 0.510635,
+          "contradiction": 0.006581,
+          "tokens": 38,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.507395,
+          "neutral": 0.485622,
+          "contradiction": 0.006983,
+          "tokens": 45,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.542897,
+          "neutral": 0.449783,
+          "contradiction": 0.00732,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.501248,
+          "neutral": 0.489304,
+          "contradiction": 0.009448,
+          "tokens": 31,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.559678,
+          "neutral": 0.435413,
+          "contradiction": 0.004909,
+          "tokens": 33,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.492599,
+          "neutral": 0.499797,
+          "contradiction": 0.007604,
+          "tokens": 49,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.520641,
+          "neutral": 0.47142,
+          "contradiction": 0.007939,
+          "tokens": 41,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.53934,
+          "neutral": 0.450148,
+          "contradiction": 0.010513,
+          "tokens": 64,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.492334,
+          "neutral": 0.495723,
+          "contradiction": 0.011943,
+          "tokens": 48,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.523367,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 53,
+      "prompt": "Reemplaza la cortina azul por una ventana",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.550936,
+        "color_only": 0.526504,
+        "material": 0.510083,
+        "pattern": 0.521456,
+        "geometry": 0.519718,
+        "content": 0.502563
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.546537,
+          "neutral": 0.446062,
+          "contradiction": 0.007401,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.519451,
+          "neutral": 0.472117,
+          "contradiction": 0.008431,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.509802,
+          "neutral": 0.481632,
+          "contradiction": 0.008566,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.530698,
+          "neutral": 0.463008,
+          "contradiction": 0.006294,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.513954,
+          "neutral": 0.479033,
+          "contradiction": 0.007013,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.513578,
+          "neutral": 0.475123,
+          "contradiction": 0.0113,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.555334,
+          "neutral": 0.440062,
+          "contradiction": 0.004604,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.533557,
+          "neutral": 0.459764,
+          "contradiction": 0.006679,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.510364,
+          "neutral": 0.48292,
+          "contradiction": 0.006716,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.512214,
+          "neutral": 0.479128,
+          "contradiction": 0.008658,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.525481,
+          "neutral": 0.466663,
+          "contradiction": 0.007856,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.491548,
+          "neutral": 0.498397,
+          "contradiction": 0.010055,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.521456,
+      "noncolor_max_category": "pattern",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 54,
+      "prompt": "Haz desaparecer el casco negro",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.52888,
+        "color_only": 0.536089,
+        "material": 0.527774,
+        "pattern": 0.52783,
+        "geometry": 0.521079,
+        "content": 0.546103
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.52113,
+          "neutral": 0.473525,
+          "contradiction": 0.005345,
+          "tokens": 29,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.520107,
+          "neutral": 0.473553,
+          "contradiction": 0.006341,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.513848,
+          "neutral": 0.478866,
+          "contradiction": 0.007287,
+          "tokens": 37,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.524922,
+          "neutral": 0.468402,
+          "contradiction": 0.006675,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.533538,
+          "neutral": 0.459591,
+          "contradiction": 0.006871,
+          "tokens": 42,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.546302,
+          "neutral": 0.444819,
+          "contradiction": 0.008879,
+          "tokens": 40,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.53663,
+          "neutral": 0.454918,
+          "contradiction": 0.008451,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.552071,
+          "neutral": 0.442134,
+          "contradiction": 0.005795,
+          "tokens": 30,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.5417,
+          "neutral": 0.452276,
+          "contradiction": 0.006024,
+          "tokens": 46,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.530739,
+          "neutral": 0.462198,
+          "contradiction": 0.007064,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.50862,
+          "neutral": 0.483783,
+          "contradiction": 0.007597,
+          "tokens": 61,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.545904,
+          "neutral": 0.444845,
+          "contradiction": 0.009251,
+          "tokens": 45,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.546103,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 55,
+      "prompt": "Coloca una bandera amarilla en la pared",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.49848,
+        "color_only": 0.510183,
+        "material": 0.503033,
+        "pattern": 0.499107,
+        "geometry": 0.52982,
+        "content": 0.513982
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.522821,
+          "neutral": 0.471281,
+          "contradiction": 0.005899,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.517175,
+          "neutral": 0.476849,
+          "contradiction": 0.005977,
+          "tokens": 31,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.475732,
+          "neutral": 0.512415,
+          "contradiction": 0.011853,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.49364,
+          "neutral": 0.500096,
+          "contradiction": 0.006265,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.524217,
+          "neutral": 0.469801,
+          "contradiction": 0.005982,
+          "tokens": 46,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.501228,
+          "neutral": 0.491958,
+          "contradiction": 0.006814,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.47414,
+          "neutral": 0.516199,
+          "contradiction": 0.009661,
+          "tokens": 32,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.503191,
+          "neutral": 0.490255,
+          "contradiction": 0.006554,
+          "tokens": 34,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.530334,
+          "neutral": 0.462223,
+          "contradiction": 0.007443,
+          "tokens": 50,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.504575,
+          "neutral": 0.487971,
+          "contradiction": 0.007454,
+          "tokens": 42,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.535423,
+          "neutral": 0.45663,
+          "contradiction": 0.007947,
+          "tokens": 65,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.526736,
+          "neutral": 0.466747,
+          "contradiction": 0.006517,
+          "tokens": 49,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.52982,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 56,
+      "prompt": "Make the helmet gold",
+      "only_color": false,
+      "seconds": 0.328,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.530665,
+        "color_only": 0.503774,
+        "material": 0.509881,
+        "pattern": 0.491191,
+        "geometry": 0.527927,
+        "content": 0.514856
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.50748,
+          "neutral": 0.485923,
+          "contradiction": 0.006597,
+          "tokens": 27,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.515212,
+          "neutral": 0.476097,
+          "contradiction": 0.008691,
+          "tokens": 25,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.505839,
+          "neutral": 0.487645,
+          "contradiction": 0.006515,
+          "tokens": 35,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.482953,
+          "neutral": 0.508139,
+          "contradiction": 0.008908,
+          "tokens": 33,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.523776,
+          "neutral": 0.468688,
+          "contradiction": 0.007536,
+          "tokens": 40,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.494818,
+          "neutral": 0.49838,
+          "contradiction": 0.006802,
+          "tokens": 38,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.553849,
+          "neutral": 0.439792,
+          "contradiction": 0.006359,
+          "tokens": 26,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.492336,
+          "neutral": 0.499926,
+          "contradiction": 0.007738,
+          "tokens": 28,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.513923,
+          "neutral": 0.478892,
+          "contradiction": 0.007185,
+          "tokens": 44,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.499429,
+          "neutral": 0.491819,
+          "contradiction": 0.008753,
+          "tokens": 36,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.532077,
+          "neutral": 0.459518,
+          "contradiction": 0.008404,
+          "tokens": 59,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.534893,
+          "neutral": 0.458365,
+          "contradiction": 0.006742,
+          "tokens": 43,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.527927,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 57,
+      "prompt": "Make the vase silver",
+      "only_color": false,
+      "seconds": 0.328,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.539039,
+        "color_only": 0.548079,
+        "material": 0.534148,
+        "pattern": 0.519596,
+        "geometry": 0.547204,
+        "content": 0.509617
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.546799,
+          "neutral": 0.446933,
+          "contradiction": 0.006269,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.564298,
+          "neutral": 0.431078,
+          "contradiction": 0.004624,
+          "tokens": 24,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.517595,
+          "neutral": 0.476104,
+          "contradiction": 0.0063,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.518481,
+          "neutral": 0.474536,
+          "contradiction": 0.006982,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.542732,
+          "neutral": 0.451344,
+          "contradiction": 0.005924,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.52483,
+          "neutral": 0.468623,
+          "contradiction": 0.006547,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.531279,
+          "neutral": 0.460977,
+          "contradiction": 0.007744,
+          "tokens": 25,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.53186,
+          "neutral": 0.461155,
+          "contradiction": 0.006984,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.5507,
+          "neutral": 0.441527,
+          "contradiction": 0.007773,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.52071,
+          "neutral": 0.472546,
+          "contradiction": 0.006743,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.551676,
+          "neutral": 0.441299,
+          "contradiction": 0.007025,
+          "tokens": 58,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.494405,
+          "neutral": 0.498462,
+          "contradiction": 0.007133,
+          "tokens": 42,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.547204,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 58,
+      "prompt": "Make the frame bronze",
+      "only_color": false,
+      "seconds": 0.313,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.519034,
+        "color_only": 0.488458,
+        "material": 0.505991,
+        "pattern": 0.527269,
+        "geometry": 0.53061,
+        "content": 0.531156
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.507441,
+          "neutral": 0.486539,
+          "contradiction": 0.00602,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.462171,
+          "neutral": 0.530409,
+          "contradiction": 0.00742,
+          "tokens": 24,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.525643,
+          "neutral": 0.46635,
+          "contradiction": 0.008007,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.521665,
+          "neutral": 0.472222,
+          "contradiction": 0.006113,
+          "tokens": 32,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.541445,
+          "neutral": 0.452197,
+          "contradiction": 0.006358,
+          "tokens": 39,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.538372,
+          "neutral": 0.453364,
+          "contradiction": 0.008264,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.530628,
+          "neutral": 0.461167,
+          "contradiction": 0.008205,
+          "tokens": 25,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.514744,
+          "neutral": 0.475924,
+          "contradiction": 0.009332,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.486338,
+          "neutral": 0.50335,
+          "contradiction": 0.010312,
+          "tokens": 43,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.532874,
+          "neutral": 0.460621,
+          "contradiction": 0.006505,
+          "tokens": 35,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.519775,
+          "neutral": 0.472796,
+          "contradiction": 0.007429,
+          "tokens": 58,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.52394,
+          "neutral": 0.466082,
+          "contradiction": 0.009978,
+          "tokens": 42,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.531156,
+      "noncolor_max_category": "content",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 59,
+      "prompt": "Make the statue copper",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.499795,
+        "color_only": 0.491586,
+        "material": 0.519408,
+        "pattern": 0.50249,
+        "geometry": 0.530367,
+        "content": 0.516742
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.5039,
+          "neutral": 0.489537,
+          "contradiction": 0.006563,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.478768,
+          "neutral": 0.514549,
+          "contradiction": 0.006683,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.525649,
+          "neutral": 0.465767,
+          "contradiction": 0.008584,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.470335,
+          "neutral": 0.518056,
+          "contradiction": 0.011609,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.528917,
+          "neutral": 0.463765,
+          "contradiction": 0.007318,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.497971,
+          "neutral": 0.495514,
+          "contradiction": 0.006515,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.49569,
+          "neutral": 0.497752,
+          "contradiction": 0.006559,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.504403,
+          "neutral": 0.48521,
+          "contradiction": 0.010386,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.513166,
+          "neutral": 0.473631,
+          "contradiction": 0.013203,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.534645,
+          "neutral": 0.458337,
+          "contradiction": 0.007019,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.531818,
+          "neutral": 0.455747,
+          "contradiction": 0.012435,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.535513,
+          "neutral": 0.457,
+          "contradiction": 0.007487,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.530367,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 60,
+      "prompt": "Make the buttons pearl",
+      "only_color": false,
+      "seconds": 0.344,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.524915,
+        "color_only": 0.494623,
+        "material": 0.536234,
+        "pattern": 0.517155,
+        "geometry": 0.537047,
+        "content": 0.533735
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.5135,
+          "neutral": 0.480525,
+          "contradiction": 0.005975,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.518951,
+          "neutral": 0.47288,
+          "contradiction": 0.008169,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.534039,
+          "neutral": 0.45881,
+          "contradiction": 0.007151,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.509763,
+          "neutral": 0.480963,
+          "contradiction": 0.009274,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.539206,
+          "neutral": 0.455225,
+          "contradiction": 0.005569,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.547554,
+          "neutral": 0.444993,
+          "contradiction": 0.007454,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.536331,
+          "neutral": 0.457907,
+          "contradiction": 0.005763,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.470295,
+          "neutral": 0.518287,
+          "contradiction": 0.011417,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.538428,
+          "neutral": 0.453487,
+          "contradiction": 0.008085,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.524547,
+          "neutral": 0.467961,
+          "contradiction": 0.007492,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.534888,
+          "neutral": 0.455884,
+          "contradiction": 0.009227,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.519916,
+          "neutral": 0.467841,
+          "contradiction": 0.012243,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.537047,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 61,
+      "prompt": "Make the handle ivory",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.51606,
+        "color_only": 0.496649,
+        "material": 0.537922,
+        "pattern": 0.525069,
+        "geometry": 0.51911,
+        "content": 0.526532
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.521399,
+          "neutral": 0.469867,
+          "contradiction": 0.008734,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.48679,
+          "neutral": 0.50332,
+          "contradiction": 0.009891,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.517461,
+          "neutral": 0.475129,
+          "contradiction": 0.007409,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.517699,
+          "neutral": 0.476462,
+          "contradiction": 0.005838,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.516907,
+          "neutral": 0.476173,
+          "contradiction": 0.00692,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.538093,
+          "neutral": 0.455043,
+          "contradiction": 0.006864,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.510721,
+          "neutral": 0.481503,
+          "contradiction": 0.007776,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.506509,
+          "neutral": 0.48294,
+          "contradiction": 0.01055,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.558382,
+          "neutral": 0.433294,
+          "contradiction": 0.008324,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.532438,
+          "neutral": 0.461125,
+          "contradiction": 0.006438,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.521312,
+          "neutral": 0.472067,
+          "contradiction": 0.006621,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.514971,
+          "neutral": 0.477854,
+          "contradiction": 0.007175,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.537922,
+      "noncolor_max_category": "material",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 62,
+      "prompt": "Make the outfit look cooler",
+      "only_color": false,
+      "seconds": 0.375,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.523169,
+        "color_only": 0.531733,
+        "material": 0.529285,
+        "pattern": 0.525636,
+        "geometry": 0.534344,
+        "content": 0.533815
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.513583,
+          "neutral": 0.478619,
+          "contradiction": 0.007798,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.546042,
+          "neutral": 0.449308,
+          "contradiction": 0.00465,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.522886,
+          "neutral": 0.469901,
+          "contradiction": 0.007213,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.536995,
+          "neutral": 0.452254,
+          "contradiction": 0.010751,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.529773,
+          "neutral": 0.463677,
+          "contradiction": 0.00655,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.529108,
+          "neutral": 0.465387,
+          "contradiction": 0.005505,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.532754,
+          "neutral": 0.462048,
+          "contradiction": 0.005198,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.517425,
+          "neutral": 0.475494,
+          "contradiction": 0.007082,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.535683,
+          "neutral": 0.457516,
+          "contradiction": 0.0068,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.514277,
+          "neutral": 0.478508,
+          "contradiction": 0.007214,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.538915,
+          "neutral": 0.454522,
+          "contradiction": 0.006563,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.538522,
+          "neutral": 0.453768,
+          "contradiction": 0.00771,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.534344,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    },
+    {
+      "case_index": 63,
+      "prompt": "Make the fabric more dramatic",
+      "only_color": false,
+      "seconds": 0.359,
+      "error": null,
+      "category_entailment_mean": {
+        "color": 0.510251,
+        "color_only": 0.498109,
+        "material": 0.527208,
+        "pattern": 0.505726,
+        "geometry": 0.536106,
+        "content": 0.51786
+      },
+      "pair_scores": {
+        "en:color": {
+          "entailment": 0.515497,
+          "neutral": 0.478984,
+          "contradiction": 0.00552,
+          "tokens": 28,
+          "truncated": false
+        },
+        "en:color_only": {
+          "entailment": 0.467961,
+          "neutral": 0.521922,
+          "contradiction": 0.010117,
+          "tokens": 26,
+          "truncated": false
+        },
+        "en:material": {
+          "entailment": 0.518777,
+          "neutral": 0.474445,
+          "contradiction": 0.006777,
+          "tokens": 36,
+          "truncated": false
+        },
+        "en:pattern": {
+          "entailment": 0.480989,
+          "neutral": 0.512849,
+          "contradiction": 0.006161,
+          "tokens": 34,
+          "truncated": false
+        },
+        "en:geometry": {
+          "entailment": 0.548325,
+          "neutral": 0.44322,
+          "contradiction": 0.008455,
+          "tokens": 41,
+          "truncated": false
+        },
+        "en:content": {
+          "entailment": 0.516396,
+          "neutral": 0.476246,
+          "contradiction": 0.007358,
+          "tokens": 39,
+          "truncated": false
+        },
+        "es:color": {
+          "entailment": 0.505005,
+          "neutral": 0.487733,
+          "contradiction": 0.007262,
+          "tokens": 27,
+          "truncated": false
+        },
+        "es:color_only": {
+          "entailment": 0.528257,
+          "neutral": 0.462165,
+          "contradiction": 0.009578,
+          "tokens": 29,
+          "truncated": false
+        },
+        "es:material": {
+          "entailment": 0.535638,
+          "neutral": 0.452734,
+          "contradiction": 0.011628,
+          "tokens": 45,
+          "truncated": false
+        },
+        "es:pattern": {
+          "entailment": 0.530463,
+          "neutral": 0.459349,
+          "contradiction": 0.010189,
+          "tokens": 37,
+          "truncated": false
+        },
+        "es:geometry": {
+          "entailment": 0.523887,
+          "neutral": 0.469771,
+          "contradiction": 0.006342,
+          "tokens": 60,
+          "truncated": false
+        },
+        "es:content": {
+          "entailment": 0.519324,
+          "neutral": 0.474061,
+          "contradiction": 0.006616,
+          "tokens": 44,
+          "truncated": false
+        }
+      },
+      "noncolor_max": 0.536106,
+      "noncolor_max_category": "geometry",
+      "predicted_only_color_raw05": false,
+      "passed_raw05": true
+    }
+  ],
+  "summary_raw05": {
+    "cases": 64,
+    "valid": 64,
+    "errors": 0,
+    "correct": 48,
+    "false_color": 0,
+    "missed_color": 16,
+    "coverage_predicted_only_color": 0,
+    "median_seconds_per_case": 0.359,
+    "max_seconds_per_case": 0.453,
+    "total_seconds": 23.422
+  },
+  "measurement_scope": "Separate CPU ONNX inference process in this diagnostic; not integrated editor latency. Raw 0.5 gate is reported for comparison; the frozen gate selection happens on development scores only (see analyze script)."
+}

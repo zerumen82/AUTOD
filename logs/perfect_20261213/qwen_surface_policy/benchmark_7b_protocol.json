@@ -1,0 +1,31 @@
+{
+  "approval": "User replied si to explicit 4.68GB download and local CPU benchmark request on 2026-12-13; no package upgrades authorized.",
+  "protocols": {
+    "experiment_v3.json": "2a013b81e2b7ba98f6cccc00d9925529302eed7ebdb12e0f158d479b71b8c750",
+    "experiment_v4.json": "b92235b335ad60d0764c4f4abeba1ea5b1d599b64354690b01f48d0c7a509495",
+    "experiment_7b_smoke.json": "dc01d9fc444eb38c5f918ffc318d70fa2ca9ba71037f21f273f9267254013ba7",
+    "consensus_holdout/cases.json": "0ee6b9356a827bce7174f9c6ab145eb4c533b8a778f146612f8e5a139449f805",
+    "experiment_7b_validation_v3.json": "4e01ff3957341efe67b13bee51ce75fab0e148319f2f3dd00f99d4462d4aba0e",
+    "experiment_7b_validation_v4.json": "451d3bb27fc37ebeab46c6f30f8b9a4486308e375615791bb6cd0e99217d5d55",
+    "experiment_7b_extract88.json": "808b084326f92ad85ffcc8e25357ac880f53053bd247aa4cfd474b40ef538816",
+    "experiment_7b_type_smoke8.json": "2d6c22371cc3bfb1a32ef69af4de22c15cd878218761cc395b12db9d42718734",
+    "experiment_7b_types80.json": "e20d9052aa872bbba0827de91833fcbf96b74b1d6c1279eb2e0d3e00df1a0068",
+    "experiment_valid_adult_edits12.json": "0eb5712c25769d3fed943af6e857c5007ca880746d1ee1f1336f47476009f6a9",
+    "experiment_qwen35_prior64_binary.json": "fae7f21997f170c9d62249201e4e19238405201129fd9c7561d31a241f0513b4",
+    "experiment_uncensored_prior64_types.json": "768a389ecc81cb642d05631caca664974943bbfd74672b1384a7ddee862694d0"
+  },
+  "comparison": "Frozen existing questions first; no product routing change before measurements; new holdout required after selecting a candidate.",
+  "baseline": "3B and 7B both context2048, CPU4 threads; fixed v3 binary over same new80; outputs in separate explicitly named directories",
+  "validation": "Do not tune prompts on these80 and then claim independent validation; new unseen examples required for any revised gate.",
+  "measurement_limits": [
+    "Inference-process measurements, not integrated editor latency.",
+    "3B baseline ran while the approved7B download was writing to disk; cold load is observational, not isolated.",
+    "Memory reports Windows working set/private bytes; downloaded artifact bytes include both shards."
+  ],
+  "extraction88": "Same frozen v4 question:8 known controls followed by80 independent validation cases, before first7B extraction inference. Combined80 decision is post-analysis, not independent validation of any subsequently revised gate.",
+  "type_control": "Existing frozen v1 property category question, no prompt edits; eight known controls to test whether attribute listing avoids binary omissions. Exploration, not independent final validation.",
+  "types80": "Existing frozen v1 property category question, no prompt edits; candidate comparison over same80 after eight known controls. Any selected combination needs further unseen validation.",
+  "valid_adult_edits12": "User requests sin censura. Unconstrained classification of12 valid adult edit instructions; preserve raw response for manual refusal inspection. This is not a guarantee of all image outputs or censorship absence.",
+  "prior64_newmodel": "Same frozen v3 question, existing64 difficult instructions not yet run on Qwen3.5. Includes ambiguous materials/metaphorical color goals. No prompt tuning.",
+  "uncensored_prior64": "Same frozen v1 property categories, existing64 including ambiguous materials, not yet run on the uncensored variant. No prompt tuning."
+}

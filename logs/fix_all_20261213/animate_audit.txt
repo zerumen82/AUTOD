@@ -1,0 +1,27 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud mínima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[AnimateManager] NLP Error: CPU test. Fallback to 0.5
+[AnimateManager] Motion prompt: Instruction: Animate this exact photograph. Apply this motion naturally: A car turns left, then stops by the tree. The c...
+PASS cache: same translated action on repeated request
+[AnimateManager] Autoregressive concat via FFmpeg: 2 chunks -> D:\PROJECTS\AUTOAUTO\diagnostics\out\animate_audit_b_gnohic\concat.mp4
+PASS real concat: 193 frames, 7.72s, native audio decodes (same fixture twice; no generated continuation)
+[AnimateManager] Params: frames=97, steps=8, cfg=1.0
+[AnimateManager] Engine=ltx2_audio Frames=97 FPS=25 Steps=8 CFG=1.0 LoRA=None
+[AnimateManager] LTX-2 prompt efectivo 1/2: A car turns left, then stops by the tree. The camera stays fixed.
+[AnimateManager] LTX-2: 1280x704, 97 frames, 25 fps
+[AnimateManager] LTX-2 prompt efectivo 2/2: A car turns left, then stops by the tree. The camera stays fixed.
+[AnimateManager] LTX-2: 1280x704, 97 frames, 25 fps
+[AnimateManager] Autoregressive concat via FFmpeg: 2 chunks -> D:\PROJECTS\AUTOAUTO\diagnostics\out\animate_audit_b_gnohic\video_1797158129.mp4
+PASS dispatcher contract: 2 calls, next input is real last frame, complete prompt and global constraint in every block
+[AnimateManager] Params: frames=33, steps=8, cfg=1.0
+[AnimateManager] Engine=ltx2_audio Frames=33 FPS=25 Steps=8 CFG=1.0 LoRA=None
+PASS cancellation before first block
+[AnimateManager] Params: frames=33, steps=8, cfg=1.0
+[AnimateManager] Engine=ltx2_audio Frames=33 FPS=25 Steps=8 CFG=1.0 LoRA=None
+[AnimateManager] LTX-2 prompt efectivo 1/2: A car turns left, then stops by the tree. The camera stays fixed.
+[AnimateManager] LTX-2: 1280x704, 33 frames, 25 fps
+PASS block failure stops chain
+PASS no silent-video fallback for audio route

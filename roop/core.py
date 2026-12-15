@@ -94,7 +94,7 @@ def live_swap(frame, options):
         return frame
 
 
-APP_VERSION = "v5.1548 (2026-12-11)"
+APP_VERSION = "v5.1577 (2026-12-15)"
 
 
 def _active_server_path():
@@ -114,6 +114,24 @@ def _read_active_server():
         with open(path, "r", encoding="utf-8") as handle:
             data = _json.load(handle)
         if not isinstance(data, dict):
+            return None
+        # The file describes a previous session after a crash/closed window.
+        # Treat it as active only when that exact version still serves its UI.
+        from urllib.parse import urlparse
+        import ipaddress
+        url = str(data.get("url") or "").rstrip("/")
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
+            return None
+        if parsed.hostname != "localhost":
+            try:
+                if not ipaddress.ip_address(parsed.hostname).is_loopback:
+                    return None
+            except ValueError:
+                return None
+        response = requests.get(f"{url}/config", timeout=0.5)
+        expected = f"AutoAuto - AI Editor {data.get('version')}"
+        if response.status_code != 200 or response.json().get("title") != expected:
             return None
         return data
     except Exception:

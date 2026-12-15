@@ -1,0 +1,94 @@
+diff --git a/.ci/update_windows/update.py b/.ci/update_windows/update.py
+old mode 100755
+new mode 100644
+diff --git a/.ci/update_windows/update_comfyui.bat b/.ci/update_windows/update_comfyui.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/update_windows/update_comfyui_stable.bat b/.ci/update_windows/update_comfyui_stable.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_amd_base_files/README_VERY_IMPORTANT.txt b/.ci/windows_amd_base_files/README_VERY_IMPORTANT.txt
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_amd_base_files/run_amd_gpu.bat b/.ci/windows_amd_base_files/run_amd_gpu.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_amd_base_files/run_amd_gpu_disable_smart_memory.bat b/.ci/windows_amd_base_files/run_amd_gpu_disable_smart_memory.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_intel_base_files/run_intel_gpu.bat b/.ci/windows_intel_base_files/run_intel_gpu.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_nvidia_base_files/README_VERY_IMPORTANT.txt b/.ci/windows_nvidia_base_files/README_VERY_IMPORTANT.txt
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_nvidia_base_files/run_cpu.bat b/.ci/windows_nvidia_base_files/run_cpu.bat
+old mode 100755
+new mode 100644
+diff --git a/.ci/windows_nvidia_base_files/run_nvidia_gpu.bat b/.ci/windows_nvidia_base_files/run_nvidia_gpu.bat
+old mode 100755
+new mode 100644
+diff --git a/.github/scripts/check-ai-co-authors.sh b/.github/scripts/check-ai-co-authors.sh
+old mode 100755
+new mode 100644
+diff --git a/app/logger.py b/app/logger.py
+index 3d26d98f..b98a76d5 100644
+--- a/app/logger.py
++++ b/app/logger.py
+@@ -32,7 +32,10 @@ class LogInterceptor(io.TextIOWrapper):
+         super().write(data)
+ 
+     def flush(self):
+-        super().flush()
++        try:
++            super().flush()
++        except OSError:
++            pass
+         for cb in self._flush_callbacks:
+             cb(self._logs_since_flush)
+             self._logs_since_flush = []
+diff --git a/comfy/audio_encoders/whisper.py b/comfy/audio_encoders/whisper.py
+old mode 100755
+new mode 100644
+diff --git a/comfy/ldm/ace/vae/music_log_mel.py b/comfy/ldm/ace/vae/music_log_mel.py
+old mode 100755
+new mode 100644
+diff --git a/comfy/ldm/ace/vae/music_vocoder.py b/comfy/ldm/ace/vae/music_vocoder.py
+old mode 100755
+new mode 100644
+diff --git a/comfy/ldm/flux/model.py b/comfy/ldm/flux/model.py
+index 2020326c..e41d70b2 100644
+--- a/comfy/ldm/flux/model.py
++++ b/comfy/ldm/flux/model.py
+@@ -212,6 +212,9 @@ class Flux(nn.Module):
+ 
+         if self.params.global_modulation:
+             vec = (self.double_stream_modulation_img(vec_orig), self.double_stream_modulation_txt(txt_vec))
++        else:
++            vec = txt_vec
++            extra_kwargs.pop("modulation_dims_img", None)
+ 
+         blocks_replace = patches_replace.get("dit", {})
+         transformer_options["total_blocks"] = len(self.double_blocks)
+@@ -264,8 +267,7 @@ class Flux(nn.Module):
+             vec, _ = self.single_stream_modulation(vec_orig)
+ 
+         extra_kwargs = {}
+-        if timestep_zero_index is not None:
+-            lambda a: 0 if a == 0 else a + txt.shape[1]
++        if timestep_zero_index is not None and self.params.global_modulation:
+             modulation_dims_combined = list(map(lambda x: (0 if x[0] == 0 else x[0] + txt.shape[1], x[1] + txt.shape[1], x[2]), modulation_dims))
+             extra_kwargs["modulation_dims"] = modulation_dims_combined
+ 
+diff --git a/comfy/samplers.py b/comfy/samplers.py
+old mode 100755
+new mode 100644
+diff --git a/models/clip/put_clip_or_text_encoder_models_here b/models/clip/put_clip_or_text_encoder_models_here
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/models/loras/put_loras_here b/models/loras/put_loras_here
+deleted file mode 100644
+index e69de29b..00000000
+diff --git a/output/_output_images_will_be_put_here b/output/_output_images_will_be_put_here
+deleted file mode 100644
+index e69de29b..00000000

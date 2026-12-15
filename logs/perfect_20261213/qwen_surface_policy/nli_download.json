@@ -1,0 +1,41 @@
+{
+  "repo_id": "onnx-community/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7-ONNX",
+  "revision": "cdc8277b4682665e2f2e87cd83da7da07b153d75",
+  "local_dir": "models/nli/mdeberta-v3-xnli-int8",
+  "freeze_sha256": "d5036b311c4fe120015073137a4980db37871b56a2c29cdea1d0d689bdc58876",
+  "rows": [
+    {
+      "name": "config.json",
+      "bytes": 1016,
+      "sha256": "14877ff8e4699989ef08bed8fa570a803e1caef0cc0a35cb4372856deabba958",
+      "source": "downloaded"
+    },
+    {
+      "name": "onnx/model_int8.onnx",
+      "bytes": 338341610,
+      "sha256": "f1920d10296efd121a601b2161e8de9fa0c934a6c0331cd1764fd09a06a83041",
+      "source": "downloaded"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "bytes": 971,
+      "sha256": "63cd5b53789b3b5ae2c3d7aa377bcba1557ff0b41dc69ce07b94350ea32291c2",
+      "source": "downloaded"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 16316225,
+      "sha256": "ac9bd80d04d21b4df95917bdf7c750cbea28acc30a4462c76ca2b9c86d371863",
+      "source": "downloaded"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 1396,
+      "sha256": "fc66a38a04a7e271944043a7d09ca0d6e30be0ed3c31c24b1d8bef842fcc1ea6",
+      "source": "downloaded"
+    }
+  ],
+  "total_download_bytes": 354661218,
+  "seconds": 35.937,
+  "verified": true
+}

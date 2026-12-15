@@ -1,0 +1,28 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [0] 'a├▒ade detras del hombre mirando la escena, de rodillas un hombre calvo' -> []
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [0] 'adds behind the man watching the scene, on his knees a bald man' -> []
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'la mujer debe ir sin zapatos, el hombre debe ir sin medias' -> ['la mujer debe ir sin zapatos', 'el hombre debe ir sin medias']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'the woman must go without shoes, the man must go without stockings' -> ['the woman must go without shoes', 'the man must go without stockings']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'pon a la mujer una falda roja, al hombre una camisa azul' -> ['pon a la mujer una falda roja', 'al hombre una camisa azul']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'adds a chair, a table and a lamp' -> ['adds a chair', 'a table and a lamp']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [0] 'a├▒ade una silla, una mesa y una l├ímpara' -> []
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'la mujer debe ir sin ropa, a├▒ade un perro' -> ['la mujer debe ir sin ropa', 'a├▒ade un perro']
+PASS [0] 'add a bald man on his knees behind the man' -> []
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS [2] 'a├▒ade detr├ís del hombre un hombre calvo de rodillas; la mujer debe ir sin zapatos' -> ['a├▒ade detr├ís del hombre un hombre calvo de rodillas', 'la mujer debe ir sin zapatos']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+PASS align del caso real -> []
+
+11/11 PASS

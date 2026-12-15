@@ -1,0 +1,415 @@
+E902 Acceso denegado. (os error 5)
+  Cause: Acceso denegado. (os error 5)
+--> launcher.py:1:1
+
+F401 `sys` imported but unused
+ --> roop\__init__.py:3:8
+  |
+1 | import os
+2 | import ctypes
+3 | import sys
+  |        ^^^
+4 |
+5 | # Try to add local project DLL directory to DLL search path as early as possible
+  |
+help: Remove unused import: `sys`
+
+F841 Local variable `models_path` is assigned to but never used
+  --> roop\analyser.py:11:9
+   |
+ 9 |     if FACE_ANALYSER is None:  
+10 |         # Asegurar que los modelos se carguen desde la ruta correcta
+11 |         models_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'models', 'buffalo_l')
+   |         ^^^^^^^^^^^
+12 |         
+13 |         # Usar torch.cuda para verificar GPU (más confiable que onnxruntime providers)
+   |
+help: Remove assignment to unused variable `models_path`
+
+E402 Module level import not at top of file
+  --> roop\animate\mmaudio_client.py:11:1
+   |
+ 9 | _CANCELLED = "__cancelled__"
+10 |
+11 | from roop.comfy_workflows import get_comfyui_url
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+12 | from roop.utils import get_ffmpeg_path, get_vram_gb
+   |
+
+E402 Module level import not at top of file
+  --> roop\animate\mmaudio_client.py:12:1
+   |
+11 | from roop.comfy_workflows import get_comfyui_url
+12 | from roop.utils import get_ffmpeg_path, get_vram_gb
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | HF_BASE = "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main"
+   |
+
+F841 Local variable `msgs` is assigned to but never used
+   --> roop\animate\mmaudio_client.py:213:17
+    |
+211 |             status = hist.get("status", {})
+212 |             if isinstance(status, dict) and status.get("status_str") == "error":
+213 |                 msgs = status.get("messages", [])
+    |                 ^^^^
+214 |                 return None
+215 |             outputs = hist.get("outputs", {})
+    |
+help: Remove assignment to unused variable `msgs`
+
+F841 Local variable `sample_rate` is assigned to but never used
+   --> roop\audio_generator.py:240:9
+    |
+238 |         # Guardar con scipy
+239 |         import scipy.io.wavfile
+240 |         sample_rate = pipe.unet.config.sample_size if hasattr(pipe.unet.config, 'sample_size') else 16000
+    |         ^^^^^^^^^^^
+241 |         # AudioLDM usually outputs 16khz
+242 |         scipy.io.wavfile.write(output_path, rate=16000, data=audio)
+    |
+help: Remove assignment to unused variable `sample_rate`
+
+E722 Do not use bare `except`
+   --> roop\comfy_workflows.py:150:5
+    |
+148 |         from ui.tabs.comfy_launcher import get_comfy_url
+149 |         return get_comfy_url()
+150 |     except:
+    |     ^^^^^^
+151 |         return "http://127.0.0.1:8188"
+    |
+
+F841 Local variable `negative_prompt` is assigned to but never used
+   --> roop\comfy_workflows.py:294:5
+    |
+292 |         prompt = "smooth natural motion, cinematic"
+293 |
+294 |     negative_prompt = "low quality, blurry, distorted, bad anatomy"
+    |     ^^^^^^^^^^^^^^^
+295 |     
+296 |     import os
+    |
+help: Remove assignment to unused variable `negative_prompt`
+
+F841 Local variable `checkpoints_path` is assigned to but never used
+   --> roop\comfy_workflows.py:300:5
+    |
+298 |     models_path = os.path.join(script_dir, "ui", "tob", "ComfyUI", "models")
+299 |     diffusion_models_path = os.path.join(models_path, "diffusion_models")
+300 |     checkpoints_path = os.path.join(models_path, "checkpoints")
+    |     ^^^^^^^^^^^^^^^^
+301 |     
+302 |     # Buscar modelo SVD - NO usar svd_xt (no funciona con ComfyUI)
+    |
+help: Remove assignment to unused variable `checkpoints_path`
+
+E722 Do not use bare `except`
+   --> roop\comfy_workflows.py:675:5
+    |
+673 |         else:
+674 |             available_vaes = []
+675 |     except:
+    |     ^^^^^^
+676 |         available_vaes = []
+    |
+
+E722 Do not use bare `except`
+   --> roop\comfy_workflows.py:735:5
+    |
+733 |             available_clips = []
+734 |             clip_types = []
+735 |     except:
+    |     ^^^^^^
+736 |         available_clips = []
+737 |         clip_types = []
+    |
+
+F841 Local variable `latent_frames` is assigned to but never used
+    --> roop\comfy_workflows.py:1059:5
+     |
+1058 |     # Generar más frames si es necesario (SD no genera tantos por defecto)
+1059 |     latent_frames = min(frames, 24)  # SD genera menos frames eficientemente
+     |     ^^^^^^^^^^^^^
+1060 |     
+1061 |     return {
+     |
+help: Remove assignment to unused variable `latent_frames`
+
+F841 Local variable `negative_prompt` is assigned to but never used
+  --> roop\comfy_workflows_svd_fix.py:55:5
+   |
+53 |         seed = random.randint(0, 1000000000)
+54 |
+55 |     negative_prompt = "low quality, blurry, distorted, bad anatomy"
+   |     ^^^^^^^^^^^^^^^
+56 |     
+57 |     # Obtener modelos desde ComfyUI
+   |
+help: Remove assignment to unused variable `negative_prompt`
+
+E402 Module level import not at top of file
+  --> roop\globals.py:17:1
+   |
+15 | del _stream
+16 |
+17 | from settings import Settings
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |
+19 | # Configuración global
+   |
+
+E722 Do not use bare `except`
+   --> roop\globals.py:171:9
+    |
+169 |             print(f"   [OK] Face swap mode: {face_swap_mode}")
+170 |             print(f"   [OK] Execution providers: {execution_providers}")
+171 |         except:
+    |         ^^^^^^
+172 |             blend_ratio = 1.0
+173 |             distance_threshold = 0.20
+    |
+
+F841 Local variable `low_vram` is assigned to but never used
+   --> roop\globals.py:207:13
+    |
+206 |             # Optimización de Hardware (VRAM)
+207 |             low_vram = getattr(CFG, 'low_vram', True)
+    |             ^^^^^^^^
+208 |             enable_fp16 = getattr(CFG, 'enable_fp16', True)
+209 |             batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
+    |
+help: Remove assignment to unused variable `low_vram`
+
+F841 Local variable `enable_fp16` is assigned to but never used
+   --> roop\globals.py:208:13
+    |
+206 |             # Optimización de Hardware (VRAM)
+207 |             low_vram = getattr(CFG, 'low_vram', True)
+208 |             enable_fp16 = getattr(CFG, 'enable_fp16', True)
+    |             ^^^^^^^^^^^
+209 |             batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
+210 |             max_batch_threads = getattr(CFG, 'max_batch_threads', 4)
+    |
+help: Remove assignment to unused variable `enable_fp16`
+
+F841 Local variable `batch_processing_size` is assigned to but never used
+   --> roop\globals.py:209:13
+    |
+207 |             low_vram = getattr(CFG, 'low_vram', True)
+208 |             enable_fp16 = getattr(CFG, 'enable_fp16', True)
+209 |             batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
+    |             ^^^^^^^^^^^^^^^^^^^^^
+210 |             max_batch_threads = getattr(CFG, 'max_batch_threads', 4)
+211 |             cuda_malloc_async = getattr(CFG, 'cuda_malloc_async', True)
+    |
+help: Remove assignment to unused variable `batch_processing_size`
+
+F841 Local variable `max_batch_threads` is assigned to but never used
+   --> roop\globals.py:210:13
+    |
+208 |             enable_fp16 = getattr(CFG, 'enable_fp16', True)
+209 |             batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
+210 |             max_batch_threads = getattr(CFG, 'max_batch_threads', 4)
+    |             ^^^^^^^^^^^^^^^^^
+211 |             cuda_malloc_async = getattr(CFG, 'cuda_malloc_async', True)
+    |
+help: Remove assignment to unused variable `max_batch_threads`
+
+F841 Local variable `cuda_malloc_async` is assigned to but never used
+   --> roop\globals.py:211:13
+    |
+209 |             batch_processing_size = getattr(CFG, 'batch_processing_size', 4)
+210 |             max_batch_threads = getattr(CFG, 'max_batch_threads', 4)
+211 |             cuda_malloc_async = getattr(CFG, 'cuda_malloc_async', True)
+    |             ^^^^^^^^^^^^^^^^^
+212 |
+213 |             print("CONFIGURACION DESDE config.yaml APLICADA:")
+    |
+help: Remove assignment to unused variable `cuda_malloc_async`
+
+E402 Module level import not at top of file
+   --> roop\globals.py:248:1
+    |
+246 | # borra los pendientes de su zona. Se conserva la cola en memoria para el caso
+247 | # de un único proceso (y para los probes que la manipulan directamente).
+248 | import json as _json
+    | ^^^^^^^^^^^^^^^^^^^^
+249 | import os as _os
+250 | import time as time
+    |
+
+E402 Module level import not at top of file
+   --> roop\globals.py:249:1
+    |
+247 | # de un único proceso (y para los probes que la manipulan directamente).
+248 | import json as _json
+249 | import os as _os
+    | ^^^^^^^^^^^^^^^^
+250 | import time as time
+251 | import uuid as _uuid
+    |
+
+E402 Module level import not at top of file
+   --> roop\globals.py:250:1
+    |
+248 | import json as _json
+249 | import os as _os
+250 | import time as time
+    | ^^^^^^^^^^^^^^^^^^^
+251 | import uuid as _uuid
+    |
+
+E402 Module level import not at top of file
+   --> roop\globals.py:251:1
+    |
+249 | import os as _os
+250 | import time as time
+251 | import uuid as _uuid
+    | ^^^^^^^^^^^^^^^^^^^^
+252 |
+253 | NATIVE_DROP_LOCK = threading.Lock()
+    |
+
+F841 Local variable `no_location` is assigned to but never used
+   --> roop\processors\Enhance_DMDNet.py:544:9
+    |
+542 |         le_location = locs[:,0,:].int().cpu().numpy()
+543 |         re_location = locs[:,1,:].int().cpu().numpy()
+544 |         no_location = locs[:,2,:].int().cpu().numpy()
+    |         ^^^^^^^^^^^
+545 |         mo_location = locs[:,3,:].int().cpu().numpy()
+    |
+help: Remove assignment to unused variable `no_location`
+
+F841 Local variable `FS256` is assigned to but never used
+   --> roop\processors\Enhance_DMDNet.py:716:9
+    |
+714 |         Mem64 = {'LE64Key': LE64_key, 'LE64Value': LE64_value, 'RE64Key': RE64_key, 'RE64Value': RE64_value,'MO64Key': MO64_key, 'MO6…
+715 |  
+716 |         FS256 = {'LE256F':fs['le256'], 'RE256F':fs['re256'], 'MO256F':fs['mo256']}
+    |         ^^^^^
+717 |         FS128 = {'LE128F':fs['le128'], 'RE128F':fs['re128'], 'MO128F':fs['mo128']}
+718 |         FS64 = {'LE64F':fs['le64'], 'RE64F':fs['re64'], 'MO64F':fs['mo64']}
+    |
+help: Remove assignment to unused variable `FS256`
+
+F841 Local variable `FS128` is assigned to but never used
+   --> roop\processors\Enhance_DMDNet.py:717:9
+    |
+716 |         FS256 = {'LE256F':fs['le256'], 'RE256F':fs['re256'], 'MO256F':fs['mo256']}
+717 |         FS128 = {'LE128F':fs['le128'], 'RE128F':fs['re128'], 'MO128F':fs['mo128']}
+    |         ^^^^^
+718 |         FS64 = {'LE64F':fs['le64'], 'RE64F':fs['re64'], 'MO64F':fs['mo64']}
+    |
+help: Remove assignment to unused variable `FS128`
+
+F841 Local variable `FS64` is assigned to but never used
+   --> roop\processors\Enhance_DMDNet.py:718:9
+    |
+716 |         FS256 = {'LE256F':fs['le256'], 'RE256F':fs['re256'], 'MO256F':fs['mo256']}
+717 |         FS128 = {'LE128F':fs['le128'], 'RE128F':fs['re128'], 'MO128F':fs['mo128']}
+718 |         FS64 = {'LE64F':fs['le64'], 'RE64F':fs['re64'], 'MO64F':fs['mo64']}
+    |         ^^^^
+719 |         
+720 |         return Mem256, Mem128, Mem64
+    |
+help: Remove assignment to unused variable `FS64`
+
+E902 Acceso denegado. (os error 5)
+  Cause: Acceso denegado. (os error 5)
+--> roop\processors\Frame_Upscale.py:1:1
+
+E741 Ambiguous variable name: `l`
+  --> roop\processors\Mask_Clip2Seg.py:44:9
+   |
+42 |         img_mask = np.full((source_image_small.shape[0],source_image_small.shape[1]), 0, dtype=np.float32)
+43 |         mask_border = 1
+44 |         l = 0
+   |         ^
+45 |         t = 0
+46 |         r = 1
+   |
+
+F841 Local variable `result` is assigned to but never used
+  --> roop\util_ffmpeg.py:25:9
+   |
+23 |     print(f"Ejecutando comando FFmpeg: {' '.join(cmd)}")
+24 |     try:
+25 |         result = sp.run(cmd, check=True, capture_output=True, text=True)
+   |         ^^^^^^
+26 |         print("FFmpeg ejecutado exitosamente")
+27 |     except sp.CalledProcessError as e:
+   |
+help: Remove assignment to unused variable `result`
+
+E722 Do not use bare `except`
+  --> roop\utils.py:57:9
+   |
+55 |         try:
+56 |             return int(output.split("/")[0]) // int(output.split("/")[1].strip()), output.strip()
+57 |         except:
+   |         ^^^^^^
+58 |             pass
+59 |     return 30, 30
+   |
+
+E722 Do not use bare `except`
+  --> roop\utils.py:98:5
+   |
+96 |             return round(torch.cuda.get_device_properties(0).total_memory / (1024**3))
+97 |         return 0
+98 |     except:
+   |     ^^^^^^
+99 |         return 0
+   |
+
+E722 Do not use bare `except`
+  --> settings.py:13:9
+   |
+11 |         try:
+12 |             value = data.get(name, default)
+13 |         except:
+   |         ^^^^^^
+14 |             # print(f"Error getting {name} from config file")
+15 |             pass
+   |
+
+E722 Do not use bare `except`
+  --> settings.py:22:9
+   |
+20 |             with open(self.config_file, 'r') as f:
+21 |                 data = yaml.load(f, Loader=yaml.FullLoader)
+22 |         except:
+   |         ^^^^^^
+23 |             data = None
+   |
+
+E902 Acceso denegado. (os error 5)
+  Cause: Acceso denegado. (os error 5)
+--> ui\globals.py:1:1
+
+F821 Undefined name `get_image_frame`
+    --> ui\tabs\faceswap\events.py:1240:94
+     |
+1238 |         new_f = max(1, min(entry.endframe, int(current_f or 1) + delta))
+1239 |         from roop.capturer import get_video_frame
+1240 |         frame = get_video_frame(entry.filename, new_f) if util.is_video(entry.filename) else get_image_frame(entry.filename)
+     |                                                                                              ^^^^^^^^^^^^^^^
+1241 |         # v5.1470: misma escala que el resto de la vista previa.
+1242 |         return gr.update(value=new_f), _preview_gradio_image(frame)
+     |
+
+F821 Undefined name `get_image_frame`
+    --> ui\tabs\faceswap\events.py:1256:96
+     |
+1254 |         filename = state.list_files_process[state.selected_preview_index].filename
+1255 |         from roop.capturer import get_video_frame
+1256 |         frame = get_video_frame(filename, int(frame_num or 1)) if util.is_video(filename) else get_image_frame(filename)
+     |                                                                                                ^^^^^^^^^^^^^^^
+1257 |         # v5.1470: misma escala que el resto de la vista previa.
+1258 |         return _preview_gradio_image(frame), gr.update(info=f"Frame {int(frame_num or 1)}")
+     |
+
+Found 84 errors (45 fixed, 39 remaining).
+No fixes available (17 hidden fixes can be enabled with the `--unsafe-fixes` option).

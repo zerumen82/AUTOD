@@ -51,9 +51,9 @@ def check_ltx2_setup():
     if os.path.exists(gemma_path):
         results["gemma3_model"] = True
     else:
-        results["errors"].append(f"Gemma 3 no encontrado. Ejecutar:")
-        results["errors"].append(f"  cd ui/tob/ComfyUI/models/text_encoders")
-        results["errors"].append(f"  git clone https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized")
+        results["errors"].append("Gemma 3 no encontrado. Ejecutar:")
+        results["errors"].append("  cd ui/tob/ComfyUI/models/text_encoders")
+        results["errors"].append("  git clone https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized")
     
     results["ready"] = results["ltx2_model"] and results["gemma3_model"]
     

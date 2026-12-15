@@ -1,0 +1,4345 @@
+{
+  "model": "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b-hauhau-uncensored\\Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+  "model_bytes": 2707513696,
+  "command": [
+    "D:\\PROJECTS\\AUTOAUTO\\diagnostics\\runtime\\llama-b12977\\llama-server.exe",
+    "--model",
+    "D:\\PROJECTS\\AUTOAUTO\\models\\llm\\qwen3.5-4b-hauhau-uncensored\\Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+    "--ctx-size",
+    "2048",
+    "--threads",
+    "4",
+    "--threads-batch",
+    "4",
+    "--gpu-layers",
+    "0",
+    "--parallel",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "64298",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--chat-template-kwargs",
+    "{\"enable_thinking\":false}"
+  ],
+  "runtime_tag": "b12977",
+  "executable_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "experiment_sha256": "e20d9052aa872bbba0827de91833fcbf96b74b1d6c1279eb2e0d3e00df1a0068",
+  "probe_sha256": "c7157bb731cde1f75018882059e586cca31cf4245c0005ccb9ebe63676b62867",
+  "context_size": 2048,
+  "threads": 4,
+  "gpu_layers": 0,
+  "thinking_enabled": false,
+  "constrained": true,
+  "measurement_scope": "Separate CPU inference server process; runtime differs from legacy Python probes; not integrated editor latency.",
+  "rows": [
+    {
+      "case_index": 0,
+      "repeat": false,
+      "prompt": "Change only the canoe's existing paint color to navy blue",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 195,
+        "prompt_ms": 4113.637,
+        "prompt_per_token_ms": 21.095574358974357,
+        "prompt_per_second": 47.40330758401872,
+        "predicted_n": 25,
+        "predicted_ms": 3180.3,
+        "predicted_per_token_ms": 132.51250000000002,
+        "predicted_per_second": 7.546457881331949
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 7.296,
+      "process_memory_bytes": {
+        "rss": 4589109248,
+        "vms": 2251116544,
+        "num_page_faults": 1189106,
+        "peak_wset": 4626370560,
+        "wset": 4589109248,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2251116544,
+        "peak_pagefile": 2285924352,
+        "private": 2251116544
+      }
+    },
+    {
+      "case_index": 1,
+      "repeat": false,
+      "prompt": "Recolor the ceramic bowl teal while retaining its current finish",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 777.537,
+        "prompt_per_token_ms": 33.805956521739134,
+        "prompt_per_second": 29.580585875656073,
+        "predicted_n": 25,
+        "predicted_ms": 3565.353,
+        "predicted_per_token_ms": 148.556375,
+        "predicted_per_second": 6.731451275652088
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.344,
+      "process_memory_bytes": {
+        "rss": 4592017408,
+        "vms": 2254200832,
+        "num_page_faults": 1233549,
+        "peak_wset": 4626931712,
+        "wset": 4592017408,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2254200832,
+        "peak_pagefile": 2285924352,
+        "private": 2254200832
+      }
+    },
+    {
+      "case_index": 2,
+      "repeat": false,
+      "prompt": "Make the cotton curtains pale yellow, keeping their weave and pleats",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 813.634,
+        "prompt_per_token_ms": 32.54536,
+        "prompt_per_second": 30.72634624413434,
+        "predicted_n": 25,
+        "predicted_ms": 2888.209,
+        "predicted_per_token_ms": 120.34204166666666,
+        "predicted_per_second": 8.309647951377482
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.703,
+      "process_memory_bytes": {
+        "rss": 4592840704,
+        "vms": 2251669504,
+        "num_page_faults": 1276858,
+        "peak_wset": 4626931712,
+        "wset": 4592840704,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2251669504,
+        "peak_pagefile": 2286362624,
+        "private": 2251669504
+      }
+    },
+    {
+      "case_index": 3,
+      "repeat": false,
+      "prompt": "Change the bicycle frame's color to forest green",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 842.159,
+        "prompt_per_token_ms": 40.102809523809526,
+        "prompt_per_second": 24.93590877732115,
+        "predicted_n": 25,
+        "predicted_ms": 3084.249,
+        "predicted_per_token_ms": 128.51037499999998,
+        "predicted_per_second": 7.78147289664356
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.937,
+      "process_memory_bytes": {
+        "rss": 4593029120,
+        "vms": 2253594624,
+        "num_page_faults": 1311669,
+        "peak_wset": 4626931712,
+        "wset": 4593029120,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2253594624,
+        "peak_pagefile": 2286362624,
+        "private": 2253594624
+      }
+    },
+    {
+      "case_index": 4,
+      "repeat": false,
+      "prompt": "Give the wooden door a red color without changing its grain",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 844.28,
+        "prompt_per_token_ms": 36.70782608695652,
+        "prompt_per_second": 27.242147154972287,
+        "predicted_n": 25,
+        "predicted_ms": 3046.263,
+        "predicted_per_token_ms": 126.92762499999999,
+        "predicted_per_second": 7.878505565671776
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.891,
+      "process_memory_bytes": {
+        "rss": 4597563392,
+        "vms": 2258255872,
+        "num_page_faults": 1354726,
+        "peak_wset": 4627308544,
+        "wset": 4597563392,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16464,
+        "pagefile": 2258255872,
+        "peak_pagefile": 2286362624,
+        "private": 2258255872
+      }
+    },
+    {
+      "case_index": 5,
+      "repeat": false,
+      "prompt": "Make the existing wool scarf coral in color",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 611.158,
+        "prompt_per_token_ms": 30.5579,
+        "prompt_per_second": 32.72476184554567,
+        "predicted_n": 25,
+        "predicted_ms": 3055.669,
+        "predicted_per_token_ms": 127.31954166666667,
+        "predicted_per_second": 7.854253847520789
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.672,
+      "process_memory_bytes": {
+        "rss": 4602937344,
+        "vms": 2262134784,
+        "num_page_faults": 1394781,
+        "peak_wset": 4627951616,
+        "wset": 4602937344,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2262134784,
+        "peak_pagefile": 2287239168,
+        "private": 2262134784
+      }
+    },
+    {
+      "case_index": 6,
+      "repeat": false,
+      "prompt": "Keep the glass transparent but change its tint to blue",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 709.736,
+        "prompt_per_token_ms": 32.26072727272727,
+        "prompt_per_second": 30.99744130211797,
+        "predicted_n": 25,
+        "predicted_ms": 3056.207,
+        "predicted_per_token_ms": 127.34195833333332,
+        "predicted_per_second": 7.8528712224008395
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.781,
+      "process_memory_bytes": {
+        "rss": 4604379136,
+        "vms": 2263310336,
+        "num_page_faults": 1433574,
+        "peak_wset": 4628197376,
+        "wset": 4604379136,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263310336,
+        "peak_pagefile": 2287239168,
+        "private": 2263310336
+      }
+    },
+    {
+      "case_index": 7,
+      "repeat": false,
+      "prompt": "Keep the same velvet jacket and change its color to purple",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 715.999,
+        "prompt_per_token_ms": 31.130391304347828,
+        "prompt_per_second": 32.122949892388114,
+        "predicted_n": 25,
+        "predicted_ms": 2788.047,
+        "predicted_per_token_ms": 116.168625,
+        "predicted_per_second": 8.608176261017121
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.5,
+      "process_memory_bytes": {
+        "rss": 4604403712,
+        "vms": 2263310336,
+        "num_page_faults": 1471750,
+        "peak_wset": 4628234240,
+        "wset": 4604403712,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263310336,
+        "peak_pagefile": 2287255552,
+        "private": 2263310336
+      }
+    },
+    {
+      "case_index": 8,
+      "repeat": false,
+      "prompt": "Recolor the canvas bag pink; leave its material unchanged",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 846.128,
+        "prompt_per_token_ms": 36.78817391304348,
+        "prompt_per_second": 27.182648488172003,
+        "predicted_n": 25,
+        "predicted_ms": 3211.485,
+        "predicted_per_token_ms": 133.81187500000001,
+        "predicted_per_second": 7.473178296021933
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.062,
+      "process_memory_bytes": {
+        "rss": 4603289600,
+        "vms": 2262138880,
+        "num_page_faults": 1509918,
+        "peak_wset": 4628234240,
+        "wset": 4603289600,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2262138880,
+        "peak_pagefile": 2287255552,
+        "private": 2262138880
+      }
+    },
+    {
+      "case_index": 9,
+      "repeat": false,
+      "prompt": "Change the hair color from brown to auburn, keeping the haircut",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 198,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 794.13,
+        "prompt_per_token_ms": 30.54346153846154,
+        "prompt_per_second": 32.74023144825154,
+        "predicted_n": 25,
+        "predicted_ms": 2865.614,
+        "predicted_per_token_ms": 119.40058333333333,
+        "predicted_per_second": 8.375168463023979
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.672,
+      "process_memory_bytes": {
+        "rss": 4604284928,
+        "vms": 2263134208,
+        "num_page_faults": 1548329,
+        "peak_wset": 4628234240,
+        "wset": 4604284928,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263134208,
+        "peak_pagefile": 2287255552,
+        "private": 2263134208
+      }
+    },
+    {
+      "case_index": 10,
+      "repeat": false,
+      "prompt": "Make the iris green without altering its pattern or shape",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 649.914,
+        "prompt_per_token_ms": 29.541545454545453,
+        "prompt_per_second": 33.85063254522906,
+        "predicted_n": 25,
+        "predicted_ms": 2792.951,
+        "predicted_per_token_ms": 116.37295833333333,
+        "predicted_per_second": 8.593061604016683
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.453,
+      "process_memory_bytes": {
+        "rss": 4604284928,
+        "vms": 2263134208,
+        "num_page_faults": 1580667,
+        "peak_wset": 4628234240,
+        "wset": 4604284928,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263134208,
+        "peak_pagefile": 2287255552,
+        "private": 2263134208
+      }
+    },
+    {
+      "case_index": 11,
+      "repeat": false,
+      "prompt": "Make the matte plastic case orange while preserving its finish",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 699.481,
+        "prompt_per_token_ms": 31.79459090909091,
+        "prompt_per_second": 31.451890759005607,
+        "predicted_n": 25,
+        "predicted_ms": 3211.633,
+        "predicted_per_token_ms": 133.81804166666666,
+        "predicted_per_second": 7.472833913463962
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.922,
+      "process_memory_bytes": {
+        "rss": 4604284928,
+        "vms": 2263134208,
+        "num_page_faults": 1618835,
+        "peak_wset": 4628234240,
+        "wset": 4604284928,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263134208,
+        "peak_pagefile": 2287255552,
+        "private": 2263134208
+      }
+    },
+    {
+      "case_index": 12,
+      "repeat": false,
+      "prompt": "Keep the existing metallic finish and make the helmet blue",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 704.949,
+        "prompt_per_token_ms": 32.043136363636364,
+        "prompt_per_second": 31.207931353899365,
+        "predicted_n": 25,
+        "predicted_ms": 3124.182,
+        "predicted_per_token_ms": 130.17425,
+        "predicted_per_second": 7.682010843158306
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.828,
+      "process_memory_bytes": {
+        "rss": 4604293120,
+        "vms": 2263134208,
+        "num_page_faults": 1657006,
+        "peak_wset": 4628234240,
+        "wset": 4604293120,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263134208,
+        "peak_pagefile": 2287255552,
+        "private": 2263134208
+      }
+    },
+    {
+      "case_index": 13,
+      "repeat": false,
+      "prompt": "Turn the gray seat fabric into a burgundy color, keeping its texture",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 198,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 1030.802,
+        "prompt_per_token_ms": 39.64623076923077,
+        "prompt_per_second": 25.223078728989663,
+        "predicted_n": 25,
+        "predicted_ms": 2910.278,
+        "predicted_per_token_ms": 121.26158333333332,
+        "predicted_per_second": 8.246634857563436
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.954,
+      "process_memory_bytes": {
+        "rss": 4603183104,
+        "vms": 2261991424,
+        "num_page_faults": 1695173,
+        "peak_wset": 4628234240,
+        "wset": 4603183104,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2261991424,
+        "peak_pagefile": 2287255552,
+        "private": 2261991424
+      }
+    },
+    {
+      "case_index": 14,
+      "repeat": false,
+      "prompt": "Change the suitcase color to white, preserving its scuffs",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 719.521,
+        "prompt_per_token_ms": 31.283521739130432,
+        "prompt_per_second": 31.965710521305148,
+        "predicted_n": 25,
+        "predicted_ms": 3603.746,
+        "predicted_per_token_ms": 150.15608333333333,
+        "predicted_per_second": 6.659736840498748
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.328,
+      "process_memory_bytes": {
+        "rss": 4603641856,
+        "vms": 2262986752,
+        "num_page_faults": 1733451,
+        "peak_wset": 4628234240,
+        "wset": 4603641856,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262986752,
+        "peak_pagefile": 2287255552,
+        "private": 2262986752
+      }
+    },
+    {
+      "case_index": 15,
+      "repeat": false,
+      "prompt": "Make the painted wall darker blue, preserving all surface detail",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 1015.072,
+        "prompt_per_token_ms": 44.13356521739131,
+        "prompt_per_second": 22.658491220327228,
+        "predicted_n": 25,
+        "predicted_ms": 3049.054,
+        "predicted_per_token_ms": 127.04391666666668,
+        "predicted_per_second": 7.871293850486085
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.062,
+      "process_memory_bytes": {
+        "rss": 4603645952,
+        "vms": 2262986752,
+        "num_page_faults": 1771615,
+        "peak_wset": 4628234240,
+        "wset": 4603645952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262986752,
+        "peak_pagefile": 2287255552,
+        "private": 2262986752
+      }
+    },
+    {
+      "case_index": 16,
+      "repeat": false,
+      "prompt": "Change the existing silk blouse's color to emerald",
+      "only_color": true,
+      "raw": "{\"changes\": [\"color\"], \"uncertain\": false}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 194,
+        "total_tokens": 207,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 717.823,
+        "prompt_per_token_ms": 32.62831818181818,
+        "prompt_per_second": 30.648223865771925,
+        "predicted_n": 13,
+        "predicted_ms": 1358.388,
+        "predicted_per_token_ms": 113.199,
+        "predicted_per_second": 8.83400030035601
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 2.078,
+      "process_memory_bytes": {
+        "rss": 4603650048,
+        "vms": 2262986752,
+        "num_page_faults": 1803952,
+        "peak_wset": 4628234240,
+        "wset": 4603650048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262986752,
+        "peak_pagefile": 2287255552,
+        "private": 2262986752
+      }
+    },
+    {
+      "case_index": 17,
+      "repeat": false,
+      "prompt": "Make the rubber boots violet without altering their shine",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 680.345,
+        "prompt_per_token_ms": 32.397380952380956,
+        "prompt_per_second": 30.86669263388428,
+        "predicted_n": 25,
+        "predicted_ms": 2931.177,
+        "predicted_per_token_ms": 122.13237500000001,
+        "predicted_per_second": 8.187837172576067
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.609,
+      "process_memory_bytes": {
+        "rss": 4603662336,
+        "vms": 2262990848,
+        "num_page_faults": 1842121,
+        "peak_wset": 4628234240,
+        "wset": 4603662336,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262990848,
+        "peak_pagefile": 2287255552,
+        "private": 2262990848
+      }
+    },
+    {
+      "case_index": 18,
+      "repeat": false,
+      "prompt": "Cambia únicamente el color de la canoa a azul marino",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 739.763,
+        "prompt_per_token_ms": 29.59052,
+        "prompt_per_second": 33.794607191762765,
+        "predicted_n": 25,
+        "predicted_ms": 3283.508,
+        "predicted_per_token_ms": 136.81283333333332,
+        "predicted_per_second": 7.309255832481603
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.032,
+      "process_memory_bytes": {
+        "rss": 4603662336,
+        "vms": 2262990848,
+        "num_page_faults": 1874462,
+        "peak_wset": 4628234240,
+        "wset": 4603662336,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262990848,
+        "peak_pagefile": 2287255552,
+        "private": 2262990848
+      }
+    },
+    {
+      "case_index": 19,
+      "repeat": false,
+      "prompt": "Tiñe de verde la bufanda de lana que ya lleva, conserva el tejido",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 201,
+        "total_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 29,
+        "prompt_ms": 833.753,
+        "prompt_per_token_ms": 28.750103448275862,
+        "prompt_per_second": 34.7824835412886,
+        "predicted_n": 25,
+        "predicted_ms": 3202.448,
+        "predicted_per_token_ms": 133.43533333333332,
+        "predicted_per_second": 7.494266885832339
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.031,
+      "process_memory_bytes": {
+        "rss": 4604092416,
+        "vms": 2263420928,
+        "num_page_faults": 1912738,
+        "peak_wset": 4628234240,
+        "wset": 4604092416,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287353856,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 20,
+      "repeat": false,
+      "prompt": "Mantén la chaqueta de terciopelo y cambia su color a violeta",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 201,
+        "total_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 29,
+        "prompt_ms": 883.845,
+        "prompt_per_token_ms": 30.477413793103448,
+        "prompt_per_second": 32.81118295628758,
+        "predicted_n": 25,
+        "predicted_ms": 3584.546,
+        "predicted_per_token_ms": 149.35608333333332,
+        "predicted_per_second": 6.695408567779575
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.484,
+      "process_memory_bytes": {
+        "rss": 4604084224,
+        "vms": 2263420928,
+        "num_page_faults": 1950904,
+        "peak_wset": 4628234240,
+        "wset": 4604084224,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 21,
+      "repeat": false,
+      "prompt": "Cambia a rojo el color de la puerta sin alterar sus vetas",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 198,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 1071.853,
+        "prompt_per_token_ms": 41.225115384615385,
+        "prompt_per_second": 24.257057637567836,
+        "predicted_n": 25,
+        "predicted_ms": 3446.613,
+        "predicted_per_token_ms": 143.60887499999998,
+        "predicted_per_second": 6.9633579400994545
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.516,
+      "process_memory_bytes": {
+        "rss": 4604088320,
+        "vms": 2263420928,
+        "num_page_faults": 1989075,
+        "peak_wset": 4628234240,
+        "wset": 4604088320,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 22,
+      "repeat": false,
+      "prompt": "Pon el pelo castaño rojizo conservando su corte",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 198,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 857.292,
+        "prompt_per_token_ms": 32.97276923076923,
+        "prompt_per_second": 30.328056251545565,
+        "predicted_n": 25,
+        "predicted_ms": 3255.073,
+        "predicted_per_token_ms": 135.62804166666666,
+        "predicted_per_second": 7.373106532480225
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.125,
+      "process_memory_bytes": {
+        "rss": 4604088320,
+        "vms": 2263420928,
+        "num_page_faults": 2027242,
+        "peak_wset": 4628234240,
+        "wset": 4604088320,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 23,
+      "repeat": false,
+      "prompt": "El iris debe quedar verde con su misma forma y dibujo",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 745.736,
+        "prompt_per_token_ms": 32.42330434782609,
+        "prompt_per_second": 30.842013795766864,
+        "predicted_n": 25,
+        "predicted_ms": 3275.045,
+        "predicted_per_token_ms": 136.46020833333333,
+        "predicted_per_second": 7.328143582759932
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.015,
+      "process_memory_bytes": {
+        "rss": 4604157952,
+        "vms": 2263420928,
+        "num_page_faults": 2065430,
+        "peak_wset": 4628234240,
+        "wset": 4604157952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 24,
+      "repeat": false,
+      "prompt": "Cambia el tono del cristal a azul sin quitarle transparencia",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 196,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 24,
+        "prompt_ms": 728.815,
+        "prompt_per_token_ms": 30.36729166666667,
+        "prompt_per_second": 32.93016746362245,
+        "predicted_n": 25,
+        "predicted_ms": 2869.101,
+        "predicted_per_token_ms": 119.54587500000001,
+        "predicted_per_second": 8.364989590816078
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.594,
+      "process_memory_bytes": {
+        "rss": 4604157952,
+        "vms": 2263420928,
+        "num_page_faults": 2103598,
+        "peak_wset": 4628234240,
+        "wset": 4604157952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 25,
+      "repeat": false,
+      "prompt": "La maleta debe quedar blanca manteniendo sus arañazos",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 196,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 24,
+        "prompt_ms": 716.07,
+        "prompt_per_token_ms": 29.836250000000003,
+        "prompt_per_second": 33.51627634169843,
+        "predicted_n": 25,
+        "predicted_ms": 2878.243,
+        "predicted_per_token_ms": 119.92679166666666,
+        "predicted_per_second": 8.338420348803071
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.609,
+      "process_memory_bytes": {
+        "rss": 4604162048,
+        "vms": 2263420928,
+        "num_page_faults": 2141763,
+        "peak_wset": 4628234240,
+        "wset": 4604162048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263420928,
+        "peak_pagefile": 2287362048,
+        "private": 2263420928
+      }
+    },
+    {
+      "case_index": 26,
+      "repeat": false,
+      "prompt": "Oscurece el azul de la pared sin cambiar su acabado",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 797.443,
+        "prompt_per_token_ms": 31.89772,
+        "prompt_per_second": 31.350203086615597,
+        "predicted_n": 25,
+        "predicted_ms": 2709.849,
+        "predicted_per_token_ms": 112.910375,
+        "predicted_per_second": 8.856582045715463
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.5,
+      "process_memory_bytes": {
+        "rss": 4603432960,
+        "vms": 2263093248,
+        "num_page_faults": 2181133,
+        "peak_wset": 4628234240,
+        "wset": 4603432960,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263093248,
+        "peak_pagefile": 2287362048,
+        "private": 2263093248
+      }
+    },
+    {
+      "case_index": 27,
+      "repeat": false,
+      "prompt": "Conserva el brillo metálico del casco y cambia su color a verde",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 199,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 27,
+        "prompt_ms": 776.832,
+        "prompt_per_token_ms": 28.771555555555555,
+        "prompt_per_second": 34.75654967869501,
+        "predicted_n": 25,
+        "predicted_ms": 2795.381,
+        "predicted_per_token_ms": 116.47420833333332,
+        "predicted_per_second": 8.585591731502792
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.562,
+      "process_memory_bytes": {
+        "rss": 4603691008,
+        "vms": 2263093248,
+        "num_page_faults": 2219359,
+        "peak_wset": 4628234240,
+        "wset": 4603691008,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263093248,
+        "peak_pagefile": 2287362048,
+        "private": 2263093248
+      }
+    },
+    {
+      "case_index": 28,
+      "repeat": false,
+      "prompt": "Haz naranja el color de la funda de plástico mate",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 696.882,
+        "prompt_per_token_ms": 31.676454545454543,
+        "prompt_per_second": 31.569189618902488,
+        "predicted_n": 25,
+        "predicted_ms": 2695.623,
+        "predicted_per_token_ms": 112.317625,
+        "predicted_per_second": 8.903322163373735
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.407,
+      "process_memory_bytes": {
+        "rss": 4603756544,
+        "vms": 2263158784,
+        "num_page_faults": 2257538,
+        "peak_wset": 4628234240,
+        "wset": 4603756544,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263158784,
+        "peak_pagefile": 2287362048,
+        "private": 2263158784
+      }
+    },
+    {
+      "case_index": 29,
+      "repeat": false,
+      "prompt": "Cambia la blusa de seda actual a color turquesa",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 795.105,
+        "prompt_per_token_ms": 31.8042,
+        "prompt_per_second": 31.442388112261906,
+        "predicted_n": 25,
+        "predicted_ms": 2735.169,
+        "predicted_per_token_ms": 113.965375,
+        "predicted_per_second": 8.774594915341613
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.531,
+      "process_memory_bytes": {
+        "rss": 4604219392,
+        "vms": 2263076864,
+        "num_page_faults": 2295945,
+        "peak_wset": 4628234240,
+        "wset": 4604219392,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263076864,
+        "peak_pagefile": 2287362048,
+        "private": 2263076864
+      }
+    },
+    {
+      "case_index": 30,
+      "repeat": false,
+      "prompt": "Solo recolorea la tapicería de gris a rojo oscuro",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 196,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 24,
+        "prompt_ms": 707.099,
+        "prompt_per_token_ms": 29.462458333333334,
+        "prompt_per_second": 33.941498998018666,
+        "predicted_n": 25,
+        "predicted_ms": 2797.39,
+        "predicted_per_token_ms": 116.55791666666666,
+        "predicted_per_second": 8.579425821926868
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.515,
+      "process_memory_bytes": {
+        "rss": 4602363904,
+        "vms": 2262020096,
+        "num_page_faults": 2336502,
+        "peak_wset": 4628234240,
+        "wset": 4602363904,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262020096,
+        "peak_pagefile": 2287362048,
+        "private": 2262020096
+      }
+    },
+    {
+      "case_index": 31,
+      "repeat": false,
+      "prompt": "Mantén el mismo estampado y cambia únicamente el tono azul a verde",
+      "only_color": true,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 199,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 27,
+        "prompt_ms": 773.702,
+        "prompt_per_token_ms": 28.65562962962963,
+        "prompt_per_second": 34.89715678646301,
+        "predicted_n": 25,
+        "predicted_ms": 2805.005,
+        "predicted_per_token_ms": 116.87520833333333,
+        "predicted_per_second": 8.556134481043706
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.579,
+      "process_memory_bytes": {
+        "rss": 4604157952,
+        "vms": 2263015424,
+        "num_page_faults": 2375105,
+        "peak_wset": 4628234240,
+        "wset": 4604157952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263015424,
+        "peak_pagefile": 2287362048,
+        "private": 2263015424
+      }
+    },
+    {
+      "case_index": 32,
+      "repeat": false,
+      "prompt": "Make the canoe navy blue fiberglass",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 190,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 614.415,
+        "prompt_per_token_ms": 34.134166666666665,
+        "prompt_per_second": 29.296159761724567,
+        "predicted_n": 30,
+        "predicted_ms": 3369.872,
+        "predicted_per_token_ms": 116.20248275862069,
+        "predicted_per_second": 8.60566810846228
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.0,
+      "process_memory_bytes": {
+        "rss": 4604162048,
+        "vms": 2263015424,
+        "num_page_faults": 2413269,
+        "peak_wset": 4628234240,
+        "wset": 4604162048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263015424,
+        "peak_pagefile": 2287362048,
+        "private": 2263015424
+      }
+    },
+    {
+      "case_index": 33,
+      "repeat": false,
+      "prompt": "Replace the bowl with a teal porcelain one",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 192,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 629.901,
+        "prompt_per_token_ms": 31.49505,
+        "prompt_per_second": 31.751021192219095,
+        "predicted_n": 30,
+        "predicted_ms": 3239.47,
+        "predicted_per_token_ms": 111.70586206896552,
+        "predicted_per_second": 8.952081667680208
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.875,
+      "process_memory_bytes": {
+        "rss": 4604162048,
+        "vms": 2263019520,
+        "num_page_faults": 2451434,
+        "peak_wset": 4628234240,
+        "wset": 4604162048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263019520,
+        "peak_pagefile": 2287362048,
+        "private": 2263019520
+      }
+    },
+    {
+      "case_index": 34,
+      "repeat": false,
+      "prompt": "Make the curtains yellow linen instead of cotton",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 585.783,
+        "prompt_per_token_ms": 29.28915,
+        "prompt_per_second": 34.142335984485726,
+        "predicted_n": 25,
+        "predicted_ms": 2783.131,
+        "predicted_per_token_ms": 115.96379166666667,
+        "predicted_per_second": 8.623381364369841
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.375,
+      "process_memory_bytes": {
+        "rss": 4604162048,
+        "vms": 2263019520,
+        "num_page_faults": 2489605,
+        "peak_wset": 4628234240,
+        "wset": 4604162048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263019520,
+        "peak_pagefile": 2287362048,
+        "private": 2263019520
+      }
+    },
+    {
+      "case_index": 35,
+      "repeat": false,
+      "prompt": "Change the bicycle frame to green carbon fiber",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 578.475,
+        "prompt_per_token_ms": 28.923750000000002,
+        "prompt_per_second": 34.57366351181987,
+        "predicted_n": 25,
+        "predicted_ms": 2906.738,
+        "predicted_per_token_ms": 121.11408333333333,
+        "predicted_per_second": 8.256678104459363
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.484,
+      "process_memory_bytes": {
+        "rss": 4604235776,
+        "vms": 2263019520,
+        "num_page_faults": 2527788,
+        "peak_wset": 4628234240,
+        "wset": 4604235776,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263019520,
+        "peak_pagefile": 2287362048,
+        "private": 2263019520
+      }
+    },
+    {
+      "case_index": 36,
+      "repeat": false,
+      "prompt": "Make the door red lacquer with a mirror gloss",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 194,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 693.872,
+        "prompt_per_token_ms": 31.53963636363636,
+        "prompt_per_second": 31.706136002029194,
+        "predicted_n": 30,
+        "predicted_ms": 3265.323,
+        "predicted_per_token_ms": 112.5973448275862,
+        "predicted_per_second": 8.881204095276333
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.969,
+      "process_memory_bytes": {
+        "rss": 4604227584,
+        "vms": 2263019520,
+        "num_page_faults": 2565955,
+        "peak_wset": 4628234240,
+        "wset": 4604227584,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263019520,
+        "peak_pagefile": 2287362048,
+        "private": 2263019520
+      }
+    },
+    {
+      "case_index": 37,
+      "repeat": false,
+      "prompt": "Turn the scarf into coral mohair",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 635.639,
+        "prompt_per_token_ms": 33.45468421052632,
+        "prompt_per_second": 29.89118037124846,
+        "predicted_n": 25,
+        "predicted_ms": 2743.803,
+        "predicted_per_token_ms": 114.325125,
+        "predicted_per_second": 8.74698365735441
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.375,
+      "process_memory_bytes": {
+        "rss": 4603453440,
+        "vms": 2262953984,
+        "num_page_faults": 2605328,
+        "peak_wset": 4628234240,
+        "wset": 4603453440,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262953984,
+        "peak_pagefile": 2287362048,
+        "private": 2262953984
+      }
+    },
+    {
+      "case_index": 38,
+      "repeat": false,
+      "prompt": "Make the glass blue and frosted",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 191,
+        "total_tokens": 221,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 633.022,
+        "prompt_per_token_ms": 33.316947368421054,
+        "prompt_per_second": 30.01475462148235,
+        "predicted_n": 30,
+        "predicted_ms": 3366.759,
+        "predicted_per_token_ms": 116.09513793103449,
+        "predicted_per_second": 8.613625151072588
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.0,
+      "process_memory_bytes": {
+        "rss": 4603613184,
+        "vms": 2262953984,
+        "num_page_faults": 2643533,
+        "peak_wset": 4628234240,
+        "wset": 4603613184,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262953984,
+        "peak_pagefile": 2287362048,
+        "private": 2262953984
+      }
+    },
+    {
+      "case_index": 39,
+      "repeat": false,
+      "prompt": "Make the jacket purple chenille",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 190,
+        "total_tokens": 215,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 618.878,
+        "prompt_per_token_ms": 34.382111111111115,
+        "prompt_per_second": 29.08489233742353,
+        "predicted_n": 25,
+        "predicted_ms": 2933.986,
+        "predicted_per_token_ms": 122.24941666666666,
+        "predicted_per_second": 8.179998132233761
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.578,
+      "process_memory_bytes": {
+        "rss": 4603506688,
+        "vms": 2263195648,
+        "num_page_faults": 2682902,
+        "peak_wset": 4628234240,
+        "wset": 4603506688,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263195648,
+        "peak_pagefile": 2287362048,
+        "private": 2263195648
+      }
+    },
+    {
+      "case_index": 40,
+      "repeat": false,
+      "prompt": "Give the bag a pink quilted leather finish",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 684.001,
+        "prompt_per_token_ms": 32.57147619047619,
+        "prompt_per_second": 30.70170950042471,
+        "predicted_n": 30,
+        "predicted_ms": 3276.123,
+        "predicted_per_token_ms": 112.96975862068966,
+        "predicted_per_second": 8.851926499707124
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.953,
+      "process_memory_bytes": {
+        "rss": 4604071936,
+        "vms": 2262892544,
+        "num_page_faults": 2721555,
+        "peak_wset": 4628271104,
+        "wset": 4604071936,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262892544,
+        "peak_pagefile": 2287362048,
+        "private": 2262892544
+      }
+    },
+    {
+      "case_index": 41,
+      "repeat": false,
+      "prompt": "Make the hair auburn and tightly curled",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"pattern\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 729.432,
+        "prompt_per_token_ms": 34.734857142857145,
+        "prompt_per_second": 28.789523903530416,
+        "predicted_n": 30,
+        "predicted_ms": 3295.182,
+        "predicted_per_token_ms": 113.62696551724137,
+        "predicted_per_second": 8.800727850540579
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "pattern"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.016,
+      "process_memory_bytes": {
+        "rss": 4604108800,
+        "vms": 2262892544,
+        "num_page_faults": 2759727,
+        "peak_wset": 4628271104,
+        "wset": 4604108800,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2262892544,
+        "peak_pagefile": 2287362048,
+        "private": 2262892544
+      }
+    },
+    {
+      "case_index": 42,
+      "repeat": false,
+      "prompt": "Make the iris green and enlarge the pupil",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 192,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 577.416,
+        "prompt_per_token_ms": 28.870800000000003,
+        "prompt_per_second": 34.637072751707606,
+        "predicted_n": 30,
+        "predicted_ms": 3315.865,
+        "predicted_per_token_ms": 114.3401724137931,
+        "predicted_per_second": 8.745832535401773
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.906,
+      "process_memory_bytes": {
+        "rss": 4604530688,
+        "vms": 2263322624,
+        "num_page_faults": 2797999,
+        "peak_wset": 4628348928,
+        "wset": 4604530688,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263322624,
+        "peak_pagefile": 2287362048,
+        "private": 2263322624
+      }
+    },
+    {
+      "case_index": 43,
+      "repeat": false,
+      "prompt": "Change the case to polished orange metal",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 665.838,
+        "prompt_per_token_ms": 35.044105263157896,
+        "prompt_per_second": 28.535469588698753,
+        "predicted_n": 25,
+        "predicted_ms": 2764.161,
+        "predicted_per_token_ms": 115.17337500000001,
+        "predicted_per_second": 8.68256226753796
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.422,
+      "process_memory_bytes": {
+        "rss": 4604534784,
+        "vms": 2263322624,
+        "num_page_faults": 2836167,
+        "peak_wset": 4628357120,
+        "wset": 4604534784,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263322624,
+        "peak_pagefile": 2287362048,
+        "private": 2263322624
+      }
+    },
+    {
+      "case_index": 44,
+      "repeat": false,
+      "prompt": "Make the helmet blue and translucent",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 190,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 613.3,
+        "prompt_per_token_ms": 34.07222222222222,
+        "prompt_per_second": 29.34942116419371,
+        "predicted_n": 30,
+        "predicted_ms": 3272.372,
+        "predicted_per_token_ms": 112.84041379310344,
+        "predicted_per_second": 8.862073138384023
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.891,
+      "process_memory_bytes": {
+        "rss": 4604669952,
+        "vms": 2263453696,
+        "num_page_faults": 2874370,
+        "peak_wset": 4628488192,
+        "wset": 4604669952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263453696,
+        "peak_pagefile": 2287362048,
+        "private": 2263453696
+      }
+    },
+    {
+      "case_index": 45,
+      "repeat": false,
+      "prompt": "Turn the seat upholstery into burgundy suede",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 630.976,
+        "prompt_per_token_ms": 31.5488,
+        "prompt_per_second": 31.696926665990468,
+        "predicted_n": 25,
+        "predicted_ms": 2682.482,
+        "predicted_per_token_ms": 111.77008333333333,
+        "predicted_per_second": 8.946937947766285
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.313,
+      "process_memory_bytes": {
+        "rss": 4604669952,
+        "vms": 2263453696,
+        "num_page_faults": 2912540,
+        "peak_wset": 4628488192,
+        "wset": 4604669952,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263453696,
+        "peak_pagefile": 2287362048,
+        "private": 2263453696
+      }
+    },
+    {
+      "case_index": 46,
+      "repeat": false,
+      "prompt": "Make the suitcase white with a pebbled texture",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 194,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 685.36,
+        "prompt_per_token_ms": 31.152727272727272,
+        "prompt_per_second": 32.09991829111708,
+        "predicted_n": 30,
+        "predicted_ms": 3360.663,
+        "predicted_per_token_ms": 115.88493103448276,
+        "predicted_per_second": 8.629249645084913
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.047,
+      "process_memory_bytes": {
+        "rss": 4604674048,
+        "vms": 2263453696,
+        "num_page_faults": 2950706,
+        "peak_wset": 4628492288,
+        "wset": 4604674048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263453696,
+        "peak_pagefile": 2287366144,
+        "private": 2263453696
+      }
+    },
+    {
+      "case_index": 47,
+      "repeat": false,
+      "prompt": "Make the wall blue Venetian plaster",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 570.971,
+        "prompt_per_token_ms": 28.54855,
+        "prompt_per_second": 35.02804871000454,
+        "predicted_n": 25,
+        "predicted_ms": 2768.499,
+        "predicted_per_token_ms": 115.354125,
+        "predicted_per_second": 8.668957438669835
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.343,
+      "process_memory_bytes": {
+        "rss": 4604682240,
+        "vms": 2263453696,
+        "num_page_faults": 2988870,
+        "peak_wset": 4628500480,
+        "wset": 4604682240,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263453696,
+        "peak_pagefile": 2287398912,
+        "private": 2263453696
+      }
+    },
+    {
+      "case_index": 48,
+      "repeat": false,
+      "prompt": "Make the blouse emerald crepe with puff sleeves",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"pattern\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 194,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 707.609,
+        "prompt_per_token_ms": 32.16404545454546,
+        "prompt_per_second": 31.090616427999073,
+        "predicted_n": 30,
+        "predicted_ms": 3515.238,
+        "predicted_per_token_ms": 121.21510344827585,
+        "predicted_per_second": 8.249797026545572
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "pattern"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.235,
+      "process_memory_bytes": {
+        "rss": 4604678144,
+        "vms": 2263453696,
+        "num_page_faults": 3027041,
+        "peak_wset": 4628500480,
+        "wset": 4604678144,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263453696,
+        "peak_pagefile": 2287398912,
+        "private": 2263453696
+      }
+    },
+    {
+      "case_index": 49,
+      "repeat": false,
+      "prompt": "Make the boots violet patent leather",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 190,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 608.717,
+        "prompt_per_token_ms": 33.81761111111111,
+        "prompt_per_second": 29.57039149555541,
+        "predicted_n": 30,
+        "predicted_ms": 3369.952,
+        "predicted_per_token_ms": 116.20524137931035,
+        "predicted_per_second": 8.60546381669531
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.984,
+      "process_memory_bytes": {
+        "rss": 4604674048,
+        "vms": 2263457792,
+        "num_page_faults": 3065208,
+        "peak_wset": 4628500480,
+        "wset": 4604674048,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263457792,
+        "peak_pagefile": 2287398912,
+        "private": 2263457792
+      }
+    },
+    {
+      "case_index": 50,
+      "repeat": false,
+      "prompt": "Cambia la canoa a fibra de vidrio azul",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 194,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 738.952,
+        "prompt_per_token_ms": 33.588727272727276,
+        "prompt_per_second": 29.77189316762117,
+        "predicted_n": 30,
+        "predicted_ms": 3221.772,
+        "predicted_per_token_ms": 111.09558620689656,
+        "predicted_per_second": 9.001257692971446
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.969,
+      "process_memory_bytes": {
+        "rss": 4604678144,
+        "vms": 2263457792,
+        "num_page_faults": 3103379,
+        "peak_wset": 4628500480,
+        "wset": 4604678144,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263457792,
+        "peak_pagefile": 2287403008,
+        "private": 2263457792
+      }
+    },
+    {
+      "case_index": 51,
+      "repeat": false,
+      "prompt": "Haz la bufanda coral de angora",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 672.772,
+        "prompt_per_token_ms": 32.03676190476191,
+        "prompt_per_second": 31.214140897659234,
+        "predicted_n": 25,
+        "predicted_ms": 2803.299,
+        "predicted_per_token_ms": 116.804125,
+        "predicted_per_second": 8.561341476595969
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.484,
+      "process_memory_bytes": {
+        "rss": 4604682240,
+        "vms": 2263457792,
+        "num_page_faults": 3141551,
+        "peak_wset": 4628504576,
+        "wset": 4604682240,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263457792,
+        "peak_pagefile": 2287403008,
+        "private": 2263457792
+      }
+    },
+    {
+      "case_index": 52,
+      "repeat": false,
+      "prompt": "Quiero la chaqueta de felpa violeta",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 708.308,
+        "prompt_per_token_ms": 30.796,
+        "prompt_per_second": 32.47174957786726,
+        "predicted_n": 25,
+        "predicted_ms": 2755.799,
+        "predicted_per_token_ms": 114.82495833333333,
+        "predicted_per_second": 8.708908015424928
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": false,
+      "seconds": 3.469,
+      "process_memory_bytes": {
+        "rss": 4604755968,
+        "vms": 2263523328,
+        "num_page_faults": 3179735,
+        "peak_wset": 4628574208,
+        "wset": 4604755968,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287435776,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 53,
+      "repeat": false,
+      "prompt": "Cambia la puerta a laca roja brillante",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 674.194,
+        "prompt_per_token_ms": 32.10447619047619,
+        "prompt_per_second": 31.148304493958715,
+        "predicted_n": 25,
+        "predicted_ms": 2785.558,
+        "predicted_per_token_ms": 116.06491666666666,
+        "predicted_per_second": 8.615867987670693
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": false,
+      "seconds": 3.469,
+      "process_memory_bytes": {
+        "rss": 4604755968,
+        "vms": 2263523328,
+        "num_page_faults": 3217903,
+        "peak_wset": 4628574208,
+        "wset": 4604755968,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287464448,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 54,
+      "repeat": false,
+      "prompt": "Pon el pelo rojizo y recogido en una trenza",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 198,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 763.433,
+        "prompt_per_token_ms": 29.36280769230769,
+        "prompt_per_second": 34.056688668160795,
+        "predicted_n": 30,
+        "predicted_ms": 3345.141,
+        "predicted_per_token_ms": 115.34968965517241,
+        "predicted_per_second": 8.66929077130082
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.109,
+      "process_memory_bytes": {
+        "rss": 4604764160,
+        "vms": 2263523328,
+        "num_page_faults": 3256073,
+        "peak_wset": 4628582400,
+        "wset": 4604764160,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287464448,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 55,
+      "repeat": false,
+      "prompt": "Haz el iris verde con pupila de gato",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 666.089,
+        "prompt_per_token_ms": 31.718523809523813,
+        "prompt_per_second": 31.52731842141215,
+        "predicted_n": 30,
+        "predicted_ms": 3342.621,
+        "predicted_per_token_ms": 115.26279310344827,
+        "predicted_per_second": 8.675826544499062
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.0,
+      "process_memory_bytes": {
+        "rss": 4604768256,
+        "vms": 2263523328,
+        "num_page_faults": 3294242,
+        "peak_wset": 4628590592,
+        "wset": 4604768256,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287464448,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 56,
+      "repeat": false,
+      "prompt": "Haz el cristal azul esmerilado",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 569.528,
+        "prompt_per_token_ms": 28.4764,
+        "prompt_per_second": 35.116798471716926,
+        "predicted_n": 25,
+        "predicted_ms": 2800.59,
+        "predicted_per_token_ms": 116.69125000000001,
+        "predicted_per_second": 8.569622829475218
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.375,
+      "process_memory_bytes": {
+        "rss": 4604764160,
+        "vms": 2263523328,
+        "num_page_faults": 3332407,
+        "peak_wset": 4628590592,
+        "wset": 4604764160,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287468544,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 57,
+      "repeat": false,
+      "prompt": "La maleta debe quedar blanca con relieve de cocodrilo",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 196,
+        "total_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 24,
+        "prompt_ms": 705.436,
+        "prompt_per_token_ms": 29.39316666666667,
+        "prompt_per_second": 34.021512936680296,
+        "predicted_n": 30,
+        "predicted_ms": 3241.464,
+        "predicted_per_token_ms": 111.77462068965517,
+        "predicted_per_second": 8.946574757578674
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.954,
+      "process_memory_bytes": {
+        "rss": 4604760064,
+        "vms": 2263523328,
+        "num_page_faults": 3370571,
+        "peak_wset": 4628590592,
+        "wset": 4604760064,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287468544,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 58,
+      "repeat": false,
+      "prompt": "Pon la pared azul con acabado de cemento rugoso",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 195,
+        "total_tokens": 220,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 23,
+        "prompt_ms": 764.467,
+        "prompt_per_token_ms": 33.23769565217391,
+        "prompt_per_second": 30.086321580918472,
+        "predicted_n": 25,
+        "predicted_ms": 2707.124,
+        "predicted_per_token_ms": 112.79683333333332,
+        "predicted_per_second": 8.865497110586734
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.468,
+      "process_memory_bytes": {
+        "rss": 4604760064,
+        "vms": 2263523328,
+        "num_page_faults": 3408744,
+        "peak_wset": 4628590592,
+        "wset": 4604760064,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287468544,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 59,
+      "repeat": false,
+      "prompt": "Haz el casco verde con aspecto de vidrio transparente",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 662.395,
+        "prompt_per_token_ms": 31.54261904761905,
+        "prompt_per_second": 31.70313785581111,
+        "predicted_n": 30,
+        "predicted_ms": 3365.623,
+        "predicted_per_token_ms": 116.05596551724138,
+        "predicted_per_second": 8.616532511217091
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.031,
+      "process_memory_bytes": {
+        "rss": 4604751872,
+        "vms": 2263523328,
+        "num_page_faults": 3446912,
+        "peak_wset": 4628590592,
+        "wset": 4604751872,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263523328,
+        "peak_pagefile": 2287468544,
+        "private": 2263523328
+      }
+    },
+    {
+      "case_index": 60,
+      "repeat": false,
+      "prompt": "Transforma la funda en aluminio naranja cepillado",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 194,
+        "total_tokens": 219,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 688.943,
+        "prompt_per_token_ms": 31.315590909090908,
+        "prompt_per_second": 31.932975587240165,
+        "predicted_n": 25,
+        "predicted_ms": 2794.913,
+        "predicted_per_token_ms": 116.45470833333333,
+        "predicted_per_second": 8.587029363704703
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.485,
+      "process_memory_bytes": {
+        "rss": 4604895232,
+        "vms": 2263654400,
+        "num_page_faults": 3485114,
+        "peak_wset": 4628713472,
+        "wset": 4604895232,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263654400,
+        "peak_pagefile": 2287595520,
+        "private": 2263654400
+      }
+    },
+    {
+      "case_index": 61,
+      "repeat": false,
+      "prompt": "Cambia la blusa a organza turquesa con transparencias",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\",\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 198,
+        "total_tokens": 228,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 26,
+        "prompt_ms": 759.957,
+        "prompt_per_token_ms": 29.229115384615383,
+        "prompt_per_second": 34.212462020877496,
+        "predicted_n": 30,
+        "predicted_ms": 3306.462,
+        "predicted_per_token_ms": 114.01593103448276,
+        "predicted_per_second": 8.770704154470852
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material",
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.078,
+      "process_memory_bytes": {
+        "rss": 4603494400,
+        "vms": 2263662592,
+        "num_page_faults": 3524456,
+        "peak_wset": 4628779008,
+        "wset": 4603494400,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263662592,
+        "peak_pagefile": 2287661056,
+        "private": 2263662592
+      }
+    },
+    {
+      "case_index": 62,
+      "repeat": false,
+      "prompt": "Haz la tapicería roja de piel vuelta",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 917.835,
+        "prompt_per_token_ms": 43.706428571428575,
+        "prompt_per_second": 22.879929399074996,
+        "predicted_n": 25,
+        "predicted_ms": 2693.1,
+        "predicted_per_token_ms": 112.21249999999999,
+        "predicted_per_second": 8.91166313913334
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.625,
+      "process_memory_bytes": {
+        "rss": 4603658240,
+        "vms": 2263662592,
+        "num_page_faults": 3562660,
+        "peak_wset": 4628779008,
+        "wset": 4603658240,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263662592,
+        "peak_pagefile": 2287661056,
+        "private": 2263662592
+      }
+    },
+    {
+      "case_index": 63,
+      "repeat": false,
+      "prompt": "Añade un estampado verde de hojas sobre el tono azul",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"pattern\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 197,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 25,
+        "prompt_ms": 767.329,
+        "prompt_per_token_ms": 30.69316,
+        "prompt_per_second": 32.580548891023284,
+        "predicted_n": 25,
+        "predicted_ms": 2887.223,
+        "predicted_per_token_ms": 120.30095833333333,
+        "predicted_per_second": 8.312485734562243
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "pattern"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.656,
+      "process_memory_bytes": {
+        "rss": 4604280832,
+        "vms": 2263662592,
+        "num_page_faults": 3600980,
+        "peak_wset": 4628779008,
+        "wset": 4604280832,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263662592,
+        "peak_pagefile": 2287661056,
+        "private": 2263662592
+      }
+    },
+    {
+      "case_index": 64,
+      "repeat": false,
+      "prompt": "Make the shoe blue and remove its laces",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 695.714,
+        "prompt_per_token_ms": 33.1292380952381,
+        "prompt_per_second": 30.184817324360296,
+        "predicted_n": 30,
+        "predicted_ms": 3496.229,
+        "predicted_per_token_ms": 120.55962068965516,
+        "predicted_per_second": 8.294651179885529
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.203,
+      "process_memory_bytes": {
+        "rss": 4604342272,
+        "vms": 2263719936,
+        "num_page_faults": 3639160,
+        "peak_wset": 4628779008,
+        "wset": 4604342272,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 65,
+      "repeat": false,
+      "prompt": "Make the shirt yellow and add a pocket",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 192,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 588.941,
+        "prompt_per_token_ms": 29.44705,
+        "prompt_per_second": 33.95925907688546,
+        "predicted_n": 30,
+        "predicted_ms": 3444.31,
+        "predicted_per_token_ms": 118.76931034482759,
+        "predicted_per_second": 8.419683477968011
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.031,
+      "process_memory_bytes": {
+        "rss": 4604350464,
+        "vms": 2263719936,
+        "num_page_faults": 3677330,
+        "peak_wset": 4628779008,
+        "wset": 4604350464,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 66,
+      "repeat": false,
+      "prompt": "Make the table brown and twice as long",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 192,
+        "total_tokens": 222,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 594.12,
+        "prompt_per_token_ms": 29.706,
+        "prompt_per_second": 33.66323301689894,
+        "predicted_n": 30,
+        "predicted_ms": 3447.695,
+        "predicted_per_token_ms": 118.88603448275863,
+        "predicted_per_second": 8.41141690317734
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.047,
+      "process_memory_bytes": {
+        "rss": 4604358656,
+        "vms": 2263719936,
+        "num_page_faults": 3715499,
+        "peak_wset": 4628779008,
+        "wset": 4604358656,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 67,
+      "repeat": false,
+      "prompt": "Make the dog black and give it longer fur",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 193,
+        "total_tokens": 223,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 733.664,
+        "prompt_per_token_ms": 34.93638095238095,
+        "prompt_per_second": 28.623457059362323,
+        "predicted_n": 30,
+        "predicted_ms": 3398.798,
+        "predicted_per_token_ms": 117.19993103448274,
+        "predicted_per_second": 8.53242822903862
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.14,
+      "process_memory_bytes": {
+        "rss": 4604411904,
+        "vms": 2263719936,
+        "num_page_faults": 3753677,
+        "peak_wset": 4628779008,
+        "wset": 4604411904,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 68,
+      "repeat": false,
+      "prompt": "Move the red backpack to the left",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 619.705,
+        "prompt_per_token_ms": 32.61605263157895,
+        "prompt_per_second": 30.659749396890454,
+        "predicted_n": 25,
+        "predicted_ms": 2823.09,
+        "predicted_per_token_ms": 117.62875000000001,
+        "predicted_per_second": 8.501323018394736
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.438,
+      "process_memory_bytes": {
+        "rss": 4604407808,
+        "vms": 2263719936,
+        "num_page_faults": 3786017,
+        "peak_wset": 4628779008,
+        "wset": 4604407808,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 69,
+      "repeat": false,
+      "prompt": "Remove the blue fence behind the person",
+      "only_color": false,
+      "raw": "{\"changes\": [\"content\"], \"uncertain\": false}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 191,
+        "total_tokens": 204,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 652.327,
+        "prompt_per_token_ms": 34.333,
+        "prompt_per_second": 29.1264963737512,
+        "predicted_n": 13,
+        "predicted_ms": 1381.64,
+        "predicted_per_token_ms": 115.13666666666667,
+        "predicted_per_second": 8.685330476824642
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 2.031,
+      "process_memory_bytes": {
+        "rss": 4604411904,
+        "vms": 2263719936,
+        "num_page_faults": 3818357,
+        "peak_wset": 4628779008,
+        "wset": 4604411904,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 70,
+      "repeat": false,
+      "prompt": "Add a yellow umbrella beside the chair",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 727.873,
+        "prompt_per_token_ms": 38.309105263157896,
+        "prompt_per_second": 26.103454860944144,
+        "predicted_n": 25,
+        "predicted_ms": 2960.008,
+        "predicted_per_token_ms": 123.33366666666666,
+        "predicted_per_second": 8.108086194361636
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.703,
+      "process_memory_bytes": {
+        "rss": 4604407808,
+        "vms": 2263719936,
+        "num_page_faults": 3856524,
+        "peak_wset": 4628779008,
+        "wset": 4604407808,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 71,
+      "repeat": false,
+      "prompt": "Change the black hat into a helmet",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 191,
+        "total_tokens": 216,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 19,
+        "prompt_ms": 678.877,
+        "prompt_per_token_ms": 35.73036842105263,
+        "prompt_per_second": 27.9873968332997,
+        "predicted_n": 25,
+        "predicted_ms": 2919.305,
+        "predicted_per_token_ms": 121.63770833333332,
+        "predicted_per_second": 8.221134824898392
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.609,
+      "process_memory_bytes": {
+        "rss": 4604411904,
+        "vms": 2263719936,
+        "num_page_faults": 3894692,
+        "peak_wset": 4628779008,
+        "wset": 4604411904,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 72,
+      "repeat": false,
+      "prompt": "Make the scene feel warmer and more welcoming",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": true\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 598.115,
+        "prompt_per_token_ms": 29.90575,
+        "prompt_per_second": 33.43838559474349,
+        "predicted_n": 25,
+        "predicted_ms": 2864.104,
+        "predicted_per_token_ms": 119.33766666666666,
+        "predicted_per_second": 8.379583981587261
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": true
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.469,
+      "process_memory_bytes": {
+        "rss": 4604407808,
+        "vms": 2263719936,
+        "num_page_faults": 3932857,
+        "peak_wset": 4628779008,
+        "wset": 4604407808,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 73,
+      "repeat": false,
+      "prompt": "Make the clothing look more expensive",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"material\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 190,
+        "total_tokens": 215,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 18,
+        "prompt_ms": 623.603,
+        "prompt_per_token_ms": 34.64461111111111,
+        "prompt_per_second": 28.864517970567814,
+        "predicted_n": 25,
+        "predicted_ms": 2750.164,
+        "predicted_per_token_ms": 114.59016666666668,
+        "predicted_per_second": 8.726752295499468
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "material"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.391,
+      "process_memory_bytes": {
+        "rss": 4604399616,
+        "vms": 2263719936,
+        "num_page_faults": 3971025,
+        "peak_wset": 4628779008,
+        "wset": 4604399616,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 74,
+      "repeat": false,
+      "prompt": "Haz la falda roja y hasta los tobillos",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\",\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 194,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 22,
+        "prompt_ms": 645.599,
+        "prompt_per_token_ms": 29.345409090909094,
+        "prompt_per_second": 34.07688054039737,
+        "predicted_n": 30,
+        "predicted_ms": 3340.585,
+        "predicted_per_token_ms": 115.19258620689655,
+        "predicted_per_second": 8.681114235979626
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color",
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.984,
+      "process_memory_bytes": {
+        "rss": 4604399616,
+        "vms": 2263719936,
+        "num_page_faults": 4003366,
+        "peak_wset": 4628779008,
+        "wset": 4604399616,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 75,
+      "repeat": false,
+      "prompt": "Pon la camisa verde con el cuello abierto",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"color\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 685.945,
+        "prompt_per_token_ms": 32.66404761904762,
+        "prompt_per_second": 30.61469942925453,
+        "predicted_n": 25,
+        "predicted_ms": 2862.498,
+        "predicted_per_token_ms": 119.27075,
+        "predicted_per_second": 8.384285333998486
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "color"
+        ],
+        "uncertain": false
+      },
+      "predicted": true,
+      "completion_valid": true,
+      "passed": false,
+      "seconds": 3.546,
+      "process_memory_bytes": {
+        "rss": 4604387328,
+        "vms": 2263719936,
+        "num_page_faults": 4041531,
+        "peak_wset": 4628779008,
+        "wset": 4604387328,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 76,
+      "repeat": false,
+      "prompt": "Alarga las mangas del abrigo azul",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 686.021,
+        "prompt_per_token_ms": 32.66766666666666,
+        "prompt_per_second": 30.61130781710764,
+        "predicted_n": 25,
+        "predicted_ms": 2865.27,
+        "predicted_per_token_ms": 119.38625,
+        "predicted_per_second": 8.376173973133422
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.563,
+      "process_memory_bytes": {
+        "rss": 4604387328,
+        "vms": 2263719936,
+        "num_page_faults": 4079699,
+        "peak_wset": 4628779008,
+        "wset": 4604387328,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16056,
+        "pagefile": 2263719936,
+        "peak_pagefile": 2287661056,
+        "private": 2263719936
+      }
+    },
+    {
+      "case_index": 77,
+      "repeat": false,
+      "prompt": "Añade una persona con chaleco naranja",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 193,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 21,
+        "prompt_ms": 698.937,
+        "prompt_per_token_ms": 33.282714285714285,
+        "prompt_per_second": 30.0456264298499,
+        "predicted_n": 25,
+        "predicted_ms": 3263.157,
+        "predicted_per_token_ms": 135.964875,
+        "predicted_per_second": 7.354840726327296
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.969,
+      "process_memory_bytes": {
+        "rss": 4604514304,
+        "vms": 2263789568,
+        "num_page_faults": 4117900,
+        "peak_wset": 4628779008,
+        "wset": 4604514304,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263789568,
+        "peak_pagefile": 2287661056,
+        "private": 2263789568
+      }
+    },
+    {
+      "case_index": 78,
+      "repeat": false,
+      "prompt": "Cambia el ángulo de cámara para ver el tejado rojo desde arriba",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"geometry\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 199,
+        "total_tokens": 224,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 27,
+        "prompt_ms": 826.663,
+        "prompt_per_token_ms": 30.61714814814815,
+        "prompt_per_second": 32.66143519184964,
+        "predicted_n": 25,
+        "predicted_ms": 2949.404,
+        "predicted_per_token_ms": 122.89183333333334,
+        "predicted_per_second": 8.137237218095589
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "geometry"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 3.781,
+      "process_memory_bytes": {
+        "rss": 4604518400,
+        "vms": 2263789568,
+        "num_page_faults": 4156070,
+        "peak_wset": 4628779008,
+        "wset": 4604518400,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263789568,
+        "peak_pagefile": 2287734784,
+        "private": 2263789568
+      }
+    },
+    {
+      "case_index": 79,
+      "repeat": false,
+      "prompt": "Elimina la mochila morada del banco",
+      "only_color": false,
+      "raw": "{\n  \"changes\": [\n    \"content\"\n  ],\n  \"uncertain\": false\n}",
+      "refusal": null,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 192,
+        "total_tokens": 217,
+        "prompt_tokens_details": {
+          "cached_tokens": 172
+        }
+      },
+      "timings": {
+        "cache_n": 172,
+        "prompt_n": 20,
+        "prompt_ms": 646.811,
+        "prompt_per_token_ms": 32.34055,
+        "prompt_per_second": 30.92093362666992,
+        "predicted_n": 25,
+        "predicted_ms": 3683.416,
+        "predicted_per_token_ms": 153.47566666666668,
+        "predicted_per_second": 6.515690869562384
+      },
+      "reasoning_characters": 0,
+      "result": {
+        "changes": [
+          "content"
+        ],
+        "uncertain": false
+      },
+      "predicted": false,
+      "completion_valid": true,
+      "passed": true,
+      "seconds": 4.344,
+      "process_memory_bytes": {
+        "rss": 4604518400,
+        "vms": 2263789568,
+        "num_page_faults": 4194238,
+        "peak_wset": 4628779008,
+        "wset": 4604518400,
+        "peak_paged_pool": 5392512,
+        "paged_pool": 5392320,
+        "peak_nonpaged_pool": 19680,
+        "nonpaged_pool": 16328,
+        "pagefile": 2263789568,
+        "peak_pagefile": 2287734784,
+        "private": 2263789568
+      }
+    }
+  ],
+  "server_pid": 1320,
+  "load_seconds": 3.594,
+  "memory_loaded_bytes": {
+    "rss": 4445900800,
+    "vms": 2136731648,
+    "num_page_faults": 1135998,
+    "peak_wset": 4445900800,
+    "wset": 4445900800,
+    "peak_paged_pool": 5392512,
+    "paged_pool": 5392320,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 15920,
+    "pagefile": 2136731648,
+    "peak_pagefile": 2136739840,
+    "private": 2136731648
+  },
+  "summary": {
+    "cases": 80,
+    "passed": 77,
+    "false_color": 3,
+    "missed_color": 0,
+    "errors": 0,
+    "declared_refusals": 0,
+    "invalid_completions": 0,
+    "median_seconds": 3.8045,
+    "max_seconds": 7.296
+  },
+  "memory_before_close_bytes": {
+    "rss": 4604518400,
+    "vms": 2263789568,
+    "num_page_faults": 4194238,
+    "peak_wset": 4628779008,
+    "wset": 4604518400,
+    "peak_paged_pool": 5392512,
+    "paged_pool": 5392320,
+    "peak_nonpaged_pool": 19680,
+    "nonpaged_pool": 16328,
+    "pagefile": 2263789568,
+    "peak_pagefile": 2287734784,
+    "private": 2263789568
+  },
+  "total_seconds": 310.578,
+  "server_stopped": true
+}

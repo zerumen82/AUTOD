@@ -1,0 +1,67 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'a├▒ade detras del hombre mirando la escena, de rodillas un hombre calvo'
+  clauses=['a├▒ade detras del hombre mirando la escena', 'de rodillas un hombre calvo']
+  split=['a├▒ade detras del hombre mirando la escena', 'de rodillas un hombre calvo']
+    'a├▒ade detras del hombre mirando la escena': bias=add predicado=False ejes={'structural': 0.35}
+    'de rodillas un hombre calvo': bias=neutral predicado=False ejes={'pose': 0.28, 'attribute': 0.29}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'adds behind the man watching the scene, on his knees a bald man'
+  clauses=['adds behind the man watching the scene', 'on his knees a bald man']
+  split=['adds behind the man watching the scene', 'on his knees a bald man']
+    'adds behind the man watching the scene': bias=add predicado=False ejes={'structural': 0.21}
+    'on his knees a bald man': bias=neutral predicado=False ejes={'pose': 0.26, 'attribute': 0.23}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'la mujer debe ir sin zapatos, el hombre debe ir sin medias'
+  clauses=['la mujer debe ir sin zapatos', 'el hombre debe ir sin medias']
+  split=['la mujer debe ir sin zapatos', 'el hombre debe ir sin medias']
+    'la mujer debe ir sin zapatos': bias=neutral predicado=True ejes={'attribute': 0.45}
+    'el hombre debe ir sin medias': bias=neutral predicado=True ejes={'attribute': 0.23}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'the woman must go without shoes, the man must go without stockings'
+  clauses=['the woman must go without shoes', 'the man must go without stockings']
+  split=['the woman must go without shoes', 'the man must go without stockings']
+    'the woman must go without shoes': bias=neutral predicado=True ejes={'attribute': 0.23}
+    'the man must go without stockings': bias=neutral predicado=True ejes={'attribute': 0.12}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'pon a la mujer una falda roja, al hombre una camisa azul'
+  clauses=['pon a la mujer una falda roja', 'al hombre una camisa azul']
+  split=['pon a la mujer una falda roja', 'al hombre una camisa azul']
+    'pon a la mujer una falda roja': bias=add predicado=False ejes={'structural': 0.21}
+    'al hombre una camisa azul': bias=neutral predicado=False ejes={'attribute': 0.28}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'adds a chair, a table and a lamp'
+  clauses=['adds a chair', 'a table and a lamp']
+  split=['adds a chair', 'a table and a lamp']
+    'adds a chair': bias=neutral predicado=False ejes={'attribute': 0.22}
+    'a table and a lamp': bias=neutral predicado=False ejes={}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'a├▒ade una silla, una mesa y una l├ímpara'
+  clauses=['a├▒ade una silla', 'una mesa y una l├ímpara']
+  split=[] (sin partir)
+    'a├▒ade una silla': bias=add predicado=False ejes={'structural': 0.4}
+    'una mesa y una l├ímpara': bias=neutral predicado=False ejes={'pose': 0.22}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+
+'la mujer debe ir sin ropa, a├▒ade un perro'
+  clauses=['la mujer debe ir sin ropa', 'a├▒ade un perro']
+  split=['la mujer debe ir sin ropa', 'a├▒ade un perro']
+    'la mujer debe ir sin ropa': bias=neutral predicado=True ejes={'attribute': 0.43}
+    'a├▒ade un perro': bias=add predicado=False ejes={'structural': 0.4}
+
+'add a bald man on his knees behind the man'
+  clauses=['add a bald man on his knees behind the man']
+  split=[] (sin partir)
+    'add a bald man on his knees behind the man': bias=neutral predicado=False ejes={'pose': 0.2, 'structural': 0.18, 'attribute': 0.17}
