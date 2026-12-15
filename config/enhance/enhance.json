@@ -38,7 +38,7 @@
     "face_model": {"choices": ["GFPGAN", "CodeFormer", "RestoreFormer++", "GPEN"]}
   },
   "preset_order": [
-    "realista", "ultrarealista", "hiperrealismo", "sin_ruido", "sin_bandas", "restauracion_extrema", "color_vivo",
+    "realista", "ultrarealista", "hiperrealista", "sin_ruido", "sin_bandas", "restauracion_extrema", "color_vivo",
     "retrato", "paisaje", "nocturna", "producto", "archivo",
     "blanco_y_negro", "hdr", "selfie", "vintage", "noche_clara"
   ],
@@ -98,7 +98,7 @@
   "preset_recommendation": {
     "portrait_presets": ["Retrato", "Selfie", "Ultra realista", "Realista"],
     "landscape_presets": ["Paisaje", "HDR", "Producto"],
-    "manual_only_presets": ["Vintage", "Blanco y negro", "Color vivo", "HDR", "Producto", "Hiperrealismo"],
+    "manual_only_presets": ["Vintage", "Blanco y negro", "Color vivo", "HDR", "Producto", "Hiperrealista"],
     "max_technical_applied_ratio": {
       "denoise_strength": 1.0,
       "deband_strength": 1.5

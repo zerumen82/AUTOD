@@ -105,8 +105,8 @@ def main():
                 if float(value) > float(caps[cap_key]) + 1e-9:
                     problems.append(f"{name}.{key}={value} sobre cap {caps[cap_key]}")
     check("presets dentro de límites y caps", not problems, "; ".join(problems[:4]))
-    check("catálogo == preset_order e incluye Hiperrealismo",
-          len(catalog) == len(cfg["preset_order"]) and "Hiperrealismo" in catalog,
+    check("catálogo == preset_order e incluye Hiperrealista",
+          len(catalog) == len(cfg["preset_order"]) and "Hiperrealista" in catalog,
           f"catalog={len(catalog)} order={len(cfg['preset_order'])}")
 
     # 3) Análisis por imagen: propuesta aislada según la foto.

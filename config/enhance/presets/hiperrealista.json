@@ -1,6 +1,6 @@
 {
-  "name": "Hiperrealismo",
-  "description": "Hiperrealismo (v5.1585) — como foto real sin piel de cera: denoise mínimo que conserva poro y textura, nitidez moderada con umbral, caras apenas repintadas (0,2), grano fino 12/1 que rompe el plastificado, luz neutra y sin upscale",
+  "name": "Hiperrealista",
+  "description": "Hiperrealista (v5.1585, renombrado en v5.1586) — como foto real sin piel de cera: denoise mínimo que conserva poro y textura, nitidez moderada con umbral, caras apenas repintadas (0,2), grano fino 12/1 que rompe el plastificado, luz neutra y sin upscale",
   "sliders": {
     "denoise_strength": 10,
     "sharpen_strength": 20,

@@ -1,4 +1,16 @@
-# AutoAuto — estado vigente v5.1585 (2026-12-15)
+# AutoAuto — estado vigente v5.1586 (2026-12-15)
+
+## 2026-12-15 — v5.1586: el preset se llama «Hiperrealista»
+
+A petición del usuario, el preset creado en v5.1585 como
+«Hiperrealismo» pasa a llamarse **Hiperrealista** (nombre, slug
+`hiperrealista`, icono y entrada manual-only renombrados; receta sin
+cambio). Diferencia con Ultra realista: aquel maximiza detalle con
+upscale 2x, sharpen 26 y caras GFPGAN 0,5 (reconstruye); Hiperrealista
+conserva textura sin reconstruir — denoise 10, sharpen 20, caras 0,2,
+grano fino, sin upscale. Probes de normas/extreme/audit PASS y gate
+editor 14/14 (logs/regressions_v51586_20261215.txt) tras el renombre;
+sigue manual-only y sin PASS visual hasta probarlo en fotos reales.
 
 ## 2026-12-15 — v5.1585: normas de Enhance en config (sin literales) + preset Hiperrealismo
 
