@@ -339,7 +339,9 @@
       "restore_background": true,
       "min_subject_write_fraction": 0.1,
       "min_generated_skin_retention": 0.8,
-      "group_small_components": true
+      "group_small_components": true,
+      "wrong_person_component_fraction": 0.5,
+      "_doc_wrong_person": "v5.1578: un componente del objetivo local se descarta si >=wrong_person_component_fraction de sus pixeles caen sobre otra persona (persona generica menos la sujeto dilatada) y <5% toca a la sujeto. Medido 2026-12-15: «sleeves» 100% sobre el hombre / 0% sobre la mujer nombrada. Lo que cuelga fuera de la silueta sin ser otra persona (zapato bajo la silueta, v5.1549) se conserva."
     }
   }
 }

@@ -123,6 +123,75 @@ def _dilate(mask, radius):
     return cv2.dilate(mask.astype(np.uint8), kernel).astype(bool)
 
 
+def _wrong_person_fraction(local_settings):
+    """Fracción (config) de un componente sobre otra persona para descartarlo."""
+    value = 0.5
+    if isinstance(local_settings, dict):
+        value = local_settings.get("wrong_person_component_fraction", value)
+    return _residual_fraction(
+        value, "local_target_refinement.wrong_person_component_fraction",
+        positive=True)
+
+
+def _drop_wrong_person_components(manager, image, zone, subject, local_settings):
+    """Descarta componentes del objetivo medido que pertenecen a otra persona.
+
+    v5.1578 — medido 2026-12-15: «sleeves» sobre la foto de dos personas
+    medía 100 % sobre el hombre y 0 % sobre la mujer nombrada, y aun así la
+    zona se confirmó como objetivo (solape con la sujeto 0,00). Un componente
+    se descarta solo si cae mayoritariamente sobre píxeles de persona que NO
+    son de la sujeto (persona genérica menos la sujeto dilatada) y apenas
+    toca a la sujeto: lo que cuelga fuera de la silueta (v5.1549, zapato
+    bajo la silueta) no es píxel de otra persona y se conserva. Sin medida
+    de persona no hay descarte: se devuelve la zona intacta.
+    """
+    zone_arr = np.asarray(zone, dtype=bool)
+    subject_arr = np.asarray(subject, dtype=bool)
+    if (not zone_arr.any() or not subject_arr.any()
+            or zone_arr.shape != subject_arr.shape):
+        return zone_arr, 0
+    try:
+        masker = manager._get_clipseg_masker()
+        person = masker.generate_mask(image, "person") if masker is not None else None
+    except Exception:
+        return zone_arr, 0
+    if person is None:
+        return zone_arr, 0
+    try:
+        person_arr = np.asarray(
+            person.convert("L").resize(image.size, Image.Resampling.NEAREST)
+        ) > 127
+    except Exception:
+        return zone_arr, 0
+    if person_arr.shape != zone_arr.shape:
+        return zone_arr, 0
+    fraction = _wrong_person_fraction(local_settings)
+    ys, xs = np.nonzero(subject_arr)
+    span = max(int(ys.max()) - int(ys.min()) + 1, int(xs.max()) - int(xs.min()) + 1)
+    grow = max(8, int(round(0.03 * span)))
+    near_subject = _dilate(subject_arr, grow)
+    other_person = person_arr & ~near_subject
+    if not other_person.any():
+        return zone_arr, 0
+    import cv2
+    count, labels = cv2.connectedComponents(
+        zone_arr.astype(np.uint8), connectivity=8)
+    kept = np.zeros_like(zone_arr)
+    dropped = 0
+    for label in range(1, count):
+        component = labels == label
+        size = int(component.sum())
+        if not size:
+            continue
+        frac_other = float((component & other_person).sum()) / float(size)
+        frac_subject = float((component & near_subject).sum()) / float(size)
+        if frac_other >= fraction and frac_subject < 0.05:
+            dropped += size
+        else:
+            kept |= component
+    return kept, dropped
+
+
 def _zone_crop_box(x1, y1, x2, y2, width, height, context):
     """Crop box around a measured zone bbox with symmetric context.
 
@@ -4158,31 +4227,49 @@ def edit_described_subject(
                     image, target_zone, target_query, manager._get_clipseg_masker(),
                     local_target_settings, protected=target_protection,
                 )
-                zone = target_zone
-                zone_label = f"zona medida de «{target_query}»"
-                initial_target_zone = np.asarray(target_zone, dtype=bool).copy()
-                person_ys = np.nonzero(subject)[0]
-                if person_ys.size:
-                    top, bottom = float(person_ys.min()), float(person_ys.max())
-                    _tz_ys = np.nonzero(target_zone)[0]
-                    center = float(_tz_ys.mean())
-                    _tz_bottom = float(_tz_ys.max())
-                    # El centro falla en pose sentada (piernas plegadas: el
-                    # zapato queda a media altura de la persona, log 00:17
-                    # «sin zapatos» sin frase de pies desnudos -> media orden).
-                    # El borde inferior de la zona si llega al bajo de la
-                    # persona: geometria medida, sin listas de prendas.
-                    lower_body_target = (
-                        (center - top) / max(1.0, bottom - top) >= 0.65
-                        or (_tz_bottom - top) / max(1.0, bottom - top) >= 0.60)
-                print(
-                    "[ImgEditor] Sin selección: «%s» localizado y medido en la "
-                    "foto → zona local del objetivo%s" % (
-                        target_query,
-                        " (parte baja de la persona)" if lower_body_target else "",
-                    ),
-                    flush=True,
-                )
+                # v5.1578 — la zona confirmada puede ser de OTRA persona
+                # («sleeves» medido 100 % sobre el hombre, 0 % sobre la mujer
+                # nombrada, 2026-12-15): se descartan esos componentes. Si no
+                # queda nada, la zona es None y manda la medicion sobre la
+                # propia sujeto de abajo (request_zone/ropa medida).
+                _fixed_zone, _dropped_px = _drop_wrong_person_components(
+                    manager, image, target_zone, subject, local_target_settings)
+                if _dropped_px:
+                    print(
+                        f"[ImgEditor] Objetivo «{target_query}»: "
+                        f"{int(_dropped_px)} px caen sobre otra persona y se "
+                        f"descartan (zona {int(np.asarray(target_zone).sum())} "
+                        f"→ {int(_fixed_zone.sum())} px)",
+                        flush=True,
+                    )
+                    target_zone = _fixed_zone if _fixed_zone.any() else None
+                    local_target_confirmed = False
+                if target_zone is not None:
+                    zone = target_zone
+                    zone_label = f"zona medida de «{target_query}»"
+                    initial_target_zone = np.asarray(target_zone, dtype=bool).copy()
+                    person_ys = np.nonzero(subject)[0]
+                    if person_ys.size:
+                        top, bottom = float(person_ys.min()), float(person_ys.max())
+                        _tz_ys = np.nonzero(target_zone)[0]
+                        center = float(_tz_ys.mean())
+                        _tz_bottom = float(_tz_ys.max())
+                        # El centro falla en pose sentada (piernas plegadas: el
+                        # zapato queda a media altura de la persona, log 00:17
+                        # «sin zapatos» sin frase de pies desnudos -> media orden).
+                        # El borde inferior de la zona si llega al bajo de la
+                        # persona: geometria medida, sin listas de prendas.
+                        lower_body_target = (
+                            (center - top) / max(1.0, bottom - top) >= 0.65
+                            or (_tz_bottom - top) / max(1.0, bottom - top) >= 0.60)
+                    print(
+                        "[ImgEditor] Sin selección: «%s» localizado y medido en la "
+                        "foto → zona local del objetivo%s" % (
+                            target_query,
+                            " (parte baja de la persona)" if lower_body_target else "",
+                        ),
+                        flush=True,
+                    )
         if zone is None:
             # v5.1346b — un estado local sin objeto nombrado («descalza»,
             # «topless», «sin sujetador») no puede caer en la ropa MEDIDA

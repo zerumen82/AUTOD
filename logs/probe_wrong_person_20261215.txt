@@ -1,0 +1,29 @@
+[CONFIG] CONFIGURACION DESDE ARCHIVO CARGADA:
+   [OK] Blend ratio: 1.0 (100% cara origen, 0% cara target)
+   [OK] Distance threshold: 0.2 (similitud m├¡nima para match facial)
+   [OK] Face swap mode: selected_faces
+   [OK] Execution providers: ['CUDAExecutionProvider', 'CPUExecutionProvider']
+PASS sintetico descartados: got=400 want=400
+PASS sintetico conservados: got=800 want=800
+PASS politica invalida: got='ValueError' want='ValueError'
+[CLIPSeg] Pesos cargados: D:\PROJECTS\AUTOAUTO\models\CLIP\rd64-uni-refined.pth
+[CLIPSeg] M├íscara OK para 'the woman': cobertura=12.9%
+[CLIPSeg] M├íscara OK para 'sleeves': cobertura=1.1%
+[CLIPSeg] M├íscara OK para 'person': cobertura=29.8%
+real sleeves: px=4612 descartados=4612 conservados=0
+PASS real sleeves todo descartado: got=0 want=0
+[CLIPSeg] M├íscara OK para 'shoes and stockings': cobertura=1.1%
+[CLIPSeg] M├íscara OK para 'person': cobertura=29.8%
+real shoes and stockings: px=4462 descartados=4462 conservados=0
+PASS real combinado descarta algo ajeno: got=True want=True
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ejes 'haz que la foto parezca actual': bias=neutral split=[] {}
+ejes 'make the photo look current': bias=neutral split=[] {'attribute': 0.35}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ejes 'haz que la foto parezca actual con ropa moderna y peinado actual': bias=neutral split=['haz que la foto parezca actual con ropa moderna', 'peinado actual'] {'attribute': 0.15}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ejes 'la mujer debe ser mas delgada y debe llevar un top sin manga': bias=neutral split=['la mujer debe ser mas delgada', 'debe llevar un top sin manga'] {'attribute': 0.13}
+[NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
+ejes 'the woman should be thinner and wear a sleeveless top': bias=neutral split=['the woman should be thinner', 'wear a sleeveless top'] {'attribute': 0.1}
+
+Fallos: []

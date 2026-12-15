@@ -5604,6 +5604,56 @@ class ImgEditorManager:
             aligned.append((clause, region))
         return aligned
 
+    def _described_clause_plans(self, raw_prompt: str, instruction: str) -> list:
+        """v5.1579 — plan por cláusulas para la ruta descrita: una pasada
+        por cláusula cuando cada una mide cuerpo con firma propia.
+
+        Medido 2026-12-15 13:41: los compuestos corporales ejecutados en
+        UNA zona con la instrucción completa perdían cláusulas (la ropa
+        interior de 1797339052 nunca entró en el prompt local de los
+        zapatos) o pegaban dos personas en un recorte (1797339778),
+        mientras cada cláusula sola sí seguía su ruta natural
+        (1797339293 global, 1797340618 global). La firma es la medición
+        por cláusula ya existente: sujeto visual (`_subject_queries`),
+        objetivo de retirada gramatical (`_requested_removal_target`) y
+        dirección corporal (`_prompt_authority_facts`). Sin listas: dos
+        cláusulas con la misma firma son la misma edición; una con pose,
+        escena o viewpoint no se compone aquí (su ruta global manda).
+        Devuelve None cuando no hay composición que ejecutar.
+        """
+        en_clauses = self._split_compound_instruction(instruction or "")
+        es_clauses = self._split_compound_instruction(raw_prompt or "")
+        if len(en_clauses) < 2 or len(es_clauses) != len(en_clauses):
+            return None
+        plans = []
+        seen = set()
+        for raw_clause, en_clause in zip(es_clauses, en_clauses):
+            try:
+                facts = self._prompt_authority_facts(raw_clause, en_clause)
+            except Exception:
+                return None
+            if (facts.get("pose") or facts.get("scenario")
+                    or not facts.get("body")
+                    or self._explicit_viewpoint_request(raw_clause, en_clause)):
+                return None
+            subjects = self._subject_queries(raw_clause, en_clause)
+            subject = subjects[0].casefold() if subjects else ""
+            target = self._requested_removal_target(
+                raw_clause, en_clause).casefold()
+            direction = str(facts.get("body_direction") or "").strip().lower()
+            signature = (subject, target, direction)
+            if signature in seen:
+                continue
+            seen.add(signature)
+            plans.append({
+                "raw": raw_clause, "en": en_clause,
+                "subject": subject, "target": target,
+                "direction": direction,
+            })
+        if len(plans) < 2:
+            return None
+        return plans
+
     @staticmethod
     def _head_only_plan(analysis: Dict, mask_target: str, body_transform: bool,
                         cloth_mask_rejected: bool, high_structural: bool) -> bool:
@@ -10030,6 +10080,7 @@ class ImgEditorManager:
         cancel_check=None,
         _compound_depth: int = 0,
         _compound_region_hint: str = "",
+        _composed_clause: bool = False,
         _source_clause: str = "",
         selection_analysis=None,
         selected_region_ids=None,
@@ -10624,6 +10675,141 @@ class ImgEditorManager:
                 f"POV no aplicado: {camera_message}. "
                 "Se conserva el ángulo original."
             ), None
+
+        # v5.1579 — compuesto corporal por cláusulas: cada cláusula con
+        # firma medida propia (sujeto x objetivo x dirección) se ejecuta
+        # SOLA por su ruta natural, encadenando la imagen, como hacía el
+        # usuario a mano («una a una sí va», sesión 2026-12-15 13:41).
+        # El pase único anterior metía la instrucción completa en el
+        # recorte de UN sujeto: el prompt local solo nombraba el primer
+        # objetivo (medido v5.1285: nombrar más repinta el objeto), la
+        # cláusula de otra persona se pegaba por la silueta ajena
+        # (1797339778) y las retiradas múltiples no quitaban nada
+        # (1797340439/0840). Profundidad 0 + cláusula en su idioma
+        # original: la pasada anidada ES la petición manual equivalente
+        # (misma traducción, misma ruta descrita/global); la guarda
+        # `_composed_clause` impide recomponer. Cada cláusula conserva
+        # su tope de pasadas de la petición (mismo criterio que las
+        # zonas divididas en v5.1562), vía el presupuesto compartido.
+        if (_compound_depth == 0 and not _composed_clause
+                and mask_image is None and prompt and prompt_raw
+                and (engine == "qwen_edit" or auto_requested)
+                and not explicit_viewpoint_request
+                and not quality_only and quality_style != "solo_mejora"
+                and not (quality_hybrid and quality_use_generative is True)):
+            _clause_plans = self._described_clause_plans(prompt_raw, prompt)
+            if _clause_plans:
+                current = img
+                completed = 0
+                clause_warnings = []
+                last_mask = None
+                if isinstance(pass_budget, dict):
+                    pass_budget["max"] = int(
+                        pass_budget.get("max", max_passes)) + (
+                            (len(_clause_plans) - 1) * max_passes)
+                print(
+                    "[ImgEditor] Composición por cláusulas: "
+                    f"{len(_clause_plans)} pasadas (una por cláusula medida): "
+                    + ", ".join(
+                        f"«{p['en']}» (sujeto={p['subject'] or '—'}, "
+                        f"objetivo={p['target'] or '—'}, "
+                        f"dir={p['direction'] or '—'})"
+                        for p in _clause_plans),
+                    flush=True,
+                )
+                for clause_index, _plan in enumerate(_clause_plans, 1):
+                    if cancel_check and cancel_check():
+                        return (
+                            (current if completed else None),
+                            "Cancelado", last_mask,
+                        )
+                    edited, clause_msg, clause_mask = self.generate_intelligent(
+                        image=current, prompt=_plan["raw"],
+                        negative_prompt=negative_prompt,
+                        num_inference_steps=num_inference_steps,
+                        guidance_scale=guidance_scale, seed=seed,
+                        use_rewriter=use_rewriter, use_semantic=use_semantic,
+                        ref_metadata=ref_metadata, engine=engine,
+                        enhance_faces=False, lora_name=lora_name,
+                        lora_strength=lora_strength, denoise=denoise,
+                        progress_callback=progress_callback, auto_upscale=False,
+                        quality_mode=False, enhance_tier=enhance_tier,
+                        face_preserve=face_preserve, cancel_check=cancel_check,
+                        scope_hint=scope_hint,
+                        _compound_depth=0, _composed_clause=True,
+                        _source_clause=_plan["raw"],
+                    )
+                    clause_compliance = self._last_instruction_compliance
+                    if edited is None:
+                        if str(clause_msg) == "Cancelado":
+                            return (
+                                (current if completed else None),
+                                "Cancelado", last_mask,
+                            )
+                        clause_warnings.append(
+                            f"cláusula {clause_index} no ejecutada: {clause_msg}")
+                        print(
+                            "[ImgEditor] Composición: cláusula "
+                            f"{clause_index} sin resultado ({clause_msg}); "
+                            "se sigue con las demás",
+                            flush=True,
+                        )
+                        continue
+                    if str(clause_msg).startswith("Omitida:"):
+                        clause_warnings.append(
+                            f"cláusula {clause_index} omitida: {clause_msg}")
+                        continue
+                    current, last_mask = edited, clause_mask
+                    completed += 1
+                    try:
+                        from roop.img_editor.selected_region_edit import (
+                            _note_reports_residual_failure,
+                        )
+                        _residual = _note_reports_residual_failure(
+                            str(clause_msg))
+                    except Exception:
+                        _residual = False
+                    if _residual or (
+                            isinstance(clause_compliance, dict)
+                            and clause_compliance.get("compliant") is False):
+                        clause_warnings.append(
+                            f"cláusula {clause_index} sin cumplimiento confirmado")
+                    print(
+                        "[ImgEditor] Composición: cláusula "
+                        f"{clause_index}/{len(_clause_plans)} aplicada "
+                        f"(«{_plan['raw']}»)",
+                        flush=True,
+                    )
+                if completed:
+                    note = (
+                        f"Composición por cláusulas "
+                        f"({completed}/{len(_clause_plans)}): una pasada "
+                        "por cláusula sobre su sujeto/objetivo medido"
+                    )
+                    if clause_warnings:
+                        note += " | " + " | ".join(clause_warnings)
+                    try:
+                        from roop.img_editor.instruction_verifier import (
+                            get_instruction_verifier,
+                        )
+                        verification = get_instruction_verifier().verify(
+                            current, prompt)
+                        self._last_instruction_compliance = verification
+                        if verification.get("compliant") is False:
+                            note += " | Verificación del conjunto: no confirmada"
+                    except Exception as verify_error:
+                        print(
+                            "[ImgEditor] Verificación del conjunto "
+                            f"omitida: {verify_error}",
+                            flush=True,
+                        )
+                    return current, note, last_mask
+                print(
+                    "[ImgEditor] Composición sin ninguna cláusula "
+                    "ejecutada: se continúa con la instrucción completa "
+                    "por la ruta normal",
+                    flush=True,
+                )
 
         # v5.1244 — un cambio corporal sin postura ni cámara nombra a alguien.
         # El router global reinterpretaba el marco entero (log 00:48:
@@ -13459,20 +13645,35 @@ class ImgEditorManager:
                                     clause_warnings.append(f"cláusula {clause_index}: {part}")
                             current, last_mask = edited, clause_mask
                             completed += 1
-                        note = f"Edición localizada de {completed}/{len(aligned)} regiones completada"
-                        if skipped:
-                            note += f" | {len(skipped)} región(es) sin máscara segura, conservadas sin cambios"
-                        if clause_warnings:
-                            note += " | " + " | ".join(clause_warnings)
-                        try:
-                            from roop.img_editor.instruction_verifier import get_instruction_verifier
-                            verification = get_instruction_verifier().verify(current, prompt_pre_rewrite)
-                            self._last_instruction_compliance = verification
-                            if verification.get("compliant") is False:
-                                note += " | Verificación del conjunto: no confirmada"
-                        except Exception as verify_error:
-                            print(f"[ImgEditor] Verificación del conjunto omitida: {verify_error}", flush=True)
-                        return current, note, last_mask
+                        if completed == 0:
+                            # v5.1578 — ninguna clausula se ejecuto (todas
+                            # omitidas sin mascara segura): devolver la foto
+                            # intacta como si fuera el resultado es un no-op
+                            # silencioso. Medido 2026-12-15 13:21 («mas delgada
+                            # y top sin manga»): ambas subediciones omitidas y
+                            # cero generaciones. La instruccion completa sigue
+                            # por la ruta normal, que decide con su sujeto.
+                            print(
+                                "[ImgEditor] Plan multi-región sin ninguna "
+                                "cláusula ejecutada: se continúa con la "
+                                "instrucción completa por la ruta normal",
+                                flush=True,
+                            )
+                        else:
+                            note = f"Edición localizada de {completed}/{len(aligned)} regiones completada"
+                            if skipped:
+                                note += f" | {len(skipped)} región(es) sin máscara segura, conservadas sin cambios"
+                            if clause_warnings:
+                                note += " | " + " | ".join(clause_warnings)
+                            try:
+                                from roop.img_editor.instruction_verifier import get_instruction_verifier
+                                verification = get_instruction_verifier().verify(current, prompt_pre_rewrite)
+                                self._last_instruction_compliance = verification
+                                if verification.get("compliant") is False:
+                                    note += " | Verificación del conjunto: no confirmada"
+                            except Exception as verify_error:
+                                print(f"[ImgEditor] Verificación del conjunto omitida: {verify_error}", flush=True)
+                            return current, note, last_mask
                     if len(rw_regions) >= 2:
                         # The small rewriter sometimes labels an appearance
                         # attribute as a second visual region ("man", "bald").

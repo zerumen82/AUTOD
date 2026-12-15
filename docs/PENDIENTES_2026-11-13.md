@@ -1,6 +1,27 @@
 # Pendientes — Image Editor y selector «Tipo de edición» (2026-11-13)
 
-## Estado vigente 2026-12-15 - v5.1577
+## Estado vigente 2026-12-15 - v5.1579
+
+v5.1579: compuesto corporal por cláusulas (opción C). Sesión 13:41
+revisada: juntas fallaban (ropa interior perdida en 9052, bikini de la
+mujer pegado por la silueta de la niña en 9778, retiradas múltiples sin
+efecto en 0439/0840) y sola cada cláusula sí iba. Ahora cada cláusula con
+firma medida distinta (sujeto × objetivo × dirección) se ejecuta sola
+por su ruta natural, encadenando la imagen, con su tope de pasadas.
+Probe nuevo PASS + gate 14/14. Pendiente: reiniciar la UI (sigue en
+v5.1578 en memoria) y repetir los compuestos de la sesión 13:41 con
+veredicto visual; sin declarar ninguna categoría resuelta.
+
+v5.1578: la zona de un objetivo local puede ser de otra persona (medido:
+«sleeves» 100 % sobre el hombre, 0 % sobre la mujer nombrada) y aun así se
+confirmaba. Ahora los componentes mayoritariamente ajenos se descartan
+(config, 0,5); lo que cuelga fuera de la silueta se conserva. Y un plan
+compuesto sin ninguna cláusula ejecutada ya no devuelve la foto intacta:
+sigue la instrucción completa por la ruta normal. Gate 14/14. Pendiente:
+reiniciar la UI (sigue en v5.1577 en memoria), repetir «top sin mangas»,
+el compuesto de delgadez/top y el añadido de persona; veredictos visuales
+sin declarar. «Que la foto parezca actual» mide cero ejes en español:
+iría a régimen global sin ancla (regenera todo, con deriva).
 
 v5.1577: revisión de la sesión 11:29. «sin medias» y el perfil, bien; «sin
 zapatos» visualmente bien pero con veredicto negativo (pies cubiertos por la

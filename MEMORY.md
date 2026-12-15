@@ -1,4 +1,89 @@
-# AutoAuto — estado vigente v5.1577 (2026-12-15)
+# AutoAuto — estado vigente v5.1579 (2026-12-15)
+
+## 2026-12-15 — v5.1579: compuesto corporal por cláusulas (una pasada por cláusula medida)
+
+Sesión 13:41 (v5.1578): 8 peticiones revisadas contra log e imágenes.
+«Una a una sí va» (usuario): cada cláusula sola ejecutaba su ruta natural;
+juntas, en una sola zona, perdían cláusulas o pegaban dos personas.
+
+- 9052 «sin zapatos + ropa interior»: la zona fue solo «shoes»; el prompt
+  local nombra UN objetivo (v5.1285) y la cláusula de ropa interior nunca
+  entró en ninguna pasada sobre su zona (direcciones mezcladas).
+- 9778 «niña sin ropa + mujer bikini»: instrucción completa en el recorte
+  de la niña; el bikini de la mujer se pegó por la silueta de ella
+  (solape real de sujetos medido en probe: 7,63 % en la foto de la sesión;
+  la aceptación fue por piel 30 %→90 %, sin medir la costura).
+- 0439/0840: retiradas múltiples en un recorte no quitaron nada (residual
+  103–123 %); la misma orden sola por ruta global sí (0618, tutu fuera).
+- «zapatillas→slippers» (Marian): no rompió 1149 por casualidad (CLIPSeg
+  localizó el calzado pese al sustantivo); sin cambio de traducción.
+
+Corrección (opción C aprobada por el usuario): `_described_clause_plans`
+en img_editor_manager.py — firma por cláusula = sujeto visual
+(`_subject_queries`) × objetivo gramatical (`_requested_removal_target`)
+× dirección corporal (`_prompt_authority_facts`), todo medido con helpers
+existentes, sin listas — y bloque de composición en
+`_generate_intelligent` antes de la ruta descrita: cada cláusula con firma
+distinta se ejecuta SOLA en su idioma original (misma traducción y ruta
+que pedirla a mano), encadenando la imagen, con su propio tope de pasadas
+(presupuesto compartido + (n−1)×`max_passes`, criterio v5.1562). Guarda
+`_composed_clause` contra recomposición; si ninguna cláusula ejecuta,
+sigue la ruta normal intacta (v5.1578). Prompting: cada pasada recibe
+solo su cláusula (prompt local con un objetivo; ya no se omite el sufijo
+por la dirección de OTRA cláusula). No componen: una cláusula, objetos
+coordinados, cláusula repetida idéntica y pose/escena/viewpoint.
+
+Probe `diagnostics/probe_editor_compound_compose_20261215.py` PASS (los 4
+compuestos reales de la sesión con firmas distintas, prompting sin fuga
+de objetivos, 4 no-composiciones, sujetos reales niña/mujer disjuntos
+7,63 %); gate **14/14 exit 0** (logs/regressions_v51579_20261215.txt; dos
+probes exigen `PYTHONPATH=.`); Ruff/py_compile PASS. Sin PASS visual:
+pendiente reiniciar la UI (la sesión 13:41 sigue en v5.1578 en memoria) y
+repetir los compuestos con veredicto del usuario.
+
+## 2026-12-15 — v5.1578: objetivo de otra persona descartado y compuesto sin ejecutar ya no devuelve la foto intacta
+
+Sesión 13:06 (v5.1577): «los dos últimos no hizo nada». Medidas:
+
+- **«sin zapatos y sin medias» (edit_1797337105):** la zona «shoes and
+  stockings» medida a foto completa cae en la parte baja izquierda (hombre):
+  ∩mujer = 0,00, ∩hombre = 0,52 (probe CPU). Las medias de red de ella nunca
+  estuvieron en la zona; el motor apenas cambió nada útil.
+- **«top sin mangas» suelto (edit_1797337429):** «sleeves» = 4612 px con
+  bbox (56,62)-(123,163), **100 % sobre el hombre, 0 % sobre la mujer** — la
+  zona confirmada era de otra persona (su camisa azul de manga larga).
+- **Compuesto «más delgada y top sin manga»:** el splitter lo partió en dos
+  cláusulas y AMBAS se omitieron (región = sujeto entero rechazada como
+  «no atributo local», solape/tamaño 1,00/1,00; región heredada = texto de la
+  cláusula tokenizado en palabras sueltas). Cero generaciones; se devolvió
+  la foto intacta sin generar.
+
+Correcciones (generales, sin listas de palabras):
+
+1. `_drop_wrong_person_components` (selected_region_edit.py): descarta los
+   componentes del objetivo local que caen ≥
+   `wrong_person_component_fraction` (0,5, config) sobre otra persona
+   (persona genérica − sujeto dilatado 3 %) tocando <5 % a la sujeto. Lo que
+   cuelga fuera de la silueta sin ser otra persona se conserva (v5.1549
+   intacto). Sin zona tras el descarte, manda la medición sobre la propia
+   sujeto. Probe `diagnostics/probe_editor_wrong_person_20261215.py` PASS
+   (sintético + foto real: sleeves 4612→0; combinado también ajeno 4462→0).
+2. Bucle compuesto (img_editor_manager.py): si ninguna cláusula se ejecutó,
+   ya no se devuelve la foto intacta: se continúa con la instrucción
+   completa por la ruta normal.
+
+Gate **14/14 exit 0** (logs/regressions_v51578_20261215.txt); Ruff/py_compile
+PASS; JSON válido. Sin commit todavía de v5.1578 (9b062a7 quedó pusheado con
+v5.1577). La UI en marcha sigue en v5.1577 en memoria.
+
+Medido para «que la foto parezca actual» (pregunta del usuario): en español
+mide **cero en todos los ejes** → caería en «señal semántica CERO», régimen
+fuerte global sin ancla (mag 0,90): se regenera la foto entera (ropa, pelo,
+fondo, calidad) con deriva de identidad y sin zona medible; el realineado de
+color v5.1575 sí se aplicaría. En inglés mide attribute 0,35. La variante
+concreta («ropa moderna…») mide attribute 0,15 y aun así se parte en
+«…ropa moderna / peinado actual»: los fragmentos NO de adición siguen
+partiéndose; los caza la red de seguridad del punto 2 solo si se omiten.
 
 ## 2026-12-15 — v5.1577: «añade …, de rodillas un hombre calvo» ya no se parte en dos; revisión de la sesión 11:29
 
