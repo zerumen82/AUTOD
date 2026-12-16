@@ -1,4 +1,51 @@
-# AutoAuto — estado vigente v5.1590 (2026-12-15)
+# AutoAuto — estado vigente v5.1591 (2026-12-16)
+
+## 2026-12-16 — v5.1591: revisión de logs 22:42/madrugada — tres correcciones medidas
+
+Sesiones revisadas: `ui_start_20261215_224252.log` (Editor ×5, Mejorar
+fotos con lote de 37, FaceSwap) y lotes `process_20261215_234323` (140
+fotos) / `process_20261216_000320` (77 fotos).
+
+- **Mejorar fotos — la selección manual se ignoraba con Autopilot.**
+  Medido en disco: las únicas salidas en `UPSCALED` de la noche llevan
+  firma `dn-sh-rf-db` (Archivo), no Hiperrealista, pese a usuario marcar
+  Autopilot y seleccionar Hiperrealista: `should_use_recommended_preset`
+  devolvía True con autopilot y la recomendación sustituía la elección.
+  Corrección: `accumulated_presets` manda sobre Autopilot en
+  `should_use_recommended_preset` (vista previa y lote), se aplica la
+  receta guardada exacta (grano/escala del preset, como promete la UI) y
+  el estado ya no anuncia la recomendación como aplicada.
+- **FaceSwap — caras reales descartadas por bbox ajustado.** Los 24
+  descartes «Landmarks fuera del bbox» de ambos lotes son det 0,73–0,92
+  (caras reales, perfiles). `_filter_false_positive_faces` ahora, con
+  det≥0,50 y kps/bbox finitos válidos, EXPANDE el bbox a la unión con los
+  landmarks en vez de descartar (kps intactos, sin deformar); det<0,50 y
+  kps no finitos siguen descartando. Contrato del probe de guardia
+  actualizado (`filter_high_confidence_expands_bbox`, 10/10 PASS).
+- **Image Editor — fragmento sin sujeto medía sujeto-basura.** Sesión
+  22:42, «SIN ZAPATOS Y SIN MEDIAS EN LAS PIERNAS»: la 2ª cláusula medía
+  sujeto «without stockings in her» y su pasada anidada recibía el
+  fragmento pelado. `_described_clause_plans` ahora hereda el sujeto de
+  la cláusula anterior cuando el fragmento no nombra sujeto propio (sin
+  prefijo ante predicado ni determinante inicial) vía `_attach_subject`;
+  con sujeto propio («y el hombre…») nunca hereda. Las 3 poses
+  «piernas abiertas» costaron 3 intentos del modelo (el VLM dio positivo
+  en las dos primeras y negativo en la tercera, que visualmente sí se
+  ejecutó): sin cambio de código por esa ruta, el candidato se conserva
+  sin repetir a ciegas como hasta ahora.
+- **Limitador de grano (aclaración, sin cambio):** `_limit_photo_flat_noise`
+  (ProcessMgr, `photo_flat_noise_max_gain=1.3` en config) entró en
+  v5.1492/v5.1497 sin toggle en la UI; no descarta caras, solo topa la
+  ganancia de detalle en zonas lisas que añaden afilado/enhancer a ≤1,3×
+  la línea base del swap crudo. Pendiente de decisión del usuario si se
+  mantiene, se sube el techo o se desactiva.
+
+Probe `diagnostics/probe_v1591_log_fixes_20261216.py` PASS (14 checks);
+puertas: `probe_faceswap_landmark_bbox_guard` 10/10,
+`probe_editor_compound_compose_20261215` PASS,
+`probe_enhance_autopilot_norms_20261215` PASS. Sin PASS visual nuevo:
+pendiente que el usuario repita con Autopilot+Hiperrealista y un lote
+FaceSwap y juzgue las salidas.
 
 ## 2026-12-15 — v5.1590: sin pasadas sobre micro-respaldos (objetivo en otra persona)
 

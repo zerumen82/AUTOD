@@ -5682,6 +5682,16 @@ class ImgEditorManager:
         y dirección corporal (`_prompt_authority_facts`). Dos cláusulas
         con la misma firma son la misma edición. Devuelve None cuando
         no hay composición que ejecutar.
+
+        v5.1591 — un fragmento tras la conjunción que NO nombra sujeto
+        propio (sin prefijo ante predicado ni determinante inicial; medido
+        2026-12-15 22:42: «SIN MEDIAS EN LAS PIERNAS» medía de sujeto-basura
+        «without stockings in her») comparte el sujeto de la cláusula
+        anterior, como en la gramática de la propia instrucción: la firma
+        usa ese sujeto y la pasada anidada recibe el fragmento con la
+        persona adjunta (`_attach_subject`), en vez del fragmento pelado.
+        Una cláusula con sujeto propio («y el hombre debe ir sin camisa»)
+        nunca hereda.
         """
         en_clauses = self._split_compound_instruction(instruction or "")
         es_clauses = self._split_compound_instruction(raw_prompt or "")
@@ -5689,6 +5699,9 @@ class ImgEditorManager:
             return None
         plans = []
         seen = set()
+        _prev_subject = ""
+        _prev_en_display = ""
+        _prev_raw_display = ""
         for raw_clause, en_clause in zip(es_clauses, en_clauses):
             try:
                 facts = self._prompt_authority_facts(raw_clause, en_clause)
@@ -5721,6 +5734,23 @@ class ImgEditorManager:
                     return None
             subjects = self._subject_queries(raw_clause, en_clause)
             subject = subjects[0].casefold() if subjects else ""
+            # v5.1591 — herencia gramatical del sujeto anterior cuando el
+            # fragmento no nombra sujeto propio (sin prefijo ante el
+            # predicado y sin determinante inicial). El sujeto medido en
+            # ese caso es el respaldo de ≤4 tokens del propio fragmento
+            # («without stockings in her»), no una persona.
+            _preds = list(self._PREDICATE_RE.finditer(en_clause))
+            _pred_prefix = en_clause[:_preds[0].start()].strip(" ,.;") if _preds else ""
+            _lead = self._determiner_phrases(en_clause)
+            _starts_det = bool(
+                _lead and en_clause.strip().lower().startswith(_lead[0].lower()))
+            _own_subject = bool(_pred_prefix) or _starts_det
+            raw_pass, en_pass = raw_clause, en_clause
+            if not _own_subject and _prev_subject:
+                subject = _prev_subject
+                en_pass = self._attach_subject(en_clause, _prev_en_display)
+                if _prev_raw_display:
+                    raw_pass = self._attach_subject(raw_clause, _prev_raw_display)
             target = (self._requested_removal_target(raw_clause, en_clause)
                       or self._extract_addition_target(en_clause)
                       or self._extract_addition_target(raw_clause)).casefold()
@@ -5730,10 +5760,15 @@ class ImgEditorManager:
                 continue
             seen.add(signature)
             plans.append({
-                "raw": raw_clause, "en": en_clause,
+                "raw": raw_pass, "en": en_pass,
                 "subject": subject, "target": target,
                 "direction": direction,
             })
+            if _own_subject and subject:
+                _prev_subject = subject
+                _prev_en_display = subjects[0] if subjects else subject
+                _raw_subjects = self._visual_subject_descriptions(raw_clause)
+                _prev_raw_display = _raw_subjects[0] if _raw_subjects else ""
         if len(plans) < 2:
             return None
         return plans

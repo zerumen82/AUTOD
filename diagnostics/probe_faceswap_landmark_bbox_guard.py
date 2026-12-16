@@ -199,11 +199,20 @@ def later_valid_reference():
     assert instance._align_reject_active is False
 
 
-def filter_high_confidence_invalid():
+def filter_high_confidence_expands_bbox():
+    # v5.1591 — contrato nuevo (medido 2026-12-15/16: 24 descartes reales,
+    # TODOS det 0,73-0,92, por landmark fuera incluso del margen relajado):
+    # con det>=0.50 la detección se CONSERVA expandiendo el bbox a la unión
+    # con los landmarks finitos, en vez de descartar la cara. det<0.50 con
+    # los mismos puntos sigue descartándose (zona de falsos positivos).
     bad, good = face(), good_face()
     kept = filter_faces([bad, good])
-    assert len(kept) == 1 and kept[0] is good, "high detector score bypassed coordinate containment"
-    assert not face_module._has_face_geometry(bad)
+    assert len(kept) == 2 and kept[0] is bad and kept[1] is good, "high-confidence face with tight bbox was discarded"
+    assert config_module.landmarks_fit_bbox(bad.kps, bad.bbox), "expanded bbox does not contain landmarks"
+    assert face_module._has_face_geometry(bad), "expanded face should pass geometry vs its union bbox"
+    low = face()
+    low.det_score = 0.3
+    assert filter_faces([low]) == [], "low-confidence out-of-bbox detection was kept"
 
 
 def alignment_invalid():
@@ -235,9 +244,9 @@ def rotated_controls():
 results = []
 for test in (shared_shape_and_config, swap_gate, clamp_recovers_slightly_out_photo, clamp_rejects_far_out_photo,
              validation_error_stops_swap, saved_reference_rejected, later_valid_reference,
-             filter_high_confidence_invalid, alignment_invalid, rotated_controls):
+             filter_high_confidence_expands_bbox, alignment_invalid, rotated_controls):
     try:
-        if BASELINE and test in (shared_shape_and_config, validation_error_stops_swap, filter_high_confidence_invalid):
+        if BASELINE and test in (shared_shape_and_config, validation_error_stops_swap, filter_high_confidence_expands_bbox):
             row = {"test": test.__name__, "pass": None,
                    "status": "SKIP", "reason": "new shared helper / named filter unavailable in HEAD"}
         else:

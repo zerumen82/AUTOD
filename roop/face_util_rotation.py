@@ -59,7 +59,10 @@ def calculate_iou(bbox1, bbox2):
 def _filter_false_positive_faces(faces: List[Face]) -> List[Face]:
     """v5.1054b: Elimina detecciones sin geometría anatómica (falsos positivos de
     RetinaFace en baja calidad: texto, manos, objetos, ruido de compresión).
-    La contención de landmarks en su bbox se exige a cualquier confianza.
+    La contención de landmarks en su bbox se exige a cualquier confianza,
+    salvo v5.1591: con det>=0.50 y landmarks fuera incluso del margen
+    relajado ya no se descarta la cara real; se expande el bbox a la unión
+    con los landmarks finitos (det<0.50 sí sigue descartando).
     El gate anatómico restante SOLO se aplica a det<0.50. Con det>=0.50 la
     confianza del detector es alta = cara real aunque los kps parezcan "invertidos"
     (en perfiles detectados vía pasada rotada 90/270 el orden horizontal le/re queda
@@ -94,6 +97,35 @@ def _filter_false_positive_faces(faces: List[Face]) -> List[Face]:
                 ):
                     kept.append(f)
                     continue
+                # v5.1591 — det alta con landmarks fuera incluso del
+                # margen relajado: medido 2026-12-15 en lotes reales
+                # (24 descartes, TODOS det 0,73-0,92; perfiles donde la
+                # caja queda ajustada y la nariz/oreja cae fuera). No se
+                # descarta una cara real: se EXPANDE el bbox a la unión
+                # con los landmarks (la alineación usa los kps; los gates
+                # estrictos posteriores ya pasan con la caja expandida).
+                # det<0.50 sigue descartando (zona de falsos positivos).
+                _bbox = getattr(f, 'bbox', None)
+                if (det >= 0.50 and _bbox is not None
+                        and len(np.asarray(_bbox)) >= 4
+                        and np.isfinite(kps_arr).all()
+                        and np.isfinite(np.asarray(_bbox, dtype=np.float32)).all()):
+                    try:
+                        _b = np.asarray(_bbox, dtype=np.float32)
+                        if float(_b[2] - _b[0]) <= 0 or float(_b[3] - _b[1]) <= 0:
+                            raise ValueError("bbox degenerado")
+                        _expanded = np.array([
+                            min(float(_b[0]), float(kps_arr[:, 0].min())),
+                            min(float(_b[1]), float(kps_arr[:, 1].min())),
+                            max(float(_b[2]), float(kps_arr[:, 0].max())),
+                            max(float(_b[3]), float(kps_arr[:, 1].max())),
+                        ], dtype=np.float32)
+                        f.bbox = _expanded
+                        print(f"[FACE] Bbox expandido a landmarks (det={det:.2f}); detección conservada")
+                        kept.append(f)
+                        continue
+                    except Exception:
+                        pass
                 print(f"[FACE] Landmarks fuera del bbox (det={det:.2f}); detección descartada")
                 continue
             if det >= 0.50:

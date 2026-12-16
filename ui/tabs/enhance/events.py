@@ -567,10 +567,14 @@ def wire_events(ui_components):
                 before, effective, return_notes=True, source_path=path if full_preview else None,
             )
             status = _status_line(path.name, effective, full_preview)
-            if automatic:
-                status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
-            elif apply_recommendation:
-                status += f" · Preset auto-aplicado: «{_recommendation_for_path(path)['preset']}»"
+            if apply_recommendation:
+                _label = "Autopilot" if automatic else "Preset auto-aplicado"
+                status += f" · {_label}: «{_recommendation_for_path(path)['preset']}»"
+            elif settings.get("accumulated_presets"):
+                # v5.1591: la elección manual manda sobre Autopilot; no
+                # anunciar la recomendación como si se hubiera aplicado.
+                status += (" · Preset manual respetado (Autopilot no lo sustituye): «"
+                           + " + ".join(settings["accumulated_presets"]) + "»")
             if notes:
                 status = f"{status}\n\n{notes}"
             recommendation = _recommendation_line(path, applied=apply_recommendation)
@@ -637,10 +641,14 @@ def wire_events(ui_components):
                 before, effective, return_notes=True, source_path=path if full_preview else None,
             )
             status = _status_line(path.name, effective, full_preview)
-            if automatic:
-                status += f" · Autopilot: «{_recommendation_for_path(path)['preset']}»"
-            elif apply_recommendation:
-                status += f" · Preset auto-aplicado: «{_recommendation_for_path(path)['preset']}»"
+            if apply_recommendation:
+                _label = "Autopilot" if automatic else "Preset auto-aplicado"
+                status += f" · {_label}: «{_recommendation_for_path(path)['preset']}»"
+            elif settings.get("accumulated_presets"):
+                # v5.1591: la elección manual manda sobre Autopilot; no
+                # anunciar la recomendación como si se hubiera aplicado.
+                status += (" · Preset manual respetado (Autopilot no lo sustituye): «"
+                           + " + ".join(settings["accumulated_presets"]) + "»")
             if notes:
                 status = f"{status}\n\n{notes}"
             recommendation = _recommendation_line(path, applied=apply_recommendation)

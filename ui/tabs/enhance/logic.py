@@ -1116,11 +1116,19 @@ def recommend_preset(image: Image.Image, preset_catalog: Optional[Dict[str, Any]
 
 
 def should_use_recommended_preset(settings: Dict[str, Any], autopilot: bool = False) -> bool:
-    """Use a per-image recommendation for Autopilot or untouched defaults."""
-    if autopilot:
-        return True
+    """Use a per-image recommendation for Autopilot or untouched defaults.
+
+    v5.1591 — una elección manual explícita (`accumulated_presets`) manda
+    incluso con Autopilot marcado: se aplica la receta guardada tal cual,
+    incluidos grano y escala (así lo promete la propia UI). Medido en
+    outputs reales 2026-12-15: con Autopilot activo, seleccionar
+    «Hiperrealista» producía salidas de «Archivo» (`dn-sh-rf-db`) en
+    `UPSCALED`; la recomendación sustituía silenciosamente la elección.
+    """
     if settings.get("accumulated_presets"):
         return False
+    if autopilot:
+        return True
 
     defaults = load_enhance_config().get("default_slider_values", {})
     keys = (
