@@ -109,7 +109,8 @@ def test_editor():
               f"sujeto2={plans[1]['subject']!r}")
         check("pasada anidada del fragmento lleva la persona adjunta",
               "mujer" in plans[1]["raw"].casefold()
-              and "medias" in plans[1]["raw"].casefold(),
+              and "medias" in plans[1]["raw"].casefold()
+              and " must " not in plans[1]["raw"],
               f"raw2={plans[1]['raw']!r}")
         check("objetivo del fragmento intacto",
               plans[1]["target"] == "stockings in her legs",

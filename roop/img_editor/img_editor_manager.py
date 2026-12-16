@@ -5748,9 +5748,13 @@ class ImgEditorManager:
             raw_pass, en_pass = raw_clause, en_clause
             if not _own_subject and _prev_subject:
                 subject = _prev_subject
-                en_pass = self._attach_subject(en_clause, _prev_en_display)
-                if _prev_raw_display:
-                    raw_pass = self._attach_subject(raw_clause, _prev_raw_display)
+                # v5.1591 — prefijo neutro: solo anteponer el sujeto
+                # nombrado. Evita "must without..." / mezcla ES-EN que
+                # producía _attach_subject sobre un fragmento sin verbo.
+                _en_name = _prev_en_display or _prev_subject
+                _raw_name = _prev_raw_display or _prev_subject
+                en_pass = f"{_en_name} {en_clause}".strip()
+                raw_pass = f"{_raw_name} {raw_clause}".strip()
             target = (self._requested_removal_target(raw_clause, en_clause)
                       or self._extract_addition_target(en_clause)
                       or self._extract_addition_target(raw_clause)).casefold()
