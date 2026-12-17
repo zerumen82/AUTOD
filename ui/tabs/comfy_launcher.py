@@ -13,6 +13,18 @@ import requests
 from typing import Tuple, Optional
 from roop.utils import get_vram_gb
 
+
+def _hidden_run_kwargs(kwargs=None):
+    """Evita ventanas consola flash en Windows (taskkill/wmic/netstat)."""
+    out = dict(kwargs or {})
+    if sys.platform == "win32":
+        out.setdefault("creationflags", subprocess.CREATE_NO_WINDOW)
+        si = subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 0
+        out.setdefault("startupinfo", si)
+    return out
+
 # Puerto por defecto
 DEFAULT_PORTS = [8188, 8189]
 # v5.1095: NUESTRO ComfyUI va FIJO en 8188 (con nodos GGUF del venv propio).
@@ -123,18 +135,12 @@ def _force_kill_pid(pid, use_tree=True):
 
     if not killed and sys.platform == "win32":
         try:
-            flag = "/T /F" if use_tree else "/F"
-            run_kwargs = dict(
-                shell=True,
-                capture_output=True,
-                text=True,
-                timeout=10,
-            )
-            if sys.platform == "win32":
-                run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            cmd = ["taskkill", "/PID", pid_str, "/F"]
+            if use_tree:
+                cmd.insert(1, "/T")
             res = subprocess.run(
-                f"taskkill {flag} /PID {pid_str}",
-                **run_kwargs,
+                cmd,
+                **_hidden_run_kwargs(dict(shell=False, capture_output=True, text=True, timeout=10)),
             )
             killed = res.returncode == 0
         except Exception:
@@ -163,18 +169,17 @@ def kill_process_on_port(port: int) -> bool:
     
     try:
         if sys.platform == "win32":
-            run_kwargs = dict(shell=True, capture_output=True, text=True, timeout=10)
-            if sys.platform == "win32":
-                run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
             result = subprocess.run(
-                f"netstat -ano | findstr :{port}",
-                **run_kwargs,
+                ["netstat", "-ano"],
+                **_hidden_run_kwargs(dict(shell=False, capture_output=True, text=True, timeout=10)),
             )
-            print(f"[ComfyLauncher] netstat output:\n{result.stdout}")
+            port_token = f":{port}"
+            filtered = [ln for ln in (result.stdout or "").splitlines() if port_token in ln]
+            print(f"[ComfyLauncher] netstat output:\n" + "\n".join(filtered))
             
             listening_pids = []
-            for line in result.stdout.split('\n'):
-                if 'LISTENING' in line:
+            for line in filtered:
+                if 'LISTENING' in line.upper():
                     parts = line.split()
                     for part in reversed(parts):
                         if part.strip().isdigit():
@@ -554,12 +559,9 @@ def _find_orphan_comfy_pids():
             # Get full command line to match ComfyUI specifically
             for exe in ('python.exe', 'pythonw.exe'):
                 try:
-                    run_kwargs = dict(shell=True, capture_output=True, text=True, timeout=8)
-                    if sys.platform == "win32":
-                        run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
                     res = subprocess.run(
-                        f'wmic process where "name=\'{exe}\'" get ProcessId,CommandLine /format:csv',
-                        **run_kwargs,
+                        ["wmic", "process", "where", f"name='{exe}'", "get", "ProcessId,CommandLine", "/format:csv"],
+                        **_hidden_run_kwargs(dict(shell=False, capture_output=True, text=True, timeout=8)),
                     )
                     for line in (res.stdout or "").splitlines():
                         low = line.lower()

@@ -529,9 +529,9 @@ def wire_events(ui_comp):
 
     logic.apply_optimal_faceswap_defaults()
 
-    # Warmup: precargar FaceAnalysis al iniciar la pestaña
+    # Warmup: precargar FaceAnalysis en background para no bloquear la UI
     try:
-        _warmup_face_analyser_async()
+        threading.Thread(target=_warmup_face_analyser_async, daemon=True, name="FaceWarmup").start()
     except Exception as e:
         print(f"[FaceSwap] Warmup error: {e}")
     

@@ -18,7 +18,7 @@ def _resolve_log_path() -> str:
     return ""
 
 
-def _tail_text(path: str, max_lines: int = 1500, max_bytes: int = 300_000) -> str:
+def _tail_text(path: str, max_lines: int = 1200, max_bytes: int = 200_000) -> str:
     if not path or not os.path.isfile(path):
         return ""
     try:
@@ -38,26 +38,49 @@ def _tail_text(path: str, max_lines: int = 1500, max_bytes: int = 300_000) -> st
         return f"(no se pudo leer la consola: {e})"
 
 
-def _read_console():
+def _read_console_force():
     return _tail_text(_resolve_log_path())
 
 
 def console_tab():
     with gr.Tab("Consola") as tab:
         gr.Markdown("Consola embebida (salida en vivo del proceso). Se limpia en cada ejecución.")
+        gr.HTML("""
+<style>
+#autoauto_console_box textarea,
+#autoauto_console_box input {
+  background: #000000 !important;
+  color: #d4d4d4 !important;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  border: 1px solid #3a3a3a !important;
+  border-radius: 0 !important;
+  caret-color: #00ff5a !important;
+  box-shadow: none !important;
+}
+#autoauto_console_box label span {
+  color: #00ff5a !important;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
+  letter-spacing: 0.5px;
+}
+#autoauto_console_box .wrap, #autoauto_console_box .container {
+  background: #000000 !important;
+  border-radius: 0 !important;
+}
+#autoauto_console_box button { color: #00ff5a !important; }
+</style>
+""")
         console_box = gr.Textbox(
-            label="Consola",
+            label=">_ CONSOLA",
             value="",
-            lines=30,
-            max_lines=40,
+            lines=32,
+            max_lines=32,
             interactive=False,
             buttons=["copy"],
+            elem_id="autoauto_console_box",
+            autoscroll=True,
         )
-        with gr.Row():
-            refresh_btn = gr.Button("Actualizar", variant="primary")
 
-        refresh_btn.click(fn=_read_console, outputs=[console_box], queue=False)
-        tab.select(fn=_read_console, outputs=[console_box], queue=False)
-
-        timer = gr.Timer(1.0)
-        timer.tick(fn=_read_console, outputs=[console_box], queue=False)
+        # Solo refresca al entrar en la pestaña (evita carga periódica sobre Gradio).
+        tab.select(fn=_read_console_force, outputs=[console_box], queue=False, show_progress="hidden")

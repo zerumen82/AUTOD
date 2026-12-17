@@ -434,22 +434,30 @@ def run():
         loading_html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AutoAuto</title>
 <style>
 body{{background:#111;color:#eee;font-family:Segoe UI,Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}}
-.box{{text-align:center;max-width:520px;padding:24px}}
+.box{{text-align:center;max-width:560px;padding:24px}}
 .spin{{width:44px;height:44px;border:4px solid #333;border-top-color:#7c5cff;border-radius:50%;margin:0 auto 18px;animation:s 1s linear infinite}}
 @keyframes s{{to{{transform:rotate(360deg)}}}}
-.muted{{color:#aaa;margin-top:10px;font-size:14px;line-height:1.5}}
+.muted{{color:#aaa;margin-top:10px;font-size:14px;line-height:1.6}}
 .small{{color:#777;margin-top:18px;font-size:12px;word-break:break-all}}
+.bar{{height:6px;background:#222;border-radius:6px;overflow:hidden;margin-top:18px}}
+.bar>div{{height:100%;width:30%;background:#7c5cff;border-radius:6px;animation:m 1.6s ease-in-out infinite}}
+@keyframes m{{0%{{margin-left:-30%}}100%{{margin-left:100%}}}}
 </style></head><body><div class='box'>
 <div class='spin'></div><h2>AutoAuto</h2>
-<div class='muted'>Cargando interfaz...<br>Los módulos pesados se están iniciando.</div>
-<div class='small' id='s'>Conectando con {server_url}</div>
+<div class='muted'>Cargando interfaz...<br>Los módulos pesados se están iniciando (puede tardar 1-2 minutos).</div>
+<div class='bar'><div></div></div>
+<div class='small' id='s'>Conectando con {server_url} ...</div>
 </div>
 <script>
 const target={server_url!r};
-async function check(){{try{{const r=await fetch(target+'/gradio_api/info',{{cache:'no-store'}}); if(r.ok){{window.location.replace(target); return;}}}}catch(e){{}}
-try{{await fetch(target,{{mode:'no-cors',cache:'no-store'}}); window.location.replace(target); return;}}catch(e){{}}
-document.getElementById('s').textContent='Esperando servidor en '+target+' ...';
-setTimeout(check,1000);}}
+const started=Date.now();
+async function check(){{
+  const secs=Math.floor((Date.now()-started)/1000);
+  document.getElementById('s').textContent='Esperando servidor en '+target+' ('+secs+'s)...';
+  try{{const r=await fetch(target+'/gradio_api/info',{{cache:'no-store'}}); if(r.ok){{window.location.replace(target); return;}}}}catch(e){{}}
+  try{{await fetch(target,{{mode:'no-cors',cache:'no-store'}}); window.location.replace(target); return;}}catch(e){{}}
+  setTimeout(check,1000);
+}}
 setTimeout(check,800);
 </script></body></html>"""
 

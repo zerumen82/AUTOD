@@ -526,7 +526,8 @@ def main():
         traceback.print_exc()
 
     print("\n[EXIT] AutoAuto finalizado.")
-    sys.exit(0)
+    # Salida dura: evita procesos huérfanos si algún hilo no-daemon queda vivo.
+    os._exit(0)
 
 
 if __name__ == "__main__":
