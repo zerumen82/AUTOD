@@ -324,6 +324,13 @@ def create_ui():
                     settings_tab()
                 except Exception as e:
                     gr.Markdown(f"Error: {e}")
+
+            # Tab 7: Consola (logs de sesión)
+            try:
+                from ui.tabs.console_tab import console_tab
+                console_tab()
+            except Exception as e:
+                gr.Markdown(f"Error cargando consola: {e}")
         
         # Eventos de ComfyUI
         btn_refresh.click(fn=check_comfy_status, outputs=[comfy_status], queue=False)

@@ -2226,6 +2226,7 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     f"entregada {_shares_now[2]:.0%}",
                     flush=True,
                 )
+            _local_skin_accepted = False
             if _failed and _skin_passes_strongly():
                 _shares = _compute_skin_shares()
                 print(
@@ -2234,6 +2235,7 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     f"({_shares[2]:.0%}); se acepta por piel",
                     flush=True,
                 )
+                _local_skin_accepted = True
             elif _failed:
                 # v5.1576 — la reconciliación por piel de la zona entera
                 # (≥55 % y +10 pp) no ve el pie descalzo cuando la zona
@@ -2253,6 +2255,7 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         f"{_skin_before:.0%}); se acepta por piel",
                         flush=True,
                     )
+                    _local_skin_accepted = True
                 else:
                     message = (
                         f"el objetivo «{target_query}» sigue medido en la zona "
@@ -2268,11 +2271,16 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     "medido antes)",
                     flush=True,
                 )
-                # v5.1533 — la zona puede estar limpia y el objetivo
-                # seguir fuera de ella (zona medida en el sitio
-                # equivocado, log 2026-12-10 23:30). Solo se consulta
-                # cuando la zona ya aprobó: un fallo de zona conserva
-                # su veredicto y la reconciliación por piel manda igual.
+            # v5.1533/v5.1595 — la zona puede estar limpia y el objetivo
+            # seguir fuera de ella (zona medida en el sitio equivocado,
+            # log 2026-12-10 23:30). También se consulta cuando el residual
+            # local se "aceptó por piel": una aceptación local por piel en una
+            # zona pequeña puede ser falso positivo (piel/pixeles de tono piel
+            # dentro de la máscara residual) mientras el objetivo nombrado sigue
+            # medido en la foto; la comprobación global con reconciliación por
+            # piel sobre la región completa evita guardar ese falso positivo
+            # como éxito. Un fallo local no-skin conserva su veredicto.
+            if (not _failed) or _local_skin_accepted:
                 try:
                     # v5.1541 — la región global es la persona MÁS la
                     # zona medida del objetivo: la pierna extendida
@@ -5084,10 +5092,23 @@ def edit_described_subject(
                     restore_background=local_target_confirmed and local_target_settings["restore_background"],
                     **({"write_recorder": regional_writes.append} if engine == "qwen_edit" else {}),
                 )
-                executed += 1
-                _spend_pass()
+                # v5.1595: un componente vacío/fuera de recorte no es una pasada
+                # de generación (no se llamó al motor) y no debe consumir
+                # presupuesto ni bloquear el resto de componentes.
+                _note_text = str(nt or "")
+                _no_generation = out is None and any(
+                    marker in _note_text
+                    for marker in (
+                        "no tiene píxeles",
+                        "quedó fuera del recorte",
+                        "no corresponde a la zona",
+                    )
+                )
+                if not _no_generation:
+                    executed += 1
+                    _spend_pass()
                 if nt:
-                    notes.append(str(nt))
+                    notes.append(_note_text)
                 if out is not None:
                     current = out
                     succeeded += 1
@@ -5095,7 +5116,7 @@ def edit_described_subject(
                         failed.append(comp)
                 else:
                     failed.append(comp)
-                    if target_query:
+                    if target_query and not _no_generation:
                         notes.append(
                             f"el componente {idx + 1}/{len(zones)} no produjo "
                             f"imagen: {TARGET_RESIDUAL_FAIL}")
@@ -5167,6 +5188,7 @@ def edit_described_subject(
         # el marcador TARGET_RESIDUAL_FAIL impide «Validación visual OK».
         # v5.1345c — el reintento también cubre la exposición completa medida
         # (antes solo con target_query, así que «sin ropa» no reintentaba).
+        residual_improved = False
         if (
             not _early_stop_worse
             and (target_query or _check_clothing or _check_state_skin)
@@ -5248,6 +5270,8 @@ def edit_described_subject(
                             or _best_px is None or _new_px <= _best_px):
                         result, note = result2, note2
                         _failed_zones = _failed2
+                        if _best_px is not None and _new_px is not None and _new_px < _best_px:
+                            residual_improved = True
                         _best_px = _new_px
                         effective = Image.fromarray(
                             expanded.astype(np.uint8) * 255, "L")
@@ -5273,11 +5297,18 @@ def edit_described_subject(
         # reintento sí aporta (factor `residual_retry_growth_fraction_2`).
         if (
             not _early_stop_worse
-            and target_query
+            and (target_query or _check_clothing or _check_state_skin)
             and _note_reports_residual_failure(note)
             and not (cancel_check and cancel_check())
-            and _budget_left()
+            and (_budget_left() or residual_improved)
         ):
+            # Si mejoró pero el presupuesto general se agotó, permitir una
+            # pasada extra medida (solo este reintento, solo con mejora real).
+            if residual_improved and not _budget_left() and isinstance(pass_budget, dict):
+                try:
+                    pass_budget["max"] = int(pass_budget.get("max", 0)) + 1
+                except (TypeError, ValueError):
+                    pass
             _growth_2 = _residual_policy()[2]
             # v5.1513: el crecimiento parte de la zona YA usada en el primer
             # reintento (`expanded`, objetivo si hubo switch), no de la
@@ -5290,9 +5321,10 @@ def edit_described_subject(
             expanded2 = np.asarray(_base_zone, dtype=bool).copy()
             grew2 = True
             if grew2:
+                _expanded_px = int(expanded.sum()) if "expanded" in locals() else int(zone.sum())
                 print(
                     "[ImgEditor] Objetivo residual: segundo reintento sobre "
-                    f"la zona medida ({int(expanded.sum())} → {int(expanded2.sum())} px)",
+                    f"la zona medida ({_expanded_px} → {int(expanded2.sum())} px)",
                     flush=True,
                 )
                 retry_seed2 = (int(seed) + 200) if seed is not None else None

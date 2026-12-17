@@ -112,6 +112,62 @@ def _normalize_dress_as_idiom(text: str) -> str:
     return _DRESS_AS.sub(lambda match: f"{match.group(1)} vestido de", source)
 
 
+# "debe ir zapatos" -> "must go shoes": Marian traduce "ir" como "go" literal
+# cuando falta la preposición. Si la fuente en español trae "ir" seguido de un
+# objeto directo desnudo (sin preposición/partícula de movimiento) y el inglés
+# sale como "go <objeto>" igual de desnudo, es una mala traducción de "llevar /
+# ponerse / ir con". La reparación es estructural (forma de la frase), no una
+# lista de prendas ni de tipos de edición.
+_GO_PREPS = (
+    "to", "into", "onto", "in", "on", "with", "without", "by", "for", "from",
+    "through", "over", "under", "after", "before", "around", "near", "off",
+    "out", "up", "down", "away", "back", "home", "there", "here", "abroad",
+    "somewhere", "anywhere", "everywhere", "barefoot", "naked", "nude",
+    "topless", "shirtless", "pantsless", "commando", "straight", "ahead",
+    "first", "last", "alone", "together",
+)
+_GO_BARE_OBJECT_RE = re.compile(
+    r"\b(must|should|has\s+to|have\s+to|needs?\s+to|ought\s+to|can|could|will|would|may)\s+go\s+"
+    r"(?!(?:" + "|".join(re.escape(p) for p in _GO_PREPS) + r")\b)"
+    r"([A-Za-z][A-Za-z\-]*(?:\s+[A-Za-z][A-Za-z\-]*){0,3})\b",
+    re.IGNORECASE,
+)
+_ES_IR_NO_PREP_RE = re.compile(
+    r"\b(?:debe|deben|debería|deberia|deberian|deberían|tiene\s+que|tienen\s+que|"
+    r"hay\s+que|va\s+a|van\s+a|quiero\s+que|que)\s+ir\s+"
+    r"(?!a\b|al\b|de\b|del\b|en\b|con\b|sin\b|por\b|para\b|hacia\b|hasta\b|"
+    r"donde\b|dónde\b|allí\b|alli\b|allá\b|alla\b|ahí\b|ahi\b|aquí\b|aqui\b|"
+    r"acá\b|aca\b|ya\b|más\b|mas\b|muy\b|tan\b|bien\b|mal\b|despacio\b|"
+    r"rápido\b|rapido\b|lento\b|juntos?\b|sol[ao]s?\b|primero\b|luego\b|"
+    r"después\b|despues\b|así\b|asi\b|también\b|tambien\b|siempre\b|nunca\b)",
+    re.IGNORECASE,
+)
+
+
+def _repair_broken_go_translation(source_es: str, translated_en: str) -> str:
+    """Repara 'must go shoes' -> 'must wear shoes' cuando la fuente ES lo indica."""
+    src = str(source_es or "")
+    out = str(translated_en or "")
+    if not out or not src:
+        return out
+    # Solo cuando la fuente española usa "ir" sin preposición (objeto desnudo).
+    if not _ES_IR_NO_PREP_RE.search(src):
+        return out
+    m = _GO_BARE_OBJECT_RE.search(out)
+    if not m:
+        return out
+    # Evita tocar "go barefoot" ya válido y otros estados ya excluidos; aquí
+    # solo llegan objetos desnudos. "wear" es el sentido mínimo seguro.
+    repaired = out[:m.start()] + f"{m.group(1)} wear {m.group(2)}" + out[m.end():]
+    if repaired != out:
+        print(
+            f"[Translate:Local] Reparada traducción 'go'+objeto desnudo: "
+            f"'{out[:70]}...' -> '{repaired[:70]}...'",
+            flush=True,
+        )
+    return repaired
+
+
 def _normalize_glued_list_punctuation(text: str) -> str:
     """Separa una coma pegada a la palabra siguiente («gato,sentado»).
 
@@ -215,6 +271,7 @@ def _offline_translate(prompt: str):
         translated = _normalize_prompt_instruction(
             clean_text(tokenizer.decode(output_ids[0], skip_special_tokens=True))
         )
+        translated = _repair_broken_go_translation(source, translated)
         if not translated or translated == clean_text(prompt) or is_error(translated):
             return None
         # La puntuación española se traduce a menudo a punto y coma o a una

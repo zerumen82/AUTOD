@@ -254,6 +254,17 @@ if hasattr(os, 'unlink'):
 Path._original_unlink = Path.unlink
 Path.unlink = resilient_unlink
 
+class _NullStream:
+    def write(self, data):
+        return len(data)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+
 class _SessionTee:
     """Duplica un stream (stdout/stderr) a un archivo de sesión de la UI.
 
@@ -267,7 +278,7 @@ class _SessionTee:
     """
 
     def __init__(self, stream, log_file, verbose_console=True):
-        self._stream = stream
+        self._stream = stream if stream is not None else _NullStream()
         self._log_file = log_file
         self._verbose_console = verbose_console
 
@@ -278,7 +289,10 @@ class _SessionTee:
         except Exception:
             pass
         if self._verbose_console:
-            result = self._stream.write(data)
+            try:
+                result = self._stream.write(data)
+            except Exception:
+                result = len(data)
             try:
                 self._stream.flush()
             except Exception:
@@ -318,6 +332,13 @@ def _open_ui_session_log():
         log_file.write(f"CommandLine: {sys.argv}\n")
         log_file.write(f"CWD: {os.getcwd()}\n\n")
         log_file.flush()
+        # Ruta accesible para la pestaña "Consola" de la UI (lectura de cola).
+        os.environ["AUTOAUTO_UI_LOG_PATH"] = log_path
+        try:
+            import roop.globals as _rg
+            setattr(_rg, "ui_session_log_path", log_path)
+        except Exception:
+            pass
         sys.stdout = _SessionTee(sys.stdout, log_file, verbose_console=True)
         sys.stderr = _SessionTee(sys.stderr, log_file, verbose_console=True)
 
@@ -453,7 +474,7 @@ def main():
     """Punto de entrada compartido: `python run.py` y launcher del exe."""
     _open_ui_session_log()
     print("\n" + "="*70)
-    print("  AutoAuto v5.1591 (2026-12-16)")
+    print("  AutoAuto v5.1600 (2026-12-17)")
     print("="*70 + "\n")
     if set_console_icon():
         print("[INFO] Icono de AutoAuto aplicado a la ventana de consola")
@@ -464,40 +485,32 @@ def main():
     if root_dir not in sys.path:
         sys.path.insert(0, root_dir)
     
-    print("\n[STEP 2] Cargando motores de Inteligencia Artificial...")
-    
-    # Verificar ONNX Runtime (no depende de torch)
-    print("  - Verificando ONNX Runtime...")
-    try:
-        import importlib
-        import onnxruntime
-        importlib.reload(onnxruntime)
-        
-        providers = onnxruntime.get_available_providers()
-        print(f"    Proveedores disponibles: {providers}")
-        
-        has_cuda = 'CUDAExecutionProvider' in providers
-        has_tensorrt = 'TensorrtExecutionProvider' in providers
-        
-        provider_status = 'TensorRT+CUDA+CPU' if has_tensorrt else ('CUDA+CPU' if has_cuda else 'CPU only')
-        print(f"  - ONNX Runtime: {provider_status}")
-    except Exception as e:
-        print(f"  - [WARNING] Error verificando ONNX Runtime: {e}")
-    
-    # Verificar PyTorch (opcional)
-    try:
-        import torch
-        print(f"  - PyTorch version: {torch.__version__}")
-        
-        cuda_ok = torch.cuda.is_available()
-        print(f"  - PyTorch CUDA: {'OK' if cuda_ok else 'FALLO'}")
-        
-        if cuda_ok:
-            print(f"  - GPU: {torch.cuda.get_device_name(0)} ({torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB)")
-    except Exception as e:
-        print(f"  - PyTorch: NO DISPONIBLE ({e})")
-        print("  - [INFO] Continuando sin PyTorch (usando ONNX Runtime)...")
-    
+    def _diagnostics_background():
+        # Diagnóstico en segundo plano para no retrasar la apertura de la UI.
+        print("\n[STEP 2] Cargando motores de Inteligencia Artificial (background)...")
+        try:
+            import importlib
+            import onnxruntime
+            importlib.reload(onnxruntime)
+            providers = onnxruntime.get_available_providers()
+            has_cuda = 'CUDAExecutionProvider' in providers
+            has_tensorrt = 'TensorrtExecutionProvider' in providers
+            provider_status = 'TensorRT+CUDA+CPU' if has_tensorrt else ('CUDA+CPU' if has_cuda else 'CPU only')
+            print(f"  - ONNX Runtime: {provider_status} ({providers})")
+        except Exception as e:
+            print(f"  - [WARNING] Error verificando ONNX Runtime: {e}")
+        try:
+            import torch
+            print(f"  - PyTorch version: {torch.__version__}")
+            cuda_ok = torch.cuda.is_available()
+            print(f"  - PyTorch CUDA: {'OK' if cuda_ok else 'FALLO'}")
+            if cuda_ok:
+                print(f"  - GPU: {torch.cuda.get_device_name(0)} ({torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB)")
+        except Exception as e:
+            print(f"  - PyTorch: NO DISPONIBLE ({e})")
+
+    threading.Thread(target=_diagnostics_background, daemon=True, name="StartupDiagnostics").start()
+
     print("\n[STEP 3] Lanzando interfaz Gradio...")
     try:
         # Importamos roop.core al final para que vea todos los parches anteriores
@@ -512,14 +525,8 @@ def main():
         print("!"*60)
         traceback.print_exc()
 
-    print("\n" + "="*70)
-    print(" MANTENIENDO CONSOLA POR SEGURIDAD")
-    print("="*70)
-    try:
-        while True:
-            time.sleep(10)
-    except KeyboardInterrupt:
-        pass
+    print("\n[EXIT] AutoAuto finalizado.")
+    sys.exit(0)
 
 
 if __name__ == "__main__":

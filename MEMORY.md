@@ -1,4 +1,51 @@
-# AutoAuto — estado vigente v5.1591 (2026-12-16)
+# AutoAuto - estado vigente v5.1595 (2026-12-17)
+
+## 2026-12-17 - v5.1595: falso positivo `acepta por piel` en objetivo nombrado + componente vacío no gasta pasada
+
+Sesión revisada: `logs/ui_start_20261216_205028.log` (v5.1594).
+
+- **"sin zapatos"/"sin botas" aceptaban por piel y aun así el objetivo seguía medido.** En fullbody `edit_1797461539` un componente quedó con residual 100% pero piel entregada 92% y se aceptó localmente por piel; la verificación global final (`img_editor_manager.py`) marcó `«shoes» sigue medido en la foto` (cumplimiento no verificado) y la imagen se guardó mal. Causa: en `selected_region_edit.py` la aceptación local por piel (umbral de piel de zona + reconciliación de máscara residual v5.1576) retornaba éxito sin pasar por la comprobación global. Corrección general/medida: cuando hay aceptación local por piel en objetivo nombrado, se ejecuta también la comprobación global; si la región global sigue midiendo el objetivo y la reconciliación global no lo confirma por piel, se marca `TARGET_RESIDUAL_FAIL` para forzar reintento/descartar falso positivo.
+- **Componente vacío/fuera de recorte consumía presupuesto.** Si un componente dividido no tenía píxeles/recorte válido, `_run_zone_passes` lo contaba como pasada ejecutada. Ahora esos casos pre-generación (`no tiene píxeles`/`quedó fuera del recorte`/`no corresponde a la zona`) no gastan presupuesto ni añaden fallo residual sintético.
+
+Estado: corrección aplicada en código; **sin PASS visual del usuario**. Pendiente reiniciar UI con v5.1595 y repetir "sin zapatos", "sin botas", "sin ropa en las piernas", "descalza/barefoot" con log nuevo y veredicto visual. "Integrar consola en UI" sigue pendiente (alcance no definido en este turno).
+
+## 2026-12-16 - v5.1594: Image Editor no obedecía (log ui_start_20261216_135919 + 163358)
+
+Sesiones revisadas: `logs/ui_start_20261216_135919.log` (v5.1591) y
+`logs/ui_start_20261216_163358.log` (v5.1592 en ejecución).
+
+- **"en sujetador" → editaba la cabeza (mal foco).** El rewriter devolvió
+  `regions=['bra'], subject_query='woman'`; el grounding de sujeto
+  (`img_editor_manager.py`, plan de regiones) reemplazaba la región objetivo
+  específica por el sujeto genérico ("bra" → "woman"). Corrección general:
+  no reemplazar cuando `subject_query` es solo un sujeto genérico
+  (woman/man/person/...) y la región es un objetivo específico distinto.
+- **"no llevar jersey" → dirección invertida (`dir=cover`) y ruta global.**
+  `get_body_direction` (`nlp/semantic_analyzer.py`) comparaba solo scores
+  uncover/cover; "no llevar / must not wear ..." puntuaba como cover y caía en
+  `dir=cover` → global puro + skip cloth mask. Corrección general por gramática
+  (sin lista de prendas): `_is_negated_wear_request` y resolución a `uncover`
+  cuando la gramática indica retirada/negación de llevar (también en empate).
+  `_extract_removal_target` reconoce también "no/must not/don't wear...".
+- **"sin ropa" / zapatos/piernas → medía bien pero el motor no obedecía.**
+  En v5.1592 (`sin zapatos`) midió `shoes` 8750 px y el residual mejoró 65%→30%
+  pero solo hubo 1 reintento y se conservó candidato; `clothes on her legs`
+  quedó 93–99%. Corrección general (sin hardcode): en
+  `selected_region_edit.py`, si el primer reintento residual mejora de forma
+  medida pero sigue fallando y el presupuesto normal se agotó, se permite una
+  pasada extra solo para ese reintento. Además el segundo reintento residual
+  ya no queda limitado a `target_query`: aplica también a residual de
+  ropa/estado de piel medido (misma condición que el primero), y se corrigió
+  una referencia a `expanded` no definida cuando el primero no corrió.
+- **"descalza/barefoot"**: estado/ausencia, no objeto visible; CLIPSeg no puede
+  segmentarlo por nombre de estado. No se añadió mapeo hardcodeado. Queda como
+  caso a resolver por medida/fallback general.
+
+Estado: correcciones aplicadas en código; **sin PASS visual del usuario**.
+Pendiente: reiniciar UI con v5.1594 y repetir "sin ropa", "en sujetador",
+"no llevar jersey", "quitar zapatos/botas", "sin ropa en las piernas"; validar
+en log residual/reintentos y visualmente.
+
 
 ## 2026-12-16 — v5.1591: revisión de logs 22:42/madrugada — tres correcciones medidas
 
@@ -38,7 +85,8 @@ fotos) / `process_20261216_000320` (77 fotos).
   v5.1492/v5.1497 sin toggle en la UI; no descarta caras, solo topa la
   ganancia de detalle en zonas lisas que añaden afilado/enhancer a ≤1,3×
   la línea base del swap crudo. Pendiente de decisión del usuario si se
-  mantiene, se sube el techo o se desactiva.
+  mantiene, se sube el techo o se desactiva. Decidido por el usuario el
+  2026-12-16: se mantiene el techo 1,3 (sin cambio).
 
 Probe `diagnostics/probe_v1591_log_fixes_20261216.py` PASS (14 checks);
 puertas: `probe_faceswap_landmark_bbox_guard` 10/10,
@@ -2686,3 +2734,44 @@ zona medida y conserva el exterior, pero el motor no retira el casco
 inapropiada para objetos; background a 1536 sin ganancia clara.
 Integración de wrapper/age_hint/guarda de piel propuesta, pendiente
 de aprobación para tocar producto.
+
+## 2026-12-17 - v5.1595 follow-up: diagnóstico "la mujer debe ir zapatos" (log 20261217_130338)
+
+- Caso real (v5.1595, `logs/ui_start_20261217_130338.log`, `edit_1797510214`): prompt ES `la mujer debe ir zapatos` -> traducción offline rota `The woman must go shoes` (Marian traduce "ir" literal sin preposición). Ruta global `qwen_edit` (dir=change, mag=0.71, body_transform=0.26), sin máscara por rama "Body/undress fuerte: skip cloth mask" aunque la dirección medida no era uncover. Cambio medido 41.47% pero Moondream FAIL "requisitos no visibles"; se conservó candidato.
+- Fix general (sin lista de prendas/tipos): `roop/img_editor/prompt_translator.py` añade reparación estructural ES/EN: si la fuente usa "ir" sin preposición de movimiento y la salida queda `must/should/... go <objeto desnudo>` (sin partícula/preposición/estado válido), reescribe a `wear ...`. Probe: "debe ir zapatos/botas/camiseta" => "must wear ..."; "ir descalza / ir a la playa / ir con sombrero / ir en tacones" conservados.
+- Fix general de enrutado: `roop/img_editor/img_editor_manager.py` limita el atajo "undress fuerte skip cloth mask" a `body_direction == "uncover"` (la razón del comentario es piel revelada/gris). Para cover/change ya no fuerza ese atajo: intenta máscara de ropa y cae a global por la guarda de cobertura medida si no hay máscara fiable.
+- Validación: `py_compile` OK y `ruff E9,F63,F7,F82` OK en ambos archivos. Sin PASS visual del usuario; sin reinicio de UI; no se declara categoría resuelta. Queda pendiente verificar visualmente este caso y los pendientes previos tras reinicio.
+
+## 2026-12-17 - v5.1597: consola de logs integrada en UI (una sola ventana)
+
+- Pedido usuario: integrar consola de logs en la UI para no abrir dos ventanas.
+- Implementado: `ui/tabs/console_tab.py` (pestaña "Consola") lee cola del `ui_start_*.log` de sesión (`AUTOAUTO_UI_LOG_PATH` / `roop.globals.ui_session_log_path`, fallback último `ui_start_*.log`), auto-refresco 2s, botón Actualizar y botón Copiar todo + `show_copy_button`.
+- `run.py`: expone ruta del log de sesión; `_SessionTee` endurecido con `_NullStream` para arranque sin consola (`pythonw`).
+- `ui/main.py`: añade pestaña Consola.
+- `iniciar_sin_consola.vbs`: lanza `venv\Scripts\pythonw.exe run.py` sin ventana de consola (modo una ventana). `iniciar.bat` se conserva como lanzador diagnóstico con consola.
+- Validación: `py_compile` y `ruff E9,F63,F7,F82` OK. Sin prueba visual/manual de UI en esta sesión.
+
+- Corrección: la pestaña Consola fallaba/no mostraba por diseño inicial; se simplificó a consola embebida (cola de `ui_start_*.log`), carga en `tab.select` + botón Actualizar + auto-refresco Timer 2s, con `show_copy_button`. Sin botón destructivo de limpiar archivo.
+- "Una ventana" al ejecutar desde EXE: `AutoAuto.spec` cambiado a `console=False` y rebuild PyInstaller completado (`runw.exe` bootloader). `dist/AutoAuto.exe` y `AutoAuto.exe` raíz actualizados (misma ruta/nombre). El EXE es lanzador del código fuente (`launcher.py`), por eso el fix de la pestaña aplica al reiniciar.
+
+- Fix 2 (consola seguía abriéndose): `launcher.py` ahora lanza `pythonw.exe` (fallback python.exe) con `creationflags=CREATE_NO_WINDOW` en Windows. Rebuild PyInstaller hecho; `dist/AutoAuto.exe` actualizado. No se pudo sobrescribir `AutoAuto.exe` raíz porque estaba en uso (proceso activo) — hay que cerrarlo y copiar `dist/AutoAuto.exe` sobre el raíz.
+
+- Fix 3: consola daba error en Gradio 6.13 (`Textbox` no acepta `show_copy_button`; usa `buttons=["copy"]`). Corregido en `ui/tabs/console_tab.py`.
+- Fix 4: raíz `AutoAuto.exe` sobrescrito con `dist/AutoAuto.exe` ya corregido (launcher usa `pythonw.exe` + `CREATE_NO_WINDOW`). El usuario debe reiniciar desde esa ruta.
+
+- Fix 5: arranque - verificación ONNX/PyTorch movida a hilo background para no bloquear el lanzamiento de Gradio. Consola embebida: refresco 1s.
+- Pendiente real de UX: el tiempo de importación de módulos pesados sigue antes de que Gradio esté listo; para "UI primero" total haría falta una pantalla de carga ligera/servidor previo (cambio mayor).
+
+## 2026-12-17 - v5.1598: cierre limpio al cerrar UI
+- Causa sesiones huérfanas: `run.py` mantenía el proceso vivo tras cerrar la UI (`while True: sleep(10)`, "MANTENIENDO CONSOLA POR SEGURIDAD"). Con el lanzador EXE eso dejaba `AutoAuto.exe` y `pythonw.exe` vivos.
+- Fix: `run.py` sale con `sys.exit(0)` al finalizar. Validación `py_compile` OK. Requiere reinicio; procesos viejos huérfanos se cerraron manualmente.
+
+## 2026-12-17 - v5.1599: fix Popen cmd= (ComfyUI no arrancaba) + CREATE_NO_WINDOW en shutdown
+- Bug introducido por parche de consola: `Popen(**{cmd:...})` inválido -> ComfyUI fallaba al iniciar. Corregido en `ui/tabs/comfy_launcher.py` y `ui/tabs/sd_launcher.py` (cmd como primer arg posicional).
+- Al cerrar UI saltaban consolas flash: `taskkill/netstat/wmic` en `comfy_launcher` sin `CREATE_NO_WINDOW`. Añadido `creationflags=CREATE_NO_WINDOW` en Windows.
+- Validación `py_compile` OK. Requiere reinicio.
+
+## 2026-12-17 - v5.1600: UI primero (pantalla de carga) + cierre
+- Arranque: `roop/core.py` abre pywebview inmediatamente con HTML de carga y arranca ComfyUI/Gradio en hilo de boot (`webview.start(func=...)`), luego redirige a la URL de Gradio cuando responde. Objetivo: ventana visible al instante; carga pesada detrás.
+- Cierre por X: el bucle keep-alive de `run.py` se eliminó (v5.1598) y session_shutdown detiene ComfyUI. Riesgo residual: procesos externos huérfanos si el proceso muere a la fuerza (TerminateProcess/corte eléctrico); `atexit` no cubre ese caso.
+- Validación: `py_compile` ok en core. Sin prueba visual en esta sesión.

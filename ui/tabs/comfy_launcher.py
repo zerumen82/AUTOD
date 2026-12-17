@@ -124,12 +124,17 @@ def _force_kill_pid(pid, use_tree=True):
     if not killed and sys.platform == "win32":
         try:
             flag = "/T /F" if use_tree else "/F"
-            res = subprocess.run(
-                f"taskkill {flag} /PID {pid_str}",
+            run_kwargs = dict(
                 shell=True,
                 capture_output=True,
                 text=True,
-                timeout=10
+                timeout=10,
+            )
+            if sys.platform == "win32":
+                run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            res = subprocess.run(
+                f"taskkill {flag} /PID {pid_str}",
+                **run_kwargs,
             )
             killed = res.returncode == 0
         except Exception:
@@ -158,12 +163,12 @@ def kill_process_on_port(port: int) -> bool:
     
     try:
         if sys.platform == "win32":
+            run_kwargs = dict(shell=True, capture_output=True, text=True, timeout=10)
+            if sys.platform == "win32":
+                run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
             result = subprocess.run(
                 f"netstat -ano | findstr :{port}",
-                shell=True,
-                capture_output=True,
-                text=True,
-                timeout=10
+                **run_kwargs,
             )
             print(f"[ComfyLauncher] netstat output:\n{result.stdout}")
             
@@ -444,15 +449,17 @@ def start(
             # Forzar modelos a quedarse en VRAM
             env["COMFYUI_AUTO_CACHE"] = "false"
             
-            comfy_process = subprocess.Popen(
-                cmd,
+            popen_kwargs = dict(
                 cwd=COMFYUI_DIR,
                 env=env,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
-                bufsize=1
+                bufsize=1,
             )
+            if os.name == "nt":
+                popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            comfy_process = subprocess.Popen(cmd, **popen_kwargs)
             
             # Log en hilo separado
             log_thread = threading.Thread(
@@ -547,9 +554,12 @@ def _find_orphan_comfy_pids():
             # Get full command line to match ComfyUI specifically
             for exe in ('python.exe', 'pythonw.exe'):
                 try:
+                    run_kwargs = dict(shell=True, capture_output=True, text=True, timeout=8)
+                    if sys.platform == "win32":
+                        run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
                     res = subprocess.run(
                         f'wmic process where "name=\'{exe}\'" get ProcessId,CommandLine /format:csv',
-                        shell=True, capture_output=True, text=True, timeout=8
+                        **run_kwargs,
                     )
                     for line in (res.stdout or "").splitlines():
                         low = line.lower()

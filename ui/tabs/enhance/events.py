@@ -896,11 +896,16 @@ def wire_events(ui_components):
     # Aplicar preset de fábrica a los sliders
     # ------------------------------------------------------------------
     def apply_preset(name: str, files_val, folder_val, selected, *current_vals):
+        def _no_preset_result(message):
+            result = tuple(gr.update() for _ in range(_N_SLIDERS)) + (message,)
+            if preset_stack is not None:
+                result = result + (gr.update(),)
+            return result
         if not name:
-            return tuple(gr.update() for _ in range(_N_SLIDERS)) + ("Selecciona uno de tus presets guardados.",)
+            return _no_preset_result("Selecciona uno de tus presets guardados.")
         preset = load_presets().get(name)
         if preset is None:
-            return tuple(gr.update() for _ in range(_N_SLIDERS)) + (f"Preset desconocido: {name}",)
+            return _no_preset_result(f"Preset desconocido: {name}")
         vals = preset["sliders"]
         preset_settings = _settings(
             vals["denoise_strength"], vals["sharpen_strength"],
@@ -930,8 +935,13 @@ def wire_events(ui_components):
         if not paths:
             paths = list(_LAST_QUEUE_PATHS)
         path = _pick_path(paths, selected) if paths else None
-        if path is not None:
-            _PER_IMAGE_SETTINGS[str(path)] = settings
+        if paths:
+            # Aplicar el preset a TODA la cola (el usuario espera "Hiperrealista
+            # a todos"), no solo a la foto actual.
+            for _p in paths:
+                _PER_IMAGE_SETTINGS[str(_p)] = dict(settings)
+        elif path is not None:
+            _PER_IMAGE_SETTINGS[str(path)] = dict(settings)
         updates = _slider_updates_from_settings(settings)
         pila = settings.get("accumulated_presets") or []
         pila_txt = (" · pila: " + " + ".join(pila)) if pila else ""
@@ -943,19 +953,37 @@ def wire_events(ui_components):
             return updates + (f"Preset «{name}» aplicado. {preset.get('description', '')}{pila_txt}", gr.update(value=_stack_html(pila)))
         return updates + (f"Preset «{name}» aplicado. {preset.get('description', '')}{pila_txt}",)
 
+    _preset_apply_inputs = [preset_dropdown, input_files, input_folder, preview_photo] + slider_inputs + [face_model]
+    _preset_apply_outputs = (
+        [denoise_slider, sharpen_slider, recover_slider, upscale_factor,
+         exposure_slider, shadow_slider, highlight_slider, temperature_slider,
+         grain_strength_slider, grain_size_slider,
+         deband_slider, vibrance_slider, face_model, preset_status]
+        + ([preset_stack] if preset_stack is not None else [])
+    )
     preset_apply_btn.click(
         fn=apply_preset,
-        inputs=[preset_dropdown, input_files, input_folder, preview_photo] + slider_inputs + [face_model],
-        outputs=(
-            [denoise_slider, sharpen_slider, recover_slider, upscale_factor,
-             exposure_slider, shadow_slider, highlight_slider, temperature_slider,
-             grain_strength_slider, grain_size_slider,
-             deband_slider, vibrance_slider, face_model, preset_status]
-            + ([preset_stack] if preset_stack is not None else [])
-        ),
+        inputs=_preset_apply_inputs,
+        outputs=_preset_apply_outputs,
         queue=False,
     ).then(
-        # Solo se repinta «DESPUÉS»: el «ANTES» es la foto original y no cambia.
+        # Solo se repinta DESPUES: el ANTES es la foto original y no cambia.
+        fn=make_after,
+        inputs=pair_inputs,
+        outputs=[preview_after, preview_status],
+        queue=True,
+        concurrency_limit=1,
+        trigger_mode="always_last",
+        show_progress="minimal",
+    )
+    # Seleccionar un preset en el desplegable ya lo aplica (evita que parezca
+    # seleccionado pero no quede registrado; Autopilot entonces no lo pisa).
+    preset_dropdown.change(
+        fn=apply_preset,
+        inputs=_preset_apply_inputs,
+        outputs=_preset_apply_outputs,
+        queue=False,
+    ).then(
         fn=make_after,
         inputs=pair_inputs,
         outputs=[preview_after, preview_status],

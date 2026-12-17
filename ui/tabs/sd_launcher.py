@@ -167,7 +167,10 @@ def launch_and_get_url(cmd_basename, cwd, timeout=60):
         print(f"[sd_launcher] Ejecutando comando: {' '.join(cmd)}")
         print(f"[sd_launcher] Directorio de trabajo: {cwd}")
         print(f"[sd_launcher] Puerto configurado: {port}")
-        proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+        popen_kwargs = dict(cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+        if os.name == "nt":
+            popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+        proc = subprocess.Popen(cmd, **popen_kwargs)
         print(f"[sd_launcher] Proceso iniciado con PID: {proc.pid}")
     except Exception as e:
         import roop.core
@@ -374,7 +377,10 @@ def run_script(script_path=None):
         print(f"[sd_launcher] Directorio: {wib}")
 
         # Iniciar proceso
-        proc = subprocess.Popen(cmd, cwd=wib, env=env)
+        popen_kwargs = dict(cwd=wib, env=env)
+        if os.name == "nt":
+            popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+        proc = subprocess.Popen(cmd, **popen_kwargs)
         print(f"[sd_launcher] Proceso iniciado con PID: {proc.pid}")
 
         # Esperar un poco para que inicie

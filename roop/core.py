@@ -94,7 +94,7 @@ def live_swap(frame, options):
         return frame
 
 
-APP_VERSION = "v5.1591 (2026-12-16)"
+APP_VERSION = "v5.1600 (2026-12-17)"
 
 
 def _active_server_path():
@@ -367,61 +367,93 @@ def run():
         if existing_server_url:
             server_url = existing_server_url
         else:
-            from ui import main as ui_main
-
-            # Un solo servidor ComfyUI y una sola interfaz Gradio por proyecto.
-            print("\n[COMFYUI] Iniciando ComfyUI automáticamente...")
-            try:
-                from ui.tabs.comfy_launcher import start as start_comfyui
-                success, msg, port = start_comfyui(port=8188, directly_run=True)
-                if success:
-                    print(f"[OK] ComfyUI iniciado en puerto {port}")
-                else:
-                    print(f"[WARNING] ComfyUI no se pudo iniciar: {msg}")
-            except Exception as e:
-                print(f"[WARNING] Error iniciando ComfyUI: {e}")
-
+            # Puerto conocido antes de arrancar para poder mostrar la UI de carga.
             print("[INIT] Buscando puerto...")
             available_port = find_available_port(7861)
             print(f"[OK] Puerto: {available_port}")
             server_url = f"http://127.0.0.1:{available_port}"
 
-            def start_server():
-                os.environ['GRADIO_SERVER_PORT'] = str(available_port)
-                ui_main.run()
-
-            print("[SERVER] Iniciando servidor Gradio...")
-            server_thread = threading.Thread(target=start_server, daemon=True, name="GradioServer")
-            server_thread.start()
-
-            print("[SERVER] Verificando que Gradio este ejecutando...")
-            max_wait = 180  # Carga inicial de modelos.
-            checked = False
-            for i in range(max_wait):
-                time.sleep(1)
-                if is_gradio_running(server_url):
-                    print(f"[OK] Gradio ejecutando en {server_url}")
-                    checked = True
-                    break
-                if i > 0 and i % 10 == 0:
-                    print(f"[SERVER] Esperando... {i}s/{max_wait}s")
-
-            if not checked:
-                print(f"[ERROR] Gradio no respondio despues de {max_wait}s")
-                print(f"[INFO] Abre manualmente: {server_url}")
-                return
+        def _boot_services(target_url, existing):
+            """Arranca ComfyUI/Gradio en background mientras la ventana ya está visible."""
+            if existing:
+                return True
             try:
-                import glob as _glob2
-                _base2 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-                _logs2 = sorted(
-                    _glob2.glob(os.path.join(_base2, "logs", "ui_start_*.log")),
-                    key=lambda p: os.path.getmtime(p),
-                )
-                _write_active_server(server_url, _logs2[-1] if _logs2 else "")
-            except Exception:
-                _write_active_server(server_url, "")
-        
-        # AHORA si abrir pywebview
+                from ui import main as ui_main
+
+                print("\n[COMFYUI] Iniciando ComfyUI automáticamente...")
+                try:
+                    from ui.tabs.comfy_launcher import start as start_comfyui
+                    success, msg, port = start_comfyui(port=8188, directly_run=True)
+                    if success:
+                        print(f"[OK] ComfyUI iniciado en puerto {port}")
+                    else:
+                        print(f"[WARNING] ComfyUI no se pudo iniciar: {msg}")
+                except Exception as e:
+                    print(f"[WARNING] Error iniciando ComfyUI: {e}")
+
+                def start_server():
+                    os.environ['GRADIO_SERVER_PORT'] = str(available_port)
+                    ui_main.run()
+
+                print("[SERVER] Iniciando servidor Gradio...")
+                server_thread = threading.Thread(target=start_server, daemon=True, name="GradioServer")
+                server_thread.start()
+
+                print("[SERVER] Verificando que Gradio este ejecutando...")
+                max_wait = 180  # Carga inicial de modelos.
+                checked = False
+                for i in range(max_wait):
+                    time.sleep(1)
+                    if is_gradio_running(target_url):
+                        print(f"[OK] Gradio ejecutando en {target_url}")
+                        checked = True
+                        break
+                    if i > 0 and i % 10 == 0:
+                        print(f"[SERVER] Esperando... {i}s/{max_wait}s")
+
+                if not checked:
+                    print(f"[ERROR] Gradio no respondio despues de {max_wait}s")
+                    print(f"[INFO] Abre manualmente: {target_url}")
+                    return False
+                try:
+                    import glob as _glob2
+                    _base2 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                    _logs2 = sorted(
+                        _glob2.glob(os.path.join(_base2, "logs", "ui_start_*.log")),
+                        key=lambda p: os.path.getmtime(p),
+                    )
+                    _write_active_server(target_url, _logs2[-1] if _logs2 else "")
+                except Exception:
+                    _write_active_server(target_url, "")
+                return True
+            except Exception as e:
+                print(f"[ERROR] Arranque de servicios: {e}")
+                traceback.print_exc()
+                return False
+
+        loading_html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AutoAuto</title>
+<style>
+body{{background:#111;color:#eee;font-family:Segoe UI,Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}}
+.box{{text-align:center;max-width:520px;padding:24px}}
+.spin{{width:44px;height:44px;border:4px solid #333;border-top-color:#7c5cff;border-radius:50%;margin:0 auto 18px;animation:s 1s linear infinite}}
+@keyframes s{{to{{transform:rotate(360deg)}}}}
+.muted{{color:#aaa;margin-top:10px;font-size:14px;line-height:1.5}}
+.small{{color:#777;margin-top:18px;font-size:12px;word-break:break-all}}
+</style></head><body><div class='box'>
+<div class='spin'></div><h2>AutoAuto</h2>
+<div class='muted'>Cargando interfaz...<br>Los módulos pesados se están iniciando.</div>
+<div class='small' id='s'>Conectando con {server_url}</div>
+</div>
+<script>
+const target={server_url!r};
+async function check(){{try{{const r=await fetch(target+'/gradio_api/info',{{cache:'no-store'}}); if(r.ok){{window.location.replace(target); return;}}}}catch(e){{}}
+try{{await fetch(target,{{mode:'no-cors',cache:'no-store'}}); window.location.replace(target); return;}}catch(e){{}}
+document.getElementById('s').textContent='Esperando servidor en '+target+' ...';
+setTimeout(check,1000);}}
+setTimeout(check,800);
+</script></body></html>"""
+
+        # AHORA si abrir pywebview (primero carga, luego redirige a Gradio)
         print("[UI] Abriendo pywebview...")
         import webview
 
@@ -634,7 +666,7 @@ def run():
 
         window = webview.create_window(
             "AutoAuto",
-            url=server_url,
+            html=loading_html,
             width=1400,
             height=900,
         )
@@ -653,10 +685,25 @@ def run():
         webview_storage = os.path.join(
             tempfile.gettempdir(), f"autoauto_webview_{os.getpid()}"
         )
-        def _delayed_bind(w):
+        def _boot_and_bind(w):
             import time as _t
+            ready = _boot_services(server_url, existing_server_url is not None)
+            if ready and not existing_server_url:
+                # La página de carga también redirige por polling; esto es respaldo.
+                try:
+                    w.load_url(server_url)
+                except Exception:
+                    pass
+            elif existing_server_url:
+                try:
+                    w.load_url(server_url)
+                except Exception:
+                    pass
             _t.sleep(6)
-            _bind_native_drop(w)
+            try:
+                _bind_native_drop(w)
+            except Exception as e:
+                print(f"[NATIVE-DROP] bind diferido: {e}")
         # TEMP-DIAG 2026-11-23: puerto CDP para verificar el drop real.
         _diag_port = os.environ.get("AUTOAUTO_DIAG_CDP_PORT")
         if _diag_port:
@@ -672,7 +719,7 @@ def run():
                     f"{_extra_args} {_cdp_flag}".strip()
                 )
             webview.settings["REMOTE_DEBUGGING_PORT"] = int(_diag_port)
-        webview.start(debug=False, func=_delayed_bind, args=(window,), storage_path=webview_storage)
+        webview.start(debug=False, func=_boot_and_bind, args=(window,), storage_path=webview_storage)
         
         report = shutdown_session("ventana-cerrada")
         _comfyui_report = report.get("comfyui") or {}

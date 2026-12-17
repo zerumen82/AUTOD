@@ -1257,12 +1257,24 @@ class ImgEditorManager:
                 subject_tokens = set(re.findall(r"\w+", subject_query))
                 # Una consulta genérica no puede borrar los descriptores que
                 # ya distinguen al sujeto en el plan (p. ej. su prenda visible).
+                _generic_subject = {
+                    "woman", "man", "person", "girl", "boy", "people", "subject",
+                    "she", "he", "they", "them", "her", "him", "lady", "guy",
+                    "mujer", "hombre", "persona", "chica", "chico", "ella", "el",
+                    "él", "sujeto",
+                }
                 if not subject_tokens.issubset(region_tokens):
-                    print(
-                        f"[ImgEditor] Grounding de sujeto: {affected_regions[0]} → {subject_query}",
-                        flush=True,
-                    )
-                    affected_regions = [subject_query]
+                    if subject_tokens and subject_tokens.issubset(_generic_subject):
+                        # Sujeto genérico: conserva la región objetivo (p. ej.
+                        # "bra") y no la reemplaces por "woman", o se pierde el
+                        # foco medido y cae a cabeza/cuerpo equivocado.
+                        pass
+                    else:
+                        print(
+                            f"[ImgEditor] Grounding de sujeto: {affected_regions[0]} → {subject_query}",
+                            flush=True,
+                        )
+                        affected_regions = [subject_query]
             if len(affected_regions) == 1:
                 explicit_subject = self._visual_subject_description(prompt).lower()
                 explicit_tokens = set(re.findall(r"\w+", explicit_subject))
@@ -5779,14 +5791,23 @@ class ImgEditorManager:
 
     @staticmethod
     def _head_only_plan(analysis: Dict, mask_target: str, body_transform: bool,
-                        cloth_mask_rejected: bool, high_structural: bool) -> bool:
-        """A person query is not enough to confine a multi-part edit to a head."""
+                        cloth_mask_rejected: bool, high_structural: bool,
+                        body_direction: str = "change") -> bool:
+        """A person query is not enough to confine a multi-part edit to a head.
+
+        Clothing/body direction (cover/uncover) is excluded: it targets torso or
+        body surface, so a head focal mask would edit the wrong anatomy.
+        Only face/hair targets use the head-crop route; a generic subject
+        region can refer to body/clothing and must not be collapsed to head.
+        """
         regions = analysis.get("affected_regions", [])
+        direction = str(body_direction or "change").strip().lower()
         return bool(
             not body_transform
             and not cloth_mask_rejected
             and not high_structural
-            and mask_target in ("subject", "face", "hair")
+            and direction not in ("cover", "uncover")
+            and mask_target in ("face", "hair")
             and float(analysis.get("appearance_score", 0.0)) >= 0.08
             and isinstance(regions, list)
             and len(regions) == 1
@@ -14183,13 +14204,23 @@ class ImgEditorManager:
             axes = analysis.get("axis_scores", {})
             attr_score = axes.get("attribute", 0)
             pose_score = axes.get("pose", 0)
-            if body_transform and mag_suggested >= 0.62 and pose_score <= attr_score:
+            # "Undress fuerte": saltar máscara de ropa SOLO cuando la dirección
+            # medida es destapar (uncover). Un inpaint focal pinta gris sobre la
+            # piel revelada. Para cubrir/añadir ropa (cover/change) no se fuerza
+            # global: se intenta máscara de ropa y, si no hay cobertura fiable,
+            # cae a global por la guarda de cobertura medida más abajo.
+            if (
+                body_transform
+                and mag_suggested >= 0.62
+                and pose_score <= attr_score
+                and body_direction == "uncover"
+            ):
                 # Body/undress fuerte: NUNCA máscara focal de ropa.
                 # Un inpaint focal pinta gris sobre el cuerpo — necesita GLOBAL
                 # (mask=None) para que el modelo regeneré cuerpo completo con piel.
                 do_cloth_mask = False
                 cloth_mask_rejected = True
-                cloth_reason = f"body mag={mag_suggested:.2f} → global (skip cloth mask)"
+                cloth_reason = f"body mag={mag_suggested:.2f} dir={body_direction} → global (skip cloth mask)"
                 print(f"[ImgEditor] Body transform: skip cloth mask ({cloth_reason})")
             elif 0.45 <= mag_suggested < 0.62 and not body_transform:
                 if attr_score > pose_score or (attr_score > 0 and pose_score == 0):
@@ -14241,7 +14272,7 @@ class ImgEditorManager:
         )
         _head_only_plan = self._head_only_plan(
             analysis, mask_target, body_transform or _weak_compound_body,
-            cloth_mask_rejected, high_structural,
+            cloth_mask_rejected, high_structural, body_direction=body_direction,
         )
 
         if use_flux_structural_inpaint:
@@ -16642,9 +16673,20 @@ class ImgEditorManager:
             r"(?:(?:the|a|an|any|my|your|his|her|their|its|el|la|los|las|"
             r"un|una|unos|unas|mi|tu|su|sus|al)\s+)?"
         )
+        neg_wear = (
+            r"(?:(?:must|should|can|could|may|do|does|did|will|would)\s+)?"
+            r"(?:not|n't|no|never|nunca|jamás|jamas)\s+"
+            r"(?:(?:be|go|estar|ir|quedar(?:se)?|seguir|remain|keep)\s+)?"
+            r"(?:wear(?:ing)?|llevar|lleve|usar|use|viste|vista|vestir|"
+            r"tener\s+puesto|tenga\s+puesto|ponerse|pone(?:rse)?)\s+"
+        )
         patterns = (
-            rf"\b(?:without|sin)\s+(?:wearing\s+|llevar\s+)?{article}"
+            rf"\b(?:without|sin)\s+(?:wearing\s+|llevar\s+|ponerse\s+|tener\s+puesto\s+)?{article}"
             r"(?P<target>[^,;.!?]+)",
+            rf"\b{neg_wear}{article}(?P<target>[^,;.!?]+)",
+            rf"\bno\s+(?:(?:debe|debería|deberia|puede|tiene\s+que|va\s+a)\s+)?"
+            rf"(?:llevar|usar|vestir|tener\s+puesto|ponerse|lleve|use|vista|tenga\s+puesto)\s+"
+            rf"{article}(?P<target>[^,;.!?]+)",
             rf"\bno\s+{article}(?P<target>[^,;.!?]+)",
             rf"^\s*(?:please\s+)?(?:(?:remove|delete|eliminate|erase)(?:s|d)?|"
             rf"take\s+(?:away|off)|quitar|quita|quítale|eliminar|elimina|"
@@ -16653,29 +16695,32 @@ class ImgEditorManager:
             r"next\s+to|beside|near|junto\s+a|al\s+lado\s+de|cerca\s+de)"
             r"\s+.+)?\s*$",
         )
-        for pattern in patterns:
-            match = re.search(pattern, scope, flags=re.IGNORECASE)
-            if not match:
+        for candidate_text in (scope, text):
+            if not candidate_text:
                 continue
-            target = match.group("target")
-            target = re.sub(
-                r"\s+(?:completely|entirely|at\s+all|anymore|por\s+completo)$",
-                "", target, flags=re.IGNORECASE,
-            )
-            target = re.sub(r"\s+", " ", target).strip(" \t\r\n\"'")
-            # v5.1559 — una conjunción seguida de preposición de estado
-            # («and in underwear», «y en ropa interior») es otra cláusula
-            # (cover), no parte del objeto a quitar. Log real 2026-12-13:
-            # «without shoes and in underwear» extraía el objetivo entero
-            # «shoes and in underwear» y se medía/pintaba como una sola
-            # cosa. «and without…»/«y sin…» (otra retirada) se conservan:
-            # la palabra siguiente no es la preposición de estado.
-            target = re.sub(
-                r"\s+(?:and|y)\s+(?:in|en|con|with|wearing)\b.*$",
-                "", target, flags=re.IGNORECASE,
-            ).strip(" \t\r\n\"'")
-            if len(target) >= 2:
-                return target
+            for pattern in patterns:
+                match = re.search(pattern, candidate_text, flags=re.IGNORECASE)
+                if not match:
+                    continue
+                target = match.group("target")
+                target = re.sub(
+                    r"\s+(?:completely|entirely|at\s+all|anymore|por\s+completo)$",
+                    "", target, flags=re.IGNORECASE,
+                )
+                target = re.sub(r"\s+", " ", target).strip(" \t\r\n\"'")
+                # v5.1559 — una conjunción seguida de preposición de estado
+                # («and in underwear», «y en ropa interior») es otra cláusula
+                # (cover), no parte del objeto a quitar. Log real 2026-12-13:
+                # «without shoes and in underwear» extraía el objetivo entero
+                # «shoes and in underwear» y se medía/pintaba como una sola
+                # cosa. «and without…»/«y sin…» (otra retirada) se conservan:
+                # la palabra siguiente no es la preposición de estado.
+                target = re.sub(
+                    r"\s+(?:and|y)\s+(?:in|en|con|with|wearing)\b.*$",
+                    "", target, flags=re.IGNORECASE,
+                ).strip(" \t\r\n\"'")
+                if len(target) >= 2:
+                    return target
         return ""
 
     @staticmethod
