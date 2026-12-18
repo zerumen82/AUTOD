@@ -1003,6 +1003,7 @@ def wire_events(ui_components):
         target_paths = paths if (apply_all and paths) else ([path] if path is not None else [])
         for _p in target_paths:
             _PER_IMAGE_SETTINGS[str(_p)] = dict(settings)
+        print(f"[Enhance] Preset aplicado: '{name}' | alcance={'todas' if (apply_all and paths) else 'foto seleccionada'} | fotos={len(target_paths)}")
         updates = _slider_updates_from_settings(settings)
         pila = settings.get("accumulated_presets") or []
         pila_txt = (" · pila: " + " + ".join(pila)) if pila else ""
@@ -1365,6 +1366,20 @@ def wire_events(ui_components):
         }
         updates: "queue.Queue" = queue.Queue()
         result: dict = {"results": None, "error": None}
+
+        manual_presets = []
+        for p in paths:
+            s = (settings_by_path or {}).get(str(p), {})
+            ap = s.get("accumulated_presets") or []
+            if ap:
+                manual_presets.append("+".join(ap))
+        mode = "Autopilot ON (recomendación por foto)" if autopilot_enabled else "Autopilot OFF (manual/por foto)"
+        if manual_presets:
+            uniq = list(dict.fromkeys(manual_presets))
+            preset_info = f"preset manual: {', '.join(uniq[:10])}" + ("" if len(uniq) <= 10 else f" (+{len(uniq)-10} más)")
+        else:
+            preset_info = "sin preset manual (se usará recomendación por análisis en fotos sin preset)"
+        print(f"[Enhance] Lote iniciado: {total} foto(s) | {mode} | {preset_info} | salida={output_dir} | formato={export_format} | limpiar_destino={bool(clean_output_dir)}")
 
         def progress_cb(payload):
             updates.put(payload)

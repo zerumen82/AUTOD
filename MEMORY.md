@@ -1,4 +1,10 @@
-# AutoAuto - estado vigente v5.1610 (2026-12-18)
+# AutoAuto - estado vigente v5.1611 (2026-12-18)
+
+## 2026-12-18 - v5.1611: trazabilidad de preset/lote en logs de Mejorar Fotos
+
+- **Motivo:** el usuario no podía confirmar por logs si se aplicó Hiperrealista a todas.
+- **Cambio:** `ui/tabs/enhance/events.py` imprime `[Enhance] Preset aplicado: ...` al pulsar preset (nombre, alcance, nº fotos) y `[Enhance] Lote iniciado: ...` al procesar (modo, preset manual, salida, formato, limpiar destino).
+- **Validación:** `py_compile` OK. Sin prueba runtime.
 
 ## 2026-12-18 - v5.1610: Mejorar Fotos - lógica Autopilot/Todas/por foto y preset reemplaza
 
