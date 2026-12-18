@@ -235,11 +235,16 @@ print("[HART] Imagen guardada!", flush=True)
             script_path = f.name
         
         try:
+            run_kwargs = {"capture_output": True, "text": True, "timeout": 1800}
+            if sys.platform == "win32":
+                run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+                si = subprocess.STARTUPINFO()
+                si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+                si.wShowWindow = 0
+                run_kwargs["startupinfo"] = si
             result = subprocess.run(
                 [venv_python, "-u", script_path],  # -u for unbuffered output
-                capture_output=True,
-                text=True,
-                timeout=1800  # 30 min timeout
+                **run_kwargs,
             )
             
             print(f"[HART] STDOUT: {result.stdout[:2000]}")

@@ -1,5 +1,6 @@
 import os
 import subprocess as sp
+import sys
 import roop.utilities as util
 
 def run_ffmpeg(commands):
@@ -21,8 +22,15 @@ def run_ffmpeg(commands):
 
     cmd = [ffmpeg_binary] + commands
     print(f"Ejecutando comando FFmpeg: {' '.join(cmd)}")
+    run_kwargs = {"check": True, "capture_output": True, "text": True}
+    if sys.platform == "win32":
+        run_kwargs["creationflags"] = 0x08000000  # CREATE_NO_WINDOW
+        si = sp.STARTUPINFO()
+        si.dwFlags |= sp.STARTF_USESHOWWINDOW
+        si.wShowWindow = 0  # SW_HIDE
+        run_kwargs["startupinfo"] = si
     try:
-        sp.run(cmd, check=True, capture_output=True, text=True)
+        sp.run(cmd, **run_kwargs)
         print("FFmpeg ejecutado exitosamente")
     except sp.CalledProcessError as e:
         print(f"Error ejecutando FFmpeg: {e}")

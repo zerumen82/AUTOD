@@ -435,7 +435,12 @@ class AnimateManager:
 
             if preserve_audio:
                 cmd[-1:-1] = ["-map", "[outa]", "-c:a", "aac"]
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            run_kwargs = {"capture_output": True, "text": True, "timeout": 600}
+            if os.name == "nt":
+                run_kwargs["creationflags"] = 0x08000000
+                si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+                run_kwargs["startupinfo"] = si
+            result = subprocess.run(cmd, **run_kwargs)
             if result.returncode != 0:
                 print(f"[AnimateManager] FFmpeg concat failed: {result.stderr[-500:]}")
                 return False
@@ -694,7 +699,12 @@ class AnimateManager:
                    "-c:v", "libx264", "-preset", "fast", "-crf", "18",
                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", final_path]
             import subprocess
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            run_kwargs = {"capture_output": True, "text": True, "timeout": 600}
+            if os.name == "nt":
+                run_kwargs["creationflags"] = 0x08000000
+                si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+                run_kwargs["startupinfo"] = si
+            r = subprocess.run(cmd, **run_kwargs)
             if r.returncode == 0 and os.path.exists(final_path) and os.path.getsize(final_path) > 0:
                 try:
                     os.remove(out_path)

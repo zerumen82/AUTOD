@@ -158,7 +158,12 @@ def _trim_last_frame(video_path, output_path):
         output_path,
     ]
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        run_kwargs = {"capture_output": True, "text": True, "timeout": 600}
+        if os.name == "nt":
+            run_kwargs["creationflags"] = 0x08000000
+            si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+            run_kwargs["startupinfo"] = si
+        r = subprocess.run(cmd, **run_kwargs)
     except Exception as e:
         print(f"[LTX2] Trim ffmpeg error: {e}")
         return False

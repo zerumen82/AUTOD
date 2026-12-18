@@ -16,6 +16,14 @@ from .state import EnhanceSessionState
 
 
 ENHANCE_CSS = """
+.enhance-status { position: relative; padding-left: 20px; min-height: 24px; }
+.enhance-status .progress-bar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+    background: #1f1f1f; border-radius: 3px; overflow: hidden;
+}
+.enhance-status .progress-fill {
+    height: 100%; background: #4caf50; width: 0%; transition: width 0.15s;
+}
 .img-enhance-container {
     background: #131313;
     padding: 8px;
@@ -375,9 +383,14 @@ def build_enhance_ui():
             btn_browse_pc = gr.Button("Buscar fotos en el PC (recomendado para lotes grandes)", variant="secondary", visible=False)
             input_folder = gr.File(visible=False)
             autopilot = gr.Checkbox(
-                label="Autopilot (analiza, recomienda y mejora cada foto)",
+                label="Autopilot (analiza y elige el preset por foto)",
                 value=False,
-                info="Autopilot analiza cada foto. Sin Autopilot, aplica la recomendación si no eliges preset ni cambias los ajustes; lo manual se respeta.",
+                info="ON: Autopilot decide el preset por cada foto según su análisis. OFF: se aplica el preset/ajustes manuales que elijas (a todas). Si pulsas un preset manual, Autopilot se desactiva.",
+            )
+            apply_to_all = gr.Checkbox(
+                label="Aplicar a todas las imágenes",
+                value=True,
+                info="ON: el preset/ajustes (y la pila) se aplican a todas las fotos de la cola. OFF: solo a la foto seleccionada. Al marcarlo se desactiva Autopilot.",
             )
             with gr.Row():
                 with gr.Column(scale=4, min_width=200):
@@ -437,15 +450,17 @@ def build_enhance_ui():
                 output_path = gr.Textbox(label="Carpeta de destino", value=load_persisted_output_dir(), interactive=True, scale=5)
                 btn_browse_folder = gr.Button("Examinar…", variant="secondary", elem_classes=["btn-secondary"], scale=1)
                 btn_open_folder = gr.Button("Abrir carpeta", variant="secondary", elem_classes=["btn-open"], scale=1)
-                format_dropdown = gr.Dropdown(choices=["png", "jpg", "jpeg"], value=config.get("export", {}).get("default_format", "png"), label="Formato", scale=1)
+                format_dropdown = gr.Dropdown(choices=["png", "jpg", "jpeg"], value=config.get("export", {}).get("default_format", "jpg"), label="Formato", scale=1)
             folder_status = gr.Markdown("", elem_classes=["enhance-summary"])
 
         # ---------- Exportación ----------
         gr.Markdown("Exportación", elem_classes=["enhance-section"])
         with gr.Row():
+            clean_output_dir = gr.Checkbox(label="Limpiar carpeta destino antes de guardar", value=True)
             apply_filters_to_filename = gr.Checkbox(label="Filtros en el nombre del archivo", value=bool(config.get("export", {}).get("add_applied_filters_to_filename", True)))
         result_summary = gr.Markdown("", elem_classes=["enhance-summary"])
         status_msg = gr.HTML("<div class='enhance-status'>Listo para importar y ajustar.</div>")
+        progress_bar = gr.Progress()
         with gr.Row():
             batch_btn = gr.Button("PROCESAR LOTE", variant="primary", elem_classes=["btn-batch"], scale=3)
             cancel_btn = gr.Button("Cancelar", variant="stop", scale=1)
@@ -456,6 +471,7 @@ def build_enhance_ui():
         "btn_browse_pc": btn_browse_pc,
         "input_folder": input_folder,
         "autopilot": autopilot,
+        "apply_to_all": apply_to_all,
         "btn_load_sample": btn_load_sample,
         "queue_summary": queue_summary,
         "preview_before": preview_before,
@@ -493,6 +509,7 @@ def build_enhance_ui():
         "btn_open_folder": btn_open_folder,
         "folder_status": folder_status,
         "format_dropdown": format_dropdown,
+        "clean_output_dir": clean_output_dir,
         "apply_filters_to_filename": apply_filters_to_filename,
         "batch_btn": batch_btn,
         "cancel_btn": cancel_btn,

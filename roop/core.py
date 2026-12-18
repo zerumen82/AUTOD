@@ -94,7 +94,7 @@ def live_swap(frame, options):
         return frame
 
 
-APP_VERSION = "v5.1600 (2026-12-17)"
+APP_VERSION = "v5.1610 (2026-12-18)"
 
 
 def _active_server_path():
@@ -439,20 +439,37 @@ body{{background:#111;color:#eee;font-family:Segoe UI,Arial,sans-serif;display:f
 @keyframes s{{to{{transform:rotate(360deg)}}}}
 .muted{{color:#aaa;margin-top:10px;font-size:14px;line-height:1.6}}
 .small{{color:#777;margin-top:18px;font-size:12px;word-break:break-all}}
+.timer{{color:#7c5cff;margin-top:14px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}}
+.eta{{color:#9a9a9a;margin-top:6px;font-size:13px}}
 .bar{{height:6px;background:#222;border-radius:6px;overflow:hidden;margin-top:18px}}
 .bar>div{{height:100%;width:30%;background:#7c5cff;border-radius:6px;animation:m 1.6s ease-in-out infinite}}
 @keyframes m{{0%{{margin-left:-30%}}100%{{margin-left:100%}}}}
 </style></head><body><div class='box'>
 <div class='spin'></div><h2>AutoAuto</h2>
-<div class='muted'>Cargando interfaz...<br>Los módulos pesados se están iniciando (puede tardar 1-2 minutos).</div>
+<div class='muted'>Cargando interfaz...<br>Los módulos pesados se están iniciando.</div>
+<div class='timer' id='timer'>00:00</div>
+<div class='eta' id='eta'>Estimado: 1–3 min (depende de ComfyUI/modelos)</div>
 <div class='bar'><div></div></div>
 <div class='small' id='s'>Conectando con {server_url} ...</div>
 </div>
 <script>
 const target={server_url!r};
 const started=Date.now();
+const EST_MIN_S = 60;
+const EST_MAX_S = 180;
+function fmt(s){{ const m=Math.floor(s/60); const ss=s%60; return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }}
 async function check(){{
   const secs=Math.floor((Date.now()-started)/1000);
+  document.getElementById('timer').textContent = fmt(secs);
+  let etaText = 'Estimado: 1–3 min';
+  if (secs < EST_MIN_S) {{
+    etaText = 'Quedan ~' + fmt(EST_MIN_S - secs) + ' – ' + fmt(EST_MAX_S - secs) + ' (estimado)';
+  }} else if (secs < EST_MAX_S) {{
+    etaText = 'Quedan ~0–' + fmt(EST_MAX_S - secs) + ' (estimado)';
+  }} else {{
+    etaText = 'Tardando más de lo habitual ('+fmt(secs)+')… sigue cargando';
+  }}
+  document.getElementById('eta').textContent = etaText;
   document.getElementById('s').textContent='Esperando servidor en '+target+' ('+secs+'s)...';
   try{{const r=await fetch(target+'/gradio_api/info',{{cache:'no-store'}}); if(r.ok){{window.location.replace(target); return;}}}}catch(e){{}}
   try{{await fetch(target,{{mode:'no-cors',cache:'no-store'}}); window.location.replace(target); return;}}catch(e){{}}
@@ -673,7 +690,7 @@ setTimeout(check,800);
                 print("[NATIVE-DROP] Desactivado: faltan receptores; se usa el drop de Gradio")
 
         window = webview.create_window(
-            "AutoAuto",
+            f"AutoAuto - AI Editor {APP_VERSION}",
             html=loading_html,
             width=1400,
             height=900,
@@ -1057,3 +1074,5 @@ def batch_process_with_options(list_files_process, options, progress_callback):
 
 if __name__ == "__main__":
     run()
+
+

@@ -267,7 +267,12 @@ def _mux_audio(video_path: str, audio_path: str) -> Optional[str]:
             "-movflags", "+faststart",
             out_path,
         ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        run_kwargs = {"capture_output": True, "text": True, "timeout": 300}
+        if os.name == "nt":
+            run_kwargs["creationflags"] = 0x08000000
+            si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+            run_kwargs["startupinfo"] = si
+        result = subprocess.run(cmd, **run_kwargs)
         if result.returncode != 0:
             print(f"[MMAudio] FFmpeg mux failed: {result.stderr[-400:]}")
             if not os.path.exists(video_path):

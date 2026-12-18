@@ -1,4 +1,49 @@
-# AutoAuto - estado vigente v5.1595 (2026-12-17)
+# AutoAuto - estado vigente v5.1610 (2026-12-18)
+
+## 2026-12-18 - v5.1610: Mejorar Fotos - lógica Autopilot/Todas/por foto y preset reemplaza
+
+- **Modelo confirmado por usuario (UI/eventos, sin tocar motor):**
+  - Autopilot ON: analiza foto a foto y aplica el mejor preset por foto; limpia presets manuales aplicados y desmarca «Aplicar a todas».
+  - «Aplicar a todas» ON: desactiva Autopilot; si hay preset en la foto actual lo propaga a toda la cola; el preset pulsado se aplica a todas (o solo a la seleccionada si OFF).
+  - Ni Autopilot ni «Aplicar a todas»: selecciones por foto; si una foto no tiene preset manual, el lote usa recomendación automática (análisis por foto) como fallback.
+  - Pulsar un segundo preset **reemplaza** al anterior (ya no suma/pila) — decisión del usuario.
+- **Código:** `ui/tabs/enhance/events.py` (replace en vez de merge; propagación al marcar «todas»).
+- **Validación:** `py_compile` OK. Sin PASS visual/manual real.
+
+## 2026-12-18 - v5.1609: ocultar consolas emergentes de ffmpeg/subprocesos en Windows
+
+- **Motivo (pedido del usuario):** al hacer swap de vídeo aparecían consolas de guardado/proceso.
+- **Cambio:** se oculta ventana de consola en Windows (`CREATE_NO_WINDOW` + `STARTUPINFO` oculto) en `roop/util_ffmpeg.py` (encode/restore ffmpeg, ruta principal de guardado de vídeo), `roop/capturer.py` (ffprobe), `roop/animate/animate_manager.py`, `roop/animate/mmaudio_client.py`, `roop/animate/ltx2_audio.py`, `roop/animate/audio_pipeline.py`, `roop/img_editor/hart_edit_comfy_client.py`. `ui/tabs/faceswap/ffmpeg_writer.py` y `roop/img_editor/vision_guard.py` ya lo hacían.
+- **Validación:** `py_compile` OK en archivos tocados. Sin prueba visual/runtime de vídeo en esta sesión.
+- **Estado:** pendiente confirmar en ejecución real que ya no aparecen consolas al guardar/procesar vídeo.
+
+## 2026-12-18 - v5.1608: Mejorar Fotos - modo Autopilot/manual claro + limpieza de sufijos legacy al guardar
+
+- **UX (pedido del usuario):** la UI confundía Autopilot con preset manual. Cambio de modelo (solo UI/eventos, sin tocar el motor de imagen):
+  - `Autopilot ON` = analiza cada foto y aplica el preset recomendado por su análisis (por foto). Al activarlo se limpia el preset manual acumulado (`accumulated_presets`) y se desmarca “Aplicar a todas”.
+  - Nuevo checkbox **“Aplicar a todas las imágenes”** (por defecto ON): al marcarlo se desactiva Autopilot. Si está ON, el preset/ajustes (y la pila) se aplican a **todas** las fotos de la cola; si está OFF, solo a la foto seleccionada.
+  - Pulsar un preset manual (ej. "Hiperrealista") = aplica ese preset según el alcance elegido y **desactiva Autopilot automáticamente**. Estado visible: "Modo manual: preset ... aplicado a todas las fotos / la foto seleccionada".
+  - Textos de checkbox/estado actualizados en `ui/tabs/enhance/ui.py` y `ui/tabs/enhance/events.py`.
+- **Salida (pedido del usuario):** formato de exportación predefinido **JPG** (`config/enhance/enhance.json` + fallback UI). Nuevo checkbox **“Limpiar carpeta destino antes de guardar”** (por defecto ON): `process_batch` borra imágenes top-level (`png/jpg/jpeg/webp/bmp/tif/tiff`) de la carpeta destino antes de procesar.
+- **Nombrado al guardar (pedido del usuario):** `process_batch` mantenía el nombre original (v5.1605) pero si la entrada ya traía sufijo legacy de AutoAuto (`_dn-sh-rf-up2x-db-co` etc.) lo conservaba. Ahora se limpia ese sufijo legacy al guardar (`_clean_legacy_enhance_name` en `ui/tabs/enhance/logic.py`), conservando nombre base + extensión; colisiones siguen usando `_1`, `_2`...
+- **Validación**: `py_compile` OK en `ui/tabs/enhance/ui.py`, `ui/tabs/enhance/events.py`, `ui/tabs/enhance/logic.py`, `run.py`, `roop/core.py`. Sin PASS visual/manual real (UI/flujo de lote pendiente de confirmar por usuario).
+- **Estado**: cambio aplicado; pendiente prueba real en UI (Autopilot vs Hiperrealista/todas, limpieza de carpeta destino, JPG por defecto y nombres sin sufijo legacy).
+
+## 2026-12-17 - v5.1606: Image Editor - reintento acotado en uncover/estado de piel y cláusulas no confirmadas
+
+- **Causa revisada en logs** (`ui_start_20261217_225957.log`, `213632`): “obediencia a medias” en pedidos compuestos/locales de retirada (ej. medias/zapatos). La zona se localizaba bien, pero Qwen no cumplía (objetivo residual alto y piel sin subir). El pipeline hacía early-stop (“sin piel suficiente y sin zona de objetivo menor, no se reintenta”) y además la cláusula se contaba como aplicada si hubo píxeles cambiados, aunque quedara residual/incumplimiento; el resultado parcial se guardaba.
+- **Fix 1 (general, sin hardcoding)** en `roop/img_editor/selected_region_edit.py`: el early-stop por piel/estado ya no bloquea cuando hay `target_query` nombrado. En ese caso el reintento acotado existente puede volver a la zona medida del objetivo o reintentar la misma zona con otra semilla (una ronda, con `_budget_left()` y descarte si empeora residual). No se quitan límites ni se crea bucle.
+- **Fix 2 (estado/reporting)** en `roop/img_editor/img_editor_manager.py`: si una cláusula tiene residual/incumplimiento confirmado, se registra como “aplicada pero NO confirmada” y el warning incluye la cláusula; la composición ya degradaba compliance a no confirmada cuando había warnings.
+- **No tocado**: heurística de cámara (se diagnosticó misruta por texto ambiguo “MUESTRA A” en 213632, pero no se cambió para evitar heurística hardcodeada/riesgosa sin medida).
+- **Validación**: `py_compile` OK en `roop/img_editor/selected_region_edit.py` y `roop/img_editor/img_editor_manager.py`. Sin PASS visual real; falta repetir en UI el caso de medias/zapatos/bragas y confirmar con log nuevo.
+
+## 2026-12-17 - v5.1605: Image Editor y Mejorar Fotos guardan con el nombre original
+
+- **Image Editor** (`ui/tabs/img_editor/events.py`): antes guardaba siempre como `img_editor/edit_<timestamp>.png`. Ahora usa el nombre original del archivo de entrada cuando está disponible (ruta/string, nombre en `Image.filename`/`name`, o estado de sesión `state.last_input_name`); conserva la extensión original y usa parámetros de guardado coherentes con ella (JPEG/WebP/PNG). Si no hay nombre detectable, mantiene el fallback `edit_<timestamp>.png`.
+- **Mejorar Fotos** (`ui/tabs/enhance/logic.py`, `process_batch`): antes renombraba la salida con sufijos de filtros (`_dn-sh-...`) y forzaba la extensión del formato de exportación. Ahora guarda con el nombre original (`path.name`); si hay colisión en lote o `allow_overwrite` es falso, añade sufijo numérico mínimo (`_1`, `_2`...) para no perder archivos. El formato de guardado se infiere de la extensión de salida.
+- **Seguimiento de nombre en Image Editor** (`ui/tabs/img_editor/state.py`, `selection_events.py`): se guarda `last_input_name` al cargar una imagen nueva o al generar; al reutilizar resultado como entrada se conserva el nombre original. Una carga nueva sin nombre detectable limpia el nombre previo para evitar reutilizar uno obsoleto.
+- **Validación**: `py_compile` OK en `ui/tabs/img_editor/events.py`, `ui/tabs/img_editor/selection_events.py`, `ui/tabs/img_editor/state.py`, `ui/tabs/enhance/logic.py`. Sin PASS visual/manual del usuario.
+- **Estado**: cambio de nombrado aplicado; pendiente confirmación visual/uso real por el usuario.
 
 ## 2026-12-17 - v5.1595: falso positivo `acepta por piel` en objetivo nombrado + componente vacío no gasta pasada
 
@@ -2775,3 +2820,23 @@ de aprobación para tocar producto.
 - Arranque: `roop/core.py` abre pywebview inmediatamente con HTML de carga y arranca ComfyUI/Gradio en hilo de boot (`webview.start(func=...)`), luego redirige a la URL de Gradio cuando responde. Objetivo: ventana visible al instante; carga pesada detrás.
 - Cierre por X: el bucle keep-alive de `run.py` se eliminó (v5.1598) y session_shutdown detiene ComfyUI. Riesgo residual: procesos externos huérfanos si el proceso muere a la fuerza (TerminateProcess/corte eléctrico); `atexit` no cubre ese caso.
 - Validación: `py_compile` ok en core. Sin prueba visual en esta sesión.
+
+
+## 2026-12-17 - v5.1601: fix ventanas flash al cerrar (nvidia-smi oculto)
+- Sintoma reportado: al cerrar la UI con X seguian apareciendo ventanas flash post-cierre (freeze ya no). Consola embebida aun no restaurada en modo live.
+- Causa concreta: roop/img_editor/vision_guard._nvidia_smi_vram() ejecutaba nvidia-smi con subprocess.run sin CREATE_NO_WINDOW/STARTUPINFO oculto en Windows. roop/session_shutdown.observe_state() lo llama en cierre (antes/despues, y potencialmente en gracia) => ventanas consola flash.
+- Fix: vision_guard._nvidia_smi_vram() oculta la consola en Windows; anadido import sys. Tambien se oculto el subprocess.run de verificacion CUDA en ui/tabs/sd_launcher.py (mismo patron).
+- Ademas (turno previo, no commit de este fix): comfy_launcher.stop() evita barridos extra netstat/taskkill/wmic cuando el PID trackeado se mato y el puerto quedo limpio.
+- Validacion: py_compile OK en archivos tocados. Requiere reinicio desde AutoAuto.exe (launcher usa codigo fuente). Sin prueba visual/manual del usuario en esta sesion.
+
+## 2026-12-17 - v5.1602: version visible + consola segura estatica
+- Consola embebida: intentos live (Timer/JS polling/tab.select + endpoint propio y /gradio_api/file) congelaban la UI en este entorno Gradio 6/webview; se deja version segura: carga estatica de cola del log al iniciar sesion, negro/blanco, copiar, sin scrollbar, sin eventos.
+- Version visible: titulo ventana pywebview y footer UI muestran APP_VERSION; bump a v5.1602.
+- Busqueda web de componente consola: herramienta websearch fallo (HTTP 402). Opciones conocidas sin confirmar instalacion: gradio_log (paquete externo) o visor externo del log; no se instalo nada.
+
+## 2026-12-17 - v5.1603: consola con boton recarga y autoscroll final
+- Consola: anadido boton de recarga (icono) junto al textbox con copiar; recarga manual (queue=False) lee la cola del log de sesion y mantiene autoscroll al final. Sin polling automatico (causaba freeze en Gradio 6/webview).
+
+## 2026-12-17 - v5.1604: fix crash zona objetivo vacia en edit_described_subject
+- Bug real (log ui_start_20261217_223718): en edicion por sujeto descrito, target_zone existia pero el slice _tz_ys quedaba vacio; se hacia mean()/max() y explotaba (ValueError zero-size array). Fix general: si no hay pixeles en la zona objetivo, lower_body_target=False (sin asumir).
+- Tambien en este turno: barra de progreso visual event-driven en Mejorar fotos; timer transcurrido+estimado en pantalla de carga; boton recarga consola en toolbar.

@@ -1,7 +1,7 @@
 # AGENTS.md — AutoAuto
 
 ## Versión vigente
-- **v5.1600 (2026-12-17)**
+- **v5.1610 (2026-12-18)**
 
 ## Objetivo
 - Mejorar FaceSwap: eliminar el halo o blur elíptico fuera de la cara, seguir perfiles y oclusiones con estabilidad y aumentar nitidez y parecido con la fuente.
@@ -35,3 +35,6 @@
 - FaceSwap: roop/ProcessMgr.py, roop/quality_enhancements.py, roop/face_util.py y ui/tabs/faceswap/.
 - Image Editor: roop/img_editor/img_editor_manager.py, roop/img_editor/top_tier_finish.py y clientes ComfyUI en roop/img_editor/.
 - Pruebas diagnósticas: diagnostics/; Android: android_app/autoapp/.
+
+
+

@@ -37,9 +37,16 @@ def _ffprobe_frame_total(video_path: str) -> Optional[int]:
         attempts.append((['-count_packets'], 'nb_read_packets'))
     for extra_args, key in attempts:
         try:
+            run_kwargs = {"capture_output": True, "text": True, "timeout": 8}
+            if os.name == "nt":
+                run_kwargs["creationflags"] = 0x08000000  # CREATE_NO_WINDOW
+                si = sp.STARTUPINFO()
+                si.dwFlags |= sp.STARTF_USESHOWWINDOW
+                si.wShowWindow = 0
+                run_kwargs["startupinfo"] = si
             result = sp.run(
                 base + extra_args + ['-show_entries', f'stream={key}', video_path],
-                capture_output=True, text=True, timeout=8,
+                **run_kwargs,
             )
         except Exception:
             continue

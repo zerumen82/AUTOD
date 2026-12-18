@@ -70,7 +70,12 @@ def mux_audio_track(video_path: str, audio_path: str, *, mix_existing: bool = Fa
                 "-movflags", "+faststart",
                 out_path,
             ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        run_kwargs = {"capture_output": True, "text": True, "timeout": 300}
+        if os.name == "nt":
+            run_kwargs["creationflags"] = 0x08000000
+            si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+            run_kwargs["startupinfo"] = si
+        result = subprocess.run(cmd, **run_kwargs)
         if result.returncode != 0:
             print(f"[AnimateAudio] FFmpeg mux: {result.stderr[-400:]}")
             if not os.path.exists(video_path):
@@ -119,9 +124,14 @@ def add_spanish_speech(
             return video_path, "voz omitida (XTTS falló)"
         has_audio = False
         try:
+            run_kwargs = {"capture_output": True, "text": True, "timeout": 30}
+            if os.name == "nt":
+                run_kwargs["creationflags"] = 0x08000000
+                si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
+                run_kwargs["startupinfo"] = si
             probe = subprocess.run(
                 [get_ffmpeg_path(), "-hide_banner", "-i", video_path],
-                capture_output=True, text=True, timeout=30,
+                **run_kwargs,
             )
             has_audio = "Audio:" in (probe.stderr or "")
         except Exception:

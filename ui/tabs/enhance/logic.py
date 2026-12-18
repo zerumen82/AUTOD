@@ -10,6 +10,7 @@ Optimización para RTX 3060 Ti 8 GB:
 """
 
 import json
+import re
 import time
 import threading
 import zlib
@@ -1306,6 +1307,34 @@ def process_single_image(
     return current, " + ".join(notes), metrics
 
 
+_LEGACY_ENHANCE_TOKENS = (
+    "dn", "sh", "rf", "db", "co", "ex", "sd", "hl", "tp", "gr", "gs", "vb", "gm", "ld", "rsz", "nr", "lc",
+)
+
+
+def _clean_legacy_enhance_name(name: str) -> str:
+    """Quita sufijos legacy de AutoAuto (_dn-sh-rf-up2x-db-co...) si venían en el nombre de entrada."""
+    p = Path(name)
+    stem = p.stem or ""
+    # Bloque legacy al final: empieza por token conocido y contiene más tokens conocidos.
+    m = re.match(
+        r"^(?P<base>.+?)(?P<suffix>(?:_(?:dn|sh|rf|db|co|ex|sd|hl|tp|gr|gs|vb|gm|ld|rsz|nr|lc|up\d+x?)"
+        r"(?:-[0-9a-z.]+)*)+)$",
+        stem,
+        re.IGNORECASE,
+    )
+    if not m:
+        return name
+    suffix = m.group("suffix")
+    tokens = re.findall(r"(?<![a-z0-9])(dn|sh|rf|db|co|ex|sd|hl|tp|gr|gs|vb|gm|ld|rsz|nr|lc|up\d+x?)(?![a-z0-9])", suffix, re.IGNORECASE)
+    if len(tokens) < 2:
+        return name
+    base = (m.group("base") or "").rstrip(" _-")
+    if not base:
+        return name
+    return base + p.suffix
+
+
 # ---------------------------------------------------------------------------
 # Procesamiento por lotes
 # ---------------------------------------------------------------------------
@@ -1320,6 +1349,7 @@ def process_batch(
     cancel_check: Optional[Callable] = None,
     autopilot: bool = False,
     settings_by_path: Optional[Dict[str, Dict[str, Any]]] = None,
+    clean_output_dir: bool = False,
 ) -> List[Dict[str, Any]]:
     """Procesa una lista de archivos de forma secuencial (VRAM segura).
 
@@ -1329,6 +1359,17 @@ def process_batch(
     results: List[Dict[str, Any]] = []
     total = len(file_paths)
     output_dir.mkdir(parents=True, exist_ok=True)
+    if clean_output_dir:
+        cleaned = 0
+        for p in output_dir.iterdir():
+            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}:
+                try:
+                    p.unlink()
+                    cleaned += 1
+                except Exception:
+                    pass
+        if progress_cb:
+            progress_cb({"phase": "batch", "progress": 0.0, "detail": f"Carpeta destino limpiada ({cleaned} imagen(es))"})
     preset_catalog = None
     needs_recommendation = autopilot or any(
         should_use_recommended_preset(
@@ -1383,37 +1424,29 @@ def process_batch(
 
             out_img, notes, metrics = process_single_image(path, img_settings, _cb, cancel_check=cancel_check)
 
-            stem = path.stem
-            if apply_filters_to_filename:
-                filters = []
-                if img_settings.get("denoise_strength", 0) > 0:
-                    filters.append("dn")
-                if img_settings.get("sharpen_strength", 0) > 0:
-                    filters.append("sh")
-                if img_settings.get("recover_faces_strength", 0) > 0:
-                    filters.append("rf")
-                if img_settings.get("upscale_factor", 1) > 1:
-                    filters.append(f"up{img_settings['upscale_factor']}x")
-                if img_settings.get("deband_strength", 0) > 0:
-                    filters.append("db")
-                if abs(float(img_settings.get("vibrance", 100)) - 100.0) > 1e-6:
-                    filters.append("co")
-                if filters:
-                    stem += "_" + "-".join(filters)
-
-            ext = f".{export_format.lower()}"
-            base_stem = stem
+            # Mantener el nombre original del archivo (pedido del usuario),
+            # pero limpiar sufijos legacy de AutoAuto si la entrada ya los traía.
+            original_name = _clean_legacy_enhance_name(path.name or "") or f"image.{export_format.lower()}"
+            orig_ext = Path(original_name).suffix or path.suffix or f".{export_format.lower()}"
+            base_stem = Path(original_name).stem or path.stem or "image"
+            if not Path(original_name).suffix:
+                original_name = base_stem + orig_ext
+            candidate_name = original_name
             n = 0
             while True:
-                cand = output_dir / f"{stem}{ext}"
+                cand = output_dir / candidate_name
                 if cand not in used_outputs and (allow_overwrite or not cand.exists()):
                     out_path = cand
                     break
                 n += 1
-                stem = f"{base_stem}_{n}"
+                candidate_name = f"{base_stem}_{n}{orig_ext}"
             used_outputs.add(out_path)
 
-            fmt = export_format.lower()
+            fmt = out_path.suffix.lower().lstrip(".") or export_format.lower()
+            if fmt == "jpg":
+                fmt = "jpeg"
+            if fmt not in ("png", "jpeg", "webp"):
+                fmt = export_format.lower()
             out_img.save(out_path, **_export_save_kwargs(fmt))
 
             return {

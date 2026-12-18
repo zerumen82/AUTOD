@@ -44,7 +44,7 @@
   ],
   "export": {
     "output_path": "enhance",
-    "default_format": "png",
+    "default_format": "jpg",
     "dpi": 254,
     "color_profile": "sRGB",
     "preserve_original": true,

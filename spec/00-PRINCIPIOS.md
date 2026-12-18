@@ -1,7 +1,7 @@
 # spec/00 — Principios y Definición de Listo
 
 ## Versión vigente
-- **v5.1600 (2026-12-17)**
+- **v5.1610 (2026-12-18)**
 
 Fuente: `AGENTS.md` (proyecto) + `C:/Users/INdaHouse/.agents/AGENTS.md` (global) + `MEMORY.md`.
 
@@ -57,3 +57,5 @@ Fuente: `AGENTS.md` (proyecto) + `C:/Users/INdaHouse/.agents/AGENTS.md` (global)
 7. `MEMORY.md` actualizado con fecha, evidencia y límites; deudas en `spec/03`.
 8. Validación visual del usuario cuando el objetivo sea calidad de imagen.
    Terminar un render o pasar contratos CPU no satisface este criterio.
+
+
