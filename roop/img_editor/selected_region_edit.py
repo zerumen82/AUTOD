@@ -4395,6 +4395,16 @@ def edit_described_subject(
         target_query = manager._requested_removal_target(
             raw_prompt, instruction)
         if target_query:
+            print(
+                f"[ImgEditor] Sin selección: objetivo de cambio detectado: «{target_query}»",
+                flush=True,
+            )
+        else:
+            print(
+                "[ImgEditor] Sin selección: uncover local sin objetivo nombrado "
+                "detectado; se medirá por instrucción/estado",
+                flush=True,
+            )
             target_zone = _measured_target_zone(
                 manager, image, subject, target_query, inside)
             if target_zone is not None:
@@ -4429,16 +4439,19 @@ def edit_described_subject(
                     if person_ys.size:
                         top, bottom = float(person_ys.min()), float(person_ys.max())
                         _tz_ys = np.nonzero(target_zone)[0]
-                        center = float(_tz_ys.mean())
-                        _tz_bottom = float(_tz_ys.max())
-                        # El centro falla en pose sentada (piernas plegadas: el
-                        # zapato queda a media altura de la persona, log 00:17
-                        # «sin zapatos» sin frase de pies desnudos -> media orden).
-                        # El borde inferior de la zona si llega al bajo de la
-                        # persona: geometria medida, sin listas de prendas.
-                        lower_body_target = (
-                            (center - top) / max(1.0, bottom - top) >= 0.65
-                            or (_tz_bottom - top) / max(1.0, bottom - top) >= 0.60)
+                        if _tz_ys.size:
+                            center = float(_tz_ys.mean())
+                            _tz_bottom = float(_tz_ys.max())
+                            # El centro falla en pose sentada (piernas plegadas: el
+                            # zapato queda a media altura de la persona, log 00:17
+                            # «sin zapatos» sin frase de pies desnudos -> media orden).
+                            # El borde inferior de la zona si llega al bajo de la
+                            # persona: geometria medida, sin listas de prendas.
+                            lower_body_target = (
+                                (center - top) / max(1.0, bottom - top) >= 0.65
+                                or (_tz_bottom - top) / max(1.0, bottom - top) >= 0.60)
+                        else:
+                            lower_body_target = False
                     print(
                         "[ImgEditor] Sin selección: «%s» localizado y medido en la "
                         "foto → zona local del objetivo%s" % (
@@ -4448,7 +4461,7 @@ def edit_described_subject(
                         flush=True,
                     )
         if zone is None:
-            # v5.1346b — un estado local sin objeto nombrado («descalza»,
+            # v5.1346b - un estado local sin objeto nombrado («descalza»,
             # «topless», «sin sujetador») no puede caer en la ropa MEDIDA
             # entera. Medido 2026-11-13 (log «IR DESCALZA»): ropa medida
             # 126662 px = 87 % de la persona → se repintaba el cuerpo entero
@@ -4457,8 +4470,24 @@ def edit_described_subject(
             try:
                 _subject_pil = Image.fromarray(
                     (np.asarray(subject, dtype=bool).astype(np.uint8) * 255), "L")
+                _rq_texts = [raw_prompt, instruction]
+                _rq_queries = None
+                if target_query:
+                    # Objetivo nombrado: priorizar el objeto concreto medido en
+                    # foto (ej. prenda a quitar), no solo la frase de estado.
+                    _rq_queries = [target_query]
+                    print(
+                        f"[ImgEditor] Sin selección: objetivo nombrado "
+                        f"«{target_query}» sin zona confirmada; midiendo "
+                        "zona por nombre de objeto",
+                        flush=True,
+                    )
                 request_zone = manager._request_region_on_subject(
-                    image, _subject_pil, [raw_prompt, instruction])
+                    image, _subject_pil, _rq_texts, queries=_rq_queries)
+                if request_zone is None and _rq_queries is not None:
+                    # Reintento con consultas derivadas de la instrucción.
+                    request_zone = manager._request_region_on_subject(
+                        image, _subject_pil, _rq_texts)
             except Exception:
                 request_zone = None
             if request_zone is not None:
@@ -4477,8 +4506,14 @@ def edit_described_subject(
                     f"zona ({int(zone.sum())} px); no se usa la ropa entera",
                     flush=True,
                 )
+            else:
+                print(
+                    "[ImgEditor] Sin selección: la instrucción no produjo una "
+                    "zona medida util; se prueba zona de estado/ropa",
+                    flush=True,
+                )
             if zone is None:
-                # v5.1348/v5.1351/v5.1353 — un ESTADO («descalza», «topless»)
+                # v5.1348/v5.1351/v5.1353 - un ESTADO («descalza», «topless»)
                 # es piel y el medidor de objetos lo descarta; se mide aquí
                 # aceptando piel, cláusula a cláusula, y se unen las partes.
                 _state_zone, _state_query, _state_part = _measured_state_zone(
@@ -4512,6 +4547,21 @@ def edit_described_subject(
                                 f"({int(_state_zone.sum())} px); manda la ropa",
                                 flush=True,
                             )
+                    # Zona de estado demasiado grande sin objetivo local
+                    # confirmado: repintaría media persona (caso real 2026-12-19,
+                    # «sin chaqueta»: 44% sujeto -> costura y no cambio). Mejor
+                    # abortar seguro que generar a ciegas.
+                    _state_part_now = float(np.asarray(zone, dtype=bool).sum()) / max(1, int(np.asarray(subject, dtype=bool).sum()))
+                    if _state_part_now > 0.35 and not local_target_confirmed:
+                        print(
+                            "[ImgEditor] Sin selección: zona de estado demasiado "
+                            f"grande ({int(np.asarray(zone, dtype=bool).sum())} px, "
+                            f"{_state_part_now:.0%} de la persona) sin objetivo local "
+                            "confirmado; no se repinta a ciegas",
+                            flush=True,
+                        )
+                        zone = None
+                        zone_label = ""
         elif target_zone is not None:
             # v5.1353 — «descalza y sin medias» mide objetivo Y estado: la zona
             # es la unión medida (pies + medias), no solo la prenda nombrada.
@@ -5175,6 +5225,7 @@ def edit_described_subject(
             _check_state_skin
             and not _objective_switch
             and "no muestra piel" in (note or "")
+            and not target_query
         )
         if _early_stop_worse:
             print(

@@ -269,22 +269,9 @@ def build_img_editor_ui():
                         _selection.load_settings()["prompt_help"]["guide"]
                     )
 
-                with gr.Accordion("🔄 Generación Autoregresiva", open=False):
-                    gr.Markdown("""
-                        La **generación autoregresiva** encadena iteraciones:
-                        el resultado de cada paso se realimenta como entrada.
-                        Útil para cambios complejos: "hazlo más oscuro" → "añade un sombrero" → "cambia el fondo".
-                    """)
-                    autoregressive = gr.Checkbox(
-                        label="🔁 Modo Autoregresivo",
-                        value=False,
-                        info="Cada iteración usa el resultado anterior como nueva entrada"
-                    )
-                    auto_iterations = gr.Slider(
-                        minimum=1, maximum=20, step=1, value=3,
-                        label="Iteraciones",
-                        info="Número de veces que el prompt se aplica autoregresivamente"
-                    )
+                # Autoregresivo retirado de la UI (confundía y no aportaba en Qwen).
+                autoregressive = gr.Checkbox(value=False, visible=False)
+                auto_iterations = gr.Slider(minimum=1, maximum=20, step=1, value=1, visible=False)
 
                 status = gr.HTML("<div style='text-align:center; color:#64748b; padding:10px;'>Listo</div>")
 

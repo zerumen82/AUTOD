@@ -226,12 +226,34 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
             _end_generation()
             return None, "Sube una imagen", None
 
+        original_name = None
+        try:
+            src = img_data
+            if isinstance(src, dict):
+                src = src.get("background") or src.get("image") or src.get("path")
+            if isinstance(src, str) and src:
+                original_name = os.path.basename(src)
+            elif isinstance(src, Image.Image):
+                src_path = getattr(src, "filename", "") or getattr(src, "name", "")
+                if src_path:
+                    original_name = os.path.basename(str(src_path))
+        except Exception:
+            original_name = None
+
         if isinstance(img_data, dict):
             img = img_data.get("background")
         elif isinstance(img_data, str):
             img = Image.open(img_data).convert("RGB")
         else:
             img = img_data
+        if original_name is None and isinstance(img, Image.Image):
+            src_path = getattr(img, "filename", "") or getattr(img, "name", "")
+            if src_path:
+                original_name = os.path.basename(str(src_path))
+        if original_name:
+            state.last_input_name = original_name
+        elif state.last_input_name:
+            original_name = state.last_input_name
 
         if img is None:
             _end_generation()
@@ -328,6 +350,7 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
 
             best_hair_candidate = None
             attempts = 1 if selected_region_ids else RETRY_ATTEMPTS
+            retry_denoise = denoise_val if denoise_val and denoise_val > 0 else None
             for attempt in range(attempts):
                 manager._last_instruction_compliance = None
                 res_img, msg, mask_img = manager.generate_intelligent(
@@ -359,7 +382,7 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                     use_rewriter=True,
                     lora_name=None,
                     lora_strength=1.0,
-                    denoise=denoise_val if denoise_val and denoise_val > 0 else None,
+                    denoise=retry_denoise,
                     auto_upscale=False,
                     cancel_check=cancel_check,
                     progress_callback=_ui_progress,
@@ -391,15 +414,24 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                         continue
                 if (res_img is not None and compliance.get("compliant") is False
                         and not hair_unmet):
-                    # Un VLM pequeño puede no resolver un sujeto lejano o una
-                    # composición con varias zonas. Repetir el MISMO prompt,
-                    # modelo y parámetros no es una alternativa independiente:
-                    # duplica minutos de GPU sin nueva evidencia. El veredicto
-                    # se conserva como aviso en el resultado, pero el reintento
-                    # queda reservado a fallos reales de generación.
+                    # Antes se abandonaba siempre (misma receta). Eso dejaba
+                    # fallos evitables sin segundo intento. Si quedan intentos,
+                    # probamos una vez más con denoise algo mayor (misma
+                    # instrucción, muestra más fuerte).
+                    if attempt + 1 < attempts:
+                        if retry_denoise is None:
+                            retry_denoise = 0.72
+                        else:
+                            retry_denoise = min(0.92, float(retry_denoise) + 0.08)
+                        print(
+                            "[ImgEditor] Verificación visual no confirmada; "
+                            f"reintento con una nueva muestra (denoise={retry_denoise:.2f}).",
+                            flush=True,
+                        )
+                        continue
                     print(
                         "[ImgEditor] Verificación visual no confirmada; "
-                        "se conserva el candidato y no se repite ciegamente.",
+                        "se conserva el candidato (sin más intentos).",
                         flush=True,
                     )
                 if res_img is not None:
@@ -465,8 +497,32 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
 
         output_dir = get_img_editor_output_dir()
         ts = int(time.time())
-        out_path = os.path.join(output_dir, f"edit_{ts}.png")
-        current_img.save(out_path)
+        if original_name:
+            safe_name = os.path.basename(str(original_name).strip())
+            base, ext = os.path.splitext(safe_name)
+            if not base:
+                safe_name = f"edit_{ts}.png"
+                ext = ".png"
+            ext = ext.lower()
+            supported = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
+            if ext not in supported:
+                # Keep original name but ensure a saveable image extension.
+                safe_name = base + ".png"
+                ext = ".png"
+            out_path = os.path.join(output_dir, safe_name)
+        else:
+            out_path = os.path.join(output_dir, f"edit_{ts}.png")
+            ext = ".png"
+        save_kwargs = {}
+        if ext in (".jpg", ".jpeg"):
+            save_kwargs = {"quality": 95, "subsampling": 0}
+            if current_img.mode not in ("RGB", "L"):
+                current_img = current_img.convert("RGB")
+        elif ext == ".png":
+            save_kwargs = {"compress_level": 3}
+        elif ext == ".webp":
+            save_kwargs = {"quality": 95, "method": 6}
+        current_img.save(out_path, **save_kwargs)
 
         state.last_result_image = current_img
         print(f"[ImgEditor] Imagen guardada: {out_path}")

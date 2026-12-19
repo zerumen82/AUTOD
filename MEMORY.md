@@ -1,4 +1,31 @@
-# AutoAuto - estado vigente v5.1611 (2026-12-18)
+# AutoAuto - estado vigente v5.1615 (2026-12-19)
+
+## 2026-12-19 - v5.1615: Image Editor - diagnóstico/fix general de zona mal elegida en uncover local
+
+- **Caso real (log `ui_start_20261219_183226.log`, "sin chaqueta/negra"):** no era solo desobediencia. `request_zone` no salió útil; el flujo cayó a `_measured_state_zone()` (estado en piel) y eligió zona enorme "piel del sujeto" (2.208.825 px, 44% persona). Qwen generó pero se rechazó por costura de pegado; el segundo intento abortó por "ropa abarca la persona" (guardarraíl). Resultado: no se guardó cambio.
+- **Cambio (general, sin listas/hardcode) en `roop/img_editor/selected_region_edit.py`:**
+  - Log de diagnóstico: objetivo de cambio detectado/no detectado; cuando no hay zona confirmada del objetivo nombrado, se intenta medir por nombre de objeto (`queries=[target_query]`) antes de caer a estado; log cuando la instrucción no produce zona medida útil.
+  - Guardia genérica: si la zona de estado queda >35% de la persona y no hay objetivo local confirmado, no se usa como zona de generación (evita repintado grande a ciegas/costuras). Se deja que aplique el abortado seguro existente.
+- **Límites:** no garantiza que CLIPSeg localice la prenda concreta en todos los casos; si no hay zona fiable, ahora aborta seguro con log (mejor que costura/daño). La obediencia de Qwen en zonas correctas sigue siendo problema separado.
+- **Validación:** `py_compile` OK en `roop/img_editor/selected_region_edit.py`. **Sin PASS visual/runtime** (requiere reiniciar UI para cargar código).
+
+## 2026-12-18 - v5.1614: reintento visual con denoise algo mayor
+
+- **Cambio:** en el reintento por “verificación visual no confirmada” (`ui/tabs/img_editor/events.py`) se sube levemente el denoise (default 0.72 si era auto, o +0.08 hasta 0.92) para evitar repetir la misma muestra débil.
+- **Límite:** mejora la probabilidad, no garantiza obediencia de Qwen en casos duros (zapatos/medias/calvicie/edad). Sin PASS visual.
+
+## 2026-12-18 - v5.1613: Image Editor - no abandonar al primer "visual no confirmada" 
+
+- **Causa vista en logs (133542/124747/000129):** muchos fallos terminaban en `Verificación visual no confirmada; se conserva el candidato y no se repite ciegamente.` aunque quedaban intentos. En zapatos/medias además había reintentos internos pero Qwen no obedecía (objetivo residual 96-97%, sin piel descubierta).
+- **Cambio:** `ui/tabs/img_editor/events.py` — si la verificación visual no confirma (no-hair) y quedan intentos, hace un reintento más en vez de cortar; si no quedan, conserva candidato.
+- **Límites:** no arregla la obediencia del modelo (Qwen puede seguir sin quitar zapatos/calvo/minifalda). Solo evita el abandono inmediato.
+- **Validación:** `py_compile` OK. Sin PASS visual.
+
+## 2026-12-18 - v5.1612: Image Editor - quita control autoregresivo de UI
+
+- **UI:** se retira el acordeón/checkbox/slider de “Generación Autoregresiva” de `ui/tabs/img_editor/ui.py` (quedaba confuso y en Qwen corría 1/1). Se dejan valores internos ocultos (`False`, `1`) para no romper wiring.
+- **Diagnóstico calvicie (log 124747, "EL HOMBRE DEBE SER CALVO"):** sí ejecutó Qwen (2 intentos; el 1º añadió una cara y se reintentó). Cambió 21.2% dentro de zona cabeza / 0.01% fuera y guardó `img_editor/edit_1797596508.png`, pero la verificación visual quedó no confirmada y se conservó candidato sin reintento ciego. Causa práctica: Qwen no obedeció calvicie completa; no fue falta de autoregresión.
+- **Validación:** `py_compile` OK en `ui/tabs/img_editor/ui.py`. Sin PASS visual.
 
 ## 2026-12-18 - v5.1611: trazabilidad de preset/lote en logs de Mejorar Fotos
 
