@@ -1,4 +1,10 @@
-# AutoAuto - estado vigente v5.1615 (2026-12-19)
+# AutoAuto - estado vigente v5.1616 (2026-12-19)
+
+## 2026-12-19 - v5.1616: Image Editor - multi-persona no debe abortar en Qwen
+
+- **Causa real (log `ui_start_20261219_214421.log`, "mujer/mujeres sin zapatos", 2 caras):** `edit_described_subject` detectaba 2 caras en el sujeto y, solo para `qwen_edit`, devolvía `kept("...no hay una región inequívoca")` en vez de `None`. El manager interpreta `kept` como resultado manejado y retorna sin generar (no hay "Motor ejecutado"). Contradice el propio comentario del código ("se devuelve None y la ruta directa aplica sus pases por sujeto").
+- **Cambio:** devolver `None` también en Qwen para delegar a la ruta por sujetos/pases separados. General (condición geométrica: >=2 caras en sujeto), sin hardcode.
+- **Validación:** `py_compile` OK. **Sin PASS visual/runtime** (requiere reiniciar UI).
 
 ## 2026-12-19 - v5.1615: Image Editor - diagnóstico/fix general de zona mal elegida en uncover local
 

@@ -4348,8 +4348,8 @@ def edit_described_subject(
             "aplica: se devuelve a la ruta por sujetos",
             flush=True,
         )
-        if engine == "qwen_edit":
-            return kept("el sujeto medido incluye varias personas; no hay una región inequívoca")
+        # Devolver None para que el manager aplique ruta por sujetos/pases
+        # separados. Antes Qwen devolvía kept() y se quedaba sin hacer nada.
         return None
 
     regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
