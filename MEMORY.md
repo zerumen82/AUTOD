@@ -1,4 +1,10 @@
-# AutoAuto - estado vigente v5.1618 (2026-12-19)
+# AutoAuto - estado vigente v5.1619 (2026-12-20)
+
+## 2026-12-20 - v5.1619: Image Editor - no pisar mejor resultado por componente
+
+- **Causa (log 23:36, "sin zapatos"):** el bucle por componentes aplicaba siempre el parche nuevo aunque empeorara. Ejemplo real: comp1 bajó a 9% residual y luego un reintento residual lo subió a 36%/31%; el sistema seguía oscilando.
+- **Cambio (general):** en `_run_zone_passes` (`selected_region_edit.py`), si hay objetivo medible y el residual del componente empeora (`after > before`), no se aplica el parche nuevo; se conserva el resultado anterior y se marca el componente como fallido para reintento/diagnóstico.
+- **Validación:** `py_compile` OK. Sin PASS visual/runtime.
 
 ## 2026-12-19 - v5.1618: Image Editor - quitar aceptación/fallo hardcodeado por "piel" + prompt genérico
 
