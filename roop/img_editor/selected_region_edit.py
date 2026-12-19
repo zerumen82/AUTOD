@@ -942,23 +942,19 @@ def _target_globally_remains(manager, before, after, support, query, settings):
         return False
     if float(after_px) <= fraction * float(before_px):
         return False
-    # v5.1576 — la máscara residual puede seguir encima de la parte del
-    # cuerpo ya desnuda (pie sin calzado segmentado como «shoes», 68-78 %
-    # de piel dentro de la máscara sobre las entregas del 2026-12-15): el
-    # objetivo sigue segmentado, pero el píxel ya es piel y mide mejora
-    # sobre la misma consulta∩región antes de editar. Manda esa evidencia
-    # sobre el recuento, igual que la reconciliación por piel de la zona.
-    _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
-        manager, before, after, zone, query, settings)
-    if _skin_ok:
-        print(
-            f"[ImgEditor] Verificación del objetivo: «{query}» sigue "
-            f"segmentado ({after_px} px) pero la máscara residual cae "
-            f"sobre piel entregada ({_skin_after:.0%}; antes "
-            f"{_skin_before:.0%}); se acepta por piel",
-            flush=True,
-        )
-        return False
+    # Diagnóstico genérico: no aceptar por piel. El residual medido manda.
+    try:
+        _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
+            manager, before, after, zone, query, settings)
+        if _skin_ok:
+            print(
+                f"[ImgEditor] Diagnóstico objetivo: «{query}» residual en máscara "
+                f"({after_px} px) con piel en máscara {_skin_after:.0%} (antes {_skin_before:.0%}); "
+                f"se mantiene criterio de residual medido",
+                flush=True,
+            )
+    except Exception:
+        pass
     if before_px >= min_pixels:
         return True
     # Antes el objetivo no llegaba al suelo de ruido: la proporción no
@@ -2227,43 +2223,27 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     flush=True,
                 )
             _local_skin_accepted = False
-            if _failed and _skin_passes_strongly():
-                _shares = _compute_skin_shares()
-                print(
-                    f"[ImgEditor] Verificación del objetivo: «{target_query}» "
-                    f"residual {ratio:.0%} pero la piel entregada cumple "
-                    f"({_shares[2]:.0%}); se acepta por piel",
-                    flush=True,
+            if _failed:
+                # Diagnóstico genérico (no decide): medir piel solo como señal
+                # informativa, sin aceptar por piel (el usuario puede pedir
+                # cualquier cambio, no solo dejar piel).
+                _skin_diag = ""
+                try:
+                    _shares = _compute_skin_shares()
+                    if _shares is not None:
+                        _skin_diag = (
+                            f" | diagnostico piel parche={_shares[0]:.0%}->"
+                            f"{_shares[1]:.0%} entregada={_shares[2]:.0%}"
+                        )
+                except Exception:
+                    pass
+                message = (
+                    f"el objetivo «{target_query}» sigue medido en la zona "
+                    f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
+                    f"{TARGET_RESIDUAL_FAIL}{_skin_diag}"
                 )
-                _local_skin_accepted = True
-            elif _failed:
-                # v5.1576 — la reconciliación por piel de la zona entera
-                # (≥55 % y +10 pp) no ve el pie descalzo cuando la zona
-                # medida incluye suelo alrededor del calzado retirado
-                # (medido 2026-12-15: zona 44 % de piel sin mejora, pero la
-                # máscara residual «shoes» sobre la entrega es 68-78 % piel).
-                # La misma evidencia, medida sobre la máscara residual∩zona
-                # en vez de sobre la zona, distingue el pie desnudo de la
-                # prenda presente (control con prenda: 6,4 %).
-                _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
-                    manager, image, composed, _verify_zone, target_query, settings)
-                if _skin_ok:
-                    print(
-                        f"[ImgEditor] Verificación del objetivo: «{target_query}» "
-                        f"residual {ratio:.0%} pero la máscara residual cae "
-                        f"sobre piel entregada ({_skin_after:.0%}; antes "
-                        f"{_skin_before:.0%}); se acepta por piel",
-                        flush=True,
-                    )
-                    _local_skin_accepted = True
-                else:
-                    message = (
-                        f"el objetivo «{target_query}» sigue medido en la zona "
-                        f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
-                        f"{TARGET_RESIDUAL_FAIL}"
-                    )
-                    print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
-                    note = f"{note} | {message}" if note else message
+                print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                note = f"{note} | {message}" if note else message
             else:
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target_query}» "
@@ -2340,25 +2320,18 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     _global_left = _target_globally_remains(
                         manager, image, composed, _global_region,
                         target_query, settings)
-                    if _global_left and _skin_passes_strongly():
-                        # v5.1551 — misma reconciliacion que en la zona:
-                        # la mascara global del objetivo puede seguir
-                        # cubriendo el miembro ya desnudo (pie sin calzado
-                        # segmentado como calzado, medido 2026-12-12).
-                        _gshares = _compute_skin_shares()
-                        print(
-                            f"[ImgEditor] Verificación del objetivo: "
-                            f"«{target_query}» sigue medido sobre la "
-                            f"persona fuera de la zona, pero la piel "
-                            f"entregada cumple ({_gshares[2]:.0%}); "
-                            "se acepta por piel",
-                            flush=True,
-                        )
-                    elif _global_left:
+                    if _global_left:
+                        _gdiag = ""
+                        try:
+                            _gshares = _compute_skin_shares()
+                            if _gshares is not None:
+                                _gdiag = f" | diagnostico piel entregada={_gshares[2]:.0%}"
+                        except Exception:
+                            pass
                         message = (
                             f"el objetivo «{target_query}» sigue medido "
                             f"sobre la persona fuera de la zona verificada: "
-                            f"{TARGET_RESIDUAL_FAIL}"
+                            f"{TARGET_RESIDUAL_FAIL}{_gdiag}"
                         )
                         print(
                             f"[ImgEditor] Verificación del objetivo: {message}",
@@ -2382,58 +2355,37 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         if before_count > 0 and (
                             float(after_count) / float(before_count)
                         ) >= _clothing_residual_threshold():
-                            if _skin_passes_strongly():
-                                print(
-                                    "[ImgEditor] Verificación de ropa: "
-                                    f"residual {100.0 * after_count / before_count:.0f} % "
-                                    f"pero la piel entregada cumple; se acepta por piel",
-                                    flush=True,
-                                )
-                            else:
-                                message = (
-                                    f"la ropa sigue medida en la zona "
-                                    f"({after_count} px, "
-                                    f"{100.0 * after_count / before_count:.0f} % de lo "
-                                    f"medido antes): {TARGET_RESIDUAL_FAIL}"
-                                )
-                                print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
-                                note = f"{note} | {message}" if note else message
+                            # Diagnóstico genérico: no aceptar por piel.
+                            _cdiag = ""
+                            try:
+                                _shares = _compute_skin_shares()
+                                if _shares is not None:
+                                    _cdiag = f" | diagnostico piel entregada={_shares[2]:.0%}"
+                            except Exception:
+                                pass
+                            message = (
+                                f"la ropa sigue medida en la zona "
+                                f"({after_count} px, "
+                                f"{100.0 * after_count / before_count:.0f} % de lo "
+                                f"medido antes): {TARGET_RESIDUAL_FAIL}{_cdiag}"
+                            )
+                            print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                            note = f"{note} | {message}" if note else message
         except Exception:
             pass
     if check_state_skin:
-        # v5.1351 — un estado («descalza», «topless») se cumple cuando el área
-        # medida MUESTRA PIEL. Antes solo se comprobaba «cambió algo», así que
-        # un render que conservaba el zapato o el calcetín salía como
-        # «Validación visual OK» (log 2026-11-13 22:05). Se compara la piel
-        # del PARCHE DEL MOTOR en la zona escrita, antes y después.
-        #
-        # v5.1365 (P11): el parche del motor es PRE-armonización; la imagen
-        # entregada lleva la armonización de tono aplicada (medido −29 L en un
-        # caso). Ahora también se mide la piel de la imagen ENTREGADA dentro
-        # de la zona: si la armonización se llevó la evidencia de piel, el
-        # estado ya no se cumple aunque el parche la tuviera.
+        # Señal diagnóstica genérica: medir piel visible en la zona, pero NO
+        # como criterio de fallo duro. El usuario puede pedir cualquier cambio
+        # (no solo dejar piel). La decisión real la da el residual del objetivo.
         try:
             shares = _compute_skin_shares()
             if shares is not None:
                 before_share, after_share, delivered_share = shares
                 print(
-                    f"[ImgEditor] Piel en la zona: parche {before_share:.0%} → "
+                    f"[ImgEditor] Piel en la zona (diagnostico): parche {before_share:.0%} -> "
                     f"{after_share:.0%}; entregada {delivered_share:.0%}",
                     flush=True,
                 )
-                _effective_share = min(after_share, delivered_share)
-                if _effective_share < 0.55 and _effective_share < before_share + 0.10:
-                    message = (
-                        "el área medida no muestra piel descubierta "
-                        f"(parche {before_share:.0%} → {after_share:.0%}, "
-                        f"entregada {delivered_share:.0%}): "
-                        f"{TARGET_RESIDUAL_FAIL}"
-                    )
-                    print(
-                        f"[ImgEditor] Verificación del estado: {message}",
-                        flush=True,
-                    )
-                    note = f"{note} | {message}" if note else message
         except Exception:
             pass
     if _garment_fallback.any() and (

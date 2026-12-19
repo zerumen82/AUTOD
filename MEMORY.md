@@ -1,4 +1,11 @@
-# AutoAuto - estado vigente v5.1616 (2026-12-19)
+# AutoAuto - estado vigente v5.1617 (2026-12-19)
+
+## 2026-12-19 - v5.1617: Image Editor - quitar aceptación/fallo hardcodeado por "piel"
+
+- **Causa (log 224308, "sin zapatos", 2 componentes):** comp2 fallaba pero el sistema daba señales contradictorias. Había atajos de aceptación "se acepta por piel" (residual local/global/ropa y `_target_globally_remains`) y un fallo duro `check_state_skin` ("no muestra piel descubierta"). Eso es específico de piel y contradice el requisito general (cualquier cambio).
+- **Cambio (general):** en `roop/img_editor/selected_region_edit.py` se eliminan aceptaciones por piel como decisión; quedan solo como diagnóstico en log. `check_state_skin` pasa a diagnóstico (no falla por no haber piel). La decisión de residual vuelve a mandar por objetivo medido.
+- **Riesgo/limitación:** puede dejar de "aceptar" falsos positivos de barefoot que antes se colaban por piel; y no arregla la obediencia de Qwen (si el modelo no quita el objeto, ahora quedará como fallo real, no como aceptado contradictorio). Requiere prueba visual real.
+- **Validación:** `py_compile` OK. Sin PASS visual/runtime.
 
 ## 2026-12-19 - v5.1616: Image Editor - multi-persona no debe abortar en Qwen
 
