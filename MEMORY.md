@@ -1,11 +1,11 @@
-# AutoAuto - estado vigente v5.1617 (2026-12-19)
+# AutoAuto - estado vigente v5.1618 (2026-12-19)
 
-## 2026-12-19 - v5.1617: Image Editor - quitar aceptación/fallo hardcodeado por "piel"
+## 2026-12-19 - v5.1618: Image Editor - quitar aceptación/fallo hardcodeado por "piel" + prompt genérico
 
-- **Causa (log 224308, "sin zapatos", 2 componentes):** comp2 fallaba pero el sistema daba señales contradictorias. Había atajos de aceptación "se acepta por piel" (residual local/global/ropa y `_target_globally_remains`) y un fallo duro `check_state_skin` ("no muestra piel descubierta"). Eso es específico de piel y contradice el requisito general (cualquier cambio).
-- **Cambio (general):** en `roop/img_editor/selected_region_edit.py` se eliminan aceptaciones por piel como decisión; quedan solo como diagnóstico en log. `check_state_skin` pasa a diagnóstico (no falla por no haber piel). La decisión de residual vuelve a mandar por objetivo medido.
-- **Riesgo/limitación:** puede dejar de "aceptar" falsos positivos de barefoot que antes se colaban por piel; y no arregla la obediencia de Qwen (si el modelo no quita el objeto, ahora quedará como fallo real, no como aceptado contradictorio). Requiere prueba visual real.
-- **Validación:** `py_compile` OK. Sin PASS visual/runtime.
+- **Causa (log 224308, "sin zapatos", 2 componentes):** comp2 fallaba pero el sistema daba señales contradictorias. Había atajos de aceptación "se acepta por piel" (residual local/global/ropa y `_target_globally_remains`) y un fallo duro `check_state_skin` ("no muestra piel descubierta"). Además el prompt inyectaba sufijo fijo "bare skin / piel descubierta" aunque el cambio pedido puede ser cualquiera.
+- **Cambio (general):** en `roop/img_editor/selected_region_edit.py` se eliminan aceptaciones por piel como decisión; quedan solo como diagnóstico en log. `check_state_skin` pasa a diagnóstico (no falla por no haber piel). En `img_editor_manager.py` y `selected_region_edit.py` se reemplaza el sufijo/prompt fijo de piel por instrucción genérica de estado final ("aplicar el cambio pedido / objetivo no debe quedar visible / reconstruir coherente").
+- **Riesgo/limitación:** puede dejar de "aceptar" falsos positivos de barefoot que antes se colaban por piel; y no arregla la obediencia de Qwen (si el modelo no quita el objeto, ahora quedará como fallo real). Los reintentos residual pueden seguir empeorando (visto en log 23:36: 9%->36%->31%); falta quedarnos con mejor candidato por componente. Requiere prueba visual real.
+- **Validación:** `py_compile` OK en `img_editor_manager.py` y `selected_region_edit.py`. Sin PASS visual/runtime.
 
 ## 2026-12-19 - v5.1616: Image Editor - multi-persona no debe abortar en Qwen
 

@@ -1857,19 +1857,17 @@ class ImgEditorManager:
                     f" {_subject[0].upper()}{_subject[1:]} is fully nude, "
                     "bare skin, no clothing at all."
                 )
-            # Local uncover (e.g. «descalza», «sin zapatos»): el área medida debe
-            # mostrar piel descubierta. Sin esta frase de estado final, el modelo
-            # recibe solo la acción («must go barefoot») y puede conservar los
-            # zapatos (medido en el caso real 2026-11-12). Describir el estado
-            # esperado evita que el motor repinte la zona entera o quede intacta.
+                        # Local uncover/removal: describir estado final sin asumir "piel".
+            # El usuario puede pedir cualquier cambio; el prompt debe exigir que
+            # el objetivo desaparezca y la zona quede coherente, sin imponer piel.
             print(
-                "[ImgEditor] Sufijo de desnudez local: el área medida debe mostrar "
-                "piel descubierta",
+                "[ImgEditor] Sufijo de estado local: el objetivo debe desaparecer y la zona quedar coherente",
                 flush=True,
             )
             return (
-                " The measured area shows bare skin with nothing covering it. "
-                "No garment or covering of any kind may remain there."
+                " The requested change must be fully applied in that measured area. "
+                "The removed or changed target must not remain visible. "
+                "Reconstruct the area naturally and consistently with the request and surrounding context."
             )
         print("[ImgEditor] Sufijo de estado omitido...", flush=True)
         return ""
@@ -2179,24 +2177,20 @@ class ImgEditorManager:
         parts = [f"Remove the {object_name} completely; nothing of it may remain."]
         if effective_body_transform:
             parts.append(
-                "Naturally reconstruct the area it occupied: the measured area "
-                "shows bare skin with nothing covering it, and no translucent, "
-                "faded or darkened remnant of it."
+                "Naturally reconstruct the area it occupied to match the requested "
+                "end state. The removed target must not remain visible, not even as "
+                "a translucent, faded or darkened remnant."
             )
         else:
             from roop.img_editor.element_selection import load_settings
 
             parts.append(load_settings()["edit"]["removal_reconstruction_prompt"])
         if lower_body and effective_body_transform:
-            # La zona medida cae en la parte baja de la persona, así que lo que
-            # el muestreador tiene que pintar allí es el estado posterior al
-            # «quitar». «Bare feet» se quedaba corto cuando lo medido son unas
-            # medias: cubren la pantorrilla y el resultado las conservó (log
-            # 2026-11-03 13:47). Se nombra la zona medida (piernas y pies), no
-            # prendas que el usuario no haya pedido.
+            # Zona baja: describir el estado final pedido de forma genérica,
+            # sin imponer "piel" (el cambio puede ser cualquiera).
             parts.append(
-                "The bare skin of the legs and feet is visible, with nothing "
-                "covering them."
+                "The lower area must clearly show the requested end state, "
+                "consistent with the rest of the person and scene."
             )
         # This prompt replaces the generic wrapper, so keep its enforcement.
         parts.append(self._change_enforce_clause().strip())
@@ -10934,15 +10928,17 @@ class ImgEditorManager:
                             str(clause_msg))
                     except Exception:
                         _residual = False
-                    if _residual or (
-                            isinstance(clause_compliance, dict)
-                            and clause_compliance.get("compliant") is False):
+                    _clause_ok = not (_residual or (
+                        isinstance(clause_compliance, dict)
+                        and clause_compliance.get("compliant") is False))
+                    if not _clause_ok:
                         clause_warnings.append(
-                            f"cláusula {clause_index} sin cumplimiento confirmado")
+                            f"cl\u00e1usula {clause_index} ({_plan['raw']}) sin cumplimiento confirmado")
                     print(
-                        "[ImgEditor] Composición: cláusula "
-                        f"{clause_index}/{len(_clause_plans)} aplicada "
-                        f"(«{_plan['raw']}»)",
+                        "[ImgEditor] Composici\u00f3n: cl\u00e1usula "
+                        f"{clause_index}/{len(_clause_plans)} "
+                        + ("aplicada" if _clause_ok else "aplicada pero NO confirmada")
+                        + f" (\u00ab{_plan['raw']}\u00bb)",
                         flush=True,
                     )
                 if completed:

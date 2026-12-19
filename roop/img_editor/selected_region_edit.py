@@ -4908,8 +4908,8 @@ def edit_described_subject(
         print(
             "[ImgEditor] Prompt local: solape objetivo/persona "
             f"{_on_subject:.2f}, intensidad corporal {_intensity:.2f} "
-            f"(mín piel {_skin_min}) → "
-            f"{'piel descubierta' if _skin_clause else 'reconstrucción neutra'}",
+            f"(umbral {_skin_min}) -> "
+            f"{'reconstrucción de estado final' if _skin_clause else 'reconstrucción neutra'}",
             flush=True,
         )
         body_prompt = manager._compose_local_target_prompt(
