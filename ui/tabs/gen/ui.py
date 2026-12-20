@@ -96,19 +96,16 @@ def build_gen_ui():
         prompt_hints = gr.HTML("", elem_id="gen-prompt-hints")
 
         with gr.Accordion(
-            "🖼️ Imagen de referencia (opcional — img2img)",
-            open=False,
+            "🖼️ Imagen de referencia (img2img) — dibujo/foto → otra versión",
+            open=True,
         ):
             gr.Markdown(
-                "_Sube una foto y el generador arrancará de ella (fuerza desde "
-                "`config/model_configs.json` → `img2img_denoise`). Los modelos de edición "
-                "la usan como referencia._"
+                "_Sube aquí la imagen de partida (dibujo, foto, boceto). "
+                "Luego pulsa **GENERAR**. Si no subes imagen, genera desde texto._\n\n"
+                "**Dibujo → foto realista:** sube el dibujo, escribe un prompt como "
+                "otografía realista, persona real, piel natural, iluminación real, detalle fotográfico "
+                "y prueba fuerza **0.60–0.75** (más alto = más cambio, más bajo = respeta más el dibujo)._"
             )
-            # Ruta por defecto en config/generation_prompt.json →
-            # generate_ui.default_route. Decisión del usuario 2026-10-16:
-            # Generate y el Editor son herramientas paralelas e
-            # independientes; Generate NO debe enrutar sola una petición al
-            # Editor. "editor" sigue disponible como elección manual.
             _route_value = str(
                 get_generate_ui_config().get("default_route", "img2img")
             ).strip().lower()
@@ -116,15 +113,20 @@ def build_gen_ui():
                 _route_value = "img2img"
             route = gr.Dropdown(
                 choices=[
+                    ("img2img (variar/transformar la foto)", "img2img"),
                     ("Auto (detecta si es una edición)", "auto"),
                     ("Image Editor (cambios guiados)", "editor"),
-                    ("img2img (variar la foto)", "img2img"),
                 ],
                 value=_route_value,
                 label="Ruta con imagen de referencia",
-                info="Image Editor usa su motor y estilos, sin LoRAs de Generate. Recibe semilla, pasos, CFG y negativo.",
+                info="Para transformar una imagen usa img2img. Image Editor es otra ruta (sin LoRAs de Generate).",
             )
-            ref_image = gr.Image(label="Foto de partida", type="pil", height=300)
+            ref_image = gr.Image(label="Imagen de partida (sube aquí)", type="pil", height=320)
+            img2img_denoise = gr.Slider(
+                minimum=0.10, maximum=1.00, step=0.05, value=0.65,
+                label="Fuerza img2img (denoise)",
+                info="0.55–0.75 = dibujo→realista (equilibrio). Bajo = se parece más al original. Alto = cambia más.",
+            )
 
         with gr.Accordion("🎨 Estilo (opcional — los defaults ya son lo más realista)", open=False):
             with gr.Row():
@@ -287,6 +289,7 @@ def build_gen_ui():
         "prompt_hints": prompt_hints,
         "ref_image": ref_image,
         "route": route,
+        "img2img_denoise": img2img_denoise,
         "image_style": image_style,
         "lighting": lighting,
         "shot_framing": shot_framing,

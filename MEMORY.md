@@ -1,4 +1,10 @@
-# AutoAuto - estado vigente v5.1619 (2026-12-20)
+# AutoAuto - estado vigente v5.1620 (2026-12-20)
+
+## 2026-12-20 - v5.1620: Generate img2img más usable
+
+- **Problema UX:** img2img estaba oculto en acordeón cerrado, sin control de fuerza/denoise y con ruta confusa; el usuario no podía hacerlo funcionar (caso dibujo→realista).
+- **Cambio:** `ui/tabs/gen/ui.py` abre por defecto el bloque de referencia img2img, texto claro para dibujo→foto realista, slider `Fuerza img2img (denoise)` (0.10–1.00, default 0.65). `ui/tabs/gen/events.py` pasa `img2img_denoise` al cliente y avisa si se elige ruta img2img sin imagen.
+- **Validación:** `py_compile` OK en `ui/tabs/gen/ui.py` y `ui/tabs/gen/events.py`. Sin PASS visual/runtime.
 
 ## 2026-12-20 - v5.1619: Image Editor - no pisar mejor resultado por componente
 

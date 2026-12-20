@@ -147,7 +147,7 @@ GENERATE_ARG_NAMES = (
     "prompt", "width", "height", "engine_val", "image_style", "shot_framing",
     "lighting", "skin_finish", "enhance_quality", "use_rewriter", "color_grade",
     "seed", "steps", "cfg_scale", "negative_prompt", "ref_image", "route",
-    "enhance_tier", "samples", "nsfw_content", "lora_choice",
+    "enhance_tier", "samples", "nsfw_content", "lora_choice", "img2img_denoise",
 )
 
 # Contrato legacy de la APK: mismos 10 primeros argumentos posicionales.
@@ -163,7 +163,7 @@ def on_generate_image(
     # Ruta por defecto img2img (config generate_ui.default_route): Generate y
     # el Editor son paralelos e independientes; "editor" es elección manual.
     ref_image=None, route="img2img", enhance_tier="hd", samples=1,
-    nsfw_content=None, lora_choice=None,
+    nsfw_content=None, lora_choice=None, img2img_denoise=0.65,
 ):
     # Los primeros 10 parámetros son el contrato legacy de la APK
     # (api_name="generate_image"); el resto (modificadores, avanzados,
@@ -191,6 +191,9 @@ def on_generate_image(
         use_editor_route = _route_is_editor(route, prompt, ref_image)
         if use_editor_route and (lora_choice or "Auto").strip() not in ("", "Auto", "None"):
             yield None, "❌ La ruta Image Editor no aplica las LoRAs de Generate. Elige img2img o Sin LoRA.", *btn_idle()
+            return
+        if (route or "").strip().lower() == "img2img" and ref_image is None:
+            yield None, "<div style='text-align:center;color:#f59e0b;padding:10px;'>⚠️ Ruta img2img seleccionada pero no has subido imagen de referencia. Sube una imagen o cambia la ruta.</div>", *btn_idle()
             return
 
         def progress_callback(prog):
@@ -283,6 +286,7 @@ def on_generate_image(
                     guidance_scale=float(cfg_scale) if cfg_scale else None,
                     negative_prompt=(negative_prompt or "").strip(),
                     init_image=ref_image,
+                    img2img_denoise=float(img2img_denoise) if img2img_denoise is not None else None,
                     progress_callback=progress_callback,
                     cancel_check=lambda: is_cancelled(SCOPE_GENERATION),
                     enhance_tier=enhance_tier or "hd",
@@ -478,6 +482,7 @@ def wire_events(ui_comp):
             ui_comp["enhance_tier"], ui_comp["samples"],
             ui_comp["nsfw_content"],
             ui_comp["lora_choice"],
+            ui_comp["img2img_denoise"],
         ],
         outputs=_outputs,
         api_name="generate_image_ui",
