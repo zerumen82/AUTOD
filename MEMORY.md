@@ -1,4 +1,10 @@
-# AutoAuto - estado vigente v5.1621 (2026-12-21)
+# AutoAuto - estado vigente v5.1622 (2026-12-21)
+
+## 2026-12-21 - v5.1622: FaceSwap - histéresis para evitar salto de tamaño/grano por GFPGAN
+
+- **Causa vista en logs (process 055814):** `large_face` alternaba por frame según `face_h` (umbral 200/150), cambiando upscale GFPGAN 512px vs 256px y unsharp (`large=True/False`) → posible salto de tamaño/textura/grano.
+- **Cambio (general, vídeo):** histéresis por `video_key` en `roop/ProcessMgr.py` para estabilizar el estado large/small (entra alto, sale más bajo). No afecta fotos.
+- **Límite:** hay otras fuentes posibles de flicker (enhancer/oclusión/tracking). Sin PASS visual.
 
 ## 2026-12-21 - v5.1621: FaceSwap - no swap con similitud de identidad demasiado baja
 

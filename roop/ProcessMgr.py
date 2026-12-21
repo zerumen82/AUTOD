@@ -7081,7 +7081,17 @@ class ProcessMgr:
                             # v5.1073: CARAS GRANDES — usar GFPGAN 512px como upscale nativo
                             # GFPGAN genera 512x512 desde 256x256. Para caras grandes (>200px en frame),
                             # mantener 512px en vez de degradar a 256 — 4x más píxeles antes del warp.
-                            _large_face = face_h > 200 or (is_closeup and face_h > 150)
+                            _large_face_raw = face_h > 200 or (is_closeup and face_h > 150)
+                            _large_face = _large_face_raw
+                            if enable_temporal_smoothing and video_key:
+                                if not hasattr(self, '_large_face_state'):
+                                    self._large_face_state = {}
+                                prev_large = self._large_face_state.get(video_key)
+                                if prev_large is True:
+                                    _large_face = face_h > 170 or (is_closeup and face_h > 130)
+                                elif prev_large is False:
+                                    _large_face = face_h > 230 or (is_closeup and face_h > 175)
+                                self._large_face_state[video_key] = _large_face
                             if enhanced.shape[:2] != swapped_face_aligned.shape[:2]:
                                 if _large_face and M is not None:
                                     # Mantener GFPGAN a 512px — escalar M para que el warp llena la cara
