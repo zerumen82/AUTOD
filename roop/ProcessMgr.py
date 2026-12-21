@@ -2716,6 +2716,13 @@ class ProcessMgr:
                     f"identidad={len(identity_views)}, ancla_sim={anchor['sim']:.4f})",
                     flush=True,
                 )
+                if float(anchor['sim']) < 0.18:
+                    print(
+                        f"[SELECT_SOURCE] Similitud ancla demasiado baja ({anchor['sim']:.4f} < 0.18); "
+                        "se omite swap para evitar identidad incorrecta",
+                        flush=True,
+                    )
+                    return None
                 return best_candidate['face']
 
             # ArcFace measures identity. Source and destination are different
@@ -2761,6 +2768,13 @@ class ProcessMgr:
                 f"identidad={len(trusted)}/{len(candidates)}, calidad={len(high_quality)})",
                 flush=True,
             )
+            if float(best_candidate['sim']) < 0.18:
+                print(
+                    f"[SELECT_SOURCE] Similitud demasiado baja ({best_candidate['sim']:.4f} < 0.18); "
+                    "se omite swap para evitar identidad incorrecta",
+                    flush=True,
+                )
+                return None
             return best_candidate['face']
         except Exception as e:
             print(f"[ERROR] _select_source_face_by_similarity: {e}")

@@ -1,4 +1,11 @@
-# AutoAuto - estado vigente v5.1620 (2026-12-20)
+# AutoAuto - estado vigente v5.1621 (2026-12-21)
+
+## 2026-12-21 - v5.1621: FaceSwap - no swap con similitud de identidad demasiado baja
+
+- **Causa (logs process_20261221_055814):** sin crash, pero 16 resets/36 no-match. Peor caso eligió source con `ancla_sim=0.1112` (claramente no coincide) y aun así hizo swap; además cara cortada/fuera de cuadro.
+- **Cambio (general):** `roop/ProcessMgr.py` en `_select_auto_source_face` (ramas vídeo y normal) rechaza el candidato si similitud (`anchor.sim`/`best_candidate.sim`) < 0.18 y devuelve `None` para omitir swap en vez de aplicar identidad incorrecta. Log explícito.
+- **Límite:** no arregla pérdidas por cara cortada/ocluida fuera de frame; evita swaps con identidad obviamente mal emparejada. Sin PASS visual.
+- **Pendiente pedido por usuario:** revisar "cambios de tamaño y granulado" (sin caso/log concreto aún).
 
 ## 2026-12-20 - v5.1620: Generate img2img más usable
 
