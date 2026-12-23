@@ -125,8 +125,17 @@
       "vibrance": 0.4
     }
   },
-  "stack_caps": {
-    "denoise_strength": 60.0,
+  "denoise": {
+    "detail_keep_start": 0.55,
+    "detail_keep_end": 0.42,
+    "_doc": "v5.1627: fraccion de detalle de luminancia que se reinyecta tras el bilateral, interpolada por fuerza (start en 0, end en 100). Antes 0.55->0.32 fijo en codigo; medido que a fuerza 60 la piel quedaba en 0,83 de textura (cera)."
+  },
+  "lighting": {
+    "detail_sigma_frac": 0.02,
+    "detail_sigma_min": 3.0,
+    "_doc": "v5.1627: la curva de sombras/luces se aplica sobre la base de baja frecuencia (GaussianBlur sigma = max(min, frac*lado menor)) y el detalle fino se reinyecta, para no lavar la microtextura de la piel."
+  },
+  "stack_caps": {    "denoise_strength": 60.0,
     "sharpen_strength": 45.0,
     "deband_strength": 60.0,
     "extreme_deband_strength": 90.0,

@@ -1,0 +1,162 @@
+5004:         def _run_zone_passes(base_image, zones_list, verify_base, write_base,
+5005:                              seed_base, label, worst_first=False):
+5006:             """Vision passes over a measured zone, one per separated part.
+5007: 
+5008:             v5.1551 — when `_split_zone_components` finds separated
+5009:             substantial parts, each part gets its own pass at its own
+5010:             crop resolution (measured 2026-12-12: two feet in one
+5011:             1903x2048 crop reduced to 720x768 never resolved the toes).
+5012:             Each component pass starts from the previous component's
+5013:             output, verifies against its own part of the measured
+5014:             target (v5.1351) and writes only the measured part
+5015:             (v5.1352). Every executed pass spends shared budget; on
+5016:             retries the worst-measuring part goes first so a scarce
+5017:             budget is spent where the residual actually remains.
+5018:             Returns (image or None, combined note, passes executed, failed
+5019:             zones); None only when no pass produced an image. The failed
+5020:             zones are what a retry must reprocess: a part that already
+5021:             passed is never regenerated (measured 2026-12-12: re-running
+5022:             the clean foot spent the last pass and marked it
+5023:             "sin presupuesto", poisoning an otherwise clean note).
+5024:             """
+5025:             zones = [
+5026:                 np.asarray(z, dtype=bool) for z in zones_list
+5027:                 if np.asarray(z, dtype=bool).any()
+5028:             ]
+5029:             if not zones:
+5030:                 return None, "sin zona medida para generar", 0, []
+5031:             if len(zones) > 1:
+5032:                 print(
+5033:                     "[ImgEditor] Sin selección: zona medida en "
+5034:                     f"{len(zones)} componentes separados "
+5035:                     f"({', '.join(str(int(z.sum())) for z in zones)} px); "
+5036:                     "una pasada por componente a su resolución",
+5037:                     flush=True,
+5038:                 )
+5039:             if worst_first and target_query and len(zones) > 1:
+5040:                 def _part_residual(comp):
+5041:                     try:
+5042:                         value = _measured_residual(
+5043:                             manager, base_image, comp, target_query)
+5044:                     except Exception:
+5045:                         value = None
+5046:                     return -1 if value is None else int(value)
+5047: 
+5048:                 zones = sorted(zones, key=_part_residual, reverse=True)
+5049:             current = base_image
+5050:             notes = []
+5051:             failed = []
+5052:             executed = 0
+5053:             succeeded = 0
+5054:             for idx, comp in enumerate(zones):
+5055:                 if not _budget_left():
+5056:                     # Lo que queda sin pasar son zonas por procesar de
+5057:                     # ESTA lista: en un reintento la lista ya son solo
+5058:                     # las que fallaron, asi que el marcador es exacto.
+5059:                     failed.extend(zones[idx:])
+5060:                     if target_query:
+5061:                         notes.append(
+5062:                             f"componente {idx + 1}/{len(zones)} sin "
+5063:                             f"presupuesto de pasadas: {TARGET_RESIDUAL_FAIL}")
+5064:                     break
+5065:                 verify_comp = comp if verify_base is None else (
+5066:                     np.asarray(verify_base, dtype=bool) & comp)
+5067:                 write_comp = comp if write_base is None else (
+5068:                     np.asarray(write_base, dtype=bool) & comp)
+5069:                 comp_label = label if len(zones) == 1 else (
+5070:                     f"{label} {idx + 1}/{len(zones)}")
+5071:                 comp_seed = None if seed_base is None else int(seed_base) + idx
+5072:                 comp_prompt = _component_prompt_for(
+5073:                     comp, target_zone, body_prompt, global_body_prompt)
+5074:                 if comp_prompt is global_body_prompt and body_prompt is not global_body_prompt:
+5075:                     print(
+5076:                         "[ImgEditor] Componente sin el objetivo nombrado: "
+5077:                         "prompt general de la petición (no el local del "
+5078:                         "objetivo)",
+5079:                         flush=True,
+5080:                     )
+5081:                 out, nt = _vision_zone_pass(
+5082:                     manager, client, current, comp, compose_support,
+5083:                     comp_prompt, measured_negative, comp_seed, settings,
+5084:                     progress_callback, cancel_check,
+5085:                     recipe=vision_recipe, label=comp_label,
+5086:                     is_vision_zone=True, target_query=target_query,
+5087:                     verify_zone=verify_comp, write_mask=write_comp,
+5088:                     check_clothing_residual=_check_clothing,
+5089:                     check_state_skin=_check_state_skin,
+5090:                     auto_cover=not (local_target_confirmed and local_target_settings[
+5091:                         "preserve_original_reference"]),
+5092:                     protected_mask=target_protection if local_target_confirmed or engine == "qwen_edit" else None,
+5093:                     subject_query=query,
+5094:                     restore_background=local_target_confirmed and local_target_settings["restore_background"],
+5095:                     **({"write_recorder": regional_writes.append} if engine == "qwen_edit" else {}),
+5096:                 )
+5097:                 # v5.1595: un componente vacío/fuera de recorte no es una pasada
+5098:                 # de generación (no se llamó al motor) y no debe consumir
+5099:                 # presupuesto ni bloquear el resto de componentes.
+5100:                 _note_text = str(nt or "")
+5101:                 _no_generation = out is None and any(
+5102:                     marker in _note_text
+5103:                     for marker in (
+5104:                         "no tiene píxeles",
+5105:                         "quedó fuera del recorte",
+5106:                         "no corresponde a la zona",
+5107:                     )
+5108:                 )
+5109:                 if not _no_generation:
+5110:                     executed += 1
+5111:                     _spend_pass()
+5112:                 if nt:
+5113:                     notes.append(_note_text)
+5114:                 if out is not None:
+5115:                     current = out
+5116:                     succeeded += 1
+5117:                     if _note_reports_residual_failure(nt):
+5118:                         failed.append(comp)
+5119:                 else:
+5120:                     failed.append(comp)
+5121:                     if target_query and not _no_generation:
+5122:                         notes.append(
+5123:                             f"el componente {idx + 1}/{len(zones)} no produjo "
+5124:                             f"imagen: {TARGET_RESIDUAL_FAIL}")
+5125:             if executed == 0 or succeeded == 0:
+5126:                 return None, " | ".join(notes), executed, failed
+5127:             return current, " | ".join(notes), executed, failed
+5128: 
+5129:         _failed_zones = []
+5130:         _initial_zones = _split_zone_components(zone, settings)
+5131:         if len(_initial_zones) > 1:
+5132:             _split_extra_passes = len(_initial_zones) - 1
+5133:             if isinstance(pass_budget, dict):
+5134:                 print(
+5135:                     "[ImgEditor] Zona dividida en "
+5136:                     f"{len(_initial_zones)} componentes: presupuesto "
+5137:                     f"efectivo {int(pass_budget.get('max', 0)) + _split_extra_passes} "
+5138:                     f"pasadas (max_passes + {_split_extra_passes} de la division)",
+5139:                     flush=True,
+5140:                 )
+5141:         result, note, _passes_used, _failed_zones = _run_zone_passes(
+5142:             image, _initial_zones, None, None,
+5143:             seed, regional_label if engine == "qwen_edit" else "motor con visión (LongCat)")
+5144:         if result is None:
+5145:             return kept(note)
+5146:         # v5.1549 — los reintentos por residual se quedan con el MEJOR
+5147:         # candidato medido, no con el último. Medido el 2026-12-11 (foto real
+5148:         # 850x1280, «sin zapatos», zona 109.265 px): pasadas sucesivas dieron
+5149:         # 51 % → 43 % → 51 % y la tercera, peor, sustituía a la segunda. La
+5150:         # medida es la misma que decide el residual (`_measured_residual`
+5151:         # sobre la zona del objetivo); si no hay objetivo nombrado o no se
+5152:         # puede medir, se conserva el comportamiento anterior (último válido).
+5153:         _residual_zone_for_best = (
+5154:             initial_target_zone if initial_target_zone is not None else zone)
+5155: 
+5156:         def _best_residual(candidate):
+5157:             if candidate is None or not target_query:
+5158:                 return None
+5159:             try:
+5160:                 value = _measured_residual(
+5161:                     manager, candidate, _residual_zone_for_best, target_query)
+5162:             except Exception:
+5163:                 return None
+5164:             return None if value is None else int(value)
+5165: 

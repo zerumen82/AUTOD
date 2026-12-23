@@ -474,7 +474,7 @@ def main():
     """Punto de entrada compartido: `python run.py` y launcher del exe."""
     _open_ui_session_log()
     print("\n" + "="*70)
-    print("  AutoAuto v5.1626 (2026-12-23)")
+    print("  AutoAuto v5.1628 (2026-12-23)")
     print("="*70 + "\n")
     if set_console_icon():
         print("[INFO] Icono de AutoAuto aplicado a la ventana de consola")

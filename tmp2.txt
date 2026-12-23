@@ -1,0 +1,6 @@
+---
+), float(person_ys.max())
+                        _tz_ys = np.nonzero(target_zone)[0]
+                        if _tz_ys.size:
+                            center = float(_tz_ys.mean())
+                            _tz_bott

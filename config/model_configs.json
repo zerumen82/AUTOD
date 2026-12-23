@@ -407,6 +407,7 @@
     "swap_continuity_jump_scale": 1.3,
     "swap_continuity_jump_floor_px": 120.0,
     "swap_continuity_hold_blend": 0.88,
+    "swap_hold_bbox_fallback": true,
     "tracking_lost_reset_normal_frames": 14,
     "tracking_lost_reset_closeup_frames": 18,
     "tracking_lost_hold_normal_frames": 12,

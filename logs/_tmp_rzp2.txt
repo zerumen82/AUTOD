@@ -1,0 +1,52 @@
+5109:                 if not _no_generation:
+5110:                     executed += 1
+5111:                     _spend_pass()
+5112:                 if nt:
+5113:                     notes.append(_note_text)
+5114:                 if out is not None:
+5115:                     current = out
+5116:                     succeeded += 1
+5117:                     if _note_reports_residual_failure(nt):
+5118:                         failed.append(comp)
+5119:                 else:
+5120:                     failed.append(comp)
+5121:                     if target_query and not _no_generation:
+5122:                         notes.append(
+5123:                             f"el componente {idx + 1}/{len(zones)} no produjo "
+5124:                             f"imagen: {TARGET_RESIDUAL_FAIL}")
+5125:             if executed == 0 or succeeded == 0:
+5126:                 return None, " | ".join(notes), executed, failed
+5127:             return current, " | ".join(notes), executed, failed
+5128: 
+5129:         _failed_zones = []
+5130:         _initial_zones = _split_zone_components(zone, settings)
+5131:         if len(_initial_zones) > 1:
+5132:             _split_extra_passes = len(_initial_zones) - 1
+5133:             if isinstance(pass_budget, dict):
+5134:                 print(
+5135:                     "[ImgEditor] Zona dividida en "
+5136:                     f"{len(_initial_zones)} componentes: presupuesto "
+5137:                     f"efectivo {int(pass_budget.get('max', 0)) + _split_extra_passes} "
+5138:                     f"pasadas (max_passes + {_split_extra_passes} de la division)",
+5139:                     flush=True,
+5140:                 )
+5141:         result, note, _passes_used, _failed_zones = _run_zone_passes(
+5142:             image, _initial_zones, None, None,
+5143:             seed, regional_label if engine == "qwen_edit" else "motor con visión (LongCat)")
+5144:         if result is None:
+5145:             return kept(note)
+5146:         # v5.1549 — los reintentos por residual se quedan con el MEJOR
+5147:         # candidato medido, no con el último. Medido el 2026-12-11 (foto real
+5148:         # 850x1280, «sin zapatos», zona 109.265 px): pasadas sucesivas dieron
+5149:         # 51 % → 43 % → 51 % y la tercera, peor, sustituía a la segunda. La
+5150:         # medida es la misma que decide el residual (`_measured_residual`
+5151:         # sobre la zona del objetivo); si no hay objetivo nombrado o no se
+5152:         # puede medir, se conserva el comportamiento anterior (último válido).
+5153:         _residual_zone_for_best = (
+5154:             initial_target_zone if initial_target_zone is not None else zone)
+5155: 
+5156:         def _best_residual(candidate):
+5157:             if candidate is None or not target_query:
+5158:                 return None
+5159:             try:
+5160:                 value = _measured_residual(

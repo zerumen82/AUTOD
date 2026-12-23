@@ -1,0 +1,7 @@
+Found gr.Progress at 7050
+ty_upscale=True,
+                quality_color=True, quality_realism=True,
+                progress=gr.Progress(), source="?", selection_state=None,
+                manual_editor_value=None, quality_only_finish=False,
+                scope_hint="auto"):
+    scope_hint = (scope_hint or "auto").strip(

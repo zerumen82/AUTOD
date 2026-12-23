@@ -1810,7 +1810,11 @@ class ProcessMgr:
         prev_full = getattr(self, '_prev_frame_result', {}).get(video_key)
         last_bbox = getattr(self, '_last_swap_bbox', {}).get(video_basename)
         prev_mask = getattr(self, '_last_swap_mask', {}).get(video_basename)
-        if prev_full is None or last_bbox is None or prev_mask is None or bbox is None:
+        if prev_full is None or last_bbox is None or bbox is None:
+            return None
+        if prev_mask is None and bool(settings.get('swap_hold_bbox_fallback', True)):
+            prev_mask = ProcessMgr._bbox_region_mask(last_bbox, prev_full.shape[:2])
+        if prev_mask is None:
             return None
         frame = int(getattr(self, f'_frame_count_{video_basename}', call_num))
         gap = frame - self._last_verified_swap_frame(video_basename)
@@ -5552,10 +5556,42 @@ class ProcessMgr:
             return False
 
     @staticmethod
+    def _bbox_region_mask(bbox, shape):
+        """Máscara de región (rectángulo) para el bbox dado, en el marco de la imagen."""
+        try:
+            if bbox is None or shape is None or len(shape) < 2:
+                return None
+            x1, y1, x2, y2 = [float(v) for v in bbox]
+            h, w = int(shape[0]), int(shape[1])
+            if not (np.isfinite([x1, y1, x2, y2]).all() and x2 > x1 and y2 > y1 and h > 0 and w > 0):
+                return None
+            m = np.zeros((h, w), dtype=np.float32)
+            x1c = max(0, min(int(np.floor(x1)), w))
+            x2c = max(0, min(int(np.ceil(x2)), w))
+            y1c = max(0, min(int(np.floor(y1)), h))
+            y2c = max(0, min(int(np.ceil(y2)), h))
+            if x2c > x1c and y2c > y1c:
+                m[y1c:y2c, x1c:x2c] = 1.0
+            return m
+        except Exception:
+            return None
+
+    @staticmethod
     def _hold_previous_face_region(current_frame, prev_frame, bbox, blend=0.88, prev_mask=None, target_bbox=None):
-        """Hold only pixels covered by the last real swap mask, translated to target_bbox if supplied."""
-        if prev_frame is None or bbox is None or current_frame is None or prev_mask is None:
+        """Hold only pixels covered by the last real swap mask, translated to target_bbox if supplied.
+
+        Si no hay máscara registrada (prev_mask=None), usa la región del
+        bbox de la última swap como máscara y la traduce al bbox actual
+        vía target_bbox, para no caer al frame original (flash).
+        """
+        if prev_frame is None or bbox is None or current_frame is None:
             return current_frame
+        if prev_mask is None:
+            if not bool(get_faceswap_config().get('swap_hold_bbox_fallback', True)):
+                return current_frame
+            prev_mask = ProcessMgr._bbox_region_mask(bbox, current_frame.shape[:2])
+            if prev_mask is None:
+                return current_frame
         try:
             if prev_frame.shape != current_frame.shape:
                 return current_frame

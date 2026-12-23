@@ -311,11 +311,17 @@ def apply_denoise_cv2(image: Image.Image, strength: float) -> Image.Image:
     b = cv2.bilateralFilter(b, d_c, sigma_c, space_c)
 
     # Luminancia: filtro moderado + reinyección de textura.
+    # v5.1627: a fuerza alta se conserva más microtextura (medido: denoise 60
+    # dejaba la piel en 0,83 de su textura original = cera). Los porcentajes
+    # viven en config (`denoise.detail_keep_start/end`).
+    _dn_cfg = load_enhance_config()["denoise"]
+    _keep_start = _cfg_number(_dn_cfg, "detail_keep_start")
+    _keep_end = _cfg_number(_dn_cfg, "detail_keep_end")
     d_l = 5 + int(round(5 * s))
     sigma_l = 8 + 22 * s
     space_l = 6 + 10 * s
     l_dn = cv2.bilateralFilter(lf, d_l, sigma_l, space_l)
-    keep = 0.55 - 0.23 * s  # 55% de detalle a fuerza baja, 32% a máxima
+    keep = _keep_start + (_keep_end - _keep_start) * s
     l_out = np.clip(l_dn + keep * (lf - l_dn), 0, 255).astype(np.uint8)
 
     out = cv2.cvtColor(cv2.merge([l_out, a, b]), cv2.COLOR_LAB2RGB)
@@ -357,12 +363,25 @@ def apply_lighting_color_cv2(
     img = np.array(image.convert("RGB"), dtype=np.float32) / 255.0
     if exposure != 1.0:
         img = img * exposure
-    if shadow != 1.0:
-        mask = np.clip((0.5 - img) / 0.5, 0.0, 1.0)
-        img = img * (1.0 + (shadow - 1.0) * mask)
-    if highlight != 1.0:
-        mask = np.clip((img - 0.5) / 0.5, 0.0, 1.0)
-        img = img * (1.0 + (highlight - 1.0) * mask)
+    if shadow != 1.0 or highlight != 1.0:
+        # v5.1627: la curva de luz se aplica a la base de baja frecuencia y el
+        # detalle fino se reinyecta. Medido: la curva comprimía la microtextura
+        # de la piel (HDR 0,81; Nocturna 0,82; Vintage 0,80) y es la mitad del
+        # aspecto «muñeco». Sigma en config (`lighting.detail_sigma_frac`).
+        _lt_cfg = load_enhance_config()["lighting"]
+        _sigma = max(
+            _cfg_number(_lt_cfg, "detail_sigma_min"),
+            _cfg_number(_lt_cfg, "detail_sigma_frac") * min(img.shape[:2]),
+        )
+        base = cv2.GaussianBlur(img, (0, 0), _sigma)
+        detail = img - base
+        if shadow != 1.0:
+            mask = np.clip((0.5 - base) / 0.5, 0.0, 1.0)
+            base = base * (1.0 + (shadow - 1.0) * mask)
+        if highlight != 1.0:
+            mask = np.clip((base - 0.5) / 0.5, 0.0, 1.0)
+            base = base * (1.0 + (highlight - 1.0) * mask)
+        img = base + detail
     if temperature != 50:
         lab = cv2.cvtColor(np.clip(img, 0, 1), cv2.COLOR_RGB2LAB)
         temp_factor = (temperature - 50) / 50.0
