@@ -20,7 +20,7 @@ OK: missing local support preserves the input and skips every follow-up generato
 [ImgEditor] FaceAnalysis omitido para cambio de cámara
 D:\PROJECTS\AUTOAUTO\venv\lib\site-packages\transformers\models\marian\tokenization_marian.py:176: UserWarning: Recommended: pip install sacremoses.
   warnings.warn("Recommended: pip install sacremoses.")
-Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 25876.53it/s]
+Loading weights:   0%|          | 0/258 [00:00<?, ?it/s]Loading weights: 100%|██████████| 258/258 [00:00<00:00, 24373.95it/s]
 [Translate:Local] Modelo ES→EN cargado desde D:\PROJECTS\AUTOAUTO\models\translation\opus-mt-es-en
 [Translate:Local] 'cambia el POV...' -> 'changes the POV...'
 [ImgEditor] Cambio de cámara solicitado; cumplimiento visual no verificado

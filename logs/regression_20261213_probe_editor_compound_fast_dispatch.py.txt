@@ -17,7 +17,7 @@
 [ImgEditor] Kontext Prompt: Edit this exact image region: Change the lighting in the room. Apply the complete requested change to the selected element. Make only the requested change; preserve every other feature of the subject and the surrounding photograph. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
 [ImgEditor] Región: solo la zona medida, el resto de la foto queda fuera
 OK: error de carga o subida Turbo se devuelve sin iniciar Full
-OK: máscara de sujeto en 2847x4263 crece en 0.023s
+OK: máscara de sujeto en 2847x4263 crece en 0.114s
 OK: postura medida enciende el hecho sin keyword de lista
 [ImgEditor] DEBUG generate_intelligent: selection_analysis=False, selected_region_ids=None
 [ImgEditor] Qwen Cámara no aplica a esta solicitud; usando longcat
@@ -331,10 +331,10 @@ Using gguf chat template: {%- if tools %}
 
 Using chat eos_token: <|im_end|>
 Using chat bos_token: <|endoftext|>
-llama_perf_context_print:        load time =    5197.33 ms
+llama_perf_context_print:        load time =    3275.14 ms
 llama_perf_context_print: prompt eval time =       0.00 ms /   125 tokens (    0.00 ms per token,      inf tokens per second)
 llama_perf_context_print:        eval time =       0.00 ms /     2 runs   (    0.00 ms per token,      inf tokens per second)
-llama_perf_context_print:       total time =    5591.79 ms /   127 tokens
+llama_perf_context_print:       total time =    3462.10 ms /   127 tokens
 [PromptRewriter] Propuestas de soporte: ['wall-anchor']
 [ImgEditor] Región no medida; no se sustituye la foto
 OK: región no medida -> la foto se conserva sin llamar al motor (región no medida; no se sustituye la foto | cumplimiento visual no verificado)
@@ -420,8 +420,8 @@ find model: D:\PROJECTS\AUTOAUTO\models\buffalo_l\w600k_r50.onnx recognition ['N
 set det-size: (1024, 1024)
 [SUCCESS] FaceAnalysis CPU inicializado (thresh=0.1)
 [NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
-[2026-12-15 12:10:29,870] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
-[2026-12-15 12:10:33,248] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[2026-12-15 13:35:10,036] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-15 13:35:13,045] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
 [ImgEditor] cuerpo medido, el resto de la foto se conserva | cumplimiento visual no verificado
 OK: sin parte distinta la persona medida es la zona; la foto queda anclada
 OK: sin zona de predicado se pega la persona medida en pase local
@@ -625,7 +625,7 @@ OK: parcial con 1 cláusula medida manda prompt no vacío y avisa lo no aplicado
 [ImgEditor] Kontext Prompt: Instruction: the woman must go barefoot. Keep the same room, objects, lighting and the exact same framing, composition and camera. The face of the edited person may change. Apply the requested change as completely, strongly and obviously as possible. The measured area shows bare skin with nothing covering it. No garment or covering of any kind may remain there. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are.
 [ImgEditor] Frase 1/2: solo esta frase, sin cambiar la postura
 [ImgEditor] Región medida a 170x140 con la foto alrededor (57.1% de máscara); fuera de esa ventana no entra
-[2026-12-15 12:11:13,594] INFO - [ClothingSegmenter] Modelo descargado
+[2026-12-15 13:35:50,965] INFO - [ClothingSegmenter] Modelo descargado
 [ImgEditor] VRAM local liberada — ComfyUI puede usar la GPU
 [ImgEditor] Cambio medido sobre el sujeto: maximo 255 niveles, umbral Otsu=3, respuesta en 100.0% del sujeto
 [ImgEditor] Zona pegada medida sobre el sujeto: 57.1% del recorte (1 region(es) con cambio real)
@@ -649,7 +649,7 @@ OK: el pase de apariencia compuesto pega la persona ya medida
 OK: la máscara de apariencia sigue a la región medida y deja fuera el resto del sujeto
 [ImgEditor] La zona medida sigue a la región (+1250 px); el resto queda fuera
 OK: la misma continuación vale para cualquier región medida, no solo una cabeza
-OK: continuación en 2000x3000 termina en 0.397s
+OK: continuación en 2000x3000 termina en 0.384s
 [ImgEditor] Candidatos de cabeza: bbox=(220,50,320,170) solape=0.840; bbox=(20,80,70,180) solape=0.000
 [ImgEditor] Región focal por solape medido (score=0.84)
 [ImgEditor] La zona medida sigue a la región (+29136 px); el resto queda fuera
@@ -951,10 +951,10 @@ Using gguf chat template: {%- if tools %}
 
 Using chat eos_token: <|im_end|>
 Using chat bos_token: <|endoftext|>
-llama_perf_context_print:        load time =    3197.02 ms
+llama_perf_context_print:        load time =    3337.98 ms
 llama_perf_context_print: prompt eval time =       0.00 ms /   127 tokens (    0.00 ms per token,      inf tokens per second)
 llama_perf_context_print:        eval time =       0.00 ms /     2 runs   (    0.00 ms per token,      inf tokens per second)
-llama_perf_context_print:       total time =    3405.24 ms /   129 tokens
+llama_perf_context_print:       total time =    3536.26 ms /   129 tokens
 [PromptRewriter] Propuestas de soporte: ['table surface']
 [ImgEditor] Zona propuesta por modelo local y medida en la foto: 7.4%
 [ImgEditor] Región medida a 170x99 con la foto alrededor (14.9% de máscara); fuera de esa ventana no entra
@@ -1184,8 +1184,8 @@ OK: calva sin zona medida pega la cabeza; el cuerpo y el fondo quedan
 [ImgEditor] Zona pegada medida sobre el sujeto: 31.8% del recorte (2 region(es) con cambio real)
 [ImgEditor] Refino focal omitido: el cambio medido no abre una ventana focal (escala 9.00x sin aprovechar)
 [NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
-[2026-12-15 12:11:43,404] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
-[2026-12-15 12:11:46,172] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[2026-12-15 13:36:19,933] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-15 13:36:22,759] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
 [ImgEditor] Verificación del objetivo: «tatoo» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
 [ImgEditor] Validación visual falló en LongCat compuesto: fantasma detectado en 'removes tatoo from woman, walls are gray': material original persiste
 [ImgEditor] un solo pase Turbo (2 cambios); 2 zonas medidas pegadas, el resto de la foto se conserva | cumplimiento visual no verificado | Aviso: el objetivo «tatoo» sigue medido en la foto (cumplimiento visual no verificado) | ADVERTENCIA: fantasma detectado en 'removes tatoo from woman, walls are gray': material original persiste

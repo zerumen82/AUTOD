@@ -266,6 +266,6 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 [NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
 .
 ----------------------------------------------------------------------
-Ran 23 tests in 20.912s
+Ran 23 tests in 26.733s
 
 OK

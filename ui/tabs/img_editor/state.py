@@ -63,6 +63,7 @@ generation_started_at = None
 _generation_lock = threading.Lock()
 
 last_input_image = None
+last_input_name = None
 last_result_image = None
 history = []
 

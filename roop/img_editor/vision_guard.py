@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Optional
@@ -94,10 +95,17 @@ def _nvidia_smi_vram() -> tuple[Optional[int], Optional[int]]:
     using it alone would let the guard approve a run that cannot fit.
     """
     try:
+        kwargs = dict(capture_output=True, text=True, timeout=15)
+        if sys.platform == "win32":
+            kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            si = subprocess.STARTUPINFO()
+            si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            si.wShowWindow = 0
+            kwargs["startupinfo"] = si
         completed = subprocess.run(
             ["nvidia-smi", "--query-gpu=memory.used,memory.total",
              "--format=csv,noheader,nounits"],
-            capture_output=True, text=True, timeout=15,
+            **kwargs,
         )
         if completed.returncode != 0:
             return None, None

@@ -670,31 +670,43 @@ def stop() -> Tuple[bool, str]:
                 print(f"[DEBUG] Encontrado LISTENING en puerto {p}")
                 break
     
-    # Step 3: Kill whatever is listening (tree kill)
-    if current_port:
+    # Step 3/4: barridos extra solo si el cierre normal falló.
+    # Evita ventanas flash (netstat/taskkill/wmic) en el caso normal.
+    port_still_used = False
+    try:
+        port_still_used = bool(current_port and is_port_in_use(current_port))
+    except Exception:
+        port_still_used = False
+
+    if current_port and port_still_used and not killed_any:
         print(f"[DEBUG] Puerto a liberar: {current_port}")
-        if is_port_in_use(current_port):
-            print(f"[ComfyLauncher] Puerto {current_port} ocupado, intentando liberar (tree)...")
-            if kill_process_on_port(current_port):
-                killed_any = True
-                actions.append(f"port {current_port} freed")
-            time.sleep(1)
+        print(f"[ComfyLauncher] Puerto {current_port} ocupado, intentando liberar (tree)...")
+        if kill_process_on_port(current_port):
+            killed_any = True
+            actions.append(f"port {current_port} freed")
+        time.sleep(1)
+        try:
             if is_port_in_use(current_port):
                 print(f"[ComfyLauncher] ⚠ Puerto {current_port} aún ocupado después de kill")
             else:
                 print(f"[ComfyLauncher] ✓ Puerto {current_port} liberado")
-        else:
-            print(f"[DEBUG] Puerto {current_port} ya no tiene LISTENING")
-        COMFYUI_PORT = None
+        except Exception:
+            pass
     else:
-        print("[DEBUG] No se encontró puerto LISTENING")
-    
-    # Step 4: Final orphan sweep (catches cases where port var was None or multiple)
+        if current_port:
+            print(f"[DEBUG] Puerto {current_port} sin barrido extra")
+        COMFYUI_PORT = None
+
+    if current_port:
+        COMFYUI_PORT = None
+
     try:
-        swept = _sweep_orphans()
-        if swept > 0:
-            killed_any = True
-            actions.append(f"swept {swept} orphan(s)")
+        needs_sweep = (not killed_any) and port_still_used
+        if needs_sweep:
+            swept = _sweep_orphans()
+            if swept > 0:
+                killed_any = True
+                actions.append(f"swept {swept} orphan(s)")
     except Exception as e:
         print(f"[ComfyLauncher] Sweep error: {e}")
     

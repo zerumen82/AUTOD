@@ -344,6 +344,11 @@ def create_ui():
         
         sd_btn_open.click(fn=open_sd_webview, outputs=[sd_msg])
 
+        gr.HTML(
+            f"<div style='text-align:right;color:#9a9a9a;font-size:12px;padding:6px 4px 2px 4px;'>"
+            f"AutoAuto {APP_VERSION}</div>"
+        )
+
     return demo
 
 
@@ -369,6 +374,11 @@ def main():
 
     available_port = find_available_port(server_port)
     demo = create_ui()
+    try:
+        from ui.tabs.console_tab import mount_console_route
+        mount_console_route(demo)
+    except Exception as e:
+        print(f"[UI] Console route no montada: {e}")
     demo.queue()
     
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

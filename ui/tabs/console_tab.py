@@ -1,86 +1,76 @@
 import os
-from collections import deque
-
 import gradio as gr
 
 
-def _resolve_log_path() -> str:
-    path = os.environ.get("AUTOAUTO_UI_LOG_PATH", "").strip()
-    if path and os.path.isfile(path):
+def _session_log_path() -> str:
+    path = (os.environ.get("AUTOAUTO_UI_LOG_PATH") or "").strip()
+    if path and os.path.exists(path):
         return path
     try:
         import roop.globals as rg
         path = str(getattr(rg, "ui_session_log_path", "") or "").strip()
-        if path and os.path.isfile(path):
+        if path and os.path.exists(path):
             return path
     except Exception:
         pass
     return ""
 
 
-def _tail_text(path: str, max_lines: int = 1200, max_bytes: int = 200_000) -> str:
-    if not path or not os.path.isfile(path):
-        return ""
+def _read_console_tail(max_chars: int = 60000) -> str:
+    path = _session_log_path()
+    if not path:
+        return "[consola] Sin log de sesion activo."
     try:
-        size = os.path.getsize(path)
         with open(path, "rb") as f:
-            if size > max_bytes:
-                f.seek(-max_bytes, os.SEEK_END)
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            f.seek(max(0, size - max_chars))
             data = f.read()
         text = data.decode("utf-8", errors="replace")
-        if size > max_bytes:
-            nl = text.find("\n")
-            if nl >= 0:
-                text = text[nl + 1:]
-        lines = deque(text.splitlines(), maxlen=max_lines)
-        return "\n".join(lines)
+        if size > max_chars:
+            text = "[... inicio recortado ...]\n" + text
+        return text or ""
     except Exception as e:
-        return f"(no se pudo leer la consola: {e})"
+        return f"[consola] No se pudo leer el log: {e}"
 
 
-def _read_console_force():
-    return _tail_text(_resolve_log_path())
+def mount_console_route(demo):
+    return False
 
 
 def console_tab():
-    with gr.Tab("Consola") as tab:
-        gr.Markdown("Consola embebida (salida en vivo del proceso). Se limpia en cada ejecución.")
+    initial = _read_console_tail()
+    with gr.Tab("Consola"):
         gr.HTML("""
 <style>
-#autoauto_console_box textarea,
-#autoauto_console_box input {
-  background: #000000 !important;
-  color: #d4d4d4 !important;
-  font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
-  font-size: 12px !important;
-  line-height: 1.45 !important;
-  border: 1px solid #3a3a3a !important;
-  border-radius: 0 !important;
-  caret-color: #00ff5a !important;
-  box-shadow: none !important;
+#autoauto_console_box textarea {
+  background:#0c0c0c !important;
+  color:#f2f2f2 !important;
+  font-family:Consolas,'Cascadia Mono','Courier New',monospace !important;
+  font-size:12px !important;
+  line-height:1.45 !important;
+  border:1px solid #2a2a2a !important;
+  scrollbar-width:none !important;
 }
-#autoauto_console_box label span {
-  color: #00ff5a !important;
-  font-family: Consolas, "Cascadia Mono", "Courier New", monospace !important;
-  letter-spacing: 0.5px;
-}
-#autoauto_console_box .wrap, #autoauto_console_box .container {
-  background: #000000 !important;
-  border-radius: 0 !important;
-}
-#autoauto_console_box button { color: #00ff5a !important; }
+#autoauto_console_box textarea::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;}
+#autoauto_console_box label span { color:#f2f2f2 !important; font-family:Consolas,'Cascadia Mono','Courier New',monospace !important; }
 </style>
 """)
+        reload_btn = gr.Button("↻", size="sm")
         console_box = gr.Textbox(
             label=">_ CONSOLA",
-            value="",
-            lines=32,
-            max_lines=32,
+            value=initial,
+            lines=28,
+            max_lines=28,
             interactive=False,
-            buttons=["copy"],
+            buttons=[reload_btn, "copy"],
             elem_id="autoauto_console_box",
             autoscroll=True,
         )
-
-        # Solo refresca al entrar en la pestaña (evita carga periódica sobre Gradio).
-        tab.select(fn=_read_console_force, outputs=[console_box], queue=False, show_progress="hidden")
+        reload_btn.click(
+            fn=_read_console_tail,
+            inputs=None,
+            outputs=[console_box],
+            queue=False,
+            show_progress="hidden",
+        )

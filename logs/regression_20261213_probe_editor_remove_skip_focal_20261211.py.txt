@@ -39,8 +39,8 @@
 ggml_cuda_init: failed to initialize CUDA: no CUDA-capable device is detected
 [InstructionVerifier] Moondream no se puede ejecutar: la compilación de llama_cpp no expone descarga a GPU (el proyector se ejecutaría en CPU, ruta que aborta el proceso)
 [NLP] Usando analizador local ligero (conceptos, sin hardcode de usuario).
-[2026-12-15 12:08:38,408] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
-[2026-12-15 12:08:41,461] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[2026-12-15 13:33:21,754] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-15 13:33:24,828] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
 [ImgEditor] Verificación del objetivo: «spoon» sigue medido en la foto (persona unida a la zona medida); cumplimiento visual no verificado
 [PASS] remove: image produced
 [PASS] remove: no extra focal regeneration

@@ -158,7 +158,9 @@ CONCEPTS: Dict[str, list] = {
         # «ponerse un abrigo» y «ponerse un tanga» son la misma dirección.
         "remove take off undress strip naked bare skin less clothing minimal garment exposure",
         "without clothes no clothes without clothing desnudo sin ropa",
+        "not wear not wearing do not wear dont wear without wearing no longer wearing stop wearing",
         "quitar quitarse desvestir desnudar piel descubierta menos ropa",
+        "no llevar sin llevar no viste sin vestir dejar de llevar ya no lleva no usa sin usar",
         "minimal tiny micro only solo únicamente mínimo prenda mínima",
     ],
     "body_exposure_full": [
@@ -538,6 +540,32 @@ class _ConceptRouterMixin:
         attr = c.get("attribute", 0.0)
         return min(1.0, body * 0.90 + attr * 0.10)
 
+    @staticmethod
+    def _is_negated_wear_request(text: str) -> bool:
+        """Negated wearing/removal by grammar (no garment vocabulary).
+
+        "Must not wear sweater" / "no llevar jersey" are removals even when the
+        clothing token scores as cover. This is a grammar cue, not a garment list.
+        """
+        t = str(text or "").strip().lower()
+        if not t:
+            return False
+        patterns = (
+            r"\b(?:without|sin)\s+",
+            r"\b(?:must|should|can|could|may|do|does|did|will|would)?\s*"
+            r"(?:not|n't|never)\s+"
+            r"(?:(?:be|go|remain|keep)\s+)?"
+            r"(?:wear(?:ing)?|have\s+on|put\s+on)\b",
+            r"\b(?:no|nunca|jamás|jamas)\s+"
+            r"(?:(?:debe|debería|deberia|puede|tiene\s+que|va\s+a|"
+            r"quiero\s+que|debes|debe\s+de)\s+)?"
+            r"(?:llevar|usar|vestir|tener\s+puesto|ponerse|lleve|use|vista|"
+            r"tenga\s+puesto|lleves|uses|vistas)\b",
+            r"\b(?:quitar|quita|quítale|sacar|saca|sácale|retirar|retira|"
+            r"eliminar|elimina|remove|delete|take\s+off)\b",
+        )
+        return any(re.search(p, t) for p in patterns)
+
     def get_body_direction(self, prompt: str) -> str:
         """Dirección del cambio de ropa: uncover (quitar) / cover (vestir) / change.
 
@@ -550,10 +578,23 @@ class _ConceptRouterMixin:
         c = self.score_concepts(prompt)
         un = c.get("attribute_uncover", 0.0)
         co = c.get("attribute_cover", 0.0)
+        negated_wear = self._is_negated_wear_request(prompt)
         if un > co * 1.25 and un > 0.03:
             return "uncover"
         if co > un * 1.25 and co > 0.03:
+            # Negación de prenda puede activar ambos ("not wear sweater"):
+            # si también hay señal de retirada, no invertir a cover.
+            if un > 0.03 and co < un * 1.75:
+                return "change"
+            # Negación gramatical de llevar/vestir ("no llevar jersey",
+            # "must not wear sweater"): es retirada aunque el token de prenda
+            # puntúe como cover. No aplica cuando también hay señal de cubrir.
+            if negated_wear and un <= 0.03:
+                return "uncover"
             return "cover"
+        # Empate/ambiguo: la gramática de retirada decide.
+        if negated_wear and co >= un:
+            return "uncover"
         return "change"
 
     # v5.1255 (2026-10-29): detect_target expuesto para que img_editor_manager

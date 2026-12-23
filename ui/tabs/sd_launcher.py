@@ -356,7 +356,14 @@ def run_script(script_path=None):
     # Verificar CUDA antes de lanzar
     try:
         cuda_check_cmd = [venv_python, "-c", "import torch; print('CUDA_AVAILABLE:', torch.cuda.is_available()); print('CUDA_VERSION:', torch.version.cuda if torch.cuda.is_available() else 'N/A'); print('DEVICE:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"]
-        result = subprocess.run(cuda_check_cmd, capture_output=True, text=True, env=env, cwd=wib)
+        run_kwargs = dict(capture_output=True, text=True, env=env, cwd=wib)
+        if os.name == "nt":
+            run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+            si = subprocess.STARTUPINFO()
+            si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            si.wShowWindow = 0
+            run_kwargs["startupinfo"] = si
+        result = subprocess.run(cuda_check_cmd, **run_kwargs)
         print(f"[sd_launcher] Verificación CUDA:\n{result.stdout}")
         if result.returncode != 0:
             print(f"[sd_launcher] Error verificando CUDA: {result.stderr}")

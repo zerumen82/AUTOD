@@ -7,6 +7,6 @@
 ....[ImgEditor] Máscara objetivo: cov=1.0% target='named subject'
 ..........
 ----------------------------------------------------------------------
-Ran 17 tests in 0.694s
+Ran 17 tests in 3.109s
 
 OK

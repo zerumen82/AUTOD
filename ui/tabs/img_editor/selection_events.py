@@ -1,4 +1,5 @@
 """Session-scoped visual selection callbacks, independent of generation."""
+import os
 import traceback
 
 import gradio as gr
@@ -161,6 +162,27 @@ def on_new_image(img_data, selection_state):
     from roop.img_editor.element_selection import image_fingerprint
     image = normalize_image(img_data)
     session.replace_image(image_fingerprint(image) if image is not None else None)
+    try:
+        from . import state
+        name = None
+        src = img_data
+        if isinstance(src, dict):
+            src = src.get("background") or src.get("image") or src.get("path")
+        if isinstance(src, str) and src:
+            name = os.path.basename(src)
+        elif isinstance(src, Image.Image):
+            p = getattr(src, "filename", "") or getattr(src, "name", "")
+            if p:
+                name = os.path.basename(str(p))
+        if name:
+            state.last_input_name = name
+        elif image is None:
+            state.last_input_name = None
+        else:
+            # New image with no detectable filename: avoid reusing stale name.
+            state.last_input_name = None
+    except Exception:
+        pass
     return None, _empty_choices(), session, "Selección limpia (foto nueva)"
 
 

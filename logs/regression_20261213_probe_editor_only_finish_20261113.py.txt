@@ -26,14 +26,14 @@ PASS Modo Calidad sin eje medido: acabado en vez de conservar la foto — Sin ej
 [ImgEditor] Target: subject (Global: True)
 [ImgEditor] Prompt final: Instruction: Edit this exact photo: MAKE THE PERSON BALD. Keep the same people present with a strong likeness to them, and preserve the overall composition. The appearance may change as required by the instruction. Apply the change as completely as possible. The requested change must be clearly visible in the result; do not preserve the previous state of what was asked to change. Leave every other person in the photo exactly as they are. A bald head means a completely shaved scalp: no hair and no headband, hat or any headwear on the head; the bare scalp keeps the person's natural skin tone and texture.
 [ImgEditor] InsightFace para add falló: 'NoneType' object has no attribute 'get'
-[2026-12-15 12:07:14,459] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
-[2026-12-15 12:07:17,453] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
+[2026-12-15 13:31:54,183] INFO - [ClothingSegmenter] Cargando CLIPSeg LOCAL (Fix Windows)...
+[2026-12-15 13:31:57,183] INFO - [ClothingSegmenter] ✅ CLIPSeg cargado localmente en cpu
 [ImgEditor] ADD mask: sin detección → todo editable (global)
 [ImgEditor] Edición global (cambio estructural (ancla), bias=add) — ref index, denoise alto
 [ImgEditor] Edición global detectada (sin máscara)
 [ImgEditor] Iniciando generación con motor: longcat
 Traceback (most recent call last):
-  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 14392, in _generate_intelligent
+  File "D:\PROJECTS\AUTOAUTO\roop\img_editor\img_editor_manager.py", line 14407, in _generate_intelligent
     self.flux_klein_client = get_flux_edit_comfy_client()
   File "C:\Users\INdaHouse\AppData\Local\Programs\Python\Python310\lib\unittest\mock.py", line 1104, in __call__
     return self._mock_call(*args, **kwargs)
