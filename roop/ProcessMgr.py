@@ -2644,40 +2644,19 @@ class ProcessMgr:
                 # tiny background detection cannot lock the video.
                 best_sim = max(c['sim'] for c in candidates)
                 if best_sim < 0.55:
-                    groups = self._cluster_source_candidates(candidates)
-                    largest_size = max(len(group) for group in groups)
-                    largest_groups = [group for group in groups
-                                      if len(group) == largest_size]
-                    strongest_group_sim = max(
-                        max(item['sim'] for item in group)
-                        for group in largest_groups
-                    )
-                    plausible_groups = [
-                        group for group in largest_groups
-                        if max(item['sim'] for item in group) >= strongest_group_sim - 0.08
-                    ]
-                    identity_views = max(
-                        plausible_groups,
-                        key=lambda group: (
-                            float(np.mean([item['quality'] for item in group])),
-                            max(item['sim'] for item in group),
-                        ),
-                    )
-                    large_views = [c for c in identity_views
-                                   if self._source_min_side(c['face']) >= 40.0]
-                    if large_views:
-                        identity_views = large_views
-                    anchor = max(identity_views, key=lambda c: c['quality'])
-                    quality_floor = anchor['quality'] - 1.15
-                    clean_views = [c for c in identity_views if c['quality'] >= quality_floor]
+                    # Sin match claro de identidad se aplica igualmente el swap
+                    # pedido: gana la source con mayor similitud aunque sea baja,
+                    # con desempate por calidad y pose compatible.
                     best_candidate = max(
-                        clean_views,
+                        candidates,
                         key=lambda c: (
-                            c['is_profile'] == bool(is_profile),
-                            c['quality'],
                             c['sim'],
+                            c['quality'],
+                            1 if c['is_profile'] == bool(is_profile) else 0,
                         ),
                     )
+                    anchor = best_candidate
+                    identity_views = [best_candidate]
                 else:
                     near_best = [c for c in candidates if c['sim'] >= best_sim - 0.08]
                     def same_identity(seed):
@@ -2716,13 +2695,6 @@ class ProcessMgr:
                     f"identidad={len(identity_views)}, ancla_sim={anchor['sim']:.4f})",
                     flush=True,
                 )
-                if float(anchor['sim']) < 0.18:
-                    print(
-                        f"[SELECT_SOURCE] Similitud ancla demasiado baja ({anchor['sim']:.4f} < 0.18); "
-                        "se omite swap para evitar identidad incorrecta",
-                        flush=True,
-                    )
-                    return None
                 return best_candidate['face']
 
             # ArcFace measures identity. Source and destination are different
@@ -2768,13 +2740,6 @@ class ProcessMgr:
                 f"identidad={len(trusted)}/{len(candidates)}, calidad={len(high_quality)})",
                 flush=True,
             )
-            if float(best_candidate['sim']) < 0.18:
-                print(
-                    f"[SELECT_SOURCE] Similitud demasiado baja ({best_candidate['sim']:.4f} < 0.18); "
-                    "se omite swap para evitar identidad incorrecta",
-                    flush=True,
-                )
-                return None
             return best_candidate['face']
         except Exception as e:
             print(f"[ERROR] _select_source_face_by_similarity: {e}")
@@ -3834,6 +3799,7 @@ class ProcessMgr:
                                     id_margin = 0.0
                         except Exception:
                             pass
+                    jump_similarity = -1.0
                     if best_match is not None and getattr(best_match, 'embedding', None) is not None:
                         jump_similarities = [
                             self._bank_best_sim(best_match.embedding, video_basename),
@@ -3867,7 +3833,7 @@ class ProcessMgr:
                     # raw similarity was low, so high-similarity false matches
                     # still became Success and moved the swap elsewhere.
                     jump_rejected = False
-                    if best_match is not None and lost_count == 0 and assigned_face is not None:
+                    if best_match is not None and assigned_face is not None:
                         try:
                             _pb = [float(v) for v in assigned_face.bbox]
                             _cb = [float(v) for v in best_match.bbox]
@@ -3875,11 +3841,23 @@ class ProcessMgr:
                             _cw, _ch = _cb[2] - _cb[0], _cb[3] - _cb[1]
                             _allowed_step = max(45.0, 1.05 * max(_pw, _ph, _cw, _ch))
                             _area_ratio = (_cw * _ch) / max(1.0, _pw * _ph)
-                            if best_distance > _allowed_step or not 0.35 <= _area_ratio <= 2.8:
+                            # v5.1626: el guard se aplica también tras una pérdida.
+                            # Antes `lost_count == 0` lo desactivaba justo en la
+                            # recuperación, donde el umbral relajado aceptaba la cara
+                            # lejana (log 075730 f290 rechazo 376px → f291 Success
+                            # score=0.33 dist=376px = otra cara). En recuperación se
+                            # da algo más de margen de movimiento, pero un salto
+                            # grande exige identidad fuerte.
+                            if lost_count > 0:
+                                _allowed_step *= 1.5
+                            _strong_identity = lost_count > 0 and jump_similarity >= 0.55
+                            if ((best_distance > _allowed_step and not _strong_identity)
+                                    or not 0.35 <= _area_ratio <= 2.8):
                                 print(
                                     f"[TRACK] Frame {frame_count}: salto/escala rechazado "
                                     f"(dist={best_distance:.1f}px, limite={_allowed_step:.1f}px, "
-                                    f"area={_area_ratio:.2f})", flush=True,
+                                    f"area={_area_ratio:.2f}, sim_salto={jump_similarity:.2f})",
+                                    flush=True,
                                 )
                                 best_match = None
                                 identity_ok = False
@@ -3892,10 +3870,14 @@ class ProcessMgr:
                             jump_rejected = True
 
                     if jump_rejected:
-                        # Do not immediately accept the same distant face via
-                        # the less restrictive reacquire path in this frame.
                         setattr(self, tracking_lost_attr, lost_count + 1)
-                        return None
+                        if lost_count == 0:
+                            # Do not immediately accept the same distant face via
+                            # the less restrictive reacquire path in this frame.
+                            return None
+                        # v5.1626: tras una pérdida sí se prueba el reenganche
+                        # estricto (sim >= 0.42) en este mismo frame; solo se
+                        # descarta el candidato lejano de baja identidad.
 
                     if best_match and ((best_score > min_track_score and identity_ok) or spatial_lock):
                         setattr(self, assigned_attr, best_match)
@@ -7176,6 +7158,16 @@ class ProcessMgr:
                                     unsharp_sigma = 0.4
                                 blurred = cv2.GaussianBlur(swapped_face_aligned, (0, 0), unsharp_sigma)
                                 swapped_face_aligned = cv2.addWeighted(swapped_face_aligned, unsharp_amt, blurred, -(unsharp_amt - 1.0), 0)
+                            if not getattr(self, '_is_single_photo', False):
+                                _video_fs_cfg = get_faceswap_config()
+                                swapped_face_aligned, _video_grain_note = self._limit_photo_flat_noise(
+                                    swapped_face_aligned, raw_for_blend,
+                                    min_std_override=_video_fs_cfg["video_flat_noise_min_std"],
+                                    reference_std=self._photo_flat_texture_std(raw_for_blend),
+                                    max_gain_override=_video_fs_cfg["video_flat_noise_max_gain"],
+                                )
+                                if call_num % 50 == 1:
+                                    print(f"[QUALITY] grano video: {_video_grain_note}", flush=True)
                             if call_num % 50 == 1:
                                 _unsharp_note = "multi-band" if _photo_compensated else f"{unsharp_amt:.1f}"
                                 print(f"[QUALITY] {active_enhancer} mix={gfpgan_mix:.2f} color={color_match_strength:.2f} unsharp={_unsharp_note} large={_large_face}")

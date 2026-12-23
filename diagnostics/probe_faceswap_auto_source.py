@@ -79,8 +79,15 @@ try:
     roop.globals.source_random = True  # A stale photo setting cannot randomize video.
     assert manager._select_source_face(face(0, 1), views, 'selected_faces', 'video_1.mp4') is views[0]
     weak_match_bank = [face(0.25, 0.96, quality=0.4), face(0.19, 0.98, quality=5.0)]
-    assert manager._select_source_face(face(1, 0), weak_match_bank, 'selected_faces', 'video_1.mp4') is weak_match_bank[1], (
-        'a blurry source must not win a whole video on a tiny cross-person cosine advantage'
+    assert manager._select_source_face(face(1, 0), weak_match_bank, 'selected_faces', 'video_1.mp4') is weak_match_bank[0], (
+        'in a weak-match bank the highest similarity must win even if the source is blurrier'
+    )
+    no_match_bank = [face(0, 0, 1), face(0, 1, 0)]
+    assert manager._select_source_face(face(1, 0), no_match_bank, 'selected_faces', 'video_1.mp4') in no_match_bank, (
+        'an explicit swap request must still pick a source when the bank has no matching identity'
+    )
+    assert manager._select_source_face(face(1, 0), no_match_bank, 'selected_faces', 'photo_5.jpg') in no_match_bank, (
+        'photo auto source must not be dropped when the bank has no matching identity'
     )
     mixed_identity_bank = [face(0.25, 0.96, quality=0.4), face(-0.05, 0.0, 1.0, quality=5.0)]
     assert manager._select_source_face(face(1, 0), mixed_identity_bank, 'selected_faces', 'video_1.mp4') is mixed_identity_bank[0], (

@@ -1,4 +1,31 @@
-# AutoAuto - estado vigente v5.1622 (2026-12-21)
+# AutoAuto - estado vigente v5.1626 (2026-12-23)
+
+## 2026-12-23 - v5.1626: FaceSwap vídeo - el guard de salto/escala también actúa tras perder el track
+
+- **Revisión pedida por el usuario** ("ni granulados ni caras mal de tamaño"). Evidencia real: en `logs/process_20261223_075730.log` f290 se rechaza un salto de 376 px y f291 se acepta la cara lejana con `Success (score=0.33, dist=376px)`; en `process_20261223_052344.log` hay 40 Success con dist>120px. Causa: el guard de salto/escala (`roop/ProcessMgr.py`, `_find_target_face_for_selected_mode`) estaba condicionado a `lost_count == 0`, justo desactivado en recuperación.
+- **Cambio (general, vídeo):** el guard se aplica siempre que haya ancla asignada; en recuperación permite 1,5× de paso y solo acepta un salto grande con identidad fuerte (`jump_similarity >= 0.55`). Tras rechazo en recuperación no se hace `return None`: se sigue al reenganche estricto (sim >= 0.42) para no bloquear a la misma persona.
+- **Grano medido en `debug_swap` real (20/12):** enhancer sube el grano plano del parche +13–17% (1,73→1,96; 1,37→1,60; 1,39→1,61) y duplica Laplaciano; el frame final queda igual que el original (grano plano 6,06 vs 6,07). Con v5.1625 ese incremento queda topado en vídeo.
+- **Tamaño medido en `debug_swap`:** en los 3 frames el cambio cae 100% dentro de la máscara y la cara intercambiada coincide en tamaño/posición con la del frame (recortes revisados A/B).
+- **Validación:** `py_compile` OK. Probe nuevo `diagnostics/probe_faceswap_recovery_jump_20261223.py` PASS (cara lejana de identidad débil no se acepta tras pérdida; misma persona lejana sí). Probes PASS: `probe_faceswap_video_reject_recovery_20261107.py` 14/14, `probe_faceswap_tracking_lost_reset_20261203.py` 5/5, `probe_faceswap_constrained_align.py` 53/53, `probe_faceswap_photo_sharpness.py` 12/12, `probe_faceswap_landmark_bbox_guard.py`, `probe_faceswap_frontal_halo.py`, `probe_faceswap_grain_guard_20261204.py`, `probe_faceswap_video_grain_guard_20261223.py`, `probe_faceswap_auto_source.py`.
+- **Límite:** no hay reproducción exacta del frame 291 con el banco UI (no conservado) ni PASS visual de un vídeo completo; el cambio es endurecimiento general, no una prueba de que ese evento concreto desaparezca.
+
+## 2026-12-23 - v5.1625: FaceSwap vídeo - limitar grano añadido por enhancer/unsharp
+
+- **Petición usuario:** "que no granule". El limitador de grano plano (`_limit_photo_flat_noise`) solo se aplicaba a fotos; en vídeo el enhancer + unsharp fijo no tenían tope de grano.
+- **Cambio (general, vídeo):** en `roop/ProcessMgr.py`, tras unsharp del enhancer y antes de color, se aplica `_limit_photo_flat_noise` al parche alineado usando como referencia el swap crudo (`raw_for_blend`) y el nuevo `video_flat_noise_max_gain=1.0` / `video_flat_noise_min_std=0.1` en `config/model_configs.json`. Así el grano plano del vídeo no puede superar el del swap crudo; los bordes fuertes conservan el detalle.
+- **Validación:** `py_compile` OK y `json.load` OK. `diagnostics/probe_faceswap_video_grain_guard_20261223.py` con `PYTHONPATH=.` → `flat grain candidate 3.48, raw 1.77, guarded 2.15; edge 57.97->58.36; grano plano 1.77->1.77 (mezcla lisa 0.00)` PASS (exit 0). `probe_faceswap_grain_guard_20261204.py` PASS y `probe_faceswap_auto_source.py` PASS. Sin render real; requiere reiniciar la app.
+
+## 2026-12-23 - v5.1624: FaceSwap - en banco sin match claro gana la mayor similitud (no el grupo mayoritario)
+
+- **Petición usuario:** "debería poner la que más se pareciera... aunque fuera poco". En v5.1623, con `best_sim < 0.55`, se elegía el grupo de identidad mayoritario del banco en vez de la cara más parecida; en el caso real podía aplicarse una cara no óptima en similitud.
+- **Cambio (general, vídeo):** en `roop/ProcessMgr.py` (`_select_source_face_by_similarity`, rama `not quality_first`), cuando `best_sim < 0.55` se elige directamente `max(candidates)` por `(sim, quality, pose compatible)`, sin clustering por mayoría ni umbral mínimo. La rama de match claro (`best_sim >= 0.55`) mantiene la selección por identidad/calidad.
+- **Validación:** `py_compile` OK. `diagnostics/probe_faceswap_auto_source.py` con `PYTHONPATH=.` → `[PROBE] ...: OK` (exit 0); `weak_match_bank` actualizado para exigir que gane la mayor similitud (0.25 sobre 0.19) aunque la source sea más borrosa. Sin render real; requiere reiniciar la app.
+
+## 2026-12-23 - v5.1623: FaceSwap - swap explícito aunque el banco no tenga identidad parecida
+
+- **Petición usuario:** "pido swap y no lo hace". **Causa (log `process_20261223_075730`, 267/267 frames):** el umbral `ancla_sim < 0.18` de v5.1621 devolvía `None` en `_select_source_face_by_similarity` aunque el usuario pidiera el swap; el banco de 697 sources no contenía la identidad del vídeo (mejor sim -0.0390) y se omitió el 100% de los swaps.
+- **Cambio (general):** en `roop/ProcessMgr.py` se eliminan los dos rechazos por `sim < 0.18` (ramas vídeo/normal). Se vuelve a aplicar el swap con la mejor source del banco cuando el usuario lo pide; v5.1621 queda revertido de facto. La selección por identidad/clustering de v5.161x se conserva.
+- **Validación:** `py_compile` OK (`roop/ProcessMgr.py`, `run.py`, `roop/core.py`, probe). `diagnostics/probe_faceswap_auto_source.py` con `PYTHONPATH=.` → `[PROBE] source identity, quality, per-photo views, invalid embedding, video isolation and clock: OK` (exit 0); añadidos asserts de banco sin identidad coincidente en vídeo y foto (sim 0.0000) que devuelven cara en vez de `None`. Sin render real; requiere reiniciar la app/proceso FaceSwap para cargar el código nuevo.
 
 ## 2026-12-21 - v5.1622: FaceSwap - histéresis para evitar salto de tamaño/grano por GFPGAN
 
