@@ -199,6 +199,11 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
         # las rutas medidas (sujeto descrito, apariencia, cámara).
         engine_val = "auto"
     with state._generation_lock:
+        # Verificar si se solicitó cancelar (desde el botón Cancel)
+        if state.is_generating and cancel_click:
+            state.is_generating = False
+            state.generation_started_at = None
+            return None, "Cancelado por el usuario", None
         if state.is_generating:
             _txt = "Ya hay una transformacion en proceso"
             if state.generation_started_at:
