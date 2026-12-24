@@ -94,7 +94,7 @@ def live_swap(frame, options):
         return frame
 
 
-APP_VERSION = "v5.1630 (2026-12-24)"
+APP_VERSION = "v5.1631 (2026-12-24)"
 
 
 def _active_server_path():

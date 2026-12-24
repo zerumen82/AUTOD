@@ -1,4 +1,4 @@
-# AutoAuto - estado vigente v5.1630 (2026-12-24)
+# AutoAuto - estado vigente v5.1631 (2026-12-24)
 ## 2026-12-24 - v5.1630 (completado): Image Editor - 6 optimizaciones de lentitud y el plan completo
 
 - **Objetivo:** reducir la lentitud real del Image Editor (log `logs/ui_start_20261224_004512.log`) aplicando las 6 optimizaciones pendientes y cerrar el plan de diagnóstico (además del arreglo del «y» ya hecho en v5.1629).
