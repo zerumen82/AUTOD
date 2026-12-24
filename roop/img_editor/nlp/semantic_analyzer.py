@@ -317,6 +317,13 @@ def camera_pose_config() -> dict:
         value = config[key]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1:
             raise ValueError(f"Invalid camera pose configuration: {key}={value!r}")
+    competitors = config.get("camera_view_competitor_concepts", [])
+    if (not isinstance(competitors, list)
+            or any(not isinstance(name, str) or not name for name in competitors)):
+        raise ValueError(
+            "Invalid camera pose configuration: "
+            "camera_view_competitor_concepts must be a list of strings"
+        )
     return config
 
 _camera_scorer = None
@@ -435,6 +442,14 @@ def is_camera_view_request(prompt: str) -> bool:
     # Count the original words: short requests such as "from behind" may
     # have only one content token after the scorer removes stop words.
     if evidence >= 1 and len(content) <= 2 and len(re.findall(r"\b\w+\b", prompt)) >= 2:
+        # v5.1630 - un concepto competidor configurado (p. ej.
+        # attribute_body en "mostrar el pene") anula la petición de
+        # cámara en el prompt corto, aunque el score del cámara
+        # quede por encima del resto.
+        for concept in camera_pose_config().get(
+                "camera_view_competitor_concepts", ()):
+            if _concept_token_evidence(prompt, concept) >= 1:
+                return False
         return not any(
             value >= camera_score
             for name, value in scores.items()

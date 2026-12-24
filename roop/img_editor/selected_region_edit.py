@@ -942,19 +942,26 @@ def _target_globally_remains(manager, before, after, support, query, settings):
         return False
     if float(after_px) <= fraction * float(before_px):
         return False
-    # Diagnóstico genérico: no aceptar por piel. El residual medido manda.
+    # Diagnóstico genérico: la reconciliación por piel manda cuando
+    # aplica (umbrales de config); si no, el residual medido manda.
+    skin_ok = False
     try:
-        _skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
+        skin_ok, _skin_after, _skin_before = _residual_skin_accepts(
             manager, before, after, zone, query, settings)
-        if _skin_ok:
+        if skin_ok:
             print(
                 f"[ImgEditor] Diagnóstico objetivo: «{query}» residual en máscara "
                 f"({after_px} px) con piel en máscara {_skin_after:.0%} (antes {_skin_before:.0%}); "
-                f"se mantiene criterio de residual medido",
+                f"la reconciliación por piel (umbrales de config) considera el objetivo eliminado",
                 flush=True,
             )
     except Exception:
         pass
+    if skin_ok:
+        # v5.1630 - la reconciliación por piel (umbrales de config)
+        # considera el objetivo eliminado aunque el residual genérico
+        # siga medido: lo restante es piel con mejora medida.
+        return False
     if before_px >= min_pixels:
         return True
     # Antes el objetivo no llegaba al suelo de ruido: la proporción no
@@ -4302,6 +4309,13 @@ def edit_described_subject(
         )
         # Devolver None para que el manager aplique ruta por sujetos/pases
         # separados. Antes Qwen devolvía kept() y se quedaba sin hacer nada.
+        # Se marca en el manager para que la guarda de cuerpo sin selección
+        # no capture la petición antes de la ruta por sujetos/pasadas.
+        if manager is not None:
+            try:
+                manager._last_described_subject_skip = "multi_face"
+            except Exception:
+                pass
         return None
 
     regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)

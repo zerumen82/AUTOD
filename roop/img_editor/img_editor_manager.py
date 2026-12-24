@@ -304,6 +304,7 @@ class ImgEditorManager:
             if not generated:
                 return None
             source_centers = []
+            max_source_side = 0.0
             for face in faces:
                 try:
                     x1, y1, x2, y2 = [float(v) for v in face.bbox]
@@ -311,8 +312,25 @@ class ImgEditorManager:
                     continue
                 if x2 > x1 and y2 > y1:
                     source_centers.append(((x1 + x2) / 2.0, (y1 + y2) / 2.0))
+                    max_source_side = max(
+                        max_source_side, x2 - x1, y2 - y1,
+                    )
             if not source_centers:
                 return None
+            # v5.1630 - guarda geométrica: una cara "nueva" cuyo bbox
+            # supera el ratio configurado de los lados de las caras de la
+            # entrada no se marca como cara nueva (falso positivo en
+            # fotos grandes, p. ej. bbox 948x583 sobre fuente 6398x4263).
+            try:
+                from roop.img_editor.element_selection import load_settings
+
+                _af_ratio = float(
+                    load_settings()["edit"]["added_face_max_bbox_side_ratio"]
+                )
+            except (KeyError, TypeError, ValueError):
+                _af_ratio = 3.0
+            if _af_ratio <= 0:
+                _af_ratio = 3.0
             baseline_centers = None
             bad = np.zeros((original.height, original.width), dtype=np.uint8)
             found = False
@@ -324,6 +342,14 @@ class ImgEditorManager:
                     continue
                 w, h = x2 - x1, y2 - y1
                 if w < 16 or h < 16:
+                    continue
+                if max_source_side > 0 and max(w, h) > _af_ratio * max_source_side:
+                    print(
+                        f"[ImgEditor] Cara con bbox demasiado grande "
+                        f"({int(max(w, h))} px vs lados de la entrada "
+                        f"{int(max_source_side)} px); se conserva la foto",
+                        flush=True,
+                    )
                     continue
                 cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
                 distance = min(
@@ -1224,8 +1250,15 @@ class ImgEditorManager:
         img_context: str = "",
         magnitude: float,
         body_transform: bool,
+        allow_load: bool = True,
     ) -> Tuple[str, float, str, bool, bool, bool, list, str]:
         try:
+            if not allow_load:
+                # v5.1630 - el texto del rewriter se va a descartar
+                # (la entrada no es ingles o el engine es kontext): no se
+                # carga el modelo del rewriter; se conservan los valores
+                # por defecto.
+                return prompt, magnitude, "subject", True, False, False, [], ""
             from roop.img_editor.prompt_rewriter import get_prompt_rewriter
             rewriter = get_prompt_rewriter()
             rw = rewriter.rewrite(prompt, image_context=img_context, mode="img2img")
@@ -5141,7 +5174,7 @@ class ImgEditorManager:
                     r"el|la|los|las|un|una|unos|unas|"
                     r"\w+\s+(?:must|should|has|have|is|are|was|were|"
                     r"debe|deben|tiene|tienen|va|van|"
-                    r"es|son|est[aá]|est[aá]n)\b)",
+                    r"es|son|est[aá]|est[aá]n))\b",
                     stripped, flags=re.I,
                 ))
                 if has_subject:
@@ -10178,6 +10211,10 @@ class ImgEditorManager:
         # per-clause loop) SHARE the outer request budget instead of
         # resetting it; restore the previous one on exit.
         _prev_budget = getattr(self, "_active_pass_budget", None)
+        # Marca de la ruta descrita que devuelve None por >=2 caras en el
+        # sujeto: la guarda de cuerpo sin selección debe ceder a la ruta
+        # por sujetos/pasadas en la misma petición.
+        self._last_described_subject_skip = None
         try:
             return self._generate_intelligent(*args, **kwargs)
         finally:
@@ -10236,6 +10273,10 @@ class ImgEditorManager:
         # v5.1517 (delta F3 revisor): nested calls reuse the outer request's
         # budget dict (shared cap per user request, not per invocation).
         _outer_budget = getattr(self, "_active_pass_budget", None)
+        # v5.1630 - solo la peticion top-level libera VRAM de ComfyUI
+        # antes del verificador VLM; las pasadas anidadas de la misma
+        # peticion comparten el presupuesto y no disparan /free.
+        _is_top_request = not isinstance(_outer_budget, dict)
         pass_budget = (
             _outer_budget if isinstance(_outer_budget, dict)
             else {"used": 0, "max": max_passes}
@@ -13559,6 +13600,7 @@ class ImgEditorManager:
                 and not pose_change and not angle_change
                 and mask_image is None
                 and _compound_depth == 0
+                and not getattr(self, "_last_described_subject_skip", None)
             ):
                 print(
                     "[ImgEditor] Cambio corporal sin selección: el marco no "
@@ -13717,12 +13759,18 @@ class ImgEditorManager:
         # v5.1127b — target DETERMINISTA (pre-rewriter) para el gate de abajo.
         _det_target_pre = mask_target
         _det_structural_pre = bool(high_structural)
+        # v5.1630 - si el texto del rewriter se va a descartar (entrada no
+        # ingles), no se carga el modelo del rewriter.
+        _skip_rewrite_load = self._discard_rewrite_text(
+            prompt_raw, body_direction, engine,
+        )
         if use_rewriter and not quality_only and not quality_hybrid and prompt:
             prompt, mag_suggested, rw_target, rw_global, rewrote, rw_scene_regeneration, rw_regions, rw_subject = self._apply_prompt_rewriter(
                 prompt,
                 img_context=img_description,
                 magnitude=mag_suggested,
                 body_transform=body_transform,
+                allow_load=not _skip_rewrite_load,
             )
             if rewrote:
                 # El plan de regiones es el único referente visual concreto que
@@ -16442,7 +16490,8 @@ class ImgEditorManager:
             # Verify the rendered candidate against the full instruction, with
             # an independent local VLM.  Failure is reported to the retry loop;
             # an unavailable/inconclusive verifier never discards a result.
-            if result is not None and prompt_raw and not quality_only:
+            if (result is not None and prompt_raw and not quality_only
+                    and _is_top_request):
                 # Liberar VRAM de ComfyUI antes de cargar el verificador (Moondream2)
                 # para que haya suficiente memoria para el proyector de visión.
                 try:

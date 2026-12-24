@@ -200,6 +200,7 @@
       "edge_feather_sigma": 1.2
     },
     "max_passes": 2,
+    "added_face_max_bbox_side_ratio": 3.0,
     "_doc_max_passes": "v5.1561: 3 -> 2 a petición del usuario («demasiadas pasadas», 2026-12-14). En sus logs reales la tercera pasada se descartó siempre (residual 9785px frente a 7463px del candidato vigente; 9807 frente a 8452) y cada pasada cuesta ~1 min. Con 2 queda la pasada inicial más un reintento/rescate; en zonas de 2 componentes se asigna una pasada a cada uno. Revertir subiendo este valor a 3 (la configuración se lee en cada petición, sin reiniciar). v5.1562: en zonas divididas en N componentes la ruta descrita suma N-1 pasadas extra a este tope (la primera ronda por componente no son N rondas de mejora), así queda reintento para el peor componente; zonas de un componente no cambian.",
     "local_appearance_min_steps": 20,
     "local_appearance_max_work_side": 1536,

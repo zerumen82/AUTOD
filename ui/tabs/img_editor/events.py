@@ -19,6 +19,17 @@ from .selection_events import (
 )
 
 RETRY_ATTEMPTS = 2
+# Fallos objetivo medido (no el veredicto aislado del VLM): solo estos
+# fuentes justifican el reintento con una nueva muestra.
+OBJECTIVE_FAILURE_SOURCES = frozenset((
+    "measured_request",
+    "described_subject",
+    "measured_removal",
+    "hair_mask",
+    "visual_change",
+    "compound_clauses",
+    "unmeasured_clauses",
+))
 NOT_APPLIED_PREFIXES = (
     "Omitida:",
     "POV no aplicado:",
@@ -417,23 +428,33 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                     # Antes se abandonaba siempre (misma receta). Eso dejaba
                     # fallos evitables sin segundo intento. Si quedan intentos,
                     # probamos una vez más con denoise algo mayor (misma
-                    # instrucción, muestra más fuerte).
-                    if attempt + 1 < attempts:
+                    # instrucción, muestra más fuerte). Solo un fallo
+                    # objetivo medido reintenta: el veredicto aislado
+                    # del VLM no es evidencia de que la muestra no
+                    # obedezca la petición.
+                    if compliance.get("source") not in OBJECTIVE_FAILURE_SOURCES:
+                        print(
+                            "[ImgEditor] Verificación visual aislada no confirmada; "
+                            "se conserva el candidato (sin reintento)",
+                            flush=True,
+                        )
+                    elif attempt + 1 < attempts:
                         if retry_denoise is None:
                             retry_denoise = 0.72
                         else:
                             retry_denoise = min(0.92, float(retry_denoise) + 0.08)
                         print(
-                            "[ImgEditor] Verificación visual no confirmada; "
+                            "[ImgEditor] Verificación objetivo medido; "
                             f"reintento con una nueva muestra (denoise={retry_denoise:.2f}).",
                             flush=True,
                         )
                         continue
-                    print(
-                        "[ImgEditor] Verificación visual no confirmada; "
-                        "se conserva el candidato (sin más intentos).",
-                        flush=True,
-                    )
+                    else:
+                        print(
+                            "[ImgEditor] Verificación objetivo medido; "
+                            "se conserva el candidato (sin más intentos).",
+                            flush=True,
+                        )
                 if res_img is not None:
                     break
                 if "no se reintenta" in str(msg).lower() and best_hair_candidate is None:

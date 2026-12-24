@@ -1,4 +1,32 @@
-# AutoAuto - estado vigente v5.1628 (2026-12-23)
+# AutoAuto - estado vigente v5.1630 (2026-12-24)
+## 2026-12-24 - v5.1630 (completado): Image Editor - 6 optimizaciones de lentitud y el plan completo
+
+- **Objetivo:** reducir la lentitud real del Image Editor (log `logs/ui_start_20261224_004512.log`) aplicando las 6 optimizaciones pendientes y cerrar el plan de diagnóstico (además del arreglo del «y» ya hecho en v5.1629).
+- **Cambios:**
+  1. `/free` a ComfyUI ahora solo se envía en la petición top-level; las pasadas anidadas de la misma petición comparten presupuesto y no disparan `/free` (`_is_top_request` en `_generate_intelligent`).
+  2. `_apply_prompt_rewriter` acepta `allow_load=False`; cuando el texto del rewriter se va a descartar (entrada no ingles) no se carga `PromptRewriter`, conservando los valores por defecto.
+  3. `ui/tabs/img_editor/events.py`: el reintento con denoise mayor aplica solo a fallos objetivo medido (`OBJECTIVE_FAILURE_SOURCES`: `measured_request`, `described_subject`, `measured_removal`, `hair_mask`, `visual_change`, `compound_clauses`, `unmeasured_clauses`); el veredicto aislado del VLM no reintenta.
+  4. `_target_globally_remains` (selected_region_edit.py) ahora considera la reconciliación por piel (`_residual_skin_accepts` con los umbrales de config `residual_skin_accept_fraction=0.55`, `residual_skin_improvement_fraction=0.25`) y trata el objetivo como eliminado cuando la piel con mejora medida manda, aunque el residual genérico siga medido.
+  5. `_added_face_mask` (img_editor_manager.py) añade una guarda geométrica configurable: una cara "nueva" cuyo bbox supera `added_face_max_bbox_side_ratio` (3.0) de los lados de las caras de la entrada se conserva (falso positivo de bbox 948x583 en foto 6398x4263); una cara lejana con bbox normal sigue marcándose.
+  6. Cámara: `config/camera_pose.json` añade `camera_view_competitor_concepts: ["attribute_body"]`; en prompts cortos, un competidor configurado con evidencia anula la petición de cámara, así "mostrar el pene"/"show the penis" ya no se tratan como cámara. "improve the angle", "from behind", "change the camera angle" siguen siendo cámara.
+  7. ≥2 caras en el sujeto: `edit_described_subject` marca `manager._last_described_subject_skip = "multi_face"` al devolver None; la guarda de cuerpo sin selección en el manager cede a la ruta por sujetos/pasadas en la misma petición.
+- **Config nuevas:** `config/editor_selection.json` -> `edit.added_face_max_bbox_side_ratio: 3.0`; `config/camera_pose.json` -> `camera_view_competitor_concepts: ["attribute_body"]`.
+- **Verificación:** `diagnostics/probe_editor_compound_compose_20261215.py` PASS (0 fallos); `diagnostics/probe_editor_target_zone_global_20261210.py` PASS 8/8; `diagnostics/probe_editor_residual_skin_20261215.py` 7/7; `diagnostics/probe_editor_camera_caps_20261110.py` TOTAL FAIL=0; `diagnostics/probe_editor_camera_pose_regressions_20261018.py` OK; `diagnostics/probe_bald_retry_event.py` 3/3; `diagnostics/probe_editor_optimizations_20261224.py` 10/10 (cámara, fuentes objetivo, guarda geométrica del bbox y rewriter sin load, veredicto VLM aislado sin reintento). `diagnostics/probe_editor_barefoot_state_20261113.py` mantiene 28/33 (las 5 fallas son preexistentes, verificadas contra la versión sin cambios). `diagnostics/probe_editor_added_face_20261017.py` falla en el flujo (0 intentos) también en la línea base; sus contratos de matching PASS.
+- **Límites:** sin reinicio de la UI activa ni de ComfyUI; sin PASS visual real de muestra. "view" suelto sigue sin ser cámara (contrato v5.1326: una etiqueta de concepto sola describe un tema).
+
+## 2026-12-24 - v5.1629 (completado): Image Editor - peticiones compuestas con «y» y plan de 6 optimizaciones de lentitud
+
+- **Objetivo:** reducir la lentitud real del Image Editor (log `logs/ui_start_20261224_004512.log`) aplicando las 6 optimizaciones aprobadas y corregir el fallo «no entiende más una petición con un "y" sobre la misma cosa». Sin listas de palabras hardcodeadas, sin censura y con parámetros en configuración.
+- **Hecho y verificado en esta versión (1 de 7 puntos):** en `roop/img_editor/img_editor_manager.py` (`_split_compound_instruction`, l.5139-5147) el `\b` final solo se aplicaba a la última alternativa de la regex `has_subject`; se cerró el grupo completo con `))\b`. Antes, «el hombre debe ser calvo y afeitado» se partía en dos cláusulas al no detectar sujeto en la primera. Repro directo: ES/EN con un solo sujeto y dos estados → `[]` (no parte); dos sujetos explícitos → 2; objeto coordinado distinto → parte. Evidencia: `diagnostics/probe_editor_compound_compose_20261215.py` → `RESULTADO: PASS (0 fallos)`; `py_compile` y Ruff `E9,F63,F7,F82` PASS sobre el manager.
+- **Diagnóstico pendiente (sin implementar aún, plan aprobado):**
+  1. `generate_intelligent` llama `POST {comfy}/free` (l.16452) antes de cargar el verificador VLM en cada pasada; en compuestos y reintentos de `events.py` se repite y ComfyUI recarga modelos. Objetivo: acotar el `/free` a la petición (no entre pasadas que comparten presupuesto).
+  2. `_apply_prompt_rewriter` (l.1220) invoca siempre `get_prompt_rewriter()` (carga llama.cpp en GPU) aunque `_discard_rewrite_text` (l.935) descarte el texto después (`_is_english` falso o engine `kontext`). Objetivo: no cargar el rewriter cuando su salida se vaya a descartar.
+  3. `ui/tabs/img_editor/events.py` (l.352-460) reintenta la generación completa con `denoise=0.72` ante `compliant is False` de origen VLM aislado y por residual global marcado. Objetivo: reintentar solo con fallo objetivo medido y conservar el aviso del VLM.
+  4. `selected_region_edit.py` (l.2320 y `_target_globally_remains` l.900-975): el residual global de «underwear»/ropa sobre piel entregada al 82 % marca fallo pese a existir `_residual_skin_accepts`; el diagnóstico de piel no decide. Objetivo: aceptar piel con mejora medida usando los umbrales de config (`residual_skin_accept_fraction=0.55`, `residual_skin_improvement_fraction=0.25`) sin alterar los contratos grises de `probe_editor_target_zone_global_20261210.py`.
+  5. `edit_described_subject` (l.4280-4305) devuelve `None` con ≥2 caras dentro del sujeto; el manager cae a la guarda l.13557-13571 y conserva la foto («los chicos deben ir sin ropa/calzoncillos/tanga»). Objetivo: ruta real por sujetos/pasadas respetando `pass_budget`.
+  6. Cámara: `is_camera_view_request` acepta «mostrar el pene»/«show the penis» (camera_view 0.445 vs attribute_body 0.425/0.41; evidencia de token de cámara = 1) y gasta dos pasadas de cámara. Objetivo: parámetro configurable en `config/camera_pose.json` (soporte mínimo de anclas con competidor cercano) manteniendo True para «improve the angle», «from behind», «view».
+  7. `_added_face_mask` (l.278-360) marcó como cara nueva una bbox 948×583 de una foto 6398×4263 («calvo», 2004 px de distancia) y disparó reintento de ~130 s. Objetivo: guarda geométrica configurable que rechace ese falso positivo sin romper `probe_editor_added_face_20261017.py`.
+- **Límites y estado:** solo el punto del «y» está implementado y probado con probe; los 6 restantes están diagnosticados y pendientes de código + probes. Sin reinicio de la UI activa (PID 4052, puerto 7861, v5.1628 en memoria) ni de ComfyUI (PID 11260, puerto 8188). Sin PASS visual real de muestra real todavía; ninguna categoría se declara resuelta.
 
 ## 2026-12-23 - v5.1628: FaceSwap vídeo - el hold de pérdidas breves usa la región del bbox cuando no hay máscara
 
@@ -99,7 +127,7 @@
 - **Cambio:** en el reintento por “verificación visual no confirmada” (`ui/tabs/img_editor/events.py`) se sube levemente el denoise (default 0.72 si era auto, o +0.08 hasta 0.92) para evitar repetir la misma muestra débil.
 - **Límite:** mejora la probabilidad, no garantiza obediencia de Qwen en casos duros (zapatos/medias/calvicie/edad). Sin PASS visual.
 
-## 2026-12-18 - v5.1613: Image Editor - no abandonar al primer "visual no confirmada" 
+## 2026-12-18 - v5.1613: Image Editor - no abandonar al primer "visual no confirmada"
 
 - **Causa vista en logs (133542/124747/000129):** muchos fallos terminaban en `Verificación visual no confirmada; se conserva el candidato y no se repite ciegamente.` aunque quedaban intentos. En zapatos/medias además había reintentos internos pero Qwen no obedecía (objetivo residual 96-97%, sin piel descubierta).
 - **Cambio:** `ui/tabs/img_editor/events.py` — si la verificación visual no confirma (no-hair) y quedan intentos, hace un reintento más en vez de cortar; si no quedan, conserva candidato.
