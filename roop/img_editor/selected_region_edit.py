@@ -897,7 +897,24 @@ def _residual_skin_accepts(manager, before, after, zone, query, settings=None):
     return accepted, after_share, before_share
 
 
-def _target_globally_remains(manager, before, after, support, query, settings):
+def _partial_removal_accepts(manager, before, after, zone, query, settings=None):
+    """(ok|None, before_px, after_px, ratio, reduction) de una retirada parcial."""
+    from roop.img_editor import partial_removal
+
+    policy = partial_removal.load_policy(settings)
+    before_px = _measured_residual(manager, before, zone, query)
+    after_px = _measured_residual(manager, after, zone, query)
+    result = partial_removal.accepts(before_px, after_px, policy)
+    if result is None:
+        return None
+    return (
+        result["ok"], result["before_px"], result["after_px"],
+        result["ratio"], result["reduction"],
+    )
+
+
+def _target_globally_remains(manager, before, after, support, query, settings,
+                             partial_removal=False):
     """True when the named target still measures on the whole support.
 
     v5.1533 — measured 2026-12-10 23:30 («sin zapatos y sin medias»):
@@ -922,6 +939,32 @@ def _target_globally_remains(manager, before, after, support, query, settings):
     """
     if support is None or not query:
         return False
+    if partial_removal:
+        result = _partial_removal_accepts(
+            manager, before, after, np.asarray(support, dtype=bool), query, settings,
+        )
+        if result is None:
+            print(
+                f"[ImgEditor] Retirada parcial sin medida objetiva: «{query}»",
+                flush=True,
+            )
+            return False
+        ok, before_px, after_px, ratio, reduction = result
+        if ok:
+            print(
+                f"[ImgEditor] Retirada parcial aceptada: «{query}» "
+                f"{before_px}→{after_px} px ({ratio:.0%} residual, "
+                f"{reduction:.0%} reducción)",
+                flush=True,
+            )
+            return False
+        print(
+            f"[ImgEditor] Retirada parcial fuera de banda: «{query}» "
+            f"{before_px}→{after_px} px ({ratio:.0%} residual, "
+            f"{reduction:.0%} reducción)",
+            flush=True,
+        )
+        return True
     fraction = _residual_fraction(
         settings["target_global_max_remaining_fraction"],
         "target_global_max_remaining_fraction", positive=True,
@@ -1163,6 +1206,30 @@ def _target_write_margin_px(zone, settings=None):
 
 def _note_reports_residual_failure(note):
     return bool(note) and TARGET_RESIDUAL_FAIL in str(note)
+
+
+_RESIDUAL_PX_RE = re.compile(r"\((\d+) px,\s*\d+\s*% de lo medido antes\)")
+
+
+def _note_residual_pixels(note):
+    """Píxeles residuales medidos que la nota reporta (objetivo o ropa).
+
+    v5.1639 — misma cifra que imprime la verificación, para comparar
+    antes/después de un reintento también cuando no hay objetivo nombrado.
+    """
+    if not note:
+        return None
+    values = [int(value) for value in _RESIDUAL_PX_RE.findall(str(note))]
+    return max(values) if values else None
+
+
+def _retry_improvement_fraction(settings=None):
+    """Mejora relativa mínima del residual para considerar útil un reintento."""
+    settings = selection.load_settings()["edit"] if settings is None else settings
+    return _residual_fraction(
+        settings.get("residual_retry_min_improvement_fraction", 0.05),
+        "residual_retry_min_improvement_fraction",
+    )
 
 
 # v5.1325 — límites de la comprobación de destrucción corporal, medidos en
@@ -1602,7 +1669,8 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                       reference_image=None,
                       no_hole=False, auto_cover=True, write_mask=None,
                       protected_mask=None, subject_query="",
-                      restore_background=False, write_recorder=None):
+                      restore_background=False, write_recorder=None,
+                      partial_removal=False):
     """Measured zone on the vision engine, at the person's own resolution.
 
     Measured on the user's photo (2026-10-26, nine real renders, seed
@@ -2216,7 +2284,14 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         if residual is not None:
             before = max(1, int(_verify_zone.sum()))
             ratio = float(residual) / float(before)
-            _failed = _residual_ratio_failed(residual, _verify_zone)
+            if partial_removal:
+                _partial = _partial_removal_accepts(
+                    manager, image, composed, _verify_zone, target_query, settings,
+                )
+                _failed = _partial is not None and not _partial[0]
+            else:
+                _partial = None
+                _failed = _residual_ratio_failed(residual, _verify_zone)
             _shares_now = _compute_skin_shares()
             if _shares_now is not None and not check_state_skin:
                 # v5.1551 — la evidencia de piel del objetivo nombrado se
@@ -2244,11 +2319,19 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         )
                 except Exception:
                     pass
-                message = (
-                    f"el objetivo «{target_query}» sigue medido en la zona "
-                    f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
-                    f"{TARGET_RESIDUAL_FAIL}{_skin_diag}"
-                )
+                if partial_removal and _partial is not None:
+                    message = (
+                        f"retirada parcial fuera de banda: «{target_query}» "
+                        f"{_partial[1]}→{_partial[2]} px "
+                        f"({_partial[3]:.0%} residual, "
+                        f"{_partial[4]:.0%} reducción)"
+                    )
+                else:
+                    message = (
+                        f"el objetivo «{target_query}» sigue medido en la zona "
+                        f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
+                        f"{TARGET_RESIDUAL_FAIL}{_skin_diag}"
+                    )
                 print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
                 note = f"{note} | {message}" if note else message
             else:
@@ -2326,7 +2409,8 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         pass
                     _global_left = _target_globally_remains(
                         manager, image, composed, _global_region,
-                        target_query, settings)
+                        target_query, settings, partial_removal=partial_removal,
+                    )
                     if _global_left:
                         _gdiag = ""
                         try:
@@ -4133,6 +4217,7 @@ def edit_described_subject(
     automatic=False, negative_prompt="", seed=None, progress_callback=None, quality_mode=False,
     auto_upscale=False, enhance_tier="hd", quality_preserve_faces=True,
     quality_steps=None, cancel_check=None, pass_budget=None,
+    force_partial: bool = False, partial_target: str = "",
 ):
     """One vision pass on the person the prompt names, when nobody is selected.
 
@@ -4182,13 +4267,31 @@ def edit_described_subject(
         facts = manager._prompt_authority_facts(raw_prompt, translated_prompt)
     except Exception:
         return None
-    if facts.get("pose") or not facts.get("body"):
-        return None
-    if str(facts.get("body_direction", "change")).lower() != "uncover":
-        return None
+    _partial_force = False
+    _partial_hint_target = ""
+    from roop.img_editor import partial_removal as _partial_policy
+
+    if (force_partial
+            or _partial_policy.is_requested(raw_prompt, translated_prompt, "partial")):
+        _hint = (partial_target
+                 or manager._requested_removal_target(raw_prompt, translated_prompt))
+        if _hint:
+            _partial_force = True
+            _partial_hint_target = _hint
+    if _partial_force:
+        facts = dict(facts)
+        facts["body"] = True
+        facts["body_direction"] = "uncover"
+        facts["body_intensity"] = max(
+            float(facts.get("body_intensity", 0.0) or 0.0), 0.9)
+    else:
+        if facts.get("pose") or not facts.get("body"):
+            return None
+        if str(facts.get("body_direction", "change")).lower() != "uncover":
+            return None
     instruction = translated_prompt or raw_prompt
     clauses = manager._split_compound_instruction(instruction) or [instruction]
-    if len(clauses) > 1:
+    if len(clauses) > 1 and not _partial_force:
         for clause in clauses:
             try:
                 clause_facts = manager._prompt_authority_facts(clause, clause)
@@ -4299,27 +4402,88 @@ def edit_described_subject(
     # persona, a su resolución). La señal es geométrica medida (centros de
     # cara dentro del sujeto), no el número de componentes: dos personas
     # abrazadas son una sola masa conexa.
-    _faces_in_subject = len(_faces_inside(subject, people))
+    # v5.1633: una cara extra pequeña y pegada a la cara seleccionada puede
+    # ser una detección parcial/revelada (p. ej. persona de atrás visible al
+    # quitar pelo). No debe bloquear la edición de la persona seleccionada.
+    _faces_in_subject_list = _faces_inside(subject, people)
+    _faces_in_subject = len(_faces_in_subject_list)
     if _faces_in_subject >= 2:
-        print(
-            "[ImgEditor] Sin selección: el sujeto medido contiene "
-            f"{_faces_in_subject} caras; esta ruta de un solo pase no "
-            "aplica: se devuelve a la ruta por sujetos",
-            flush=True,
-        )
-        # Devolver None para que el manager aplique ruta por sujetos/pases
-        # separados. Antes Qwen devolvía kept() y se quedaba sin hacer nada.
-        # Se marca en el manager para que la guarda de cuerpo sin selección
-        # no capture la petición antes de la ruta por sujetos/pasadas.
-        if manager is not None:
+        _effective_faces = list(_faces_in_subject_list)
+        if len(inside) == 1:
             try:
-                manager._last_described_subject_skip = "multi_face"
+                _ecfg = selection.load_settings()["edit"]
+                _adj_ratio = float(_ecfg.get("added_face_adjacent_head_size_ratio", 0.75))
+                _adj_up = float(_ecfg.get("added_face_adjacent_head_up_fraction", 1.0))
+                _adj_side = float(_ecfg.get("added_face_adjacent_head_side_fraction", 0.5))
+                _adj_down = float(_ecfg.get("added_face_adjacent_head_down_fraction", 0.15))
             except Exception:
-                pass
-        return None
+                _adj_ratio, _adj_up, _adj_side, _adj_down = 0.75, 1.0, 0.5, 0.15
+            try:
+                _sx1, _sy1, _sx2, _sy2 = [float(v) for v in inside[0].bbox]
+                _sw, _sh = _sx2 - _sx1, _sy2 - _sy1
+                _scx, _scy = (_sx1 + _sx2) / 2.0, (_sy1 + _sy2) / 2.0
+            except Exception:
+                _sw = _sh = 0.0
+            if _sw > 0 and _sh > 0:
+                _filtered = []
+                for _face in _faces_in_subject_list:
+                    if _face is inside[0]:
+                        _filtered.append(_face)
+                        continue
+                    try:
+                        _fx1, _fy1, _fx2, _fy2 = [float(v) for v in _face.bbox]
+                    except Exception:
+                        _filtered.append(_face)
+                        continue
+                    _fw, _fh = _fx2 - _fx1, _fy2 - _fy1
+                    _fcx, _fcy = (_fx1 + _fx2) / 2.0, (_fy1 + _fy2) / 2.0
+                    _is_adjacent_revealed = (
+                        max(_fw, _fh) <= _adj_ratio * max(_sw, _sh)
+                        and (_sx1 - _adj_side * _sw) <= _fcx <= (_sx2 + _adj_side * _sw)
+                        and (_sy1 - _adj_up * _sh) <= _fcy <= (_sy2 + _adj_down * _sh)
+                        and (((_fcx - _scx) ** 2 + (_fcy - _scy) ** 2) ** 0.5) > 0.6 * _fh
+                    )
+                    if _is_adjacent_revealed:
+                        print(
+                            f"[ImgEditor] Sin selección: cara extra ({int(max(_fw,_fh))}px) "
+                            f"pegada a la cara seleccionada ({int(max(_sw,_sh))}px); "
+                            "detección parcial/revelada, no bloquea la edición",
+                            flush=True,
+                        )
+                        continue
+                    _filtered.append(_face)
+                _effective_faces = _filtered
+        if len(_effective_faces) >= 2 and not _partial_force:
+            print(
+                "[ImgEditor] Sin selección: el sujeto medido contiene "
+                f"{len(_effective_faces)} caras; esta ruta de un solo pase no "
+                "aplica: se devuelve a la ruta por sujetos",
+                flush=True,
+            )
+            # Devolver None para que el manager aplique ruta por sujetos/pases
+            # separados. Antes Qwen devolvía kept() y se quedaba sin hacer nada.
+            # Se marca en el manager para que la guarda de cuerpo sin selección
+            # no capture la petición antes de la ruta por sujetos/pasadas.
+            if manager is not None:
+                try:
+                    manager._last_described_subject_skip = "multi_face"
+                except Exception:
+                    pass
+            return None
 
     regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
     full_body = manager.measured_full_body_exposure(instruction)
+    if _partial_force:
+        regime = dict(regime)
+        regime["direction"] = "uncover"
+        regime["intensity"] = max(float(regime.get("intensity", 0.0)), 0.9)
+        regime["body"] = True
+        full_body = False
+        print(
+            f"[ImgEditor] Disparo parcial forzado: objetivo "
+            f"«{_partial_hint_target}» con dirección uncover",
+            flush=True,
+        )
 
     clothing = None
     zone = None
@@ -4341,6 +4505,8 @@ def edit_described_subject(
     _unmeasured_state_clauses = []
     _state_union_applied = False
     target_query = ""
+    if _partial_hint_target:
+        target_query = _partial_hint_target
     lower_body_target = False
     initial_target_zone = None
     local_target_confirmed = False
@@ -4358,8 +4524,8 @@ def edit_described_subject(
     # la persona, con los zapatos fuera del recorte.
     if (not full_body
             and str(regime.get("direction", "")).lower() == "uncover"):
-        target_query = manager._requested_removal_target(
-            raw_prompt, instruction)
+        target_query = (manager._requested_removal_target(
+                raw_prompt, translated_prompt) or _partial_hint_target)
         if target_query:
             print(
                 f"[ImgEditor] Sin selección: objetivo de cambio detectado: «{target_query}»",
@@ -4886,12 +5052,23 @@ def edit_described_subject(
             return kept(f"Kontext no disponible: {note}")
     if cancel_check and cancel_check():
         return None, "Cancelado", None
+    _partial_removal = False
+    if target_query:
+        try:
+            from roop.img_editor import partial_removal
+
+            _partial_removal = bool(force_partial) or partial_removal.is_requested(
+                raw_prompt, translated_prompt, target_query,
+            )
+        except Exception:
+            _partial_removal = False
     body_prompt = manager._compose_generation_prompt(
         instruction, engine="kontext",
         magnitude=max(0.75, float(regime["magnitude"])),
         body_transform=True,
         body_direction=regime["direction"],
         body_intensity=regime["intensity"],
+        partial_removal=_partial_removal,
     )
     if regime["enforce_clause"] and regime["enforce_clause"] not in body_prompt:
         body_prompt += regime["enforce_clause"]
@@ -4926,9 +5103,16 @@ def edit_described_subject(
             f"{'reconstrucción de estado final' if _skin_clause else 'reconstrucción neutra'}",
             flush=True,
         )
+    if target_zone is not None:
         body_prompt = manager._compose_local_target_prompt(
             instruction, target_query, lower_body=lower_body_target,
-            body_transform=_skin_clause)
+            body_transform=_skin_clause, partial_removal=_partial_removal,
+        )
+    elif target_query and _partial_removal:
+        body_prompt = manager._compose_local_target_prompt(
+            instruction, target_query, lower_body=lower_body_target,
+            body_transform=False, partial_removal=True,
+        )
     measured_negative = negative_prompt or regime["negative_prompt"]
     if measured_negative and not vision_zone and target_zone is None:
         # Con CFG=1 (motor con visión y Kontext) el negative no tiene efecto
@@ -4982,9 +5166,16 @@ def edit_described_subject(
                 vision_recipe["regional_reference"] = model_recipe["regional_reference"]
                 vision_recipe["regional_finish"] = model_recipe["regional_finish"]
                 vision_recipe["source_prompt"] = instruction
+        if _partial_removal:
+            from roop.img_editor import partial_removal as _partial_policy
+
+            _policy = _partial_policy.load_policy()
+            vision_recipe["denoise"] = float(_policy["denoise"])
+            vision_recipe["steps"] = int(_policy["steps"])
         print(
             f"[ImgEditor] Sin selección: {regional_label if engine == 'qwen_edit' else 'motor con visión (LongCat)'} "
-            f"pasos={vision_recipe['steps']}, denoise={_vision_denoise:.2f}, "
+            f"pasos={vision_recipe['steps']}, "
+            f"denoise={float(vision_recipe.get('denoise', _vision_denoise)):.2f}, "
             f"guidance={vision_recipe['guidance']}",
             flush=True,
         )
@@ -5092,6 +5283,16 @@ def edit_described_subject(
                         "objetivo)",
                         flush=True,
                     )
+                _partial_removal = False
+                if target_query:
+                    try:
+                        from roop.img_editor import partial_removal
+
+                        _partial_removal = bool(force_partial) or partial_removal.is_requested(
+                            raw_prompt, translated_prompt, target_query,
+                        )
+                    except Exception:
+                        _partial_removal = False
                 out, nt = _vision_zone_pass(
                     manager, client, current, comp, compose_support,
                     comp_prompt, measured_negative, comp_seed, settings,
@@ -5101,6 +5302,7 @@ def edit_described_subject(
                     verify_zone=verify_comp, write_mask=write_comp,
                     check_clothing_residual=_check_clothing,
                     check_state_skin=_check_state_skin,
+                    partial_removal=_partial_removal,
                     auto_cover=not (local_target_confirmed and local_target_settings[
                         "preserve_original_reference"]),
                     protected_mask=target_protection if local_target_confirmed or engine == "qwen_edit" else None,
@@ -5227,6 +5429,14 @@ def edit_described_subject(
         # v5.1345c — el reintento también cubre la exposición completa medida
         # (antes solo con target_query, así que «sin ropa» no reintentaba).
         residual_improved = False
+        _retry_ran = False
+        _retry_start_px = (
+            _best_px if _best_px is not None else _note_residual_pixels(note)
+        )
+        try:
+            _retry_min_gain = _retry_improvement_fraction()
+        except Exception:
+            _retry_min_gain = 0.05
         if (
             not _early_stop_worse
             and (target_query or _check_clothing or _check_state_skin)
@@ -5234,6 +5444,7 @@ def edit_described_subject(
             and not (cancel_check and cancel_check())
             and _budget_left()
         ):
+            _retry_ran = True
             expanded = _expand_zone_within_support(zone, compose_support)
             grew = int(expanded.sum()) > int(np.asarray(zone, dtype=bool).sum())
             if (
@@ -5308,9 +5519,17 @@ def edit_described_subject(
                             or _best_px is None or _new_px <= _best_px):
                         result, note = result2, note2
                         _failed_zones = _failed2
-                        if _best_px is not None and _new_px is not None and _new_px < _best_px:
+                        # v5.1639 — «mejoró» exige mejora medida real
+                        # (≥ fracción de config), no ruido de 1 %.
+                        _cand_px = (
+                            _new_px if target_query
+                            else _note_residual_pixels(note2)
+                        )
+                        if (_retry_start_px is not None and _cand_px is not None
+                                and _cand_px <= _retry_start_px * (1.0 - _retry_min_gain)):
                             residual_improved = True
-                        _best_px = _new_px
+                        if target_query:
+                            _best_px = _new_px
                         effective = Image.fromarray(
                             expanded.astype(np.uint8) * 255, "L")
                     else:
@@ -5334,11 +5553,26 @@ def edit_described_subject(
         # iteración en vez de repetirla). Con zonas grandes el segundo
         # reintento sí aporta (factor `residual_retry_growth_fraction_2`).
         if (
+            _retry_ran
+            and not residual_improved
+            and _note_reports_residual_failure(note)
+            and not (cancel_check and cancel_check())
+        ):
+            # v5.1639 — medido 2026-12-27: el segundo reintento repetía la
+            # misma zona y el residual (384756 → 384756 px; 101 % → 99 % →
+            # 101 %) sin quitar el objetivo. Sin mejora medida en el primer
+            # reintento no se gasta otra pasada estéril.
+            print(
+                "[ImgEditor] Segundo reintento omitido: el primer reintento "
+                "no mejoró el residual medido",
+                flush=True,
+            )
+        if (
             not _early_stop_worse
             and (target_query or _check_clothing or _check_state_skin)
             and _note_reports_residual_failure(note)
             and not (cancel_check and cancel_check())
-            and (_budget_left() or residual_improved)
+            and residual_improved
         ):
             # Si mejoró pero el presupuesto general se agotó, permitir una
             # pasada extra medida (solo este reintento, solo con mejora real).

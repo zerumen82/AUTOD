@@ -412,21 +412,35 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                               and compliance.get("compliant") is False)
                 if hair_unmet:
                     score = float(compliance.get("hair_after", 1.0))
-                    if best_hair_candidate is None or score < best_hair_candidate[4]:
+                    before = float(compliance.get("hair_before", 1.0))
+                    # Solo una muestra que bajó el pelo de la cabeza pedida es
+                    # una mejora. Un intento que acaba con más pelo (p. ej.
+                    # porque el modelo editó a la otra persona) no se encadena
+                    # ni se elige como «menos residual».
+                    improved = score < before
+                    if improved and (best_hair_candidate is None
+                                     or score < best_hair_candidate[4]):
                         best_hair_candidate = (res_img, msg, mask_img, compliance, score)
                     if attempt + 1 < attempts:
-                        # La receta anclada conserva el pelo que el modelo
-                        # todavía ve, así que remuestrear la misma foto solo
-                        # afeita otro parche. La siguiente muestra parte del
-                        # resultado medido: con menos pelo visible la
-                        # eliminación se acumula, y el pegado sigue midiendo
-                        # el cambio sobre esa nueva fuente.
-                        print(
-                            "[ImgEditor] Pelo residual medido; la siguiente "
-                            "muestra completa la eliminación sobre el resultado",
-                            flush=True,
-                        )
-                        current_img = best_hair_candidate[0]
+                        if improved and best_hair_candidate is not None:
+                            # La receta anclada conserva el pelo que el modelo
+                            # todavía ve, así que remuestrear la misma foto solo
+                            # afeita otro parche. La siguiente muestra parte del
+                            # resultado medido: con menos pelo visible la
+                            # eliminación se acumula, y el pegado sigue midiendo
+                            # el cambio sobre esa nueva fuente.
+                            print(
+                                "[ImgEditor] Pelo residual medido; la siguiente "
+                                "muestra completa la eliminación sobre el resultado",
+                                flush=True,
+                            )
+                            current_img = best_hair_candidate[0]
+                        else:
+                            print(
+                                "[ImgEditor] Pelo residual no bajó; el reintento "
+                                "vuelve a partir de la foto de entrada",
+                                flush=True,
+                            )
                         continue
                 if (res_img is not None and compliance.get("compliant") is False
                         and not hair_unmet):

@@ -270,15 +270,86 @@ def face_framing(image: Image.Image) -> Optional[Dict[str, float]]:
         return None
 
 
+def detector_face_framing(image: Image.Image) -> Optional[Dict[str, float]]:
+    """Firma de encuadre con el detector de caras CPU (caja + 5 puntos).
+
+    v5.1639 — alternativa medida cuando la malla 468 no encuentra cara
+    (perfil, cara pequeña tras un giro real). Mismas magnitudes que
+    `face_framing` (posición, tamaño, roll y asimetría de guiñada) con el
+    detector que el editor ya usa para las caras. Devuelve None sin cara.
+    """
+    try:
+        import cv2 as _cv2
+        from roop.face_util import get_face_analyser_cpu
+
+        analyser = get_face_analyser_cpu()
+        if analyser is None:
+            return None
+        bgr = _cv2.cvtColor(np.array(image.convert("RGB")), _cv2.COLOR_RGB2BGR)
+        faces = list(analyser.get(bgr) or [])
+        if not faces:
+            try:
+                from roop.face_util import preprocess_image_for_detection
+                faces = list(analyser.get(preprocess_image_for_detection(bgr)) or [])
+            except Exception:
+                faces = []
+        faces = [
+            face for face in faces
+            if float(getattr(face, "det_score", 0.0) or 0.0) >= 0.20
+        ]
+        if not faces:
+            return None
+        face = max(
+            faces, key=lambda item: float(getattr(item, "det_score", 0.0) or 0.0)
+        )
+        width, height = image.size
+        if width <= 0 or height <= 0:
+            return None
+        x1, y1, x2, y2 = [float(value) for value in face.bbox[:4]]
+        area = ((x2 - x1) / width) * ((y2 - y1) / height)
+        center_y = ((y1 + y2) / 2.0) / height
+        roll = 0.0
+        yaw_asymmetry = 0.0
+        kps = getattr(face, "kps", None)
+        if kps is not None and len(kps) >= 3:
+            points = np.asarray(kps[:5], dtype=np.float32) / np.array(
+                [width, height], dtype=np.float32,
+            )
+            left_eye, right_eye, nose = points[0], points[1], points[2]
+            roll = float(np.degrees(np.arctan2(
+                right_eye[1] - left_eye[1], right_eye[0] - left_eye[0],
+            )))
+            dist_right = float(np.linalg.norm(right_eye - nose))
+            dist_left = float(np.linalg.norm(left_eye - nose))
+            yaw_asymmetry = abs(dist_right - dist_left) / max(
+                dist_right + dist_left, 1e-6,
+            )
+        return {
+            "center_y": float(center_y),
+            "area": float(area),
+            "roll": float(roll),
+            "yaw_asymmetry": float(yaw_asymmetry),
+            "forehead_ratio": 0.0,
+            "upper_lower_ratio": 0.0,
+        }
+    except Exception:
+        return None
+
+
 def framing_change(before: Image.Image, after: Image.Image) -> Dict[str, Any]:
     """Mide el cambio de encuadre/ángulo entre dos imágenes.
 
     Devuelve un dict con la medida y su veredicto. Si la malla facial no está
     disponible en una de las dos imágenes, el resultado es `medible: False`:
     eso NO es «no cambió» (el fallo medido de P9), es «no se pudo medir».
+    v5.1639 — antes de rendirse, mide el encuadre con el detector de caras
+    (caja + 5 puntos) en ambas imágenes; solo si tampoco detecta cara queda
+    como no medible.
     """
     settings = load_verification_settings()["camera"]
-    report: Dict[str, Any] = {"medible": False, "score": 0.0, "reason": ""}
+    report: Dict[str, Any] = {
+        "medible": False, "score": 0.0, "reason": "", "method": "mesh",
+    }
     if before is None or after is None:
         report["reason"] = "faltan imágenes"
         return report
@@ -287,11 +358,16 @@ def framing_change(before: Image.Image, after: Image.Image) -> Dict[str, Any]:
     before_frame = face_framing(before)
     after_frame = face_framing(after)
     if before_frame is None or after_frame is None:
-        report["reason"] = (
-            "malla facial no disponible en "
-            + ("la entrada" if before_frame is None else "la salida")
-        )
-        return report
+        before_detector = detector_face_framing(before)
+        after_detector = detector_face_framing(after)
+        if before_detector is None or after_detector is None:
+            report["reason"] = (
+                "ni malla 468 ni detector de caras en "
+                + ("la entrada" if before_detector is None else "la salida")
+            )
+            return report
+        before_frame, after_frame = before_detector, after_detector
+        report["method"] = "detector"
 
     before_points = _landmarks(before)
     after_points = _landmarks(after)

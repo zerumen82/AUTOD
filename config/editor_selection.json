@@ -160,6 +160,17 @@
     "removal_margin_fraction": 0.05,
     "removal_margin_min_pixels": 8,
     "removal_margin_max_pixels": 80,
+    "partial_removal": {
+      "enabled": false,
+      "min_reduction_fraction": 0.45,
+      "min_residual_fraction": 0.12,
+      "max_residual_fraction": 0.70,
+      "denoise": 0.70,
+      "steps": 8,
+      "leave_fraction": 0.50,
+      "prompt_template": "Remove the front of the blouse but leave a large visible portion of the fabric (about 50%), especially the shoulders, back and hem; keep the blouse mostly on and coherent with the scene and the rest of the person. Do not remove every bit of it.",
+      "_doc": "v5.1635: retirada parcial de una prenda nombrada y medida. El modelo quita la mayor parte y deja una porcion visible; la verificacion acepta una banda de reduccion/residual (ni retirada completa ni ausencia total). Se activa por enabled=true sobre una retirada medida de prenda; no inferencia por texto ni listas de palabras. No aplica a desnudez corporal completa ni a prendas sin objetivo medido. Valores en fracciones 0-1; denoise/pasos propios de la receta."
+    },
     "qwen_version": "qwen21",
     "crop_max_area": 1.0,
     "crop_context_fraction": 0.35,
@@ -201,6 +212,11 @@
     },
     "max_passes": 2,
     "added_face_max_bbox_side_ratio": 3.0,
+    "added_face_adjacent_head_size_ratio": 0.75,
+    "added_face_adjacent_head_up_fraction": 1.0,
+    "added_face_adjacent_head_side_fraction": 0.5,
+    "added_face_adjacent_head_down_fraction": 0.15,
+    "_doc_added_face_adjacent_head": "v5.1632: una cara detectada en el resultado cuyo lado mayor es <= ratio * lado mayor de una cara de la entrada y cuyo centro cae en su envoltura de cabeza (hacia arriba up_fraction * altura de cara, abajo down_fraction, lados side_fraction del ancho) es una deteccion parcial o una cara revelada al quitar un ocluidor (pelo), no una persona anadida. En la foto real 400x600 del calvo (25/12) el detector marcaba la cara de la persona de atras, tapada por el pelo, como cara nueva (57x66 frente a 112x156 de la cara del hombre, ratio 0.42); disparaba reintento y restauraba el pelo original encima del calvo. El fixture 2026-10-17 (110x130 sobre cara 120x160, ratio 0.81) sigue marcandose como anadida. Poner size_ratio 0 desactiva la regla.",
     "_doc_max_passes": "v5.1561: 3 -> 2 a petición del usuario («demasiadas pasadas», 2026-12-14). En sus logs reales la tercera pasada se descartó siempre (residual 9785px frente a 7463px del candidato vigente; 9807 frente a 8452) y cada pasada cuesta ~1 min. Con 2 queda la pasada inicial más un reintento/rescate; en zonas de 2 componentes se asigna una pasada a cada uno. Revertir subiendo este valor a 3 (la configuración se lee en cada petición, sin reiniciar). v5.1562: en zonas divididas en N componentes la ruta descrita suma N-1 pasadas extra a este tope (la primera ronda por componente no son N rondas de mejora), así queda reintento para el peor componente; zonas de un componente no cambian.",
     "local_appearance_min_steps": 20,
     "local_appearance_max_work_side": 1536,
@@ -217,6 +233,8 @@
     "residual_failure_fraction": 0.05,
     "residual_skin_accept_fraction": 0.55,
     "residual_skin_improvement_fraction": 0.25,
+    "residual_retry_min_improvement_fraction": 0.05,
+    "_doc_residual_retry_min_improvement_fraction": "v5.1639: el segundo reintento por residual solo se ejecuta si el primero redujo el residual medido al menos esta fracción relativa. Medido 2026-12-27: el segundo reintento repetía la misma zona (384756 → 384756 px) y el residual oscilaba 101 % → 99 % → 101 %, sin quitar el objetivo; ahora se omite y se avisa en el log.",
     "_doc_residual_skin": "v5.1576: un residual que sigue segmentado se acepta si la mascara residual dentro de la zona/región cae >=residual_skin_accept_fraction sobre piel entregada Y mejora >=residual_skin_improvement_fraction sobre la misma mascara antes. Medido 2026-12-15 (diagnostics/probe_residual_skin_share_20261215.py y probe_residual_intersection_20261215.py): «shoes» sobre pies desnudos 68-78 % de piel de producción (75,1 % ∩ «bare feet») frente a 6,4 % de una falda presente de control. Limitación medida: «pants» sobre piernas desnudas dispara sobre la sombra entre piernas (1,6 % de piel en ∩«legs»), así que el combinado «sin pantalones» conserva su veredicto actual.",
     "seam_verification": {
       "median_ratio_min": 2.0,
@@ -289,6 +307,12 @@
       "removal": {
         "num_inference_steps": 12,
         "denoise": 1.0,
+        "no_kontext": false,
+        "reference_latents_method": "index"
+      },
+      "partial_removal": {
+        "num_inference_steps": 8,
+        "denoise": 0.88,
         "no_kontext": false,
         "reference_latents_method": "index"
       },

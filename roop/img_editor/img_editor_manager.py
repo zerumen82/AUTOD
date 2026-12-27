@@ -293,6 +293,16 @@ class ImgEditorManager:
         restaure la foto original ahí. Devuelve None cuando no hay nada que
         rechazar (sin referencia no se juzga: ruta de cámara y fotos sin
         caras quedan fuera).
+
+        v5.1632: una detección nueva pegada a la cabeza de una cara de la
+        entrada y bastante menor que ella (ratio configurable
+        `added_face_adjacent_head_size_ratio`) es una detección parcial o una
+        cara revelada al quitar el pelo/ocluidor, no una persona añadida. En
+        la foto real 400x600 del «calvo» (25/12), al quedar calvo el hombre
+        se veía la cara de la persona de atrás, tapada por su pelo: el
+        detector la marcaba como cara nueva a 106 px, el reintento no
+        cambiaba nada y la restauración volvía a pegar el pelo original
+        encima. No debe tratarse como añadida ni disparar reintento.
         """
         if original is None or edited is None or not faces:
             return None
@@ -304,6 +314,7 @@ class ImgEditorManager:
             if not generated:
                 return None
             source_centers = []
+            source_boxes = []
             max_source_side = 0.0
             for face in faces:
                 try:
@@ -312,6 +323,7 @@ class ImgEditorManager:
                     continue
                 if x2 > x1 and y2 > y1:
                     source_centers.append(((x1 + x2) / 2.0, (y1 + y2) / 2.0))
+                    source_boxes.append((x1, y1, x2, y2))
                     max_source_side = max(
                         max_source_side, x2 - x1, y2 - y1,
                     )
@@ -321,16 +333,41 @@ class ImgEditorManager:
             # supera el ratio configurado de los lados de las caras de la
             # entrada no se marca como cara nueva (falso positivo en
             # fotos grandes, p. ej. bbox 948x583 sobre fuente 6398x4263).
+            # v5.1632 - detecciones parciales/reveladas pegadas a una cabeza
+            # de la entrada (ver docstring): tamaño y envoltura configurables.
             try:
                 from roop.img_editor.element_selection import load_settings
 
-                _af_ratio = float(
-                    load_settings()["edit"]["added_face_max_bbox_side_ratio"]
+                _edit_cfg = load_settings()["edit"]
+                _af_ratio = float(_edit_cfg["added_face_max_bbox_side_ratio"])
+                _af_adj_ratio = float(
+                    _edit_cfg.get("added_face_adjacent_head_size_ratio", 0.75)
+                )
+                _af_adj_up = float(
+                    _edit_cfg.get("added_face_adjacent_head_up_fraction", 1.0)
+                )
+                _af_adj_side = float(
+                    _edit_cfg.get("added_face_adjacent_head_side_fraction", 0.5)
+                )
+                _af_adj_down = float(
+                    _edit_cfg.get("added_face_adjacent_head_down_fraction", 0.15)
                 )
             except (KeyError, TypeError, ValueError):
                 _af_ratio = 3.0
+                _af_adj_ratio = 0.75
+                _af_adj_up = 1.0
+                _af_adj_side = 0.5
+                _af_adj_down = 0.15
             if _af_ratio <= 0:
                 _af_ratio = 3.0
+            if _af_adj_ratio <= 0:
+                _af_adj_ratio = 0.75
+            if _af_adj_up < 0:
+                _af_adj_up = 0.0
+            if _af_adj_side < 0:
+                _af_adj_side = 0.0
+            if _af_adj_down < 0:
+                _af_adj_down = 0.0
             baseline_centers = None
             bad = np.zeros((original.height, original.width), dtype=np.uint8)
             found = False
@@ -357,6 +394,34 @@ class ImgEditorManager:
                     for sx, sy in source_centers
                 )
                 if distance <= 0.6 * h:
+                    continue
+                # v5.1632: detección parcial o cara revelada al quitar un
+                # ocluidor (p. ej. pelo): está pegada a la cabeza de una cara
+                # de la entrada y es bastante menor que ella. No es una
+                # persona nueva; restaurar ahí deshace la edición pedida.
+                adjacent_box = None
+                candidate_side = max(w, h)
+                for sx1, sy1, sx2, sy2 in source_boxes:
+                    sw, sh = sx2 - sx1, sy2 - sy1
+                    if sw <= 0 or sh <= 0:
+                        continue
+                    if candidate_side > _af_adj_ratio * max(sw, sh):
+                        continue
+                    if not (sx1 - _af_adj_side * sw <= cx <= sx2 + _af_adj_side * sw):
+                        continue
+                    if not (sy1 - _af_adj_up * sh <= cy <= sy2 + _af_adj_down * sh):
+                        continue
+                    adjacent_box = (sw, sh)
+                    break
+                if adjacent_box is not None:
+                    sw, sh = adjacent_box
+                    print(
+                        f"[ImgEditor] Cara en el resultado a {distance:.0f} px "
+                        f"pegada a una cabeza existente y menor que ella "
+                        f"({candidate_side:.0f} vs {max(sw, sh):.0f} px): "
+                        "detección parcial o revelada, no una persona añadida",
+                        flush=True,
+                    )
                     continue
                 # The caller may have filtered weak detections from the
                 # original. A face-like badge or poster that the same
@@ -581,8 +646,29 @@ class ImgEditorManager:
             "detail": detail,
         }
 
+    def _partial_removal_requested(
+        self, raw_prompt: str, translated_prompt: str,
+        facts: dict | None = None, target: str = "",
+    ) -> bool:
+        """True when a measured removal asks for a partial result."""
+        from roop.img_editor import partial_removal
+
+        try:
+            policy = partial_removal.load_policy()
+        except Exception:
+            return False
+        full_body = bool(
+            facts and facts.get("body")
+            and self.measured_full_body_exposure(raw_prompt or "")
+        )
+        return partial_removal.is_requested(
+            raw_prompt, translated_prompt, target,
+            full_body=full_body, policy=policy,
+        )
+
     def _measured_removal_left(
         self, original, edited, raw_prompt, translated_prompt, zone=None,
+        partial_removal: bool | None = None,
     ) -> str:
         """Return the removal target that still measures on the final photo.
 
@@ -617,6 +703,11 @@ class ImgEditorManager:
                 )
             if not target:
                 return ""
+            if partial_removal is None:
+                facts = self._prompt_authority_facts(raw_prompt, translated_prompt)
+                partial_removal = self._partial_removal_requested(
+                    raw_prompt, translated_prompt, facts, target,
+                )
             if edited.size != original.size:
                 edited = edited.resize(original.size, Image.Resampling.LANCZOS)
             zone_arr = None
@@ -707,6 +798,7 @@ class ImgEditorManager:
             settings = selection.load_settings()["edit"]
             if _target_globally_remains(
                 self, original, edited, region, target, settings,
+                partial_removal=bool(partial_removal),
             ):
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target}» sigue "
@@ -1383,13 +1475,28 @@ class ImgEditorManager:
             "Leave every other person in the photo exactly as they are."
         )
 
-    def _body_negative_prompt(self, body_direction: str) -> str:
+    def _partial_change_enforce_clause(self) -> str:
+        """Enforcement for a partial removal: the change must read, the rest stays."""
+        return (
+            " The requested change must be clearly visible in the result: "
+            "the garment is mostly removed, but the remaining fabric must "
+            "look natural and coherent. Leave every other person in the photo "
+            "exactly as they are."
+        )
+
+    def _body_negative_prompt(self, body_direction: str,
+                              partial_removal: bool = False) -> str:
         """Negative for a measured body direction (semantic, no user words).
 
         uncover (quitar) negates the garments that cover; cover/change
         (dress, change outfit...) get a neutral negative that does not fight
         the request.
         """
+        if partial_removal and str(body_direction).lower() == "uncover":
+            return (
+                "fully naked, completely bare torso, no clothing at all, "
+                "nude body"
+            )
         if str(body_direction).lower() == "uncover":
             return (
                 "fully clothed, dress, one-piece swimsuit, covered torso, "
@@ -1819,7 +1926,8 @@ class ImgEditorManager:
         return False
 
     def _body_state_clause(self, raw: str, body_direction: str,
-                           body_intensity: float) -> str:
+                           body_intensity: float,
+                           partial_removal: bool = False) -> str:
         """Measured final-state sentence for a body change.
 
         img2img models obey a state description ("is fully nude") better
@@ -1845,6 +1953,25 @@ class ImgEditorManager:
             print(f"[ImgEditor] Estado corporal no confirmado: {error}", flush=True)
             return ""
         if body_direction == "uncover" and intensity >= minimum_intensity:
+            if partial_removal:
+                if self._has_cover_clause(raw):
+                    print(
+                        "[ImgEditor] Sufijo parcial omitido: otra "
+                        "cláusula mide cover (direcciones mezcladas); "
+                        "manda el texto del usuario",
+                        flush=True,
+                    )
+                    return ""
+                print(
+                    "[ImgEditor] Sufijo de estado parcial: la prenda se "
+                    "quita casi toda dejando tela visible",
+                    flush=True,
+                )
+                return (
+                    " The garment is mostly removed, but a visible portion "
+                    "of the fabric remains. The remaining fabric must look "
+                    "natural and coherent with the scene and the rest of the person."
+                )
             # v5.1530 — direcciones mezcladas: «sin blusa y con sujetador»
             # mide uncover por la cláusula fuerte, pero otra cláusula
             # pide cubrirse. El sufijo «ninguna prenda puede quedar»
@@ -1965,6 +2092,7 @@ class ImgEditorManager:
         pose_change: bool = False,
         body_reframe: bool = False,
         global_edit: bool = False,
+        partial_removal: bool = False,
     ) -> str:
         user_prompt = (user_prompt or "").strip()
         img_context = (img_context or "").strip()
@@ -2026,7 +2154,10 @@ class ImgEditorManager:
                 # v5.1227 — el mismo texto medido lo reutiliza ahora la ruta de
                 # selección regional: antes esa ruta usaba un régimen fijo y por
                 # eso un cambio corporal fuerte no se ejecutaba.
-                base += self._body_state_clause(raw, body_direction, body_intensity)
+                base += self._body_state_clause(
+                    raw, body_direction, body_intensity,
+                    partial_removal=partial_removal,
+                )
             # v5.1131 — CADENA DE WRAPPERS: el body-branch de arriba es la AUTORIDAD
             # para body_transform (incluye el sufijo por dirección uncover/cover).
             # Antes esta cadena corría SIEMPRE después y SOBREESCRIBÍA el wrapper
@@ -2104,7 +2235,11 @@ class ImgEditorManager:
                 or _free_framing
             )
             if _bypass_enforce and is_longcat and not quality_only:
-                base += self._change_enforce_clause()
+                base += (
+                    self._partial_change_enforce_clause()
+                    if partial_removal
+                    else self._change_enforce_clause()
+                )
             # Receta «calvo» medida (log real 21:51, edit_1792180391): ver
             # _bald_recipe_tail — pelo fuera, diadema conservada y cuero
             # cabelludo gris = «gorrito».
@@ -2159,7 +2294,7 @@ class ImgEditorManager:
 
     def _compose_local_target_prompt(
         self, instruction: str, target: str, lower_body: bool = False,
-        body_transform: bool = True,
+        body_transform: bool = True, partial_removal: bool = False,
     ) -> str:
         """Measured text for a LOCAL removal, written in its own crop.
 
@@ -2185,6 +2320,24 @@ class ImgEditorManager:
                 body_transform=True, body_direction="uncover",
                 body_intensity=0.0,
             )
+        if partial_removal:
+            from roop.img_editor import partial_removal
+
+            policy = partial_removal.load_policy()
+            parts = [
+                policy["prompt_template"].format(
+                    object=object_name,
+                    leave_fraction=f"{policy['leave_fraction']:.0%}",
+                )
+            ]
+            parts.append(
+                "Naturally reconstruct the remaining fabric and the rest of "
+                "the person so the area looks continuous and coherent."
+            )
+            parts.append(self._partial_change_enforce_clause().strip())
+            text = " ".join(parts)
+            print(f"[ImgEditor] Prompt local parcial del objetivo: {text}", flush=True)
+            return text
         # v5.1285 — el objetivo se nombra UNA vez y después manda el estado
         # final de la zona medida. Medido en la foto real (log 2026-11-03
         # 13:47, «sin medias y sin zapatos»): la frase repetía el objeto tres
@@ -2617,6 +2770,7 @@ class ImgEditorManager:
     @staticmethod
     def _complete_localized_region_mask(
         seed_mask: Image.Image, region_mask: Optional[Image.Image] = None,
+        protected_mask: Optional[Image.Image] = None,
     ) -> Image.Image:
         """Cover the complete measured region before pasting a localized edit.
 
@@ -2624,6 +2778,10 @@ class ImgEditorManager:
         Keep only semantic components touching the grounded seed, then give their
         outline a small image-scaled margin. This depends on the visual masks,
         not the requested attribute or wording.
+
+        ``protected_mask`` holds other measured heads. The semantic completion
+        must not re-open them even when the region shares pixels with the
+        selected one, so they are removed after completion.
         """
         seed = np.asarray(seed_mask.convert("L")) >= 128
         if not seed.any():
@@ -2633,15 +2791,27 @@ class ImgEditorManager:
             region = np.asarray(region_mask.convert("L").resize(
                 seed_mask.size, Image.Resampling.BILINEAR,
             )) >= 96
+            # v5.1636: en primeros planos inclinados la elipse geométrica de
+            # una cara puede abarcar cuello, mano y torso (medido 2026-12-26:
+            # 36% de la foto y 28% final, con el recorte Qwen al 89% del
+            # cuadro). La segmentación visual "head/hair" mide la cabeza real;
+            # la geometría solo elige a la persona. Si la región visual cubre
+            # parte sustancial del seed, se recorta el seed a esa intersección
+            # (los componentes completos se añaden debajo). Si la región no
+            # cubre el seed (segmentador débil), se conserva la geometría.
+            refined = seed & region
+            refined_frac = float(refined.sum()) / max(1, int(seed.sum()))
+            if refined_frac >= 0.15:
+                selected = refined
             count, labels, stats, _ = cv2.connectedComponentsWithStats(
                 region.astype(np.uint8), connectivity=8,
             )
             for index in range(1, count):
                 component = labels == index
                 area = int(stats[index, cv2.CC_STAT_AREA])
-                overlap = int((component & seed).sum())
+                overlap = int((component & selected).sum())
                 if (area >= 12 and overlap >= max(12, int(area * 0.05))
-                        and area <= max(int(seed.sum() * 4), int(seed.size * 0.01))):
+                        and area <= max(int(selected.sum() * 4), int(seed.size * 0.01))):
                     selected |= component
         ys, xs = np.where(selected)
         height = int(ys.max() - ys.min() + 1)
@@ -2655,6 +2825,15 @@ class ImgEditorManager:
         )
         completed = cv2.dilate(selected.astype(np.uint8), kernel) * 255
         completed = cv2.GaussianBlur(completed, (0, 0), sigmaX=max(2, radius * 0.4))
+        if protected_mask is not None:
+            protected = np.asarray(
+                protected_mask.convert("L").resize(
+                    seed_mask.size, Image.Resampling.NEAREST,
+                )
+            )
+            if protected.shape[:2] == completed.shape[:2]:
+                completed = completed.copy()
+                completed[protected > 0] = 0
         return Image.fromarray(completed, "L")
 
     @staticmethod
@@ -4072,15 +4251,17 @@ class ImgEditorManager:
                 x1, y1, x2, y2 = [float(v) for v in face_obj.bbox]
                 fw, fh = max(1.0, x2 - x1), max(1.0, y2 - y1)
                 cx = int(round((x1 + x2) * 0.5))
-                cy = int(round(y1 + fh * 0.22))
-                # v5.1446: la elipse anterior (0.78×0.78, 1.05×) dejaba
-                # las sienes y la nuca fuera; una edición de apariencia anclada
-                # a la cabeza no podía repintar esa banda y el pelo original
-                # sobrevivía al pegado (edit_1795544625, log 19:23). Más
-                # cobertura de la cabeza, sin tocar la cara bajo la línea de
-                # los ojos (se resta más abajo).
-                rx = max(2, int(round(fw * 0.88)))
-                ry = max(2, int(round(fh * 1.35)))
+                # v5.1636: la elipse 0.88 x 1.35 centrada en y1+0.22fh
+                # cubría la mitad de la foto en primeros planos y engullía
+                # la cabeza vecina (medido 2026-12-26: 51,4% -> 60,9% del
+                # cuadro; la mujer quedaba dentro de la máscara del hombre).
+                # El ancho cubre sienes y orejas, el alto llega al pelo
+                # superior y baja al cuello; la nuca sigue en su lóbulo
+                # geométrico. La protección medida se resta de la máscara
+                # editable en _complete_localized_region_mask.
+                cy = int(round(y1 + fh * 0.27))
+                rx = max(2, int(round(fw * 0.80)))
+                ry = max(2, int(round(fh * 1.00)))
                 cv2.ellipse(head, (cx, cy), (rx, ry), 0, 0, 360, 255, thickness=-1)
 
                 # A frontal ellipse leaves the posterior hairline/nape out on
@@ -5090,7 +5271,44 @@ class ImgEditorManager:
 
         analyzer = LightLocalIntentAnalyzer()
         addition_request = analyzer.get_structural_bias(text) == "add"
+        keep_single_addition = False
         if addition_request and not re.search(boundary_re, text):
+            # Keep one addition for coordinated noun lists ("add hat and glasses"),
+            # but not when another fragment is an independent remove/change.
+            raw_and_parts = re.split(r"\s+(?:and|y)\s+", text, flags=re.IGNORECASE)
+            independent_change = False
+            for frag in raw_and_parts[1:]:
+                stripped_frag = re.sub(r"^(?:and|y)\s+", "", frag.strip(" .,!?"), flags=re.I)
+                if not stripped_frag:
+                    continue
+                frag_has_subject = bool(re.search(
+                    r"\b(?:the|a|an|this|that|he|she|it|they|we|you|"
+                    r"el|la|los|las|un|una|unos|unas|"
+                    r"\w+\s+(?:must|should|has|have|is|are|was|were|"
+                    r"debe|deben|tiene|tienen|va|van|"
+                    r"es|son|est[aá]|est[aá]n))\b",
+                    stripped_frag, flags=re.I,
+                ))
+                frag_has_predicate = bool(ImgEditorManager._PREDICATE_RE.search(stripped_frag))
+                try:
+                    frag_bias = analyzer.get_structural_bias(stripped_frag)
+                    frag_axes = analyzer.get_axis_scores(stripped_frag)
+                except Exception:
+                    frag_bias, frag_axes = "neutral", {}
+                frag_structural = frag_bias in ("add", "remove")
+                if frag_bias == "remove" or frag_structural and frag_bias != "add":
+                    independent_change = True
+                    break
+                if frag_has_predicate or (frag_has_subject and frag_has_predicate):
+                    independent_change = True
+                    break
+                # Imperativo enclítico ("quítale", "sácale") = acción propia.
+                # Exige vocal/r/d/n antes del pronombre para evitar "cable/people".
+                if re.search(r"^\s*\w+[aeiouáéíóúrdn](?:lo|la|los|las|le|les|me|te|se|nos)\b", stripped_frag, flags=re.I):
+                    independent_change = True
+                    break
+            keep_single_addition = not independent_change
+        if keep_single_addition:
             parts = [text]
         elif re.search(boundary_re, text):
             clauses = ImgEditorManager._instruction_clauses(text)
@@ -5171,13 +5389,26 @@ class ImgEditorManager:
                 # coordinated object list, not a separate subject.
                 has_subject = bool(re.search(
                     r"\b(?:the|a|an|this|that|he|she|it|they|we|you|"
+                    r"his|her|their|its|su|sus|"
                     r"el|la|los|las|un|una|unos|unas|"
                     r"\w+\s+(?:must|should|has|have|is|are|was|were|"
                     r"debe|deben|tiene|tienen|va|van|"
                     r"es|son|est[aá]|est[aá]n))\b",
                     stripped, flags=re.I,
                 ))
-                if has_subject:
+                # v5.1632: una cláusula puede compartir sujeto implícito con
+                # la anterior ("calvo y debe ir sin camisa", "bald and go
+                # without a shirt"). Si trae su propio predicado o una acción
+                # estructural medida (add/remove) es una edición independiente,
+                # no un objeto coordinado ("stockings and shoes").
+                has_own_predicate = bool(ImgEditorManager._PREDICATE_RE.search(stripped))
+                own_structural = False
+                if not has_subject and not has_own_predicate:
+                    try:
+                        own_structural = analyzer.get_structural_bias(stripped) in ("add", "remove")
+                    except Exception:
+                        own_structural = False
+                if has_subject or has_own_predicate or own_structural:
                     parts.append(stripped)
                 else:
                     # Coordinated object: attach to the previous clause.
@@ -5734,18 +5965,45 @@ class ImgEditorManager:
         """
         en_clauses = self._split_compound_instruction(instruction or "")
         es_clauses = self._split_compound_instruction(raw_prompt or "")
-        if len(en_clauses) < 2 or len(es_clauses) != len(en_clauses):
+        if len(en_clauses) == len(es_clauses) and len(es_clauses) >= 2:
+            pairs = list(zip(es_clauses, en_clauses))
+        elif len(es_clauses) >= 2:
+            # v5.1639 — la traducción deshizo o cambió la separación: los
+            # trozos del original siguen valiendo si miden intención (el
+            # analizador juzga las dos lenguas) y la pasada anidada traduce
+            # cada uno por su cuenta.
+            pairs = [(clause, clause) for clause in es_clauses]
+        else:
+            return None
+        _rows = []
+        for raw_clause, en_clause in pairs:
+            try:
+                facts = self._prompt_authority_facts(raw_clause, en_clause)
+            except Exception:
+                return None
+            _signals = {
+                key for key, value in facts.items()
+                if isinstance(value, bool) and value and key != "authority"
+            }
+            _max_score = 0.0
+            for _text in (raw_clause, en_clause):
+                try:
+                    _scope = self._requested_change_scope(_text) or _text
+                    _sc = self._get_semantic_analyzer(
+                        full_ai=False).score_concepts(_scope)
+                    _max_score = max(
+                        _max_score, max(_sc.values()) if _sc else 0.0)
+                except Exception:
+                    pass
+            _rows.append((raw_clause, en_clause, facts, _signals, _max_score))
+        if not any(row[3] or row[4] >= 0.15 for row in _rows):
             return None
         plans = []
         seen = set()
         _prev_subject = ""
         _prev_en_display = ""
         _prev_raw_display = ""
-        for raw_clause, en_clause in zip(es_clauses, en_clauses):
-            try:
-                facts = self._prompt_authority_facts(raw_clause, en_clause)
-            except Exception:
-                return None
+        for raw_clause, en_clause, facts, _signals, _max_score in _rows:
             # v5.1583 — elegibilidad genérica medida, sin enumerar
             # categorías: la cláusula vale si las facts miden ALGUNA
             # intención (cualquier flag booleano salvo el meta
@@ -5757,11 +6015,10 @@ class ImgEditorManager:
             # score 0,000) exige la evidencia distintiva del propio
             # analizador — medido: real ≥0,425/evidencia ≥1, basura 0.
             # Cámara fuera: tiene su ruta combinada propia.
-            _signals = {
-                key for key, value in facts.items()
-                if isinstance(value, bool) and value and key != "authority"
-            }
-            if not _signals or self._explicit_viewpoint_request(
+            # v5.1639 — una cláusula sin concepto medido («sudada») ya no
+            # anula el compuesto entero: se admite abajo si nombra sujeto
+            # y tiene predicado o señal de concepto; la basura se rechaza.
+            if self._explicit_viewpoint_request(
                     raw_clause, en_clause):
                 return None
             if _signals == {"pose"}:
@@ -5794,11 +6051,25 @@ class ImgEditorManager:
                 _raw_name = _prev_raw_display or _prev_subject
                 en_pass = f"{_en_name} {en_clause}".strip()
                 raw_pass = f"{_raw_name} {raw_clause}".strip()
+            if not _signals:
+                if not subject:
+                    return None
+                _has_predicate = bool(
+                    self._PREDICATE_RE.search(en_clause)
+                    or self._PREDICATE_RE.search(raw_clause)
+                )
+                if not (_has_predicate or _max_score >= 0.15):
+                    return None
             target = (self._requested_removal_target(raw_clause, en_clause)
                       or self._extract_addition_target(en_clause)
                       or self._extract_addition_target(raw_clause)).casefold()
             direction = str(facts.get("body_direction") or "").strip().lower()
-            signature = (subject, target, direction)
+            # v5.1639 — misma firma de sujeto/objetivo/dirección pero texto
+            # distinto son dos ediciones («sudada» + «semen por el cuerpo»);
+            # solo se descarta la repetida palabra por palabra.
+            _clause_words = tuple(
+                re.findall(r"[a-záéíóúüñ0-9]+", raw_pass.casefold()))
+            signature = (subject, target, direction, _clause_words)
             if signature in seen:
                 continue
             seen.add(signature)
@@ -5826,16 +6097,40 @@ class ImgEditorManager:
         body surface, so a head focal mask would edit the wrong anatomy.
         Only face/hair targets use the head-crop route; a generic subject
         region can refer to body/clothing and must not be collapsed to head.
+
+        v5.1636: an appearance predicate whose ONLY measured axis is the
+        attribute itself (measured concepts: no pose, structural, recolor,
+        body or camera signal) has no surface in the photo yet ("calvo",
+        "barba"). The head of the one measured person is its spatial anchor,
+        even when the analyzer labels the target as the whole subject. A
+        subject with any competing measured axis keeps its own region.
         """
         regions = analysis.get("affected_regions", [])
         direction = str(body_direction or "change").strip().lower()
+        appearance_score = float(analysis.get("appearance_score", 0.0))
+        axes = analysis.get("axis_scores")
+        if not isinstance(axes, dict):
+            axes = {}
+        measured_axes = {
+            str(key): float(value)
+            for key, value in axes.items()
+            if not isinstance(value, bool)
+            and isinstance(value, (int, float))
+            and float(value) >= 0.08
+        }
+        appearance_only_subject = bool(
+            mask_target == "subject"
+            and appearance_score >= 0.08
+            and measured_axes.get("attribute", 0.0) >= 0.08
+            and all(key == "attribute" for key in measured_axes)
+        )
         return bool(
             not body_transform
             and not cloth_mask_rejected
             and not high_structural
             and direction not in ("cover", "uncover")
-            and mask_target in ("face", "hair")
-            and float(analysis.get("appearance_score", 0.0)) >= 0.08
+            and (mask_target in ("face", "hair") or appearance_only_subject)
+            and appearance_score >= 0.08
             and isinstance(regions, list)
             and len(regions) == 1
         )
@@ -11031,6 +11326,15 @@ class ImgEditorManager:
             and not self._split_compound_instruction(prompt)
             and self._prompt_authority_facts(prompt_raw, prompt).get("structural_remove")
         )
+        from roop.img_editor import partial_removal as _partial_policy
+
+        _partial_target = (
+            self._extract_removal_target(prompt)
+            or self._requested_removal_target(prompt_raw, prompt)
+        )
+        _force_partial = bool(_partial_target) and self._partial_removal_requested(
+            prompt_raw, prompt, None, _partial_target,
+        )
         if (prompt and mask_image is None and _compound_depth == 0
                 and not quality_only and quality_style != "solo_mejora"
                 and not (quality_hybrid and quality_use_generative is True)
@@ -11048,6 +11352,8 @@ class ImgEditorManager:
                 quality_preserve_faces=quality_preserve_faces,
                 quality_steps=quality_steps, cancel_check=cancel_check,
                 pass_budget=pass_budget,
+                force_partial=_force_partial,
+                partial_target=_partial_target,
             )
             if described is not None:
                 out_img, out_note, out_mask = described
@@ -11678,6 +11984,26 @@ class ImgEditorManager:
             try:
                 from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
                 authority_facts = self._prompt_authority_facts(score_raw, prompt)
+                _partial_garment_target = (
+                    self._extract_removal_target(prompt)
+                    or self._requested_removal_target(score_raw, prompt)
+                )
+                if self._partial_removal_requested(
+                        score_raw, prompt, None, _partial_garment_target):
+                    authority_facts = dict(authority_facts)
+                    authority_facts["structural_remove"] = True
+                    authority_facts["body"] = True
+                    authority_facts["body_direction"] = "uncover"
+                    authority_facts["body_intensity"] = max(
+                        float(authority_facts.get("body_intensity", 0.0) or 0.0), 0.9)
+                    authority_facts["local_appearance"] = False
+                    authority_facts["pose"] = False
+                    authority_facts["scenario"] = False
+                    print(
+                        f"[ImgEditor] Política parcial activa: objetivo "
+                        f"«{_partial_garment_target}» → ruta de retirada medida",
+                        flush=True,
+                    )
                 appearance_edit = bool(authority_facts.get("local_appearance"))
                 ambiguous_region = bool(authority_facts.get("region_ambiguous"))
                 region_edit = bool(
@@ -12274,6 +12600,15 @@ class ImgEditorManager:
                             "zona y la foto queda anclada",
                             flush=True,
                         )
+                    _partial_removal_target = ""
+                    if authority_facts.get("structural_remove"):
+                        _partial_removal_target = (
+                            self._extract_removal_target(score_raw)
+                        )
+                    _partial_removal = self._partial_removal_requested(
+                        prompt_raw, prompt, authority_facts,
+                        _partial_removal_target,
+                    )
                     if multi_output is None:
                         if appearance_edit:
                             fast_prompt = self._compose_generation_prompt(
@@ -12292,11 +12627,13 @@ class ImgEditorManager:
                             if removal_target:
                                 fast_prompt = self._compose_local_target_prompt(
                                     edit_text, removal_target, body_transform=False,
+                                    partial_removal=_partial_removal,
                                 )
                             else:
                                 fast_prompt = self._compose_generation_prompt(
                                     edit_text, engine="longcat", magnitude=0.85,
                                     pose_change=False, body_transform=False,
+                                    partial_removal=_partial_removal,
                                 )
                             print(
                                 "[ImgEditor] Región: solo la zona medida, el resto de la foto queda fuera",
@@ -12330,6 +12667,7 @@ class ImgEditorManager:
                                     body_direction=str(authority_facts["body_direction"]),
                                     body_intensity=float(authority_facts["body_intensity"]),
                                     body_reframe=body_full_frame,
+                                    partial_removal=_partial_removal,
                                 )
                             if scenario_edit:
                                 authority_label = "Escenario"
@@ -12474,7 +12812,11 @@ class ImgEditorManager:
                                     bounded, Image.Resampling.BILINEAR,
                                 )
                         if region_edit and authority_facts.get("structural_remove"):
-                            appearance_sample = self._measured_sampling("removal")
+                            appearance_sample = (
+                                self._measured_sampling("partial_removal")
+                                if _partial_removal
+                                else self._measured_sampling("removal")
+                            )
                         elif recolor_edit or (body_edit and authority_facts["body_direction"] != "uncover"):
                             appearance_sample = self._measured_sampling("surface")
                             sampling_mask = None
@@ -13975,20 +14317,48 @@ class ImgEditorManager:
             and not angle_change
             and not pose_change
             and mask_target in ("subject", "face", "hair")
-            and appearance_score >= 0.20
-            and mag_suggested >= 0.65
         ):
             # The planner has repeatedly returned regions=[] for a single
-            # person's appearance edit. Query the subject named in the intact
-            # translated instruction, then require a unique visual face match.
-            # This prevents a whole-frame pass from merely copying the hair.
+            # person's edit. Query the subject named in the intact translated
+            # instruction, then measure it on the photo with the existing
+            # coverage and face gates before forcing that region.
+            # v5.1639 — vale para cualquier edición local del sujeto (no solo
+            # apariencia con magnitud alta): la región textual se acepta solo
+            # si el segmentador encuentra persona(s) en la foto; si no se mide,
+            # no se fuerza y sigue la ruta normal.
             grounded_subject = self._leading_visual_subject(prompt_pre_rewrite, rw_subject)
             if grounded_subject:
-                affected_regions = [grounded_subject]
-                print(
-                    f"[ImgEditor] Región omitida por el rewriter; sujeto textual: {grounded_subject}",
-                    flush=True,
-                )
+                measured_subjects = []
+                try:
+                    measured_subjects = self._measured_subject_passes(
+                        img, prompt_pre_rewrite, prompt,
+                        detected_faces if detected_faces is not None else source_faces,
+                        detected_faces=detected_faces,
+                    )
+                except Exception as measure_error:
+                    print(
+                        "[ImgEditor] Medida del sujeto textual omitida: "
+                        f"{measure_error}", flush=True,
+                    )
+                if measured_subjects:
+                    affected_regions = [grounded_subject]
+                    print(
+                        "[ImgEditor] Región omitida por el rewriter; sujeto "
+                        f"textual medido: {grounded_subject} "
+                        f"({len(measured_subjects)} grupo(s), cobertura="
+                        + ", ".join(
+                            f"{float(group.get('coverage', 0.0)):.1%}"
+                            for group in measured_subjects)
+                        + ")",
+                        flush=True,
+                    )
+                else:
+                    print(
+                        "[ImgEditor] Región omitida por el rewriter; el sujeto "
+                        f"textual «{grounded_subject}» no se midió en la foto; "
+                        "sin región forzada",
+                        flush=True,
+                    )
 
         # Calidad pura no es una edición: debe conservar cada píxel de contenido
         # salvo las operaciones clásicas de restauración.  El pase LongCat se
@@ -14422,28 +14792,48 @@ class ImgEditorManager:
                         if candidate is None:
                             continue
                         if _focal_head_plan:
-                            if engine == "kontext":
-                                candidate_head, candidate_protection = self._head_mask_from_region_plan(
-                                    img, detected_faces, candidate,
-                                    continue_region=False, return_protection=True,
-                                    protection_faces=detected_faces,
-                                    eligible_faces=source_faces,
-                                )
-                            else:
-                                # v5.1582 — todas las caras detectadas
-                                # compiten por solape con la región medida
-                                # en todos los motores (antes solo las
-                                # creíbles: un perfil real quedaba fuera
-                                # por 0,03 de det_score y el respaldo
-                                # editaba a la otra persona). La guarda
-                                # de área del plan mantiene el veto a
-                                # detecciones diminutas.
-                                candidate_head = self._head_mask_from_region_plan(
-                                    img, detected_faces, candidate,
-                                    eligible_faces=source_faces,
-                                )
-                                candidate_protection = None
+                            # v5.1636: la protección de las demás cabezas
+                            # se pide en TODOS los motores. Antes solo
+                            # Kontext la recibía; qwen_edit y el resto
+                            # completaban la máscara sin restar a la otra
+                            # persona y el composite pegaba su edición
+                            # (mujer calva, hombre con pelo, 2026-12-26).
+                            # v5.1582 - todas las caras detectadas
+                            # compiten por solape con la región medida
+                            # en todos los motores (antes solo las
+                            # creíbles: un perfil real quedaba fuera
+                            # por 0,03 de det_score y el respaldo
+                            # editaba a la otra persona). La guarda
+                            # de área del plan mantiene el veto a
+                            # detecciones diminutas.
+                            candidate_head, candidate_protection = self._head_mask_from_region_plan(
+                                img, detected_faces, candidate,
+                                continue_region=(engine != "kontext"),
+                                return_protection=True,
+                                protection_faces=detected_faces,
+                                eligible_faces=source_faces,
+                            )
                             if candidate_head is None:
+                                if (mask_target == "subject"
+                                        and float(analysis.get("appearance_score", 0.0)) >= 0.08):
+                                    # La ruta de apariencia pura del sujeto
+                                    # (p. ej. calvo, pelo, barba, cualquier rasgo de
+                                    # cabeza) solo se ancla a la cabeza si la región
+                                    # medida la identifica sin ambigüedad. Si no, la
+                                    # región general (cuerpo/persona) no sirve como
+                                    # máscara de composite para un cambio de cabeza:
+                                    # limita o desvía la edición (FAIL medido). Se
+                                    # cae a edición global para no adivinar ni omitir
+                                    # la petición; el prompt ya preserva el resto.
+                                    print(
+                                        "[ImgEditor] Región de apariencia sin cabeza "
+                                        "inequívoca; se omite máscara focal y se usa "
+                                        "edición global (la región medida no ancla cabeza)",
+                                        flush=True,
+                                    )
+                                    _focal_head_plan = False
+                                    auto_mask = None
+                                    break
                                 if len(source_faces) == 1 and not _focal_rejected_target:
                                     rejected = [
                                         face for face in detected_faces
@@ -14496,6 +14886,7 @@ class ImgEditorManager:
                                 final_mask = self._complete_localized_region_mask(
                                     final_mask,
                                     self._union_grayscale_masks(head_region, hair_region),
+                                    protected_mask=_focal_protected_heads,
                                 )
                                 if engine != "kontext" and self._is_bald_request(prompt_pre_rewrite):
                                     hair_mask = hair_region
@@ -14730,7 +15121,7 @@ class ImgEditorManager:
                 and not cloth_mask_rejected
                 and locals().get("_focal_head_plan", False)
                 and not structural_inpaint
-                and engine in ("longcat", "longcat_full", "imagine", "kontext")
+                and engine in ("longcat", "longcat_full", "imagine", "kontext", "qwen_edit")
             )
         )
         if _longcat_focal_reference:
@@ -14774,6 +15165,7 @@ class ImgEditorManager:
             result = None
             msg = ""
             _local_focal_crop = None
+            _generation_image = img
             print(f"[ImgEditor] Iniciando generación con motor: {engine}")
 
             quality_primary = bool(analysis.get("quality_primary", False))
@@ -15021,6 +15413,70 @@ class ImgEditorManager:
                             "se conserva la imagen y las otras personas"
                         ), None
                     print("[ImgEditor] Kontext focal: recorte medido, otras personas protegidas", flush=True)
+                elif engine == "qwen_edit" and _longcat_focal_reference:
+                    # v5.1636: Qwen Edit con la foto completa elegía a la
+                    # persona equivocada (mujer calva con "Man must be bald",
+                    # 2026-12-26). Se le da solo el recorte medido de la
+                    # cabeza seleccionada y, si otra cabeza detectada entra
+                    # en el recorte, se oculta en la referencia; el composite
+                    # final solo pega dentro de la máscara protegida.
+                    from roop.img_editor.element_selection import load_settings
+                    _qwen_focal_settings = load_settings()["edit"]
+                    # En primeros planos la cabeza medida ocupa más del 35%
+                    # de la foto (caso real 2026-12-26: 48%); el límite sale
+                    # de la configuración, no de un literal que fuerza a
+                    # enviar la foto completa con la otra persona visible.
+                    _qwen_crop_cap = float(
+                        _qwen_focal_settings.get("crop_max_area", 0.35)
+                    )
+                    _qwen_focal_mask = locals().get("_longcat_focal_mask")
+                    if _qwen_focal_mask is not None:
+                        _local_focal_crop = self._crop_focal_context(
+                            img, _qwen_focal_mask, max_area=_qwen_crop_cap,
+                        )
+                    if _local_focal_crop is not None:
+                        _qwen_reference = _local_focal_crop[0]
+                        if _focal_protected_heads is not None:
+                            _protected_crop = np.asarray(
+                                _focal_protected_heads.crop(
+                                    _local_focal_crop[2]).convert("L")
+                            ) > 0
+                            _selected_crop = np.asarray(
+                                _qwen_focal_mask.crop(
+                                    _local_focal_crop[2]).convert("L")
+                            ) >= 128
+                            _hide = _protected_crop & ~_selected_crop
+                            if _hide.any():
+                                from roop.img_editor.element_selection import (
+                                    blind_mask_in_image,
+                                )
+                                _qwen_reference = blind_mask_in_image(
+                                    _qwen_reference,
+                                    Image.fromarray(
+                                        _hide.astype(np.uint8) * 255, "L"),
+                                    dilate_radius=int(
+                                        _qwen_focal_settings.get(
+                                            "blind_dilate_radius", 0) or 0
+                                    ),
+                                )
+                                print(
+                                    "[ImgEditor] Qwen focal: cabezas ajenas "
+                                    "ocultas en la referencia",
+                                    flush=True,
+                                )
+                        _generation_image = _qwen_reference
+                        _cw, _ch = _generation_image.size
+                        print(
+                            f"[ImgEditor] Qwen focal crop: {_cw}x{_ch}; "
+                            "el modelo no regenera la foto completa",
+                            flush=True,
+                        )
+                    else:
+                        print(
+                            "[ImgEditor] Crop focal Qwen no viable; la "
+                            "protección de máscara sigue limitando el pegado",
+                            flush=True,
+                        )
                 elif (
                     engine == "longcat"
                     and _longcat_focal_reference
@@ -15193,7 +15649,9 @@ class ImgEditorManager:
                         qwen_prompt = prompt_enhanced or prompt
                         # v5.1451: construir gen_params con los parámetros esperados por el cliente
                         gen_params = {
-                            "image": img,
+                            # v5.1636: si la cabeza focal tiene recorte
+                            # medido, Qwen recibe solo ese recorte.
+                            "image": _generation_image,
                             "prompt": qwen_prompt,
                             "num_inference_steps": params.get("num_inference_steps"),
                             "guidance_scale": params.get("guidance_scale"),
@@ -15660,20 +16118,22 @@ class ImgEditorManager:
                                 _crop_soft_mask = self._feather_mask(
                                     _composite_mask.crop(_crop_box), amount=6
                                 )
-                                if engine == "kontext":
-                                    # El suavizado no puede abrir soporte fuera
-                                    # de la región ni invadir cabezas ajenas.
-                                    alpha = np.asarray(_crop_soft_mask).copy()
-                                    alpha[np.asarray(_composite_mask.crop(_crop_box)) == 0] = 0
-                                    if _focal_protected_heads is not None:
-                                        protected = np.asarray(_focal_protected_heads.crop(_crop_box)) > 0
-                                        alpha[protected] = 0
-                                    _crop_soft_mask = Image.fromarray(alpha, "L")
-                                    _focal_write_mask = Image.new("L", img.size, 0)
-                                    _focal_write_mask.paste(
-                                        Image.fromarray(np.where(alpha > 0, 255, 0).astype(np.uint8), "L"),
-                                        _crop_box,
-                                    )
+                                # v5.1636: todo motor con recorte focal
+                                # (Kontext, Qwen Edit, ...) respeta el
+                                # soporte medido y no invade cabezas ajenas.
+                                # El suavizado no puede abrir píxeles fuera
+                                # de la región ni pisar la protección.
+                                alpha = np.asarray(_crop_soft_mask).copy()
+                                alpha[np.asarray(_composite_mask.crop(_crop_box)) == 0] = 0
+                                if _focal_protected_heads is not None:
+                                    protected = np.asarray(_focal_protected_heads.crop(_crop_box)) > 0
+                                    alpha[protected] = 0
+                                _crop_soft_mask = Image.fromarray(alpha, "L")
+                                _focal_write_mask = Image.new("L", img.size, 0)
+                                _focal_write_mask.paste(
+                                    Image.fromarray(np.where(alpha > 0, 255, 0).astype(np.uint8), "L"),
+                                    _crop_box,
+                                )
                                 _crop_result = Image.composite(result, _crop_source, _crop_soft_mask)
                                 _full_result = img.copy()
                                 _full_result.paste(_crop_result, _crop_box)
@@ -16435,6 +16895,12 @@ class ImgEditorManager:
                                 "hair_before": _hair_before,
                                 "hair_after": _hair_after,
                             }
+                            if _hair_after >= _hair_before:
+                                print(
+                                    "[ImgEditor] Pelo residual no bajó en la "
+                                    "cabeza solicitada; no es una mejora",
+                                    flush=True,
+                                )
                             msg = f"{msg} | Aviso: {_unmet}" if msg else f"Aviso: {_unmet}"
                 except Exception as _hair_check_error:
                     print(f"[ImgEditor] Medición de pelo omitida: {_hair_check_error}", flush=True)

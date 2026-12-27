@@ -428,28 +428,41 @@ def is_camera_view_request(prompt: str) -> bool:
     if camera_score < camera_pose_config()["signal_threshold"]:
         return False
     evidence = _concept_token_evidence(prompt, "camera_view")
+    cfg = camera_pose_config()
+    competitor_hit = any(
+        _concept_token_evidence(prompt, concept) >= 1
+        for concept in cfg.get("camera_view_competitor_concepts", ())
+    )
     if evidence >= 2:
+        # v5.1639: "mostrar a camara / show to camera" puede sumar dos tokens
+        # de camara pero el intento real es pose/mirada hacia camara, no un
+        # cambio de POV. Si hay evidencia de un concepto competidor
+        # configurado, no aceptar por conteo bruto de tokens de camara.
+        if competitor_hit:
+            return False
         return True
-    # v5.1326: una instrucción corta de cámara solo tiene UN token de cámara
-    # («mejora el ANGULO», «improve the angle»); el otro token es el verbo del
-    # cambio. Exigir dos la mandaba a la ruta de región: CLIPSeg devolvía
-    # máscara vacía y se guardaba la foto sin cambios. Se acepta únicamente
-    # cuando el ámbito medido tiene dos tokens de contenido como máximo y
-    # ningún concepto puntúa por encima de cámara; las frases más largas
-    # siguen exigiendo dos tokens.
+    # v5.1326: una instruccion corta de camara solo tiene UN token de camara
+    # ("mejora el ANGULO", "improve the angle"); el otro token es el verbo del
+    # cambio. Exigir dos la mandaba a la ruta de region. Se acepta unicamente
+    # cuando el ambito medido tiene pocos tokens de contenido y ningun
+    # concepto punta por encima de camara; las frases mas largas siguen
+    # exigiendo dos tokens.
     content = _camera_scorer._tokenize(prompt)
     # A lone concept label ("view") describes a topic, not a requested edit.
     # Count the original words: short requests such as "from behind" may
     # have only one content token after the scorer removes stop words.
-    if evidence >= 1 and len(content) <= 2 and len(re.findall(r"\b\w+\b", prompt)) >= 2:
+    # v5.1639: margen acotado para cubrir "improve the angle / debes mejorar
+    # el angulo" (3 tokens de contenido) sin abrir frases largas multi-accion
+    # ni gaze ("look at the camera", "mostrar a camara...").
+    word_count = len(re.findall(r"\b\w+\b", prompt))
+    short_camera = len(content) <= 2 or (len(content) <= 3 and word_count <= 4)
+    if evidence >= 1 and short_camera and word_count >= 2:
         # v5.1630 - un concepto competidor configurado (p. ej.
-        # attribute_body en "mostrar el pene") anula la petición de
-        # cámara en el prompt corto, aunque el score del cámara
+        # attribute_body en "mostrar el pene") anula la peticion de
+        # camara en el prompt corto, aunque el score del camara
         # quede por encima del resto.
-        for concept in camera_pose_config().get(
-                "camera_view_competitor_concepts", ()):
-            if _concept_token_evidence(prompt, concept) >= 1:
-                return False
+        if competitor_hit:
+            return False
         return not any(
             value >= camera_score
             for name, value in scores.items()
