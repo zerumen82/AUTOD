@@ -3112,6 +3112,7 @@ class ImgEditorManager:
         skin overlap and dropped the object (2026-10-08, dark shoe luma 38,
         sent mask 62% skin).
         """
+        explicit_queries = queries is not None
         if queries is None:
             queries = self._visual_request_queries(texts)
         if not queries or subject_mask is None:
@@ -3154,7 +3155,15 @@ class ImgEditorManager:
                 raw = cv2.resize(raw, image.size, interpolation=cv2.INTER_LINEAR)
             found = raw >= 96
             overlap_area = int((found & subject_on).sum())
-            if overlap_area < max(48, int(subject_area * 0.005)):
+            # v5.1639: para un objetivo nombrado explícito (shoes/helmet/etc.)
+            # el solape con la silueta del sujeto puede ser pequeño si el
+            # objeto sobresale (zapatos bajo los pies). El umbral 0.5% del
+            # sujeto descartaba la máscara completa y forzaba fallback a
+            # "piel del sujeto" (zona equivocada). Con query explícita basta
+            # un contacto real mínimo; el filtro por componentes mantiene
+            # la precisión.
+            min_overlap = 48 if explicit_queries else max(48, int(subject_area * 0.005))
+            if overlap_area < min_overlap:
                 continue
             count, labels = cv2.connectedComponents(
                 found.astype(np.uint8), connectivity=8,
