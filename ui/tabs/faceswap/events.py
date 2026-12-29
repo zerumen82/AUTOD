@@ -774,7 +774,7 @@ def wire_events(ui_comp):
         # gr.Files acumula la selección: una segunda subida vuelve a traer los
         # archivos anteriores. Solo se extraen caras de los archivos nuevos y
         # se AÑADEN al banco, sin borrar ni repetir los ya cargados.
-        fresh = []
+        fresh = {}
         for raw in files:
             f_path = _resolve_src_path(raw)
             if not f_path or not _is_image_path(f_path):
@@ -782,8 +782,7 @@ def wire_events(ui_comp):
             key = os.path.normcase(os.path.abspath(f_path))
             if key in _LOADED_SRC_PATHS:
                 continue
-            _LOADED_SRC_PATHS.add(key)
-            fresh.append(f_path)
+            fresh.setdefault(key, f_path)
         if not fresh:
             state.source_load_summary = f"{previous_count} caras cargadas · sin archivos nuevos"
             return _src_pagination_outputs()
@@ -791,34 +790,53 @@ def wire_events(ui_comp):
         handled = 0
         no_face = 0
         invalid_crop = 0
-        for f_path in fresh:
+        errors = 0
+        total_fresh = len(fresh)
+        for key, f_path in fresh.items():
+            yield (gr.skip(), f"Analizando origen {handled + 1}/{total_fresh} · {len(ui.globals.ui_input_thumbs)} caras",
+                   gr.skip(), gr.skip(), gr.skip())
             handled += 1
-            faces_data = logic.extract_face_images(f_path, is_source_face=True)
-            if not faces_data:
-                no_face += 1
-                print(f"[FACES] ⚠️ No se detectaron caras en: {os.path.basename(f_path)}")
-                print(f"[UI] ⚠️ No se detectaron caras en {os.path.basename(f_path)}")
-            for face_obj, face_img in faces_data:
-                # El swap usa el embedding detectado. El tamaño de la
-                # miniatura no debe quitar una cara válida del banco.
-                if face_img is None or face_img.size == 0:
-                    invalid_crop += 1
-                    continue
-                face_img = np.ascontiguousarray(face_img)
-                from roop.types import FaceSet
-                face_obj.face_img = face_img
-                face_obj.face_img_ref = face_img
-                gradio_img = util.convert_to_gradio(face_img, is_rgb=True)
-                if gradio_img is None:
-                    invalid_crop += 1
-                    continue
-                roop.globals.INPUT_FACESETS.append(FaceSet(faces=[face_obj], name=os.path.basename(f_path)))
-                ui.globals.ui_input_thumbs.append(gradio_img)
+            try:
+                faces_data = logic.extract_face_images(f_path, is_source_face=True)
+                if not faces_data:
+                    no_face += 1
+                    print(f"[FACES] ⚠️ No se detectaron caras en: {os.path.basename(f_path)}")
+                    print(f"[UI] ⚠️ No se detectaron caras en {os.path.basename(f_path)}")
+                pending_faces = []
+                for face_obj, face_img in faces_data:
+                    # El swap usa el embedding detectado. El tamaño de la
+                    # miniatura no debe quitar una cara válida del banco.
+                    if face_img is None or face_img.size == 0:
+                        invalid_crop += 1
+                        continue
+                    face_img = np.ascontiguousarray(face_img)
+                    from roop.types import FaceSet
+                    face_obj.face_img = face_img
+                    face_obj.face_img_ref = face_img
+                    gradio_img = util.convert_to_gradio(face_img, is_rgb=True)
+                    if gradio_img is None:
+                        invalid_crop += 1
+                        continue
+                    pending_faces.append((FaceSet(faces=[face_obj], name=os.path.basename(f_path)), gradio_img))
+                for faceset, thumb in pending_faces:
+                    roop.globals.INPUT_FACESETS.append(faceset)
+                    ui.globals.ui_input_thumbs.append(thumb)
+                if pending_faces:
+                    _LOADED_SRC_PATHS.add(key)
+            except Exception as file_exc:
+                errors += 1
+                print(f"[FACES] ⚠️ Error procesando {os.path.basename(f_path)}: {file_exc}", flush=True)
+            if total_fresh >= 10 and (handled == 1 or handled % 25 == 0 or handled == total_fresh):
+                _log(
+                    f"[LOAD] Origen progreso: {handled}/{total_fresh} "
+                    f"({len(ui.globals.ui_input_thumbs)} cara(s), {no_face} sin cara, {errors} error(es))"
+                )
 
         total_faces = len(ui.globals.ui_input_thumbs)
+        error_note = f", {errors} error(es)" if errors else ""
         state.source_load_summary = (
             f"{total_faces} caras cargadas de {len(files)} archivos recibidos "
-            f"({handled} imágenes nuevas, {no_face} sin cara, {invalid_crop} recortes inválidos)"
+            f"({handled} imágenes nuevas, {no_face} sin cara, {invalid_crop} recortes inválidos{error_note})"
         )
         _log(f"[LOAD] Fuentes: {state.source_load_summary}")
         if selected_input_face_idx is not None and selected_input_face_idx >= total_faces:
@@ -847,9 +865,10 @@ def wire_events(ui_comp):
         if not files:
             return ()
         paths = []
-        for f in files:
-            p = f.name if hasattr(f, "name") else (f["name"] if isinstance(f, dict) else str(f))
-            paths.append(os.path.normpath(p))
+        for raw in files:
+            path = _resolve_src_path(raw)
+            if path and _is_image_path(path):
+                paths.append(os.path.normcase(os.path.abspath(path)))
         return tuple(sorted(paths))
 
     def _src_pagination_outputs():
@@ -878,24 +897,27 @@ def wire_events(ui_comp):
         now = time.time()
 
         if _src_processing:
-            return _src_loading_outputs()
+            yield _src_loading_outputs()
+            return
 
         if files_key and files_key == _src_last_key and (now - _src_last_finished_at) < 3.0:
-            return _src_pagination_outputs()
+            yield _src_pagination_outputs()
+            return
 
         _src_processing = True
         try:
-            result = on_src_changed(files)
-            _src_last_key = files_key
+            result = yield from on_src_changed(files)
+            _src_last_key = files_key if all(k in _LOADED_SRC_PATHS for k in files_key) else None
             _src_last_finished_at = time.time()
-            return result
+            yield result
         except Exception as exc:
             print(f"[UI] Error cargando sources: {exc}")
-            return (
+            yield (
                 [],
                 f"❌ Error cargando caras: {exc}",
                 gr.update(interactive=False),
                 gr.update(interactive=False),
+                _src_files_text(),
             )
         finally:
             _src_processing = False
@@ -920,8 +942,12 @@ def wire_events(ui_comp):
     def on_add_source_paths(value):
         paths = [p for p in _direct_paths(value) if _is_image_path(p)]
         if not paths:
-            return (gr.update(value=""), *_src_pagination_outputs())
-        return (gr.update(value=""), *_safe_on_src_changed(paths))
+            yield (gr.update(value=""), *_src_pagination_outputs())
+            return
+        input_update = gr.update(value="")
+        for update in _safe_on_src_changed(paths):
+            yield (input_update, *update)
+            input_update = gr.skip()
 
     ui_comp["bt_add_source_paths"].click(
         fn=on_add_source_paths,
@@ -1080,7 +1106,7 @@ def wire_events(ui_comp):
             candidate_faces,
             logic.get_faces_for_page(ui.globals.ui_target_thumbs, "target"),
             logic.update_pagination_info(ui.globals.ui_target_thumbs, "target"),
-            *logic.update_pagination_buttons(state.current_target_page, "target")
+            *logic.update_pagination_buttons(len(ui.globals.ui_target_thumbs), "target")
         ), len(loaded_entries)
 
     def on_dest_changed(files, append=False):
@@ -1190,9 +1216,10 @@ def wire_events(ui_comp):
     def poll_native_src_drop():
         paths = [p for p in _take_native_drop("faceswap_src") if _is_image_path(p)]
         if not paths:
-            return tuple(gr.update() for _ in _src_outputs)
+            yield tuple(gr.skip() for _ in _src_outputs)
+            return
         _log(f"[DROP] {len(paths)} archivo(s) de origen recibidos por drop nativo")
-        return _safe_on_src_changed(paths)
+        yield from _safe_on_src_changed(paths)
 
     def poll_native_dest_drop():
         paths = _take_native_drop("faceswap_dest")
@@ -1218,6 +1245,7 @@ def wire_events(ui_comp):
     drop_src_timer.tick(
         fn=poll_native_src_drop,
         outputs=_src_outputs,
+        show_progress="hidden",
         queue=True,
         concurrency_limit=1,
         concurrency_id="faceswap_source_load",
@@ -1288,7 +1316,7 @@ def wire_events(ui_comp):
                 panel, candidates,
                 logic.get_faces_for_page(ui.globals.ui_target_thumbs, "target"),
                 logic.update_pagination_info(ui.globals.ui_target_thumbs, "target"),
-                *logic.update_pagination_buttons(state.current_target_page, "target"),
+                *logic.update_pagination_buttons(len(ui.globals.ui_target_thumbs), "target"),
             )
 
     _navigation_outputs = [ui_comp[k] for k in (
@@ -1422,7 +1450,8 @@ def wire_events(ui_comp):
         def _use_result_as_source():
             output_dir = getattr(roop.globals, 'output_path', None)
             if not output_dir or not os.path.isdir(output_dir):
-                return [], "❌ No hay directorio de salida", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                yield [], "❌ No hay directorio de salida", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                return
             # Buscar el archivo más reciente en el directorio de salida
             files = []
             for f in os.listdir(output_dir):
@@ -1430,14 +1459,16 @@ def wire_events(ui_comp):
                 if os.path.isfile(fp) and _is_image_path(fp):
                     files.append((fp, os.path.getmtime(fp)))
             if not files:
-                return [], "❌ No hay resultados para usar como origen", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                yield [], "❌ No hay resultados para usar como origen", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                return
             files.sort(key=lambda x: x[1], reverse=True)
             latest = files[0][0]
             # Cargar como source
             try:
-                return _safe_on_src_changed([latest])
+                yield from _safe_on_src_changed([latest])
             except Exception as e:
-                return [], f"❌ Error: {e}", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                yield [], f"❌ Error: {e}", gr.update(interactive=False), gr.update(interactive=False), _src_files_text()
+                return
 
         ui_comp["bt_use_result_as_source"].click(
             fn=_use_result_as_source,

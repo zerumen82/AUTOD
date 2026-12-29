@@ -143,6 +143,29 @@ def _same_color_limit(distances: np.ndarray, surface: np.ndarray, subject: np.nd
     return spread + 0.5 * (other_level - spread)
 
 
+def _supersede_residual_note(note, verdict):
+    """Quita el aviso local de residual cuando la verificación final lo superó.
+
+    v5.1644 - solo se llama cuando `verdict` es "clean" o "skin_accepted":
+    el objetivo ya no se mide en la foto (sin residuo o piel resultado de la
+    edición). Los segmentos con el marcador de fallo local se retiran y se
+    añade la verificación final.
+    """
+    from roop.img_editor.selected_region_edit import TARGET_RESIDUAL_FAIL
+
+    parts = [p.strip() for p in str(note or "").split("|")]
+    cleaned = [p for p in parts if p and TARGET_RESIDUAL_FAIL not in p]
+    result = " | ".join(cleaned)
+    if verdict == "skin_accepted":
+        tail = (
+            "Verificación final: el objetivo ya no se mide "
+            "(piel resultado de la edición)"
+        )
+    else:
+        tail = "Verificación final: el objetivo ya no se mide"
+    return f"{result} | {tail}" if result else tail
+
+
 class ImgEditorManager:
     def __init__(self):
         self.flux_klein_client = None
@@ -160,6 +183,7 @@ class ImgEditorManager:
         self._last_context = "normal"
         self._codeformer = None
         self._last_instruction_compliance = None
+        self._last_removal_verdict = "unmeasured"
 
     def _get_prompt_analyzer(self):
         if self.prompt_analyzer is None:
@@ -685,10 +709,11 @@ class ImgEditorManager:
         medido 2026-12-11). Sin segmentador, sin objetivo o sin zona no hay
         veredicto: devuelve "" y el caller conserva su ruta.
         """
+        self._last_removal_verdict = "unmeasured"
         try:
             from roop.img_editor import element_selection as selection
             from roop.img_editor.selected_region_edit import (
-                _target_globally_remains,
+                _target_global_verdict,
             )
 
             facts = self._prompt_authority_facts(raw_prompt, translated_prompt)
@@ -796,10 +821,12 @@ class ImgEditorManager:
             except Exception:
                 pass
             settings = selection.load_settings()["edit"]
-            if _target_globally_remains(
+            remains, verdict = _target_global_verdict(
                 self, original, edited, region, target, settings,
                 partial_removal=bool(partial_removal),
-            ):
+            )
+            self._last_removal_verdict = verdict
+            if remains:
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target}» sigue "
                     "medido en la foto (persona unida a la zona medida); "
@@ -11184,6 +11211,7 @@ class ImgEditorManager:
             if _clause_plans:
                 current = img
                 completed = 0
+                confirmed = 0
                 clause_warnings = []
                 last_mask = None
                 if isinstance(pass_budget, dict):
@@ -11276,6 +11304,8 @@ class ImgEditorManager:
                     _clause_ok = not (_residual or (
                         isinstance(clause_compliance, dict)
                         and clause_compliance.get("compliant") is False))
+                    if _clause_ok:
+                        confirmed += 1
                     if not _clause_ok:
                         clause_warnings.append(
                             f"cl\u00e1usula {clause_index} ({_plan['raw']}) sin cumplimiento confirmado")
@@ -11303,21 +11333,23 @@ class ImgEditorManager:
                         self._last_instruction_compliance = verification
                         if verification.get("compliant") is False:
                             note += " | Verificación del conjunto: no confirmada"
-                        elif clause_warnings:
-                            # v5.1583 — una cláusula no aplicada no puede
-                            # quedar como cumplimiento confirmado aunque
-                            # el verificador del conjunto diga que sí.
-                            self._last_instruction_compliance = {
-                                "compliant": False,
-                                "source": "compound_clauses",
-                                "detail": "; ".join(clause_warnings),
-                            }
                     except Exception as verify_error:
                         print(
                             "[ImgEditor] Verificación del conjunto "
                             f"omitida: {verify_error}",
                             flush=True,
                         )
+                    if clause_warnings:
+                        # v5.1583 — una cláusula no aplicada no puede
+                        # quedar como cumplimiento confirmado aunque
+                        # el verificador del conjunto diga que sí.
+                        self._last_instruction_compliance = {
+                            "compliant": False,
+                            "source": "compound_clauses",
+                            "confirmed_clauses": confirmed,
+                            "applied_clauses": completed,
+                            "detail": "; ".join(clause_warnings),
+                        }
                     return current, note, last_mask
                 print(
                     "[ImgEditor] Composición sin ninguna cláusula "
@@ -11372,9 +11404,21 @@ class ImgEditorManager:
                     # A measured local request must not fall through to a full-frame retry.
                     if out_img is None:
                         return described
-                    from roop.img_editor.selected_region_edit import _note_reports_residual_failure
+                    from roop.img_editor.selected_region_edit import (
+                        _note_reports_residual_failure,
+                    )
                     residual = _note_reports_residual_failure(out_note)
                     left = self._measured_removal_left(img, out_img, prompt_raw, prompt, out_mask)
+                    verdict = getattr(self, "_last_removal_verdict", "unmeasured")
+                    if residual and not left and verdict in ("clean", "skin_accepted"):
+                        # v5.1644 - la verificación final ya contestó que el
+                        # objetivo se eliminó (sin residuo medido o con piel
+                        # resultado de la edición). El aviso local de residual
+                        # queda superado: no marca la cláusula como no
+                        # confirmada ni fuerza un reintento completo que puede
+                        # perder las demás cláusulas.
+                        residual = False
+                        out_note = _supersede_residual_note(out_note, verdict)
                     if residual or left:
                         self._last_instruction_compliance = {
                             "compliant": False, "source": "described_subject",

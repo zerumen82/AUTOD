@@ -107,7 +107,6 @@ def build_img_editor_ui():
     # Mutable por sesión para que un análisis en curso vea una invalidación.
     selection_state = gr.State(SelectionSession())
     _generating_state = gr.State(False)
-    cancel_click = gr.State(False)
 
     with gr.Column(elem_classes=["img-editor-container"]):
         with gr.Group(elem_classes=["img-editor-header"]):
@@ -172,7 +171,6 @@ def build_img_editor_ui():
                 with gr.Row():
                     gen_btn = gr.Button("✨ TRANSFORMAR", variant="primary", elem_classes=["btn-transform-main"], scale=3)
                     cancel_btn = gr.Button("CANCELAR", variant="secondary")
-                    cancel_btn.click(lambda: True, None, cancel_click)
 
                 with gr.Row():
                     quality_mode = gr.Checkbox(
@@ -298,6 +296,7 @@ def build_img_editor_ui():
         "prompt": prompt,
         "prompt_hints": prompt_hints,
         "gen_btn": gen_btn,
+        "cancel_btn": cancel_btn,
         "output_img": output_img,
         "status": status,
         "mask_preview": mask_preview,

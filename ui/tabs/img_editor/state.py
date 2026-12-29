@@ -56,6 +56,7 @@ class SelectionSession:
             self.image_bound = True
 
 is_generating = False
+cancel_requested = False
 # Marca de tiempo de arranque de la generación activa. Si is_generating sigue
 # True pero este valor lleva muchísimo rato, el guard está clavado y el
 # rechazo lo comunica con el tiempo transcurrido en vez de un "no" mudo.

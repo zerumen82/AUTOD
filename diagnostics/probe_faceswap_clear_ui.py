@@ -36,7 +36,9 @@ def main():
 
     result = callbacks['clear_source'].fn()
     assert len(result) == len(callbacks['clear_source'].outputs)
-    assert result[0] is None and result[2] == []
+    values = dict(zip(callbacks['clear_source'].outputs, result))
+    assert values[components['source_path_input']]['value'] == ''
+    assert values[components['input_faces']] == []
     assert not roop.globals.INPUT_FACESETS and not ui_globals.ui_input_thumbs
     assert not state.source_filenames and not state.source_load_summary
     assert state.current_input_page == 0 and events.selected_input_face_idx is None
@@ -47,8 +49,10 @@ def main():
     ui_globals.ui_input_thumbs = list(thumbs)
     result = callbacks['clear_target'].fn()
     assert len(result) == len(callbacks['clear_target'].outputs)
-    assert result[0] is None and result[3] is None
-    assert result[7] == [] and result[8] == []
+    values = dict(zip(callbacks['clear_target'].outputs, result))
+    assert values[components['target_path_input']]['value'] == ''
+    assert values[components['previewimage']] is None
+    assert values[components['face_selection']] == [] and values[components['target_faces']] == []
     assert not state.list_files_process and not roop.globals.TARGET_FACES
     assert not ui_globals.ui_target_thumbs and not roop.globals.selected_face_references
     assert not state.SELECTION_FACES_DATA and not state.ALL_DETECTED_FACES_DATA

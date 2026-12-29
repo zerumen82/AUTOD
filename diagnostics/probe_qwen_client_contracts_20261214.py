@@ -169,18 +169,21 @@ class Contracts(unittest.TestCase):
         with Transport() as transport:
             transport.lose_prompt_ack = True
             result, note = transport.generate()
-            self.assertIsNone(result)
-            self.assertIn("recuperada y detenida", note)
-            self.assertEqual([call[1] for call in transport.stops], ["recovered-own"])
+            self.assertIsNotNone(result)
+            self.assertEqual([call[1] for call in transport.waits], ["recovered-own"])
+            self.assertFalse(transport.stops)
+            self.assertEqual(len(transport.workflows), 1)
 
     def test_lost_ack_waits_for_late_queue_acceptance(self):
         with Transport() as transport:
             transport.lose_prompt_ack = True
             transport.ack_queue_delay = 2
             result, _ = transport.generate()
-            self.assertIsNone(result)
+            self.assertIsNotNone(result)
             self.assertGreaterEqual(transport.clock, 2)
-            self.assertEqual([call[1] for call in transport.stops], ["recovered-own"])
+            self.assertEqual([call[1] for call in transport.waits], ["recovered-own"])
+            self.assertFalse(transport.stops)
+            self.assertEqual(len(transport.workflows), 1)
 
     def test_unconfirmed_submission_is_bounded_and_never_stops_foreign_work(self):
         with Transport() as transport:

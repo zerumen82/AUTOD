@@ -4,6 +4,7 @@ import io
 import math
 from pathlib import Path
 import time
+import uuid
 from typing import Optional, Tuple
 
 from PIL import Image
@@ -95,7 +96,6 @@ class QwenEditComfyClient:
         started = time.monotonic()
         prompt_id = None
         prompt_done = False
-        submitted_client_id = None
         settings = None
         base_url = None
         try:
@@ -120,17 +120,12 @@ class QwenEditComfyClient:
                 return remaining
 
             def request(method, endpoint, **arguments):
-                nonlocal submitted_client_id
                 remaining = check_request()
-                if method == "post" and endpoint == "prompt":
-                    submitted_client_id = arguments["json"]["client_id"]
                 result = getattr(requests, method)(
                     f"{base_url}/{endpoint}",
                     timeout=min(float(settings["request_timeout_seconds"]), remaining),
                     **arguments,
                 )
-                if endpoint == "prompt" and 400 <= result.status_code < 500:
-                    submitted_client_id = None  # The server explicitly rejected this request.
                 result.raise_for_status()
                 return result
 
@@ -162,12 +157,23 @@ class QwenEditComfyClient:
                 steps, float(cfg), float(strength), settings["output_prefix"],
             )
             check_request()
-            queued = request(
-                "post", "prompt", json={"prompt": workflow, "client_id": client_id},
-            ).json()
-            prompt_id = queued.get("prompt_id")
-            if not isinstance(prompt_id, str) or not prompt_id:
-                raise ValueError("ComfyUI no devolvió prompt_id")
+            requested_id = str(uuid.uuid4())
+            try:
+                queued = request(
+                    "post", "prompt", json={"prompt": workflow, "client_id": client_id,
+                                            "prompt_id": requested_id},
+                ).json()
+                prompt_id = queued.get("prompt_id") if isinstance(queued, dict) else None
+                if not isinstance(prompt_id, str) or not prompt_id:
+                    raise ValueError("ComfyUI no devolvió prompt_id")
+            except (requests.RequestException, ValueError) as error:
+                response = getattr(error, "response", None)
+                if response is not None and 400 <= response.status_code < 500:
+                    raise
+                prompt_id = self._find_submitted_prompt(base_url, client_id, requested_id, settings)
+                if not prompt_id:
+                    raise RuntimeError(f"{error}; no se pudo confirmar la tarea client_id={client_id}") from error
+                print(f"[QwenEdit] Acuse recuperado; continúa la tarea {prompt_id}", flush=True)
             print(f"[QwenEdit] {version}: {steps} pasos, CFG {cfg}; prompt={prompt_id}", flush=True)
             metadata, note = wait_for_comfy_image(
                 base_url, prompt_id,
@@ -199,16 +205,6 @@ class QwenEditComfyClient:
             return GenResult(output, elapsed), f"OK ({elapsed:.1f}s)"
         except Exception as error:
             note = str(error)
-            if submitted_client_id and not prompt_id:
-                try:
-                    recovered = self._stop_unacknowledged_prompt(base_url, submitted_client_id, settings)
-                except Exception as cleanup_error:
-                    recovered = False
-                    note += f"; fallo recuperando el acuse: {cleanup_error}"
-                note += (
-                    "; tarea propia recuperada y detenida" if recovered else
-                    f"; no se pudo confirmar la retirada de la tarea client_id={submitted_client_id}"
-                )
             if prompt_id and not prompt_done:
                 try:
                     stopped = stop_comfy_prompt(
@@ -222,7 +218,7 @@ class QwenEditComfyClient:
             return None, note
 
     @staticmethod
-    def _stop_unacknowledged_prompt(base_url, client_id, settings):
+    def _find_submitted_prompt(base_url, client_id, requested_id, settings):
         """An accepted POST may lose its reply; search only our unique client_id."""
         deadline = time.monotonic() + float(settings["stop_timeout_seconds"])
         while time.monotonic() < deadline:
@@ -235,15 +231,22 @@ class QwenEditComfyClient:
                 queue = response.json()
                 for item in queue.get("queue_running", []) + queue.get("queue_pending", []):
                     if len(item) > 3 and isinstance(item[3], dict) and item[3].get("client_id") == client_id:
-                        return stop_comfy_prompt(
-                            base_url, item[1], timeout=max(0, deadline - time.monotonic()),
-                        )
+                        return item[1]
+                remaining = deadline - time.monotonic()
+                if remaining > 0:
+                    history = requests.get(
+                        f"{base_url}/history/{requested_id}",
+                        timeout=min(float(settings["request_timeout_seconds"]), remaining),
+                    )
+                    history.raise_for_status()
+                    if requested_id in history.json():
+                        return requested_id
             except (requests.RequestException, ValueError, TypeError) as error:
                 print(f"[QwenEdit] Recuperación del acuse: {error}", flush=True)
             remaining = deadline - time.monotonic()
             if remaining > 0:
                 time.sleep(min(float(settings["poll_interval_seconds"]), remaining))
-        return False
+        return None
 
     @staticmethod
     def _build_workflow(version, input_name, names, model, prompt, seed,

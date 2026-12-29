@@ -1520,5 +1520,6 @@ def extract_face_images(
                         f"{image_path}\t{_error_type}\t{_error_msg}\n")
             except Exception:
                 pass
-        _cache_put(CACHE_RESULTS, cache_key, [])
+        if not is_source_face:
+            _cache_put(CACHE_RESULTS, cache_key, [])
         return []

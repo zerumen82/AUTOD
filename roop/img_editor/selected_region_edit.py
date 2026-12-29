@@ -936,9 +936,23 @@ def _target_globally_remains(manager, before, after, support, query, settings,
     eliminación no puede aumentar la medida del objetivo cuando antes
     estaba por debajo del suelo de ruido: si aparece o crece, el
     objetivo sigue.
+
+    v5.1644 — `_target_global_verdict` devuelve también el motivo del
+    veredicto ("clean", "skin_accepted", "remains"...). El caller usa el
+    motivo para no conservar un aviso local de residual cuando la
+    verificación global ya contestó que el objetivo se eliminó.
     """
+    return _target_global_verdict(
+        manager, before, after, support, query, settings,
+        partial_removal=partial_removal,
+    )[0]
+
+
+def _target_global_verdict(manager, before, after, support, query, settings,
+                           partial_removal=False):
+    """(remains, reason) de la verificación global de un objetivo retirado."""
     if support is None or not query:
-        return False
+        return False, "unmeasured"
     if partial_removal:
         result = _partial_removal_accepts(
             manager, before, after, np.asarray(support, dtype=bool), query, settings,
@@ -948,7 +962,7 @@ def _target_globally_remains(manager, before, after, support, query, settings,
                 f"[ImgEditor] Retirada parcial sin medida objetiva: «{query}»",
                 flush=True,
             )
-            return False
+            return False, "unmeasured"
         ok, before_px, after_px, ratio, reduction = result
         if ok:
             print(
@@ -957,14 +971,14 @@ def _target_globally_remains(manager, before, after, support, query, settings,
                 f"{reduction:.0%} reducción)",
                 flush=True,
             )
-            return False
+            return False, "partial_accepted"
         print(
             f"[ImgEditor] Retirada parcial fuera de banda: «{query}» "
             f"{before_px}→{after_px} px ({ratio:.0%} residual, "
             f"{reduction:.0%} reducción)",
             flush=True,
         )
-        return True
+        return True, "partial_out_of_band"
     fraction = _residual_fraction(
         settings["target_global_max_remaining_fraction"],
         "target_global_max_remaining_fraction", positive=True,
@@ -976,15 +990,15 @@ def _target_globally_remains(manager, before, after, support, query, settings,
         )
     zone = np.asarray(support, dtype=bool)
     if not zone.any():
-        return False
+        return False, "unmeasured"
     before_px = _measured_residual(manager, before, zone, query)
     after_px = _measured_residual(manager, after, zone, query)
     if after_px is None:
-        return False
+        return False, "unmeasured"
     if before_px is None:
-        return False
+        return False, "unmeasured"
     if float(after_px) <= fraction * float(before_px):
-        return False
+        return False, "clean"
     # Diagnóstico genérico: la reconciliación por piel manda cuando
     # aplica (umbrales de config); si no, el residual medido manda.
     skin_ok = False
@@ -1004,13 +1018,15 @@ def _target_globally_remains(manager, before, after, support, query, settings,
         # v5.1630 - la reconciliación por piel (umbrales de config)
         # considera el objetivo eliminado aunque el residual genérico
         # siga medido: lo restante es piel con mejora medida.
-        return False
+        return False, "skin_accepted"
     if before_px >= min_pixels:
-        return True
+        return True, "remains"
     # Antes el objetivo no llegaba al suelo de ruido: la proporción no
     # significa nada. Un QUITAR que lo hace medible sobre esa misma
     # región lo dejó (o lo pintó), así que el objetivo sigue.
-    return int(after_px) >= min_pixels
+    if int(after_px) >= min_pixels:
+        return True, "grew"
+    return False, "clean"
 
 
 def _residual_fraction(value, name, *, positive=False):
@@ -3263,6 +3279,197 @@ def _measured_target_zone(manager, image, support, query, faces=(),
     return zone
 
 
+def _measure_named_target_zone(manager, image, subject, target_query, faces,
+                               target_protection, local_target_settings):
+    """Zona final medida de un objetivo nombrado.
+
+    v5.1644 — mide a foto completa, localiza el objetivo y descarta los
+    componentes que caen sobre otra persona. La usan tanto la confirmación
+    de la zona como la reasignación de dueño, para que ambas decidan sobre
+    la MISMA medida final: en la sesión real del 2026-12-29 la medida cruda
+    conservaba un resto sobre el sujeto (≥400 px) y la localizada caía
+    entera sobre otra persona (373.260 → 0 px); el dueño no se reasignaba y
+    luego la zona confirmada se descartaba.
+
+    Devuelve (zona_final|None, confirmada, px_descartados,
+    px_medidos_antes_de_descartar, zona_antes_de_descartar).
+    """
+    if not target_query:
+        return None, False, 0, 0, None
+    target_zone = _measured_target_zone(manager, image, subject, target_query, faces)
+    if target_zone is None:
+        return None, False, 0, 0, None
+    measured_px = int(np.asarray(target_zone, dtype=bool).sum())
+    try:
+        from roop.img_editor.object_grounding import localize_target_mask
+
+        target_zone, local_target_confirmed = localize_target_mask(
+            image, target_zone, target_query, manager._get_clipseg_masker(),
+            local_target_settings, protected=target_protection,
+        )
+        _fixed_zone, _dropped_px = _drop_wrong_person_components(
+            manager, image, target_zone, subject, local_target_settings)
+        if _dropped_px:
+            print(
+                f"[ImgEditor] Objetivo «{target_query}»: "
+                f"{int(_dropped_px)} px caen sobre otra persona y se "
+                f"descartan (zona {int(np.asarray(target_zone).sum())} "
+                f"→ {int(np.asarray(_fixed_zone).sum())} px)",
+                flush=True,
+            )
+            pre_drop = np.asarray(target_zone, dtype=bool).copy()
+            target_zone = _fixed_zone if _fixed_zone.any() else None
+            local_target_confirmed = False
+            measured_px = int((pre_drop).sum())
+        else:
+            pre_drop = np.asarray(target_zone, dtype=bool).copy()
+    except Exception:
+        return None, False, 0, 0, None
+    if target_zone is None:
+        return None, False, int(_dropped_px), measured_px, pre_drop
+    return (
+        target_zone, local_target_confirmed, int(_dropped_px),
+        measured_px, pre_drop,
+    )
+
+
+def _confirm_named_target_zone(manager, image, subject, target_query, faces,
+                              target_protection, local_target_settings):
+    """Mide el objetivo nombrado a foto completa y descarta otras personas.
+
+    La medición por nombre no puede pasar por el filtro de solape/piel de
+    `_request_region_on_subject`: un zapato (u otro objeto) suele quedar fuera
+    de la silueta de la persona y aun así es el objetivo. La medición a foto
+    completa de `_measured_target_zone` sí lo conserva y une componentes. Se
+    aplica a cualquier objetivo nombrado, no a un objeto concreto.
+    """
+    if not target_query:
+        return None, False, None, False
+    target_zone, local_target_confirmed, _dropped_px, _measured_px, _pre = \
+        _measure_named_target_zone(
+            manager, image, subject, target_query, faces,
+            target_protection, local_target_settings)
+    if target_zone is None:
+        return None, False, None, False
+    initial_target_zone = np.asarray(target_zone, dtype=bool).copy()
+    person_ys = np.nonzero(subject)[0]
+    lower_body_target = False
+    if person_ys.size:
+        top, bottom = float(person_ys.min()), float(person_ys.max())
+        _tz_ys = np.nonzero(target_zone)[0]
+        if _tz_ys.size:
+            center = float(_tz_ys.mean())
+            _tz_bottom = float(_tz_ys.max())
+            lower_body_target = (
+                (center - top) / max(1.0, bottom - top) >= 0.65
+                or (_tz_bottom - top) / max(1.0, bottom - top) >= 0.60)
+        else:
+            lower_body_target = False
+    print(
+        "[ImgEditor] Sin selección: «%s» localizado y medido en la "
+        "foto → zona local del objetivo%s" % (
+            target_query,
+            " (parte baja de la persona)" if lower_body_target else "",
+        ),
+        flush=True,
+    )
+    return target_zone, local_target_confirmed, initial_target_zone, lower_body_target
+
+
+def _resolve_named_target_owner(manager, image, subject, people, inside,
+                               target_query, local_settings):
+    """Si el objetivo nombrado está en otra persona, usa a su dueño como sujeto.
+
+    «La mujer debe ir sin zapatos» en una foto con dos mujeres: la zona «shoes»
+    puede medir los zapatos de la mujer de la izquierda mientras la silueta
+    «The woman» elige la de la derecha. Editar a la de la derecha deja los
+    zapatos y repinta a la otra. Se mide el objetivo contra el sujeto; si no le
+    pertenece y hay un componente de persona que lo contiene, ese componente
+    y su cara pasan a ser el sujeto. Sin objetivo nombrado o sin dueño claro
+    no se cambia nada.
+    """
+    if not target_query or subject is None or not people:
+        return subject, inside, False
+    target_protection = np.zeros_like(subject, dtype=bool)
+    for face in people:
+        head = _head_ellipse(face, target_protection.shape)
+        if head is not None:
+            target_protection |= _head_with_hair(head, subject)
+    target_zone, _confirmed, dropped, target_px, pre_drop = \
+        _measure_named_target_zone(
+            manager, image, subject, target_query, inside,
+            target_protection, local_settings)
+    if target_px < 400:
+        return subject, inside, False
+    if target_zone is not None and int(np.asarray(target_zone).sum()) >= 400:
+        # El sujeto tiene una parte real del objetivo (medida final ya
+        # localizada); se le respeta y no se cambia de sujeto.
+        return subject, inside, False
+    if int(dropped) < target_px * 0.98 or pre_drop is None:
+        return subject, inside, False
+    # El objetivo entero está en otra persona: se elige el componente de
+    # persona que más lo contiene y la cara dentro de él.
+    try:
+        masker = manager._get_clipseg_masker()
+        person_mask = masker.generate_mask(image, "person") if masker is not None else None
+        if person_mask is None:
+            return subject, inside, False
+        person_arr = np.asarray(
+            person_mask.convert("L").resize(image.size, Image.Resampling.NEAREST)
+        ) > 127
+    except Exception:
+        return subject, inside, False
+    import cv2
+
+    count, labels = cv2.connectedComponents(person_arr.astype(np.uint8), connectivity=8)
+    target_arr = np.asarray(pre_drop, dtype=bool)
+    best_label, best_overlap = None, 0
+    for label in range(1, count):
+        component = labels == label
+        overlap = int((component & target_arr).sum())
+        if overlap > best_overlap:
+            best_label, best_overlap = label, overlap
+    if best_label is None or best_overlap < 400:
+        return subject, inside, False
+    owner_component = labels == best_label
+    owner_face = None
+    for face in people:
+        try:
+            x1, y1, x2, y2 = [float(value) for value in face.bbox]
+        except Exception:
+            continue
+        cx, cy = int(round((x1 + x2) / 2)), int(round((y1 + y2) / 2))
+        if 0 <= cy < owner_component.shape[0] and 0 <= cx < owner_component.shape[1] \
+                and owner_component[cy, cx]:
+            owner_face = face
+            break
+    if owner_face is None:
+        ys, xs = np.nonzero(target_arr)
+        if ys.size == 0:
+            return subject, inside, False
+        tx, ty = float(xs.mean()), float(ys.mean())
+        best_face, best_dist = None, None
+        for face in people:
+            try:
+                x1, y1, x2, y2 = [float(value) for value in face.bbox]
+            except Exception:
+                continue
+            fx, fy = (x1 + x2) / 2, (y1 + y2) / 2
+            dist = (fx - tx) ** 2 + (fy - ty) ** 2
+            if best_dist is None or dist < best_dist:
+                best_dist, best_face = dist, face
+        owner_face = best_face
+    if owner_face is None:
+        return subject, inside, False
+    print(
+        "[ImgEditor] Sin selección: objetivo «%s» está en otra persona "
+        "(componente %d, %d px); se usa a su dueña como sujeto"
+        % (target_query, best_label, best_overlap),
+        flush=True,
+    )
+    return owner_component, [owner_face], True
+
+
 def _measured_body_zone(manager, image, support, query, threshold=0.35,
                         max_ratio=0.5):
     """Objeto local que toca o cuelga del cuerpo de la persona medida.
@@ -4405,6 +4612,35 @@ def edit_described_subject(
     # v5.1633: una cara extra pequeña y pegada a la cara seleccionada puede
     # ser una detección parcial/revelada (p. ej. persona de atrás visible al
     # quitar pelo). No debe bloquear la edición de la persona seleccionada.
+    regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
+    full_body = manager.measured_full_body_exposure(instruction)
+    if _partial_force:
+        regime = dict(regime)
+        regime["direction"] = "uncover"
+        regime["intensity"] = max(float(regime.get("intensity", 0.0)), 0.9)
+        regime["body"] = True
+        full_body = False
+        print(
+            f"[ImgEditor] Disparo parcial forzado: objetivo "
+            f"«{_partial_hint_target}» con dirección uncover",
+            flush=True,
+        )
+    target_query = (manager._requested_removal_target(
+        raw_prompt, translated_prompt) or _partial_hint_target)
+    local_target_settings = selection.load_settings()["edit"].get(
+        "local_target_refinement", {})
+    if (not full_body
+            and str(regime.get("direction", "")).lower() == "uncover"
+            and target_query and subject is not None and len(people) >= 2):
+        subject, inside, switched = _resolve_named_target_owner(
+            manager, image, subject, people, inside, target_query,
+            local_target_settings)
+        if switched:
+            print(
+                "[ImgEditor] Sin selección: el objetivo nombrado se reasigna "
+                "a la persona que lo lleva; la edición se hace sobre ella",
+                flush=True,
+            )
     _faces_in_subject_list = _faces_inside(subject, people)
     _faces_in_subject = len(_faces_in_subject_list)
     if _faces_in_subject >= 2:
@@ -4471,20 +4707,6 @@ def edit_described_subject(
                     pass
             return None
 
-    regime = manager.measured_body_regime(raw_prompt, instruction, engine=engine)
-    full_body = manager.measured_full_body_exposure(instruction)
-    if _partial_force:
-        regime = dict(regime)
-        regime["direction"] = "uncover"
-        regime["intensity"] = max(float(regime.get("intensity", 0.0)), 0.9)
-        regime["body"] = True
-        full_body = False
-        print(
-            f"[ImgEditor] Disparo parcial forzado: objetivo "
-            f"«{_partial_hint_target}» con dirección uncover",
-            flush=True,
-        )
-
     clothing = None
     zone = None
     zone_label = None
@@ -4504,9 +4726,6 @@ def edit_described_subject(
     target_zone = None
     _unmeasured_state_clauses = []
     _state_union_applied = False
-    target_query = ""
-    if _partial_hint_target:
-        target_query = _partial_hint_target
     lower_body_target = False
     initial_target_zone = None
     local_target_confirmed = False
@@ -4515,8 +4734,6 @@ def edit_described_subject(
         protected_head = _head_ellipse(protected_face, target_protection.shape)
         if protected_head is not None:
             target_protection |= _head_with_hair(protected_head, subject)
-    local_target_settings = selection.load_settings()["edit"].get(
-        "local_target_refinement", {})
     # v5.1255 (2026-10-29): _requested_removal_target detecta el objeto local
     # a remover («sin zapatos», «sin gafas», …) usando el semantic analyzer
     # local (conceptos, sin hardcode de usuario). Antes la señal uncover
@@ -4524,13 +4741,18 @@ def edit_described_subject(
     # la persona, con los zapatos fuera del recorte.
     if (not full_body
             and str(regime.get("direction", "")).lower() == "uncover"):
-        target_query = (manager._requested_removal_target(
-                raw_prompt, translated_prompt) or _partial_hint_target)
         if target_query:
             print(
                 f"[ImgEditor] Sin selección: objetivo de cambio detectado: «{target_query}»",
                 flush=True,
             )
+            target_zone, local_target_confirmed, initial_target_zone, lower_body_target = \
+                _confirm_named_target_zone(
+                    manager, image, subject, target_query, inside,
+                    target_protection, local_target_settings)
+            if target_zone is not None:
+                zone = target_zone
+                zone_label = f"zona medida de «{target_query}»"
         else:
             print(
                 "[ImgEditor] Sin selección: uncover local sin objetivo nombrado "

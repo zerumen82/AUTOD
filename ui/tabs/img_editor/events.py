@@ -37,6 +37,19 @@ NOT_APPLIED_PREFIXES = (
 )
 
 
+def _engine_uses_fixed_sampling(engine_name) -> bool:
+    """Devuelve True cuando el motor bloquea el denoise (muestreo fijo)."""
+    if engine_name != "qwen_edit":
+        return False
+    try:
+        from roop.img_editor import element_selection as _selection
+        from roop.img_editor.gen_prompt_config import get_qwen_edit_model_config
+        version = _selection.load_settings().get("edit", {}).get("qwen_version", "q2")
+        return bool(get_qwen_edit_model_config(version).get("model", {}).get("fixed_sampling", False))
+    except Exception:
+        return False
+
+
 def _extract_painted_mask(editor_value, background):
     """Extract an optional alpha selection painted in Gradio's ImageEditor."""
     if not isinstance(editor_value, dict) or background is None:
@@ -185,6 +198,16 @@ def on_free_memory():
     return f"<div style='text-align:center; color:#22d3ee; padding:10px;'>{_msg}</div>"
 
 
+def on_cancel():
+    """Solicita cancelar la edición en curso de forma segura entre hilos."""
+    with state._generation_lock:
+        if state.is_generating:
+            state.cancel_requested = True
+            print("[ImgEditor] Cancelación solicitada por el usuario", flush=True)
+            return "Cancelación solicitada..."
+        return "No hay ninguna transformación activa"
+
+
 def on_generate(img_data, p_text, engine_val, denoise_val,
                 autoregressive, auto_iterations, quality_mode, enhance_tier,
                 quality_preserve_faces=True,
@@ -199,11 +222,6 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
         # las rutas medidas (sujeto descrito, apariencia, cámara).
         engine_val = "auto"
     with state._generation_lock:
-        # Verificar si se solicitó cancelar (desde el botón Cancel)
-        if state.is_generating and cancel_click:
-            state.is_generating = False
-            state.generation_started_at = None
-            return None, "Cancelado por el usuario", None
         if state.is_generating:
             _txt = "Ya hay una transformacion en proceso"
             if state.generation_started_at:
@@ -211,11 +229,13 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
             print(f"[ImgEditor] Clic rechazado: {_txt}", flush=True)
             return None, _txt, None
         state.is_generating = True
+        state.cancel_requested = False
         state.generation_started_at = time.time()
 
     def _end_generation():
         with state._generation_lock:
             state.is_generating = False
+            state.cancel_requested = False
             state.generation_started_at = None
 
     # Las validaciones tempranas también viven dentro de try: una excepción
@@ -322,7 +342,7 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
         return None, f"Error: {str(e)}", None
 
     def cancel_check():
-        return not state.is_generating
+        return (not state.is_generating) or bool(state.cancel_requested)
 
     # Barra de progreso en la propia UI: sin esto, la fase local y la espera
     # de ComfyUI no pintan NADA hasta el final y "arrancó pero trabaja en
@@ -364,6 +384,7 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
 
             print(f"[ImgEditor] Iteracion autoregresiva {i+1}/{iterations}")
 
+            best_compound_candidate = None
             best_hair_candidate = None
             attempts = 1 if selected_region_ids else RETRY_ATTEMPTS
             retry_denoise = denoise_val if denoise_val and denoise_val > 0 else None
@@ -404,9 +425,21 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                     progress_callback=_ui_progress,
                     **selection_kwargs,
                 )
+                if cancel_check() or msg == "Cancelado":
+                    return None, "Cancelado por el usuario", final_mask
                 if execution.rejection:
                     return None, execution.rejection, final_mask
                 compliance = getattr(manager, "_last_instruction_compliance", None) or {}
+                if res_img is not None and compliance.get("source") == "compound_clauses":
+                    rank = (compliance["confirmed_clauses"], compliance["applied_clauses"])
+                    if best_compound_candidate is None or rank >= best_compound_candidate[0]:
+                        best_compound_candidate = (rank, res_img, msg, mask_img, compliance)
+                    else:
+                        _, res_img, msg, mask_img, compliance = best_compound_candidate
+                        manager._last_instruction_compliance = compliance
+                elif res_img is None and best_compound_candidate is not None and not cancel_check():
+                    _, res_img, msg, mask_img, compliance = best_compound_candidate
+                    manager._last_instruction_compliance = compliance
                 hair_unmet = (res_img is not None
                               and compliance.get("source") == "hair_mask"
                               and compliance.get("compliant") is False)
@@ -458,15 +491,23 @@ def on_generate(img_data, p_text, engine_val, denoise_val,
                             flush=True,
                         )
                     elif attempt + 1 < attempts:
-                        if retry_denoise is None:
-                            retry_denoise = 0.72
+                        if _engine_uses_fixed_sampling(engine_val):
+                            print(
+                                "[ImgEditor] Verificación objetivo medido; "
+                                "reintento con una nueva muestra "
+                                "(muestreo fijo del motor; varía la semilla).",
+                                flush=True,
+                            )
                         else:
-                            retry_denoise = min(0.92, float(retry_denoise) + 0.08)
-                        print(
-                            "[ImgEditor] Verificación objetivo medido; "
-                            f"reintento con una nueva muestra (denoise={retry_denoise:.2f}).",
-                            flush=True,
-                        )
+                            if retry_denoise is None:
+                                retry_denoise = 0.72
+                            else:
+                                retry_denoise = min(0.92, float(retry_denoise) + 0.08)
+                            print(
+                                "[ImgEditor] Verificación objetivo medido; "
+                                f"reintento con una nueva muestra (denoise={retry_denoise:.2f}).",
+                                flush=True,
+                            )
                         continue
                     else:
                         print(
@@ -938,6 +979,14 @@ def wire_events(ui_comp):
             inputs=[ui_comp["input_img"]],
             outputs=[ui_comp["manual_mask_editor"]],
             queue=False, api_name=False,
+        )
+
+    if "cancel_btn" in ui_comp:
+        ui_comp["cancel_btn"].click(
+            fn=on_cancel,
+            inputs=[],
+            outputs=[ui_comp["status"]],
+            queue=False,
         )
 
     ui_comp["bt_open_folder"].click(

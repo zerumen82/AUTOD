@@ -44,6 +44,48 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
    activación 80→60 en config, medido 0,898→0,031). Siguiente revisión
    pedida: logs de las últimas ediciones y granulado de FaceSwap.
 
+## 2026-12-29 - v5.1645
+
+v5.1645: cierre de versión y commit/push de v5.1641–v5.1644 (sin cambios
+de procesamiento). Sigue pendiente el PASS visual real en UI reiniciada.
+
+## 2026-12-29 - v5.1644
+
+v5.1644: la sesión real `ui_start_20261229_014011.log` («sin zapatos y sin
+pantalones», v5.1642) marcó ambas cláusulas «aplicada pero NO confirmada»
+aunque la verificación global por piel ya decía «considera el objetivo
+eliminado» (72 % y 91 %). El aviso local de residual quedaba en la nota y
+el compuesto reintentaba entero; el segundo intento perdió los pantalones
+y `edit_1798505866.png` guardó el pantalón puesto (`edit_1798535201.png`
+de una corrida posterior sí quita ambos). Además el dueño del objetivo no
+se reasignaba: la medida cruda veía un resto sobre el sujeto y la
+localizada caía entera sobre la otra persona (373.260 → 0 px). Ahora
+`_measure_named_target_zone` comparte la medida final entre confirmación y
+reasignación, y el veredicto global `skin_accepted`/`clean` retira el aviso
+local superado. Probe nuevo 12/12, target-zone 8/8, shoes 4/4, compuestos
+PASS, optimizaciones 10/10, Ruff y py_compile PASS. **Pendiente PASS visual
+y render real** (no se reinició UI ni ComfyUI); el dueño se verificó con
+CLIPSeg real sobre `edit_1798535201.png` (reasigna a la dueña, 1 cara).
+
+## 2026-12-28 - v5.1641
+
+v5.1641: la zona de un objetivo nombrado puede ser de otra persona y la ruta
+antes descartaba el objetivo entero editando al sujeto equivocado. Medido en
+la foto de dos mujeres: «shoes» 154.687 px en la persona izquierda (4.349.689
+px, cara izquierda) mientras la silueta «The woman» era la derecha (3.416.063
+px, 284 px de solape). La ruta caía a la zona de instrucción (674.279 px,
+piernas incluidas) y guardaba un resultado que editaba a la derecha y dejaba
+los zapatos. Ahora `_confirm_named_target_zone` mide primero el objetivo a
+foto completa y `_resolve_named_target_owner` reasigna el sujeto al componente
+de «persona» que lo contiene. Medido: sujeto nuevo 4.349.689 px (1 cara),
+zona 257.423 px confirmada (solape con el objetivo 146.788 px). Probe nuevo
+`probe_editor_named_target_owner_20261228.py` 7/7 (CLIPSeg CPU, sin generar).
+Probes rápidos target-zone 8/8 y shoes-residual 4/4; barefoot 30/33 antes y
+después (3 fallos preexistentes del stub). Pendiente: render real/PASS visual
+(ComfyUI no estaba activo en este turno y no se reinició la UI); no se
+declara resuelto visualmente. El reasignamiento exige 2+ personas y objetivo
+nombrado.
+
 ## Estado vigente 2026-12-15 - v5.1583
 
 v5.1583: composición por cláusulas para cualquier tipo de edición sin
