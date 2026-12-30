@@ -44,6 +44,88 @@ cu130 de ComfyUI no es un error; cero errores CUDA medidos).
    activación 80→60 en config, medido 0,898→0,031). Siguiente revisión
    pedida: logs de las últimas ediciones y granulado de FaceSwap.
 
+## 2026-12-29 - v5.1648
+
+v5.1648: Image Editor — revisión de `logs/ui_start_20261229_170609.log`.
+(1) «remove/quitar/quitarse/poner» fuera de las anclas de `attribute_body`,
+`attribute_uncover` y `body_exposure_local`: «remove the boy», «remove the
+boy's shadows», «remove the spoon/car/lamp», «quita al hombre» → body 0 y
+structural remove; «sin blusa», «sin zapatos», «sin medias», «quitar la
+ropa», «remove her clothes», «desnuda» siguen body>0 uncover. (2) Si CLIPSeg
+no mide el objetivo compuesto, `_build_object_removal_mask` prueba las
+palabras de contenido en orden inverso y usa esa consulta en refine y
+oclusión; «boy's shadows» → «boy» 10.4 %, máscara 12.5 % (antes 0.6 %).
+(3) `qwen_edit` entra en la rama «Structural remove → Flux Fill inpaint»:
+la retirada se ejecuta en Flux Fill con máscara (`grow_mask_by=48`, prompt
+local «Remove the … completely») en vez de Qwen sin máscara (residual 22–23 %).
+Probe nuevo `probe_editor_remove_person_qwen_fluxfill_20261229.py` PASS;
+skin-color 19/19, global-skin 12/12, target-zone 8/8, shoes 4/4, partial
+PASS, remove-skip-focal 5/5, py_compile/Ruff/git diff --check PASS.
+Pendiente: PASS visual real reiniciando app y ComfyUI; sin commit/push.
+
+## 2026-12-29 - v5.1647
+
+v5.1647: Image Editor — revisión de `logs/ui_start_20261229_144022.log`.
+(1) Reconciliación local por piel: `_local_skin_accepted` nunca se activaba
+en la rama de fallo de `_vision_zone_pass`; «sin medias» gastaba un reintento
+(~50 s) con piel 32 %→57 % entregada 57 %. Ahora consulta
+`_skin_passes_strongly()` (helper puro `_skin_shares_pass_strongly`, umbrales
+de config) y no deja `TARGET_RESIDUAL_FAIL`; la global sigue después.
+(2) «la piel debe ser de color natural»: «skin»/«piel» estaban en las anclas
+de cuerpo/retirada/edad y daban BodyTransform=0.25/uncover; salen de esas
+anclas (siguen en `attribute_skin`) y `attribute_recolor` acepta «colour».
+Medido: body 0.019/0.000, dir change; zapatos/desnuda/bare/camiseta siguen
+uncover. (3) CLIPSeg: caché acotada de 8 máscaras por prompt+imagen (PNG en
+memoria); misma foto+consulta = 1 inferencia. Probe nuevo
+`probe_editor_skin_color_local_20261229.py` 19/19; global-skin 12/12,
+target-zone 8/8, shoes 4/4, partial PASS, focal PASS, optimizaciones 10/10;
+mixed-direction 12/16 igual que antes (4 fallos preexistentes). Sin render
+real ni PASS visual. Sigue abierto «quita el tatuaje»→body/uncover.
+
+## 2026-12-29 - v5.1646
+
+v5.1646: FaceSwap — el render real 16:28–16:40 (`process_20261229_162819.log`)
+midió 0,7–0,8 FPS (ETA ~135 min) con GPU 1–10 % (picos 40–56 %), CPU
+50–100 %, RAM libre 2–4 GB y VRAM 7,5–7,9 GB de 8 GB. Se añadió medida
+por etapa (`[PERF]` cada 100 frames: detección, swap, escritura AVI,
+total), cancelación revisada en el bucle con borrado del `.temp.avi` en
+`finally`, y aviso de batch honesto (1 worker secuencial). `py_compile`,
+Ruff y `probe_batch_cancel_contract.py` PASS. Pendiente: verificar
+`[PERF]` y la limpieza en un render real (UI no reiniciada); el salto de
+detección cada N frames no se aplicó (riesgo de calidad, esperar medida).
+El render se detuvo en el frame 549 y dejó `output/…temp.avi` (247 MB)
+sin borrar; no se eliminó desde aquí.
+
+**Revisión de logs del Image Editor (sesión 14:40, `logs/ui_start_20261229_144022.log`):**
+1. «el hombre debe ser calvo» (14:48): OK; pelo 32,6 %→0 %, verificación
+   medida cumple, VLM positivo, guardado `edit_1798552089.png`.
+2. «la mujer debe ir sin zapatos» (14:53): «Medición local ambigua: se
+   conserva el objetivo original»; «Máscara VACÍA para 'person'»; luego
+   «Verificación del objetivo: «shoes» sigue medido en la foto (persona
+   unida a la zona medida); cumplimiento visual no verificado» → reintento.
+   El objetivo se unió a toda la silueta (548.639 px) y sigue sin
+   confirmación visual.
+3. «la mujer debe ir sin medias en las piernas» (15:10): el motor sí quitó
+   las medias (piel en la zona 32 %→57 %), pero la nota dice «sigue medido
+   en la zona (76 %): el motor no lo quitó», lanza un reintento (+~50 s) y
+   luego otro componente; al final guarda porque la reconciliación por piel
+   (69 % vs 28 %) lo considera eliminado. Mismo patrón que v5.1644: la nota
+   local «el motor no lo quitó» sigue provocando reintentos caros aunque
+   la medida de piel ya acepte.
+4. «la piel debe ser de color natural» (15:17): se descarta con «Cambio
+   corporal sin selección: el marco no se reinterpreta; se conserva la
+   foto» y «Sin cambios medidos; no se guarda una copia idéntica». El
+   analizador dio BodyTransform=0.25/Appearance=0.00 y la ruta de cuerpo
+   sin selección lo bloqueó: petición de color/tinte sin efecto.
+5. Velocidad/recursos: CLIPSeg recalcula la misma máscara 5–6 veces por
+   intento («cobertura=12.7%» repetido); el modelo se descarga y recarga
+   de VRAM entre pasadas («Modelo descargado de VRAM»); cada intento
+   residual cuesta ~49 s.
+Siguientes arreglos editados (no hechos): unificar la nota local con la
+medida final de piel también aquí para no reintentar tras aceptar; no
+bloquear «color/tinte de piel» en la rama de cuerpo sin selección;
+caché de máscara CLIPSeg por prompt+imagen en el mismo intento.
+
 ## 2026-12-29 - v5.1645
 
 v5.1645: cierre de versión y commit/push de v5.1641–v5.1644 (sin cambios

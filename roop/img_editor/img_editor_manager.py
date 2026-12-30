@@ -10174,26 +10174,54 @@ class ImgEditorManager:
             masker = self._get_clipseg_masker()
             if masker is None:
                 return None
-            mask_img = masker.generate_mask(image, str(target).strip())
+            from roop.img_editor.element_selection import load_settings
+            settings = load_settings()["segmenter"]
+            target_text = str(target).strip()
+            candidates = [target_text]
+            from roop.img_editor.nlp.semantic_analyzer import LightLocalIntentAnalyzer
+            stop = LightLocalIntentAnalyzer._STOPWORDS
+            for word in reversed(re.findall(r"[A-Za-zÀ-ÿ0-9']+", target_text)):
+                word = re.sub(r"'s$", "", word, flags=re.I).strip("'")
+                if (len(word) >= 3 and word.lower() not in stop
+                        and word not in candidates):
+                    candidates.append(word)
+            mask_img = None
+            measured_query = target_text
+            for query in candidates:
+                candidate = masker.generate_mask(image, query)
+                if candidate is None:
+                    continue
+                candidate = candidate.convert("L")
+                if candidate.size != image.size:
+                    candidate = candidate.resize(
+                        image.size, Image.Resampling.NEAREST,
+                    )
+                cov = self._mask_coverage(candidate)
+                if settings["min_coverage"] <= cov <= settings["max_coverage"]:
+                    mask_img = candidate
+                    measured_query = query
+                    if query != target_text:
+                        print(
+                            f"[ImgEditor] Objetivo {target_text!r} medido con "
+                            f"su componente {query!r} (cov={cov:.1%})",
+                            flush=True,
+                        )
+                    break
             if mask_img is None:
                 return None
-            mask_img = mask_img.convert("L")
-            if mask_img.size != image.size:
-                mask_img = mask_img.resize(image.size, Image.Resampling.NEAREST)
             from roop.img_editor.object_grounding import refine_target_mask
             mask_img = refine_target_mask(
-                image, mask_img, str(target).strip(), masker,
+                image, mask_img, measured_query, masker,
                 load_settings()["edit"]["removal_grounding"],
             )
             from roop.img_editor.object_grounding import target_occlusion
             protected = target_occlusion(
-                image, mask_img, str(target).strip(), masker,
+                image, mask_img, measured_query, masker,
                 load_settings()["edit"]["removal_occlusion"], faces,
             )
             if protected is not None:
                 mask_img = Image.fromarray(np.where(np.asarray(protected)>=128,
                     0,np.asarray(mask_img)).astype(np.uint8),"L")
-            settings = load_settings()["segmenter"]
             coverage = self._mask_coverage(mask_img)
             if settings["min_coverage"] <= coverage <= settings["max_coverage"]:
                 print(
@@ -11408,9 +11436,10 @@ class ImgEditorManager:
                         _note_reports_residual_failure,
                     )
                     residual = _note_reports_residual_failure(out_note)
+                    nearby = (getattr(self, "_last_instruction_compliance", {}) or {}).get("nearby_target_residual")
                     left = self._measured_removal_left(img, out_img, prompt_raw, prompt, out_mask)
                     verdict = getattr(self, "_last_removal_verdict", "unmeasured")
-                    if residual and not left and verdict in ("clean", "skin_accepted"):
+                    if residual and not left and not nearby and verdict in ("clean", "skin_accepted"):
                         # v5.1644 - la verificación final ya contestó que el
                         # objetivo se eliminó (sin residuo medido o con piel
                         # resultado de la edición). El aviso local de residual
@@ -11419,7 +11448,7 @@ class ImgEditorManager:
                         # perder las demás cláusulas.
                         residual = False
                         out_note = _supersede_residual_note(out_note, verdict)
-                    if residual or left:
+                    if residual or left or nearby:
                         self._last_instruction_compliance = {
                             "compliant": False, "source": "described_subject",
                             "detail": "resultado local conservado; cumplimiento visual no confirmado",
@@ -15243,7 +15272,7 @@ class ImgEditorManager:
                 version = None
                 flux_structural_override = False
 
-                if use_flux_structural_inpaint and engine in ("longcat", "imagine", "longcat_full", "kontext", "klein", "klein_base", "klein_9b"):
+                if use_flux_structural_inpaint and engine in ("longcat", "imagine", "longcat_full", "kontext", "klein", "klein_base", "klein_9b", "qwen_edit"):
                     from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
                     from roop.img_editor.icedit_comfy_client import ICEditComfyClient
                     if self.flux_dev_abl_client is None:
@@ -15269,6 +15298,16 @@ class ImgEditorManager:
                         version = get_kontext_model_config()["model_file"]
                     else:
                         flux_structural_override = True
+                        if engine == "qwen_edit":
+                            # El motor Qwen no tiene workflow de inpaint con
+                            # máscara: la retirada medida se ejecuta en Flux
+                            # Fill (máscara + prompt) igual que con Kontext.
+                            engine = "kontext"
+                            print(
+                                "[ImgEditor] Structural remove: Qwen seleccionado "
+                                "→ Flux Fill inpaint con la máscara medida",
+                                flush=True,
+                            )
                 elif engine in ("longcat", "imagine"):
                     from roop.img_editor.flux_edit_comfy_client import get_flux_edit_comfy_client
                     if self.flux_klein_client is None:
@@ -15854,6 +15893,15 @@ class ImgEditorManager:
                             gen_params["mask_image"] = final_mask
                             gen_params["num_inference_steps"] = max(26, params["num_inference_steps"])
                             gen_params["guidance_scale"] = 1.0
+                            _flux_target = (
+                                self._extract_removal_target(prompt)
+                                or self._extract_removal_target(prompt_raw)
+                            )
+                            if _flux_target:
+                                gen_params["prompt"] = self._compose_local_target_prompt(
+                                    prompt, _flux_target, lower_body=False,
+                                    body_transform=False,
+                                )
                         elif high_structural and engine in ("longcat", "imagine", "longcat_full", "kontext"):
                             if structural_inpaint and structural_bias == "remove":
                                 gen_params["grow_mask_by"] = 40

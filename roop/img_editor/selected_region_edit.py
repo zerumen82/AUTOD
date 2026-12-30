@@ -878,6 +878,18 @@ def _residual_skin_shares(manager, before, after, zone, query):
     return after_share, before_share
 
 
+def _skin_shares_pass_strongly(before_share, after_share, delivered_share):
+    """Criterio local de reconciliación por piel (mismo de v5.1563).
+
+    v5.1647 — extraído para probarlo sin montar la pasada completa. Exige
+    piel efectiva (mínimo entre parche y zona entregada) ≥ 55 % y mejora
+    ≥ 10 puntos sobre la partida: una prenda de color piel no se da por
+    retirada sin cambio.
+    """
+    effective = min(float(after_share), float(delivered_share))
+    return effective >= 0.55 and effective >= float(before_share) + 0.10
+
+
 def _residual_skin_accepts(manager, before, after, zone, query, settings=None):
     """(acepta, piel_después, piel_antes) de la reconciliación por piel.
 
@@ -2278,12 +2290,13 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
         if shares is None:
             return False
         _before_share, _after_share, _delivered_share = shares
-        _effective = min(_after_share, _delivered_share)
         # v5.1563 — esta ayuda solo veta residuales fallidos (objetivo,
         # global y ropa): exige mayoría Y mejora sobre la partida. La
         # verificación de estado de piel conserva su criterio propio
         # (efectiva ≥55% o ≥antes+10pp, abajo).
-        return _effective >= 0.55 and _effective >= _before_share + 0.10
+        return _skin_shares_pass_strongly(
+            _before_share, _after_share, _delivered_share,
+        )
 
     if target_query:
         # v5.1285 — «no cambia bien ropa» no se veía en ninguna parte: el guard
@@ -2321,6 +2334,19 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                     flush=True,
                 )
             _local_skin_accepted = False
+            if _failed and not partial_removal:
+                # v5.1647 — la reconciliación por piel local estaba definida
+                # (`_skin_passes_strongly`) pero nunca se consultaba aquí: el
+                # residual segmentado marcaba fallo y gastaba un reintento
+                # (~50 s) aunque la piel medida ya mostrara el objetivo
+                # retirado (log real 2026-12-29: medias 32%→57%, entregada
+                # 57%). Mismo criterio de config que la verificación global;
+                # la comprobación global de más abajo sigue decidiendo si el
+                # objetivo permanece fuera de la zona.
+                try:
+                    _local_skin_accepted = bool(_skin_passes_strongly())
+                except Exception:
+                    _local_skin_accepted = False
             if _failed:
                 # Diagnóstico genérico (no decide): medir piel solo como señal
                 # informativa, sin aceptar por piel (el usuario puede pedir
@@ -2335,21 +2361,33 @@ def _vision_zone_pass(manager, client, image, zone, support, prompt,
                         )
                 except Exception:
                     pass
-                if partial_removal and _partial is not None:
+                if _local_skin_accepted and _shares_now is not None:
+                    print(
+                        f"[ImgEditor] Verificación del objetivo: «{target_query}» "
+                        f"sigue segmentado ({residual} px, {100.0 * ratio:.0f} % "
+                        f"de lo medido antes) pero la piel entregada "
+                        f"({_shares_now[2]:.0%}, antes {_shares_now[0]:.0%}) "
+                        "cumple los umbrales de config: la reconciliación por "
+                        "piel considera el objetivo eliminado (sin reintento local)",
+                        flush=True,
+                    )
+                elif partial_removal and _partial is not None:
                     message = (
                         f"retirada parcial fuera de banda: «{target_query}» "
                         f"{_partial[1]}→{_partial[2]} px "
                         f"({_partial[3]:.0%} residual, "
                         f"{_partial[4]:.0%} reducción)"
                     )
+                    print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                    note = f"{note} | {message}" if note else message
                 else:
                     message = (
                         f"el objetivo «{target_query}» sigue medido en la zona "
                         f"({residual} px, {100.0 * ratio:.0f} % de lo medido antes): "
                         f"{TARGET_RESIDUAL_FAIL}{_skin_diag}"
                     )
-                print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
-                note = f"{note} | {message}" if note else message
+                    print(f"[ImgEditor] Verificación del objetivo: {message}", flush=True)
+                    note = f"{note} | {message}" if note else message
             else:
                 print(
                     f"[ImgEditor] Verificación del objetivo: «{target_query}» "
@@ -3432,17 +3470,14 @@ def _resolve_named_target_owner(manager, image, subject, people, inside,
     if best_label is None or best_overlap < 400:
         return subject, inside, False
     owner_component = labels == best_label
-    owner_face = None
-    for face in people:
-        try:
-            x1, y1, x2, y2 = [float(value) for value in face.bbox]
-        except Exception:
-            continue
-        cx, cy = int(round((x1 + x2) / 2)), int(round((y1 + y2) / 2))
-        if 0 <= cy < owner_component.shape[0] and 0 <= cx < owner_component.shape[1] \
-                and owner_component[cy, cx]:
-            owner_face = face
-            break
+    component_faces = _faces_inside(owner_component, people)
+    if len(component_faces) > 1:
+        # A merged person segment cannot disambiguate by detector order.
+        if len(inside) != 1 or not any(face is inside[0] for face in component_faces):
+            return subject, inside, False
+        owner_face = inside[0]
+    else:
+        owner_face = next(iter(component_faces), None)
     if owner_face is None:
         ys, xs = np.nonzero(target_arr)
         if ys.size == 0:
@@ -4641,6 +4676,7 @@ def edit_described_subject(
                 "a la persona que lo lleva; la edición se hace sobre ella",
                 flush=True,
             )
+    confirmed_multi_target = None
     _faces_in_subject_list = _faces_inside(subject, people)
     _faces_in_subject = len(_faces_in_subject_list)
     if _faces_in_subject >= 2:
@@ -4689,7 +4725,40 @@ def edit_described_subject(
                         continue
                     _filtered.append(_face)
                 _effective_faces = _filtered
-        if len(_effective_faces) >= 2 and not _partial_force:
+        if (len(_effective_faces) >= 2 and not _partial_force and target_query
+                and not full_body and len(inside) == 1
+                and str(regime.get("direction", "")).lower() == "uncover"):
+            protected = np.zeros_like(subject, dtype=bool)
+            for face in people:
+                head = _head_ellipse(face, protected.shape)
+                if head is not None:
+                    protected |= _head_with_hair(head, subject)
+            measured = _confirm_named_target_zone(
+                manager, image, subject, target_query, inside, protected, local_target_settings)
+            if measured[0] is not None and measured[1]:
+                # In a merged silhouette, independently ground the object with its
+                # named subject. A generic object mask may include another person's item.
+                masker = manager._get_clipseg_masker()
+                joint = masker.probability(image, f"{query}'s {target_query}") if masker else None
+                if joint is not None:
+                    joint_mask = np.asarray(joint) >= local_target_settings["probability_threshold"]
+                    parts = _split_zone_components(measured[0])
+                    # The joint measurement can occupy less than the generic
+                    # object's refined mask. Verify recall in both directions.
+                    margin = _target_write_margin_px(measured[0], {
+                        "target_write_margin_fraction": local_target_settings["write_margin_fraction"]})
+                    footprint = _dilate(measured[0], margin) & ~protected
+                    supported = (joint_mask.any()
+                                 and np.count_nonzero(footprint & joint_mask) >=
+                                 joint_mask.sum() * local_target_settings["min_candidate_anchor"]
+                                 and all(np.count_nonzero(part & joint_mask) >=
+                                         part.sum() * local_target_settings["min_seed_retention"]
+                                         for part in parts))
+                    if supported:
+                        confirmed_multi_target = measured
+                if confirmed_multi_target is None:
+                    return kept("la zona del objetivo se comparte entre personas y su dueño no está confirmado")
+        if len(_effective_faces) >= 2 and not _partial_force and confirmed_multi_target is None:
             print(
                 "[ImgEditor] Sin selección: el sujeto medido contiene "
                 f"{len(_effective_faces)} caras; esta ruta de un solo pase no "
@@ -4710,7 +4779,7 @@ def edit_described_subject(
     clothing = None
     zone = None
     zone_label = None
-    if not full_body:
+    if not full_body and confirmed_multi_target is None:
         clothing = _measured_clothing_zone(manager, image, subject, None)
         # v5.1247 — mismo criterio de la ruta de selección: cuando el
         # vocabulario no mide hasta dónde llega el «quitar», decide la foto.
@@ -4747,7 +4816,7 @@ def edit_described_subject(
                 flush=True,
             )
             target_zone, local_target_confirmed, initial_target_zone, lower_body_target = \
-                _confirm_named_target_zone(
+                confirmed_multi_target or _confirm_named_target_zone(
                     manager, image, subject, target_query, inside,
                     target_protection, local_target_settings)
             if target_zone is not None:
@@ -5364,7 +5433,7 @@ def edit_described_subject(
             settings["target_write_margin_fraction"] = local_target_settings["write_margin_fraction"]
             if local_target_settings["group_small_components"]:
                 settings["component_split_min_native_side"] = int(settings["minimum_reference_side"])
-            print("[ImgEditor] Objetivo local confirmado: contexto ampliado y referencia original", flush=True)
+            print("[ImgEditor] Objetivo local confirmado: contexto ampliado", flush=True)
         # denoise=1.0 (full noise within mask): CLIPSeg residual 567px vs 24022px at
         # 0.95 — the 5% preserved latent at 0.95 keeps fabric structure. The "tono
         # de piel oscuro" documented for 1.0 was caused by ±40 harmonization (now ±30).
@@ -5385,7 +5454,10 @@ def edit_described_subject(
             vision_recipe["guidance"] = float(model_recipe["cfg"])
             if engine == "qwen_edit":
                 vision_recipe["denoise"] = float(model_recipe["denoise"])
-                vision_recipe["regional_reference"] = model_recipe["regional_reference"]
+                vision_recipe["regional_reference"] = (
+                    "crop" if confirmed_multi_target is not None and not _partial_removal
+                    else model_recipe["regional_reference"]
+                )
                 vision_recipe["regional_finish"] = model_recipe["regional_finish"]
                 vision_recipe["source_prompt"] = instruction
         if _partial_removal:
@@ -5525,8 +5597,8 @@ def edit_described_subject(
                     check_clothing_residual=_check_clothing,
                     check_state_skin=_check_state_skin,
                     partial_removal=_partial_removal,
-                    auto_cover=not (local_target_confirmed and local_target_settings[
-                        "preserve_original_reference"]),
+                    auto_cover=(confirmed_multi_target is not None and not _partial_removal)
+                    or not (local_target_confirmed and local_target_settings["preserve_original_reference"]),
                     protected_mask=target_protection if local_target_confirmed or engine == "qwen_edit" else None,
                     subject_query=query,
                     restore_background=local_target_confirmed and local_target_settings["restore_background"],
@@ -5927,8 +5999,17 @@ def edit_described_subject(
         result = Image.composite(
             result.convert("RGB").resize(image.size, Image.Resampling.LANCZOS), image, effective,
         )
+    nearby_residual = False
+    if confirmed_multi_target is not None and engine == "qwen_edit" and not _partial_removal:
+        from roop.img_editor.object_grounding import nearby_target_residual
+        nearby_residual = nearby_target_residual(
+            image, result, effective, target_query, query, manager._get_clipseg_masker(),
+            settings["removal_grounding"], local_target_settings)
+        if nearby_residual:
+            note = f"{note} | Se sigue midiendo «{target_query}» fuera de la zona editada; comprueba a quién pertenece."
     manager._last_instruction_compliance = {
-        "compliant": None, "source": "described_subject",
+        "compliant": False if nearby_residual else None, "source": "described_subject",
+        "nearby_target_residual": nearby_residual,
         "note": f"{zone_label}; el resto de la foto se conserva",
         "local_target_confirmed": local_target_confirmed,
     }

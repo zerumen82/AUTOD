@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import hashlib
+import io
 import os
+from collections import OrderedDict
 import torch
 import numpy as np
 from PIL import Image
@@ -33,6 +36,12 @@ class CLIPSegMasker:
         self.backbone_path = backbone_path
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self._initialized = False
+        # v5.1647 — caché acotada de máscaras por (prompt, umbral, imagen):
+        # la misma foto y la misma consulta se medían 5-6 veces por intento
+        # (verificación antes/después, componentes, reconciliación por piel).
+        # Guarda PNG en memoria (comprimido) y se vacía al superar el tope.
+        self._mask_cache = OrderedDict()
+        self._mask_cache_max = 8
 
     def initialize(self) -> Tuple[bool, str]:
         if self._initialized:
@@ -153,6 +162,19 @@ class CLIPSegMasker:
         Genera una máscara binaria para el prompt dado.
         """
         image = self._as_image(image)
+        _cache_key = None
+        try:
+            _cache_key = (
+                prompt, float(threshold), image.width, image.height,
+                hashlib.blake2b(image.tobytes(), digest_size=16).digest(),
+            )
+            _cached = self._mask_cache.get(_cache_key)
+            if _cached is not None:
+                self._mask_cache.move_to_end(_cache_key)
+                print(f"[CLIPSeg] Máscara cacheada para '{prompt}': cobertura={_cached[1]:.1%}", flush=True)
+                return Image.open(io.BytesIO(_cached[0])).convert("L")
+        except Exception:
+            _cache_key = None
         try:
             mask_img = self.probability(image, prompt)
             if mask_img is None:
@@ -176,7 +198,17 @@ class CLIPSegMasker:
             # Suavizar máscara (opcional pero recomendado para inpaint)
             binary_mask = cv2.GaussianBlur(binary_mask, (5, 5), 0)
 
-            return Image.fromarray(binary_mask).convert("L")
+            mask_out = Image.fromarray(binary_mask).convert("L")
+            if _cache_key is not None:
+                try:
+                    buf = io.BytesIO()
+                    mask_out.save(buf, format="PNG", optimize=False)
+                    self._mask_cache[_cache_key] = (buf.getvalue(), cov)
+                    while len(self._mask_cache) > self._mask_cache_max:
+                        self._mask_cache.popitem(last=False)
+                except Exception:
+                    pass
+            return mask_out
 
         except Exception as e:
             print(f"[CLIPSeg] Error generando máscara: {e}")

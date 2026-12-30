@@ -456,7 +456,7 @@ def build_enhance_ui():
         # ---------- Exportación ----------
         gr.Markdown("Exportación", elem_classes=["enhance-section"])
         with gr.Row():
-            clean_output_dir = gr.Checkbox(label="Limpiar carpeta destino antes de guardar", value=True)
+            clean_output_dir = gr.Checkbox(label="Limpiar resultados anteriores de esta sesión tras completar el lote", value=False)
             apply_filters_to_filename = gr.Checkbox(label="Filtros en el nombre del archivo", value=bool(config.get("export", {}).get("add_applied_filters_to_filename", True)))
         result_summary = gr.Markdown("", elem_classes=["enhance-summary"])
         status_msg = gr.HTML("<div class='enhance-status'>Listo para importar y ajustar.</div>")

@@ -530,7 +530,20 @@ class AnimateManager:
                         return None, "No se pudieron unir los bloques con audio; se conservan los bloques generados"
                 if cancel_check and cancel_check():
                     return None, "Animación cancelada"
-                return output_path, f"OK ({time.time() - t0:.0f}s, {chunks} bloque(s), vídeo + audio nativo LTX-2)"
+                note = ""
+                if face_stabilize:
+                    self._emit_progress(progress_callback, "Estabilizando rostro...")
+                    try:
+                        stable = self.apply_face_stabilize(output_path, image, preserve_audio=True,
+                                                           cancel_check=cancel_check)
+                    except Exception as exc:
+                        print(f"[Stabilize] Se conserva la animación original: {exc}")
+                        stable = output_path
+                    if cancel_check and cancel_check():
+                        return None, "Animación cancelada"
+                    note = ", rostro estabilizado" if stable != output_path else ", estabilización no aplicada"
+                    output_path = stable
+                return output_path, f"OK ({time.time() - t0:.0f}s, {chunks} bloque(s), vídeo + audio nativo LTX-2{note})"
             except Exception as exc:
                 return None, f"Error LTX-2: {exc}"
 
@@ -625,95 +638,82 @@ class AnimateManager:
             return None, f"Error: {str(e)}"
 
     def _init_face_tools(self):
-        if self.face_analyzer is not None:
+        if self.face_analyzer is not None and self.face_swapper is not None and self.face_swapper.model is not None:
             return True
         try:
-            from insightface.app import FaceAnalysis
+            from roop.face_util import get_face_analyser
             from roop.processors.FaceSwap import FaceSwap
-            self.face_analyzer = FaceAnalysis(allowed_modules=['detection', 'recognition'])
             import torch
-            ctx = 0 if torch.cuda.is_available() else -1
-            self.face_analyzer.prepare(ctx_id=ctx, det_size=(1024, 1024))
+            self.face_analyzer = get_face_analyser()
             self.face_swapper = FaceSwap()
-            base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-            model_256 = os.path.join(base_dir, 'models', 'inswapper_256.onnx')
-            model_128 = os.path.join(base_dir, 'models', 'inswapper_128.onnx')
-            model_path = model_256 if os.path.exists(model_256) else model_128
-            self.face_swapper.Initialize({'devicename': 'cuda' if torch.cuda.is_available() else 'cpu',
-                                          'model': model_path})
-            return True
+            self.face_swapper.Initialize({'devicename': 'cuda' if torch.cuda.is_available() else 'cpu'})
+            return self.face_analyzer is not None and self.face_swapper.model is not None
         except Exception as e:
             print(f"[AnimateManager] Face init: {e}")
             return False
 
-    def apply_face_stabilize(self, video_path, original_image):
+    def apply_face_stabilize(self, video_path, original_image, preserve_audio=False, cancel_check=None):
+        from roop.faceswap_config import get_faceswap_config
+        from roop.utils import get_ffmpeg_path
+
         if not self._init_face_tools():
             return video_path
-
-        print("[AnimateManager] Stabilizing faces...")
-        cap = cv2.VideoCapture(video_path)
-        fps = cap.get(cv2.CAP_PROP_FPS)
-        w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-
-        out_path = video_path.replace(".mp4", "_stab.mp4")
-        writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
-
-        orig_cv = cv2.cvtColor(np.array(original_image), cv2.COLOR_RGB2BGR)
-        source_faces = self.face_analyzer.get(orig_cv)
+        source_faces = self.face_analyzer.get(cv2.cvtColor(np.array(original_image), cv2.COLOR_RGB2BGR))
         if not source_faces:
-            cap.release()
-            writer.release()
             return video_path
-        source_face = max(source_faces, key=lambda f: (f.bbox[2]-f.bbox[0])*(f.bbox[3]-f.bbox[1]))
-
-        frame_count = 0
-        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        while True:
-            ret, frame = cap.read()
-            if not ret:
-                break
-            frame_count += 1
-            if frame_count % 10 == 0:
-                print(f"[Stabilize] {frame_count}/{total}", end="\r")
-            target_faces = self.face_analyzer.get(frame)
-            if target_faces:
-                target_face = max(target_faces, key=lambda f: (f.bbox[2]-f.bbox[0])*(f.bbox[3]-f.bbox[1]))
-                old_blend = roop.globals.blend_ratio
-                roop.globals.blend_ratio = 1.0
-                res = self.face_swapper.Run(source_face, target_face, frame, paste_back=True)
-                roop.globals.blend_ratio = old_blend
-                if res is not None:
-                    frame = res
-            writer.write(frame)
-
-        cap.release()
-        writer.release()
-        print(f"\n[Stabilize] Done. {frame_count} frames")
-        # Transcodificar a H.264 para que el vídeo se reproduzca en el navegador/UI
-        try:
-            from roop.utils import get_ffmpeg_path
-            ffmpeg = get_ffmpeg_path()
-            final_path = out_path.replace("_stab.mp4", "_stab_h264.mp4")
-            cmd = [ffmpeg, "-hide_banner", "-y", "-i", out_path,
-                   "-c:v", "libx264", "-preset", "fast", "-crf", "18",
-                   "-pix_fmt", "yuv420p", "-movflags", "+faststart", final_path]
-            import subprocess
-            run_kwargs = {"capture_output": True, "text": True, "timeout": 600}
-            if os.name == "nt":
-                run_kwargs["creationflags"] = 0x08000000
-                si = subprocess.STARTUPINFO(); si.dwFlags |= subprocess.STARTF_USESHOWWINDOW; si.wShowWindow = 0
-                run_kwargs["startupinfo"] = si
-            r = subprocess.run(cmd, **run_kwargs)
-            if r.returncode == 0 and os.path.exists(final_path) and os.path.getsize(final_path) > 0:
-                try:
-                    os.remove(out_path)
-                except OSError:
-                    pass
-                return final_path
-        except Exception as e:
-            print(f"[Stabilize] Transcode ffmpeg falló, se conserva mp4v: {e}")
-        return out_path
+        source = max(source_faces, key=lambda f: (f.bbox[2]-f.bbox[0])*(f.bbox[3]-f.bbox[1]))
+        threshold = float(get_faceswap_config()["source_identity_similarity_threshold"])
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(video_path))) as work:
+            silent = os.path.join(work, "frames.mp4")
+            cap = cv2.VideoCapture(video_path)
+            writer = None
+            changed = 0
+            written = 0
+            try:
+                if not cap.isOpened():
+                    return video_path
+                total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+                fps = cap.get(cv2.CAP_PROP_FPS)
+                size = tuple(int(cap.get(prop)) for prop in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT))
+                writer = cv2.VideoWriter(silent, cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
+                if not writer.isOpened():
+                    return video_path
+                while not (cancel_check and cancel_check()):
+                    ok, frame = cap.read()
+                    if not ok:
+                        break
+                    faces = self.face_analyzer.get(frame)
+                    if faces:
+                        scores = [float(np.dot(source.normed_embedding, face.normed_embedding)) for face in faces]
+                        best = int(np.argmax(scores))
+                        if scores[best] >= threshold:
+                            swapped = self.face_swapper.Run(source, faces[best], frame, paste_back=True)
+                            if swapped is not None and not np.array_equal(swapped, frame):
+                                frame = swapped
+                                changed += 1
+                    writer.write(frame)
+                    written += 1
+            finally:
+                cap.release()
+                if writer is not None:
+                    writer.release()
+            if not changed or (total > 0 and written != total) or (cancel_check and cancel_check()):
+                return video_path
+            muxed = os.path.join(work, "result.mp4")
+            cmd = [get_ffmpeg_path(), "-hide_banner", "-y", "-i", silent, "-i", video_path,
+                   "-map", "0:v:0", "-map", "1:a:0" if preserve_audio else "1:a:0?",
+                   "-c:a", "copy", "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+                   "-pix_fmt", "yuv420p", "-movflags", "+faststart", muxed]
+            try:
+                subprocess.run(cmd, check=True, capture_output=True, timeout=600,
+                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except (OSError, subprocess.SubprocessError) as exc:
+                print(f"[Stabilize] Falló la exportación: {exc}")
+                return video_path
+            output = os.path.splitext(video_path)[0] + "_stab_h264.mp4"
+            os.replace(muxed, output)
+            print(f"[Stabilize] Rostro estabilizado en {changed}/{written} fotogramas")
+            return output
 
 
 _manager = None

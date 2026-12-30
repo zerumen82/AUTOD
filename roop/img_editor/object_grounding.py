@@ -124,6 +124,47 @@ def refine_target_mask(image, seed, query, masker, settings):
     return Image.fromarray(result.astype(np.uint8) * 255, "L")
 
 
+def nearby_target_residual(image, result, written, query, subject_query, masker, settings, local):
+    """Check for a persistent separate instance outside the local edit in a shared silhouette."""
+    box = written.getbbox()
+    if not box or not settings["enabled"]:
+        return False
+    x1, y1, x2, y2 = box
+    for context in settings["context_fractions"]:
+        pad = round(max(x2 - x1, y2 - y1) * context)
+        width = min(image.width, x2 - x1 + 2 * pad)
+        height = min(image.height, y2 - y1 + 2 * pad)
+        left = max(0, min(x1 - pad, image.width - width))
+        top = max(0, min(y1 - pad, image.height - height))
+        crop = left, top, left + width, top + height
+        original, edited = image.crop(crop), result.crop(crop)
+        target = masker.probability(original, query)
+        ownership = masker.probability(original, f"{subject_query}'s {query}")
+        if target is None or ownership is None:
+            continue
+        level = local["probability_threshold"]
+        count, labels, stats, _ = cv2.connectedComponentsWithStats((target >= level).astype(np.uint8))
+        occupied = np.unique(labels[np.asarray(written.crop(crop)) > 0])
+        remaining = None
+        for index in range(1, count):
+            if index in occupied or stats[index, cv2.CC_STAT_AREA] < local["min_pixels"]:
+                continue
+            region = labels == index
+            if (ownership[region] >= level).mean() < local["min_candidate_anchor"]:
+                continue
+            # A change in the surrounding context can suppress a segmentation
+            # score even though every pixel of the other object is identical.
+            if np.array_equal(np.asarray(original)[region], np.asarray(edited)[region]):
+                return True
+            if remaining is None:
+                remaining = masker.probability(edited, query)
+                if remaining is None:
+                    break
+            if (remaining[region] >= level).mean() >= settings["min_seed_retention"]:
+                return True
+    return False
+
+
 def localize_target_mask(image, seed, query, masker, settings, protected=None):
     """Re-measure a target locally, anchored to its original components.
 

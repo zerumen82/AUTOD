@@ -1392,7 +1392,7 @@ def wire_events(ui_components):
                     output_dir=output_dir,
                     export_format=str(export_format or "jpg"),
                     apply_filters_to_filename=bool(apply_filters_to_filename),
-                    allow_overwrite=True,
+                    allow_overwrite=False,
                     progress_cb=progress_cb,
                     cancel_check=enh_logic.is_cancel_requested,
                     autopilot=bool(autopilot_enabled),

@@ -1066,6 +1066,7 @@ def extract_face_images(
                         if _ok_v:
                             print(f"[SOURCE_DETECT] {_detail_v}")
                             if _was_doubt:
+                                _f.source_region_rescued = True
                                 print(
                                     f"[SOURCE_DETECT] Cara dudosa RESCATADA por la segunda "
                                     f"pasada: det={float(getattr(_f, 'det_score', 0.0) or 0.0):.2f} "
@@ -1251,6 +1252,7 @@ def extract_face_images(
                     )
                     face_obj.source_image = str(image_path)
                     face_obj.source_image_size = (w, h)
+                    face_obj.source_region_rescued = bool(getattr(face_data_full, "source_region_rescued", False))
                     source_landmarks = getattr(face_data_full, 'landmark_2d_106', None)
                     if source_landmarks is not None:
                         face_obj.landmark_2d_106 = np.asarray(source_landmarks, dtype=np.float32).copy()

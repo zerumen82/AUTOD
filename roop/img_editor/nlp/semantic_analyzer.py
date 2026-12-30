@@ -115,7 +115,7 @@ CONCEPTS: Dict[str, list] = {
         "cambiar reemplazar fondo entorno escenario paisaje ubicación playa cielo",
     ],
     "attribute_recolor": [
-        "colorize recolor colorea colorear color palette hue tint sepia monochrome grayscale",
+        "colorize recolor colorea colorear color colour colors colours palette hue tint sepia monochrome grayscale",
         "blanco negro escala grises paleta tinte tono vestido rojo pelo azul cielo",
         "change color of clothing hair sky water dress to another tone",
         "cambiar color de ropa pelo cielo agua vestido a otro tono",
@@ -135,12 +135,22 @@ CONCEPTS: Dict[str, list] = {
         "más saturado vibrante brillante saturación brillo luminosidad iluminación",
     ],
     "attribute_body": [
-        "nude naked undressed bare skin body exposure remove clothes desnuda sin ropa",
-        "quitar ropa exposición corporal piel descubierta desnudo undress strip",
+        # v5.1647 — «skin»/«piel» fuera de las anclas de cuerpo/retirada: la
+        # palabra genérica casaba también con peticiones de piel (color,
+        # suavidad, edad) y las convertía en BodyTransform+uncover (log real
+        # 2026-12-29: «la piel debe ser de color natural» → BodyTransform=0.25
+        # uncover y bloqueada). attribute_skin conserva skin/piel.
+        # v5.1648 — verbos genéricos de retirada (remove/quitar/quitarse/poner)
+        # fuera de las anclas de cuerpo: «remove the boy», «remove the spoon»,
+        # «quita al hombre» casaban solo por el verbo y se marcaban como
+        # BodyTransform+uncover, abortando la eliminación real. Los sustantivos
+        # (clothes/ropa/tanga/zapatos...) siguen describiendo el concepto.
+        "nude naked undressed bare body exposure clothes desnuda sin ropa",
+        "ropa exposición corporal descubierta desnudo undress strip",
         "thong tanga g-string underwear lingerie swimwear bikini intimate garment exposure",
         "tanga hilo dental ropa interior lencería traje baño biquini prenda íntima escote",
         "barefoot descalzo sin zapatos pies descalzos bare feet no shoes",
-        "cambiar ropa outfit vestimenta desvestir cambiarse quitarse poner tanga",
+        "cambiar ropa outfit vestimenta desvestir cambiarse tanga",
         "genital anatomy penis phallus body proportion size larger bigger smaller",
         "anatomía genital pene falo proporción corporal tamaño",
     ],
@@ -156,10 +166,10 @@ CONCEPTS: Dict[str, list] = {
         # desvestir, exponer) y los cuantificadores de cobertura mínima (solo);
         # las prendas viven en attribute_body. Da igual qué prenda se nombre:
         # «ponerse un abrigo» y «ponerse un tanga» son la misma dirección.
-        "remove take off undress strip naked bare skin less clothing minimal garment exposure",
+        "take off undress strip naked bare less clothing minimal garment exposure",
         "without clothes no clothes without clothing desnudo sin ropa",
         "not wear not wearing do not wear dont wear without wearing no longer wearing stop wearing",
-        "quitar quitarse desvestir desnudar piel descubierta menos ropa",
+        "desvestir desnudar descubierta menos ropa",
         "no llevar sin llevar no viste sin vestir dejar de llevar ya no lleva no usa sin usar",
         "minimal tiny micro only solo únicamente mínimo prenda mínima",
     ],
@@ -168,18 +178,18 @@ CONCEPTS: Dict[str, list] = {
         "totalmente desnudo completamente desnuda sin ropa en todo el cuerpo",
     ],
     "body_exposure_local": [
-        "barefoot bare feet no shoes remove footwear feet only",
-        "descalzo descalza pies desnudos sin zapatos quitar calzado solo pies",
+        "barefoot bare feet no shoes footwear feet only",
+        "descalzo descalza pies desnudos sin zapatos calzado solo pies",
     ],
     "attribute_cover": [
         "dress dressed clothed wearing put on wear coat jacket winter snow warm covered bundled sweater clothes on",
         "vestir vestido vestida vestidos vestidas ponerse llevando ropa puesta ropa abrigada tapado jersey nieve",
     ],
     "attribute_age": [
-        "age appear older younger aged elderly juvenile mature wrinkle wrinkle aged skin",
-        "appear old aged elderly mature senior wrinkle lines aged skin texture",
-        "piel arrugas envejecido mayor edad textura piel arrugas líneas",
-        "parecer mayor joven envejecido textura piel arrugas",
+        "age appear older younger aged elderly juvenile mature wrinkle wrinkle aged",
+        "appear old aged elderly mature senior wrinkle lines aged texture",
+        "arrugas envejecido mayor edad textura arrugas líneas",
+        "parecer mayor joven envejecido textura arrugas",
     ],
     # v5.1127 — APARIENCIA FÍSICA (calvo/pelo/barba...). Sin esto 'the boy is
     # bald' puntúa ~0 en TODOS los conceptos → mag floor 0.50 → klein EDIT

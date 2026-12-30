@@ -1,5 +1,6 @@
 import os
 import threading
+import time
 import traceback
 import torch
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -456,6 +457,7 @@ class ProcessMgr:
             _vbn_hint = os.path.basename(getattr(self.options, 'current_video_path', None) or file_path or "")
             _closeup_hint = bool(_vbn_hint and getattr(self, f'_closeup_active_{_vbn_hint}', False))
             _is_video_hint = getattr(self.options, 'current_video_path', None) is not None
+            _perf_t0 = time.perf_counter()
             target_faces_detected = get_all_faces_smart(
                 frame, min_score=None, for_target=True,
                 prefer_fast=_closeup_hint or _is_video_hint,
@@ -466,6 +468,7 @@ class ProcessMgr:
                     if _is_video_hint else None
                 ),
             )
+            self._perf_detect_ms = getattr(self, '_perf_detect_ms', 0.0) + (time.perf_counter() - _perf_t0) * 1000.0
             with open(_log, 'a') as lf:
                 lf.write(f"[PROC_FRAME] detectadas {len(target_faces_detected)} caras\n")
 
@@ -1046,10 +1049,12 @@ class ProcessMgr:
                         continue
 
                     # PROCESAR SWAP CON CALIDAD FORZADA
+                    _perf_swap_t0 = time.perf_counter()
                     result_frame = self._process_face_swap_v21(
                         source_face, target_face, result_frame, frame, enable_temporal_smoothing,
                         person_idx=i, photo_path=file_path if not is_real_video else None,
                     )
+                    self._perf_swap_ms = getattr(self, '_perf_swap_ms', 0.0) + (time.perf_counter() - _perf_swap_t0) * 1000.0
                 except Exception as e:
                     print(f"Error procesando cara {i+1}: {e}")
                     continue
@@ -2651,8 +2656,16 @@ class ProcessMgr:
                     # Sin match claro de identidad se aplica igualmente el swap
                     # pedido: gana la source con mayor similitud aunque sea baja,
                     # con desempate por calidad y pose compatible.
+                    confirmed_images = {
+                        c['face'].source_image for c in candidates
+                        if getattr(c['face'], 'source_image', None)
+                        and not getattr(c['face'], 'source_region_rescued', False)
+                    }
+                    eligible = [c for c in candidates
+                                if not getattr(c['face'], 'source_region_rescued', False)
+                                or getattr(c['face'], 'source_image', None) not in confirmed_images]
                     best_candidate = max(
-                        candidates,
+                        eligible,
                         key=lambda c: (
                             c['sim'],
                             c['quality'],
@@ -7249,8 +7262,8 @@ class ProcessMgr:
                 if not hasattr(self, '_color_ema'):
                     self._color_ema = {}
                 prev_color = self._color_ema.get(video_key)
-                if (aligned_ema_compatible and prev_color is not None
-                        and prev_color.shape == swapped_face_aligned.shape):
+                current_color = np.array(cv2.mean(swapped_face_aligned)[:3])
+                if aligned_ema_compatible and prev_color is not None:
                     # v5.95: Color EMA más responsivo — 42% nuevo (antes 28%) para reducir efecto congelado
                     ui_identity = float(getattr(roop.globals, 'enhancer_blend_factor', 0.70))
                     color_ema_alpha = 0.72 if is_profile else (0.58 if ui_identity >= 0.85 else 0.65)
@@ -7258,8 +7271,11 @@ class ProcessMgr:
                     cur_m_diff = getattr(self, f'_m_diff_{video_basename}', 0)
                     if cur_m_diff > 10.0:
                         color_ema_alpha = min(0.90, color_ema_alpha + 0.20)
-                    swapped_face_aligned = cv2.addWeighted(swapped_face_aligned, color_ema_alpha, prev_color, 1.0 - color_ema_alpha, 0)
-                self._color_ema[video_key] = swapped_face_aligned
+                    # Stabilize color without importing facial features from the previous frame.
+                    correction = (prev_color - current_color) * (1.0 - color_ema_alpha)
+                    swapped_face_aligned = cv2.add(swapped_face_aligned, tuple(correction) + (0.0,))
+                    current_color += correction
+                self._color_ema[video_key] = current_color
 
             # ============================================
             # 4. WARP BACK Y MASKING (PRECISIÓN v4.7: XSeg + Profile)
@@ -8557,19 +8573,24 @@ class ProcessMgr:
             metrics.start()
             
             # ============================================
-            # BATCH PROCESSING - Procesamiento en paralelo
+            # BATCH PROCESSING - secuencial con streaming
             # ============================================
-            # Leer todos los frames primero para procesamiento en batch
-            batch_size = getattr(roop.globals, 'batch_processing_size', 4)
-            max_workers = getattr(roop.globals, 'max_batch_threads', 4)
+            # v5.1646: el vídeo se procesa frame a frame (1 worker). El aviso
+            # antiguo de batch_size/max_workers hacía creer que había
+            # paralelismo; ahora se informa lo que realmente ocurre.
+            print("[BATCH] Procesamiento secuencial con streaming (1 worker, sin paralelo de frames)")
             
-            print(f"[BATCH] Configuración: batch_size={batch_size}, max_workers={max_workers}")
-            print("[BATCH] Leyendo frames para procesamiento en paralelo...")
+            # Contadores de tiempo por etapa (media cada 100 frames)
+            self._perf_detect_ms = 0.0
+            self._perf_swap_ms = 0.0
+            perf_total_ms = 0.0
+            perf_write_ms = 0.0
+            _video_completed = False
+            cancelled = False
             
             # Inicializar contador de frames
             current_frame = start_frame
             
-            print("[BATCH] Iniciando procesamiento secuencial con streaming...")
             start_time = time.time()
             last_yield_time = time.time()
             yield_interval = 1.0  # Actualizar UI cada 1 segundo
@@ -8578,19 +8599,35 @@ class ProcessMgr:
             
             # Procesar frames uno a uno sin cargarlos todos en memoria
             while True:
+                if not getattr(roop.globals, 'processing', True):
+                    cancelled = True
+                    break
                 ret, frame = cap.read()
                 if not ret or current_frame >= end_frame:
                     break
                 
                 try:
                     # Procesar frame secuencialmente con smoothing
+                    _frame_t0 = time.perf_counter()
                     processed = self.process_frame(frame, enable_temporal_smoothing=temporal_smoothing, file_path=video_path)
+                    _write_t0 = time.perf_counter()
                     if processed is not None:
                         out.write(processed)
                     else:
                         out.write(frame)
+                    perf_write_ms += (time.perf_counter() - _write_t0) * 1000.0
+                    perf_total_ms += (time.perf_counter() - _frame_t0) * 1000.0
 
                     processed_count += 1
+                    if processed_count % 100 == 0:
+                        print(
+                            f"[PERF] media ms/frame (n={processed_count}): "
+                            f"total={perf_total_ms / processed_count:.0f} | "
+                            f"deteccion={self._perf_detect_ms / processed_count:.0f} | "
+                            f"swap={self._perf_swap_ms / processed_count:.0f} | "
+                            f"escritura_avi={perf_write_ms / processed_count:.0f}",
+                            flush=True,
+                        )
                     
                     # Métricas
                     try:
@@ -8621,6 +8658,16 @@ class ProcessMgr:
             
             cap.release()
             out.release()
+            if cancelled:
+                print(f"[BATCH] Procesamiento cancelado en frame {current_frame} ({processed_count} frames procesados)")
+                try:
+                    if temp_output and os.path.exists(temp_output):
+                        os.remove(temp_output)
+                        print(f"[CLEANUP] Temporal eliminado tras cancelación: {temp_output}")
+                except Exception as e:
+                    print(f"[CLEANUP] Error eliminando temporal: {e}")
+                yield (processed_count / total_frames_to_process * 100 if total_frames_to_process > 0 else 0, "Procesamiento cancelado")
+                return
             _finalizing_video = True
             if not os.path.exists(temp_output) or os.path.getsize(temp_output) == 0:
                 raise RuntimeError("El vídeo temporal sin pérdidas está vacío")
@@ -8638,6 +8685,7 @@ class ProcessMgr:
             from roop.util_ffmpeg import encode_face_swap_video
             encode_face_swap_video(temp_output, video_path, output_path, skip_audio=skip_audio,
                                    start_frame=start_frame, end_frame=end_frame, fps=fps_video)
+            _video_completed = True
             print("[BATCH] Vídeo codificado con libx264 CRF 14; audio opcional restaurado")
 
             print(f"[BATCH] Video guardado en: {output_path}")
@@ -8738,6 +8786,26 @@ class ProcessMgr:
             yield (100, f"Video completado con éxito{self._mask_skip_note()}")
 
         finally:
+            # v5.1646: si el generador se cierra a mitad (cancelación o UI),
+            # liberar lector/escritor y borrar el .temp.avi para no dejar
+            # cientos de MB huérfanos en output/.
+            try:
+                if locals().get('cap') is not None:
+                    cap.release()
+            except BaseException:
+                pass
+            try:
+                if locals().get('out') is not None:
+                    out.release()
+            except BaseException:
+                pass
+            try:
+                if (locals().get('temp_output') and not locals().get('_video_completed', False)
+                        and _os.path.exists(temp_output)):
+                    _os.remove(temp_output)
+                    print(f"[CLEANUP] Temporal eliminado tras cierre: {temp_output}", flush=True)
+            except BaseException:
+                pass
             if hasattr(self, '_old_stdout') and self._old_stdout:
                 sys.stdout = self._old_stdout
             if hasattr(self, '_session_log_file') and self._session_log_file:

@@ -10,6 +10,8 @@ Optimización para RTX 3060 Ti 8 GB:
 """
 
 import json
+import os
+import tempfile
 import re
 import time
 import threading
@@ -1357,6 +1359,16 @@ def _clean_legacy_enhance_name(name: str) -> str:
 # ---------------------------------------------------------------------------
 # Procesamiento por lotes
 # ---------------------------------------------------------------------------
+# Only files written by this session are eligible for optional cleanup.
+_ENHANCE_OUTPUTS = {}
+_ENHANCE_OUTPUTS_LOCK = threading.Lock()
+
+
+def _output_signature(path):
+    stat = path.stat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+
 def process_batch(
     file_paths: List[Path],
     settings: Dict[str, Any],
@@ -1378,17 +1390,10 @@ def process_batch(
     results: List[Dict[str, Any]] = []
     total = len(file_paths)
     output_dir.mkdir(parents=True, exist_ok=True)
-    if clean_output_dir:
-        cleaned = 0
-        for p in output_dir.iterdir():
-            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}:
-                try:
-                    p.unlink()
-                    cleaned += 1
-                except Exception:
-                    pass
-        if progress_cb:
-            progress_cb({"phase": "batch", "progress": 0.0, "detail": f"Carpeta destino limpiada ({cleaned} imagen(es))"})
+    input_paths = {Path(path).resolve() for path in file_paths}
+    destination = output_dir.resolve()
+    with _ENHANCE_OUTPUTS_LOCK:
+        previous = dict(_ENHANCE_OUTPUTS.get(destination, {})) if clean_output_dir else {}
     preset_catalog = None
     needs_recommendation = autopilot or any(
         should_use_recommended_preset(
@@ -1450,23 +1455,29 @@ def process_batch(
             base_stem = Path(original_name).stem or path.stem or "image"
             if not Path(original_name).suffix:
                 original_name = base_stem + orig_ext
-            candidate_name = original_name
-            n = 0
-            while True:
-                cand = output_dir / candidate_name
-                if cand not in used_outputs and (allow_overwrite or not cand.exists()):
-                    out_path = cand
-                    break
-                n += 1
-                candidate_name = f"{base_stem}_{n}{orig_ext}"
-            used_outputs.add(out_path)
-
-            fmt = out_path.suffix.lower().lstrip(".") or export_format.lower()
-            if fmt == "jpg":
-                fmt = "jpeg"
-            if fmt not in ("png", "jpeg", "webp"):
-                fmt = export_format.lower()
-            out_img.save(out_path, **_export_save_kwargs(fmt))
+            with _ENHANCE_OUTPUTS_LOCK:
+                n = 0
+                while True:
+                    name = original_name if n == 0 else f"{base_stem}_{n}{orig_ext}"
+                    out_path = destination / name
+                    if (not out_path.is_symlink() and out_path not in input_paths
+                            and out_path not in used_outputs and (allow_overwrite or not out_path.exists())):
+                        break
+                    n += 1
+                fmt = out_path.suffix.lower().lstrip(".") or export_format.lower()
+                if fmt == "jpg":
+                    fmt = "jpeg"
+                if fmt not in ("png", "jpeg", "webp"):
+                    fmt = export_format.lower()
+                with tempfile.NamedTemporaryFile(dir=destination, delete=False) as staging:
+                    staged = Path(staging.name)
+                try:
+                    out_img.save(staged, format=fmt, **_export_save_kwargs(fmt))
+                    os.replace(staged, out_path)
+                finally:
+                    staged.unlink(missing_ok=True)
+                used_outputs.add(out_path)
+                _ENHANCE_OUTPUTS.setdefault(destination, {})[out_path] = _output_signature(out_path)
 
             return {
                 "input": str(path),
@@ -1498,6 +1509,22 @@ def process_batch(
                 if progress_cb:
                     progress_cb({"phase": "batch", "progress": len(results) / total,
                                  "detail": f"Completado {len(results)}/{total}"})
+
+    if previous and total and len(results) == total and all(r["success"] for r in results):
+        retained = input_paths | {Path(r["output"]).resolve() for r in results}
+        with _ENHANCE_OUTPUTS_LOCK:
+            managed = _ENHANCE_OUTPUTS[destination]
+            for path, signature in previous.items():
+                if path.parent != destination or path in retained or managed.get(path) != signature:
+                    continue
+                try:
+                    if not path.is_symlink() and _output_signature(path) == signature:
+                        path.unlink()
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    continue
+                managed.pop(path, None)
 
     return results
 
